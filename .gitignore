@@ -39,3 +39,14 @@ keystores/
 
 # Local-only joke build
 /UNBOUND-Box/
+
+# Licensed native runtime dependencies are hydrated only into private local copies.
+/godot/native_assets/*.res
+/godot/native_assets/*.scn
+/UNBOUND-Integration-M1-source.zip
+/UNBOUND-Integration-M1-WIP.zip
+/SOURCE_SHA256.txt
+/docs/qa-city-presentation/
+/docs/qa-integration/
+/godot/game/player/provenance/qa_logs/
+/godot/game/player/provenance/SOURCE_MAP.json

@@ -172,6 +172,19 @@ func attach(car: RigidBody3D) -> void:
 		mat.clearcoat_roughness = 0.09
 		mat.emission_enabled = true
 		shell.set_surface_override_material(i, mat)
+	# Preserve the original material instances on the independently partitioned
+	# Sport driver door. Closed geometry is the baseline; no new paint/glass shader.
+	var door_shell := shell.get_node_or_null("DoorLeftPivot/DoorLeftShell") as MeshInstance3D
+	if door_shell != null:
+		door_shell.lod_bias = shell.lod_bias
+		for i in door_shell.mesh.get_surface_count():
+			var door_name: String = door_shell.mesh.surface_get_material(i).resource_name
+			for k in shell.mesh.get_surface_count():
+				if shell.mesh.surface_get_material(k).resource_name == door_name:
+					var shared_override := shell.get_surface_override_material(k)
+					if shared_override != null:
+						door_shell.set_surface_override_material(i, shared_override)
+					break
 	if not hatch and not offroad:
 		cockpit = Cockpit.new()
 		body.add_child(cockpit)
