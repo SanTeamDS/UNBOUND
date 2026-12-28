@@ -514,7 +514,12 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 	# Use last tick's front contacts so the grip estimate precedes this
 	# steering command, without probing or applying tire forces twice.
 	if speed_enabled:
-		max_angle = steering_grip.update(dt, speed, steer, beta, lock, mode_profile.falloff, wheels[0], wheels[1])
+		var falloff: float = mode_profile.falloff
+		# Give road turns more lock near 40 km/h. Keep the original curve
+		# from 72 km/h onward and throughout Drift for sustained slides.
+		if drive_mode != 2:
+			falloff *= lerpf(0.55, 1.0, smoothstep(11.0, 20.0, absf(speed)))
+		max_angle = steering_grip.update(dt, speed, steer, beta, lock, falloff, wheels[0], wheels[1])
 	# Retain countersteering authority when the tail steps out at speed.
 	var slide := smoothstep(0.04, 0.30, absf(beta)) * smoothstep(3, 10, speed)
 	if beta * steer > 0:

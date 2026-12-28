@@ -51,5 +51,24 @@ func run() -> void:
 	lab.queue_free()
 	await process_frame
 	await process_frame
+	var preview = preload("res://game/CityPreview.tscn").instantiate()
+	root.add_child(preview)
+	settings.apply(preview, state)
+	probe = settings._probe
+	check(probe.visible and not probe.marked.is_empty(), "City capture without TestCourse")
+	var tile := MeshInstance3D.new()
+	var original := tile.layers
+	preview.city.add_child(tile)
+	check(bool(tile.layers & probe.cull_mask), "Streamed geometry joins capture")
+	preview.toggle_course()
+	check(tile.layers == original and probe.marked.is_empty(), "Detached city releases layers")
+	preview.toggle_course()
+	check(bool(tile.layers & probe.cull_mask), "City capture resumes")
+	settings.apply(preview, {})
+	check(tile.layers == original, "Disable restores city layers")
+	preview.vehicle_audio.bind_vehicle(null)
+	preview.queue_free()
+	await process_frame
+	await process_frame
 	print("Lighting ", RenderingServer.get_current_rendering_method(), " failures ", failures)
 	quit(1 if failures else 0)

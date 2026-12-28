@@ -43,15 +43,21 @@ func run()->void:
     check(not paused and not h.modal and not h.session.modal,"resume hands and physics")
     h.controls._set_menu(true)
     h._open_graphics()
+    h.controls._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+    h._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+    check(h.graphics_panel.visible and paused and h.modal,"focus loss keeps the user paused")
     h.controls.release_all()
-    check(not h.graphics_panel.visible and not paused and not h.modal,"focus-loss releases overlay and pause")
+    check(not h.graphics_panel.visible and not paused and not h.modal,"explicit reset releases overlay and pause")
     h.presentation.apply_settings({"time":0,"weather":0,"fps":60,"scale":1.0,"density":1,"detail":2})
     await ticks(10)
     check(not h.presentation.dark and h.car.road_wetness==0.0,"restore dry day")
     check(h.session.state=="foot" and not h.session.car.is_occupied(),"player owns input / no spontaneous driving")
     check(h.session.car.get_speed_mps()<.2,"parked body stable")
     print("WORLD INTEGRATION ",checks-failures,"/",checks)
+    h.vehicle_audio.bind_vehicle(null)
     h.queue_free()
-    await process_frame
-    await process_frame
+    var until := Time.get_ticks_msec()+350
+    while Time.get_ticks_msec()<until:
+        OS.delay_msec(8)
+        await process_frame
     quit(1 if failures>0 else 0)

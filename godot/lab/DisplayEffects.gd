@@ -4,7 +4,7 @@ var exposure := CameraAttributesPractical.new()
 var compositor: Compositor
 var grade: GradientTexture1D
 
-func _curve() -> GradientTexture1D:
+static func grade_curve() -> GradientTexture1D:
 	var lut := GradientTexture1D.new()
 	lut.width = 256
 	lut.use_hdr = true
@@ -16,22 +16,26 @@ func _curve() -> GradientTexture1D:
 	lut.gradient = curve
 	return lut
 
+static func configure_meter(meter: CameraAttributesPractical) -> void:
+	# Leave headroom for sunlit paint and markings while adapting to shade.
+	meter.auto_exposure_min_sensitivity = 60.0
+	meter.auto_exposure_max_sensitivity = 260.0
+	meter.auto_exposure_speed = 1.4
+	meter.auto_exposure_scale = 0.245
+	meter.auto_exposure_enabled = true
+
 func apply(lab: Node, state: Dictionary) -> void:
 	var camera: Camera3D = lab.camera
 	var forward := RenderingServer.get_current_rendering_method() == "forward_plus"
 	lab.get_viewport().anisotropic_filtering_level = clampi(state.get("af",2),0,4)
 	var env: Environment = lab.get_node("World").environment
 	var grading := forward and bool(state.get("color_grade",0))
-	if grading and not grade: grade = _curve()
+	if grading and not grade: grade = grade_curve()
 	env.adjustment_enabled = grading
 	env.adjustment_color_correction = grade if grading else null
 	var adapt := forward and bool(state.get("auto_exposure",0))
 	if adapt:
-		exposure.auto_exposure_min_sensitivity = 60.0
-		exposure.auto_exposure_max_sensitivity = 260.0
-		exposure.auto_exposure_speed = 1.4
-		exposure.auto_exposure_scale = 0.42
-		exposure.auto_exposure_enabled = true
+		configure_meter(exposure)
 		camera.attributes = exposure
 	elif camera.attributes == exposure:
 		camera.attributes = null

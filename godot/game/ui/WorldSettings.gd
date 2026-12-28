@@ -1,5 +1,7 @@
 extends Control
 ## One actual settings service; choices hidden if current renderer cannot use them.
+signal closed
+
 const BG=Color(.026,.047,.06,.98)
 const CARD=Color(.060,.093,.111,.98)
 const BORDER=Color(.26,.40,.44,.8)
@@ -10,7 +12,7 @@ const OFF_ON=["Выкл.","Вкл."]
 const BOOL=[false,true]
 # [key, label, values, short names]; runtime service filters unavailable values.
 const PAGES=[
-    [["preset","Профиль",[0,1,2],["Low","Medium","High"]],["fps","Лимит FPS",[30,45,60,90,120,0],["30","45","60","90","120","Нет"]],["scale","Разрешение 3D",[.5,.65,.75,.85,1.,1.25,1.5],["50%","65%","75%","85%","100%","125%","150%"]],["aa","Сглаживание",["off","fxaa","msaa2","msaa4","taa"],["Off","FXAA","MSAA 2×","MSAA 4×","TAA"]],["vsync","VSync",BOOL,OFF_ON],["adaptive","Авторазрешение",BOOL,OFF_ON]],
+    [["preset","Профиль",[0,1,2,3],["Low","Medium","High","Ультра+"]],["fps","Лимит FPS",[30,45,60,90,120,0],["30","45","60","90","120","Нет"]],["scale","Разрешение 3D",[.5,.65,.75,.85,1.,1.25,1.5],["50%","65%","75%","85%","100%","125%","150%"]],["aa","Сглаживание",["off","fxaa","msaa2","msaa4","taa"],["Off","FXAA","MSAA 2×","MSAA 4×","TAA"]],["vsync","VSync",BOOL,OFF_ON],["adaptive","Авторазрешение",BOOL,OFF_ON]],
     [["time","Время суток",[0,1,2,3,4],["День","Ночь","Рассвет","Закат","Цикл"]],["weather","Погода",[0,1,2,3],["Сухо","Мокро","Дождь","Ливень"]],["density","Плотность",[0,1,2],["Normal","Dense","Stress"]],["detail","Детализация",[0,1,2],["Low","Med","High"]],["lamps","Фонари",BOOL,OFF_ON],["quality","Эффекты погоды",[0,1,2],["Low","Med","High"]]],
     [["shadow","Карта теней",[0,1024,2048,4096],["Off","1024","2048","4096"]],["distance","Дальность теней",[20.,35.,55.,75.,100.,150.],["20","35","55","75","100","150"]],["cascades","Каскады",[1,2,4],["1","2","4"]],["af","Фильтрация",[0,1,2,3,4],["Off","2×","4×","8×","16×"]],["probe","Локальные отражения",BOOL,OFF_ON],["glow","Свечение",BOOL,OFF_ON]],
     [["filter","Реконструкция",["bilinear","fsr1","fsr2"],["Linear","FSR 1","FSR 2"]],["sharpness","Резкость",[.25,.5,1.,1.5,2.],[".25",".5","1","1.5","2"]],["ssao","SSAO",BOOL,OFF_ON],["ssr","SSR",BOOL,OFF_ON],["gi","SDFGI",BOOL,OFF_ON],["ssil","SSIL",BOOL,OFF_ON]],
@@ -23,7 +25,13 @@ var page := 0
 var font: Font
 var rects: Dictionary={}
 var styles: Dictionary={}
-var choices: Dictionary={}
+var rows: Array=[]
+var cursor:=0
+var options: Array[int]=[]
+var pending:=0
+var stick:=Vector2.ZERO
+var held:=false
+var pad:=-1
 var profile := -1
 
 func _ready() -> void:
@@ -42,23 +50,44 @@ func bind_service(p: Node) -> void:
         service.settings_changed.connect(func(_state:Dictionary): queue_redraw())
     queue_redraw()
 
-func open_menu() -> void:
+func open_menu(device: int = -1) -> void:
     if is_instance_valid(service):
-        page=0
+        pad=device
+        stick=Vector2.ZERO
+        held=false
+        options.clear()
+        _section(0)
         show()
         queue_redraw()
 
 func close_menu() -> void:
+    if not visible: return
+    options.clear()
     hide()
+    closed.emit()
+
+func back() -> void:
+    if options.is_empty():
+        close_menu()
+    else:
+        options.clear()
+        rects.clear()
+        queue_redraw()
 
 func _value(key:String,value:Variant) -> void:
     if not is_instance_valid(service):return
     if key=="preset":
+        if value==3 and not service.forward: return
         profile=int(value)
         var presets: Array=[
             {"scale":.65,"aa":"fxaa","shadow":1024,"distance":35.0,"cascades":1,"density":0,"detail":0,"quality":0,"probe":false,"glow":false,"af":1,"adaptive":false},
             {"scale":.85,"aa":"fxaa","shadow":2048,"distance":45.0,"cascades":2,"density":1,"detail":1,"quality":1,"probe":false,"glow":false,"af":2,"adaptive":false},
-            {"scale":1.0,"aa":"fxaa","shadow":2048,"distance":55.0,"cascades":2,"density":1,"detail":2,"quality":2,"probe":false,"glow":false,"af":3,"adaptive":false}]
+            {"scale":1.0,"aa":"fxaa","shadow":2048,"distance":55.0,"cascades":2,"density":1,"detail":2,"quality":2,"probe":false,"glow":false,"af":3,"adaptive":false},
+            {"scale":1.0,"aa":"msaa4","shadow":4096,"distance":100.0,"cascades":4,"density":1,"detail":2,"quality":2,"probe":true,"glow":false,"af":4,"adaptive":false}]
+        presets[profile].merge({"finish":[0,1,2,2][profile],"coat":profile>0})
+        if service.forward:
+            presets[profile].merge({"filter":"bilinear","ssao":profile==3,"ssr":profile==3,
+                "gi":false,"ssil":false,"fog":false,"auto_exposure":false,"motion_blur":false,"color_grade":false})
         service.apply_settings(presets[profile])
     else:
         profile=-1
@@ -66,29 +95,99 @@ func _value(key:String,value:Variant) -> void:
     service.save_settings()
     queue_redraw()
 
+func _section(index: int) -> void:
+    page=posmod(index,TABS.size())
+    cursor=0
+    rows.clear()
+    rects.clear()
+    for row in PAGES[page]:
+        if row[0]=="preset" or service.available(row[0]):
+            rows.append(row)
+    queue_redraw()
+
+func _accept() -> void:
+    if rows.is_empty(): return
+    var row: Array=rows[cursor]
+    var key: String=row[0]
+    if options.is_empty():
+        var allowed: Array=service.allowed_values(key) if key!="preset" else []
+        for i in row[2].size():
+            if not allowed.is_empty() and row[2][i] not in allowed: continue
+            if key=="scale" and row[2][i]>1.0 and service.mobile: continue
+            if key=="preset" and i==3 and not service.forward: continue
+            options.append(i)
+        var current: Variant=profile if key=="preset" else service.settings_snapshot().get(key)
+        pending=maxi(0,options.find(row[2].find(current)))
+    else:
+        var value: Variant=row[2][options[pending]]
+        options.clear()
+        _value(key,value)
+    rects.clear()
+    queue_redraw()
+
+func _move(dir: Vector2i) -> void:
+    if not options.is_empty():
+        pending=posmod(pending+dir.x+dir.y,options.size())
+    elif dir.x:
+        _section(page+dir.x)
+    elif not rows.is_empty():
+        cursor=posmod(cursor+dir.y,rows.size())
+    queue_redraw()
+
 func _input(event:InputEvent) -> void:
-    if not visible:return
+    if not is_visible_in_tree(): return
+    get_viewport().set_input_as_handled()
     if event is InputEventScreenTouch:
-        if event.pressed and not event.canceled:_press_at(event.position)
-        get_viewport().set_input_as_handled()
-    elif event is InputEventScreenDrag:get_viewport().set_input_as_handled()
+        if event.pressed and not event.canceled: _press_at(event.position)
     elif event is InputEventMouseButton:
-        if event.button_index==MOUSE_BUTTON_LEFT and event.pressed:_press_at(event.position)
-        get_viewport().set_input_as_handled()
+        if event.button_index==MOUSE_BUTTON_LEFT and event.pressed: _press_at(event.position)
     elif event is InputEventKey and event.pressed and not event.echo:
-        if event.keycode==KEY_ESCAPE:close_menu()
-        get_viewport().set_input_as_handled()
+        match event.keycode if event.keycode else event.physical_keycode:
+            KEY_ESCAPE: back()
+            KEY_ENTER, KEY_KP_ENTER, KEY_SPACE: _accept()
+            KEY_UP: _move(Vector2i.UP)
+            KEY_DOWN: _move(Vector2i.DOWN)
+            KEY_LEFT: _move(Vector2i.LEFT)
+            KEY_RIGHT: _move(Vector2i.RIGHT)
+    elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
+        if pad>=0 and event.device!=pad: return
+        if event is InputEventJoypadMotion:
+            if event.axis not in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]: return
+            stick[event.axis]=event.axis_value
+            if stick.length()<0.36: held=false
+            elif not held and absf(event.axis_value)>0.65:
+                held=true
+                pad=event.device
+                _move((Vector2i.RIGHT if event.axis==JOY_AXIS_LEFT_X else Vector2i.DOWN)*int(signf(event.axis_value)))
+            return
+        if not event.pressed: return
+        pad=event.device
+        match event.button_index:
+            JOY_BUTTON_A: _accept()
+            JOY_BUTTON_B: back()
+            JOY_BUTTON_DPAD_UP: _move(Vector2i.UP)
+            JOY_BUTTON_DPAD_DOWN: _move(Vector2i.DOWN)
+            JOY_BUTTON_DPAD_LEFT: _move(Vector2i.LEFT)
+            JOY_BUTTON_DPAD_RIGHT: _move(Vector2i.RIGHT)
+            JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER:
+                if options.is_empty(): _section(page+(-1 if event.button_index==JOY_BUTTON_LEFT_SHOULDER else 1))
 
 func _press_at(pos:Vector2) -> void:
     for key in rects:
-        if not (rects[key] as Rect2).has_point(pos):continue
-        if key=="back":close_menu()
-        elif key.begins_with("page_"):page=int(key.get_slice("_",1));queue_redraw()
-        elif key=="reset":_value("preset",2)
-        elif choices.has(key):
-            var chosen:Array=choices[key]
-            _value(chosen[0],chosen[1])
+        if not (rects[key] as Rect2).has_point(pos): continue
+        if key=="back": back()
+        elif key.begins_with("page_"): _section(int(key.get_slice("_",1)))
+        elif key=="profiles":
+            _section(0)
+            _accept()
+        elif key.begins_with("row_"):
+            cursor=int(key.get_slice("_",1))
+            _accept()
+        elif key.begins_with("item_"):
+            pending=int(key.get_slice("_",1))
+            _accept()
         return
+    if not options.is_empty() and not rects.is_empty(): back()
 
 func _text(s:String,pos:Vector2,px:int,color:Color=TEXT) -> void:
     draw_string(font,pos,s,HORIZONTAL_ALIGNMENT_LEFT,-1,px,color)
@@ -97,7 +196,7 @@ func _center(s:String,r:Rect2,px:int,color:Color=TEXT) -> void:
 
 func _draw() -> void:
     if not visible or font==null or not is_instance_valid(service):return
-    rects.clear();choices.clear()
+    rects.clear()
     var state:Dictionary=service.settings_snapshot()
     draw_rect(Rect2(Vector2.ZERO,size),Color(.008,.015,.022,.78))
     var w:=minf(1080.,size.x-52.);var h:=minf(620.,size.y-42.);var p:=Rect2(size*.5-Vector2(w,h)*.5,Vector2(w,h))
@@ -111,37 +210,36 @@ func _draw() -> void:
     for i in TABS.size():
         var tab:=Rect2(Vector2(x,p.position.y+(96+i*60)*s),Vector2(nav_w,50*s));draw_style_box(styles.active if i==page else styles.tab,tab)
         _text(TABS[i],tab.position+Vector2(14*s,31*s),roundi(16*s),ACCENT if i==page else TEXT);rects["page_%d"%i]=tab
-    var reset:=Rect2(Vector2(x,p.end.y-65*s),Vector2(nav_w,41*s));draw_style_box(styles.chip,reset);_center("High preset",reset,roundi(13*s),MUTED);rects.reset=reset
+    var profiles:=Rect2(Vector2(x,p.end.y-65*s),Vector2(nav_w,41*s))
+    draw_style_box(styles.chip,profiles)
+    _center("Профили",profiles,roundi(15*s))
+    rects.profiles=profiles
     var right:=p.position.x+214*s;var rw:=p.end.x-right-24*s
-    var rows:Array=[]
-    for row in PAGES[page]:
-        var key:String=row[0]
-        if key=="preset" or service.available(key):
-            rows.append(row)
     if rows.is_empty():
         _text("Этот рендерер не поддерживает параметры раздела.",Vector2(right,p.position.y+130*s),roundi(18*s),MUTED)
         return
     var rh:=minf(84*s,(h-145*s)/float(rows.size()))
     for i in rows.size():
         var row:Array=rows[i];var key:String=row[0];var card:=Rect2(right,p.position.y+86*s+i*rh,rw,rh-6*s)
-        draw_style_box(styles.card,card)
-        var lw:=rw*.37
-        _text(row[1],card.position+Vector2(15*s,28*s),roundi(17*s))
-        var allowed:Array=service.allowed_values(key) if key!="preset" else []
-        var indexes:Array=[]
-        for j in row[2].size():
-            if not allowed.is_empty() and row[2][j] not in allowed:continue
-            if key=="scale" and float(row[2][j])>1.0 and bool(service.get("mobile")):continue
-            indexes.append(j)
-        var gap:=5*s;var cw:=(rw-lw-18*s-gap*float(indexes.size()-1))/maxi(1,indexes.size())
-        for col in indexes.size():
-            var j:int=indexes[col]
-            var chip:=Rect2(card.position+Vector2(lw+float(col)*(cw+gap),maxf(10*s,(card.size.y-44*s)/2)),Vector2(cw,44*s))
-            var value:Variant=profile if key=="preset" else state.get(key)
-            var active:bool=value==row[2][j] or (value is float and row[2][j] is float and is_equal_approx(value,row[2][j]))
-            draw_style_box(styles.active if active else styles.chip,chip)
-            _center(row[3][j],chip,roundi(12*s),ACCENT if active else TEXT)
-            var id:=key+":"+str(j)
-            rects[id]=chip
-            choices[id]=[key,row[2][j]]
+        draw_style_box(styles.active if i==cursor else styles.card,card)
+        rects["row_%d"%i]=card
+        _text(row[1],card.position+Vector2(15*s,card.size.y*.5+6*s),roundi(17*s))
+        var value: Variant=profile if key=="preset" else state.get(key)
+        var selected: int=row[2].find(value)
+        var caption: String=row[3][selected] if selected>=0 else ("Свой" if key=="preset" else str(value))
+        var field:=Rect2(card.end.x-250*s,card.get_center().y-21*s,234*s,42*s)
+        draw_style_box(styles.chip,field)
+        _center(caption+"   ▾",field,roundi(16*s))
     _text("Сохраняется автоматически   •   "+str(service.get("renderer")).to_upper(),Vector2(right,p.end.y-18*s),roundi(13*s),MUTED)
+    if options.is_empty(): return
+    rects.clear()
+    draw_rect(Rect2(Vector2.ZERO,size),Color(0,0,0,.62))
+    var box_size:=Vector2(420,76+options.size()*54)*s
+    var box:=Rect2((size-box_size)*.5,box_size)
+    draw_style_box(styles.panel,box)
+    _text(rows[cursor][1],box.position+Vector2(20,37)*s,roundi(18*s))
+    for i in options.size():
+        var item:=Rect2(box.position+Vector2(16,56+i*54)*s,Vector2(388,48)*s)
+        draw_style_box(styles.active if i==pending else styles.chip,item)
+        _center(rows[cursor][3][options[i]],item,roundi(17*s))
+        rects["item_%d"%i]=item

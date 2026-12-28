@@ -62,11 +62,11 @@ void fragment() {
 		float fine = grid(world, 0.016, pixel);
 		float major = grid(world * 0.1, 0.0045, pixel * 0.1);
 		float ink = max(0.59 * fine, 0.86 * major);
-		base = mix(vec3(0.87, 0.895, 0.93), vec3(0.054, 0.087, 0.135), ink);
+		base = mix(vec3(0.29, 0.31, 0.335), vec3(0.035, 0.05, 0.072), ink);
 	}
 	ALBEDO = base;
-	ROUGHNESS = course ? 0.86 : 1.0;
-	SPECULAR = course ? 0.5 : 0.0;
+	ROUGHNESS = course ? 0.86 : 0.78;
+	SPECULAR = course ? 0.5 : 0.32;
 	// Dry scenes have no weather noise texture. Filter mineral grains
 	// by the larger screen footprint before they can alias at grazing angles.
 	float span = max(pixel.x,pixel.y);

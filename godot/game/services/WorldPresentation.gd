@@ -7,6 +7,8 @@ signal weather_changed(night: bool, rain: float, wet: float)
 const RAIN := preload("res://game/services/CityRain.gd")
 const VEHICLE_NIGHT := preload("res://game/services/VehicleNightPresentation.gd")
 var _vehicle_night := VEHICLE_NIGHT.new()
+const DisplayEffects := preload("res://lab/DisplayEffects.gd")
+const LightingQuality := preload("res://lab/LightingQuality.gd")
 const SKY_SHADER := preload("res://lab/daylight.gdshader")
 const CYCLE_SECONDS := 180.0
 const DRY_SECONDS := 150.0
@@ -218,7 +220,7 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	sun.directional_shadow_split_3 = 0.64
 	sun.directional_shadow_blend_splits = state.cascades > 1
 	env.glow_enabled = bool(state.glow)
-	env.glow_intensity = 0.36
+	LightingQuality.configure_contrast(env, sun, forward)
 	env.ssao_enabled = forward and bool(state.ssao)
 	env.ssao_intensity = 1.4
 	env.ssr_enabled = forward and bool(state.ssr)
@@ -229,11 +231,11 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	env.sdfgi_enabled = forward and bool(state.gi)
 	env.sdfgi_cascades = 4
 	env.sdfgi_min_cell_size = 0.35
-	env.sdfgi_energy = 0.72
+	env.sdfgi_energy = 0.45
 	env.sdfgi_read_sky_light = true
 	env.ssil_enabled = forward and bool(state.ssil)
 	env.ssil_radius = 1.8
-	env.ssil_intensity = 0.42 if env.sdfgi_enabled else 0.70
+	env.ssil_intensity = 0.26 if env.sdfgi_enabled else 0.70
 	env.volumetric_fog_enabled = forward and bool(state.fog)
 	env.volumetric_fog_length = 72.0
 	env.volumetric_fog_sky_affect = 0.22
@@ -304,22 +306,12 @@ func _apply_camera() -> void:
 	if env == null: return
 	var grading := forward and bool(state.color_grade)
 	if grading and not _grade:
-		_grade = GradientTexture1D.new()
-		_grade.width = 256
-		_grade.use_hdr = true
-		var curve := Gradient.new()
-		curve.offsets = PackedFloat32Array([0.0,0.12,0.45,0.78,1.0])
-		curve.colors = PackedColorArray([Color(0,0.002,0.005),Color(0.108,0.116,0.125),Color(0.46,0.455,0.448),Color(0.802,0.79,0.776),Color.WHITE])
-		_grade.gradient = curve
+		_grade = DisplayEffects.grade_curve()
 	env.adjustment_enabled = grading
 	env.adjustment_color_correction = _grade if grading else null
 	if not is_instance_valid(camera): return
 	if forward and bool(state.auto_exposure):
-		_exposure.auto_exposure_min_sensitivity = 60.0
-		_exposure.auto_exposure_max_sensitivity = 260.0
-		_exposure.auto_exposure_speed = 1.4
-		_exposure.auto_exposure_scale = 0.42
-		_exposure.auto_exposure_enabled = true
+		DisplayEffects.configure_meter(_exposure)
 		camera.attributes = _exposure
 	elif camera.attributes == _exposure:
 		camera.attributes = null
@@ -380,7 +372,7 @@ func _update_light() -> void:
 	env.ambient_light_sky_contribution = lerpf(lerpf(_sky_mix,.40,evening),.32,moon)
 	_vehicle_night.apply(diffuse,lamps,rain_rate,dark)
 	if env.volumetric_fog_enabled:
-		env.volumetric_fog_density = 0.00065+0.00055*evening+0.0032*rain_rate
+		env.volumetric_fog_density = 0.00022+0.00055*evening+0.0032*rain_rate
 		env.volumetric_fog_albedo = Color("e4edff").lerp(twilight,.24*evening)
 	sky.set_shader_parameter("night",dark)
 	sky.set_shader_parameter("cloud_cover",rain_rate)

@@ -85,4 +85,10 @@ func run()->void:
 	await ticks(25)
 	ck(s.stream_focus()==p and p.grounded and h.camera_mode==0 and p.rig.visible and not h._speed_label.visible,"camera stream and visible character restored")
 	print("REAL SEAT AUDIT ",checks," checks ",failures," failures")
+	h.vehicle_audio.bind_vehicle(null)
+	h.queue_free()
+	var until := Time.get_ticks_msec()+350
+	while Time.get_ticks_msec()<until:
+		OS.delay_msec(8)
+		await process_frame
 	quit(failures)

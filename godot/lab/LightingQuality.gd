@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Capture only the course and floor. Leave the mirrors' temporary vehicle
+# Capture only static scenery. Leave the mirrors' temporary vehicle
 # layers alone, including when quality changes from inside the cockpit.
 class LocalProbe extends ReflectionProbe:
 	const SCENERY := 1 << 15
@@ -8,6 +8,8 @@ class LocalProbe extends ReflectionProbe:
 	var lab: Node
 	var mobile := false
 	var course: Node
+	var city: Node
+	var marked := {}
 	var elapsed := 0.0
 	var dirty := true
 	var phase := 0.0
@@ -29,11 +31,41 @@ class LocalProbe extends ReflectionProbe:
 		mesh_lod_threshold = 5.0 if mobile else 2.5
 		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		host.add_child(self)
+		if "city" in host:
+			get_tree().node_added.connect(_mark_city)
+			get_tree().node_removed.connect(_unmark_city)
 		host.get_node("Night").weather_applied.connect(refresh)
 		refresh()
 
+	func _mark_city(part: Node) -> void:
+		if not is_instance_valid(city) or not part is GeometryInstance3D or part is GPUParticles3D:
+			return
+		if city.is_ancestor_of(part) and part.get_meta("rank", 0) == 0 and not (part.layers & SCENERY):
+			part.layers |= SCENERY
+			marked[part] = true
+			dirty = true
+
+	func _unmark_city(part: Node) -> void:
+		if marked.erase(part):
+			part.layers &= ~SCENERY
+
+	func _exit_tree() -> void:
+		for part in marked.keys():
+			_unmark_city(part)
+
 	func refresh() -> void:
 		course = lab.get_node_or_null("TestCourse")
+		var active: Node = lab.city if "in_city" in lab and lab.in_city else null
+		if active and active != city:
+			city = active
+			for part in city.find_children("*", "GeometryInstance3D", true, false):
+				_mark_city(part)
+		city = active
+		if city:
+			dirty = true
+			set_process(true)
+			_process(0.0)
+			return
 		if not course:
 			hide()
 			set_process(false)
@@ -46,12 +78,12 @@ class LocalProbe extends ReflectionProbe:
 		_process(0.0)
 
 	func _process(dt: float) -> void:
-		if not is_instance_valid(course):
+		if not is_instance_valid(course) and not is_instance_valid(city):
 			hide()
 			set_process(false)
 			return
 		var point: Vector3 = lab.car.global_position + Vector3.UP * lab.rig.eye.y
-		var local := (course as Node3D).to_local(point)
+		var local := Vector3.ZERO if city else (course as Node3D).to_local(point)
 		# Outside the course keep the sky shader's polished contour highlights.
 		if local.x < -140 or local.x > 80 or local.z < -320 or local.z > 15:
 			hide()
@@ -74,6 +106,18 @@ class LocalProbe extends ReflectionProbe:
 		global_position = point + Vector3.UP * jitter
 		show()
 
+static func configure_contrast(env: Environment, sun: DirectionalLight3D, forward: bool) -> void:
+	env.glow_intensity = 0.16 if forward else 0.36
+	if not forward:
+		return
+	env.glow_hdr_threshold = 1.65
+	# Keep the nearest cascade dense around the car even at 150 m.
+	if sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS:
+		sun.directional_shadow_split_1 = minf(0.18, 12.0 / sun.directional_shadow_max_distance)
+		sun.directional_shadow_split_2 = 0.25
+		sun.directional_shadow_split_3 = 0.53
+	sun.shadow_blur = 0.9
+
 var _probe: LocalProbe
 
 func apply(lab: Node, state: Dictionary) -> void:
@@ -82,11 +126,11 @@ func apply(lab: Node, state: Dictionary) -> void:
 	if forward:
 		env.sdfgi_cascades = 4
 		env.sdfgi_min_cell_size = 0.35
-		env.sdfgi_energy = 0.72
+		env.sdfgi_energy = 0.45
 		env.sdfgi_read_sky_light = true
 		env.sdfgi_enabled = bool(state.get("gi", 0))
 		env.ssil_radius = 1.8
-		env.ssil_intensity = 0.42 if env.sdfgi_enabled else 0.7
+		env.ssil_intensity = 0.26 if env.sdfgi_enabled else 0.7
 		env.ssil_enabled = bool(state.get("ssil", 0))
 		env.ssr_max_steps = 80 if state.get("lod", 1) >= 3 else 48
 		env.ssr_depth_tolerance = 0.16

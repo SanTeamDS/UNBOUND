@@ -24,11 +24,37 @@ func run() -> void:
 			print(model, " ", mode, " 180 km/h peak %.2f residual %.2f x %.2f" % [peak,beta(),car.position.x])
 			check(peak < 9 and absf(beta()) < 1 and absf(car.angular_velocity.y) < 0.05, model + " lane recovery")
 			check(car.position.x > 0.25 and absf(car.steering) < 0.001, model + " response and release")
+		await check_turn(model)
 		await check_setup(model)
 		await check_release(model)
 		car.free()
 	print("Steering failures ", failures)
 	quit(1 if failures else 0)
+
+func check_turn(model: String) -> void:
+	# Measure actual heading and displacement after one second in Comfort.
+	for speed in [40.0, 60.0, 100.0]:
+		for input in [0.5, 1.0]:
+			await start(speed / 3.6)
+			var origin := car.position
+			var initial_yaw := car.rotation.y
+			car.set_command(input, 0.15, 0, 0)
+			await ticks(HZ)
+			var heading := rad_to_deg(initial_yaw - car.rotation.y)
+			var offset := car.position.x - origin.x
+			var label := "%s %.0f km/h steer %.1f" % [model, speed, input]
+			print(label, " heading %.2f deg x %.2f m exit %.2f km/h beta %.2f" % [
+				heading, offset, car.linear_velocity.length() * 3.6, beta()])
+			if speed == 40.0:
+				var half: bool = input == 0.5
+				check(heading > (22.0 if half else 35.2), label + " turn-in")
+				check(offset > (1.95 if half else 2.55), label + " lateral response")
+				check(car.linear_velocity.length() * 3.6 > 35.0, label + " retain speed")
+			elif speed == 60.0:
+				check(heading > 25.0 * input, label + " mid-speed turn")
+			else:
+				check(heading > 12.0 * input and heading < 16.0 * input, label + " high-speed turn")
+			check(absf(beta()) < 5.0, label + " controlled slip")
 
 func check_setup(model: String) -> void:
 	await start(0.0, 1)

@@ -158,6 +158,9 @@ const ROWS := {
 	"trigger_zone":["Мёртвая зона курков",[0.0,0.03,0.05,0.1,0.15]],
 	"bumpers":["Кнопки LB / RB",["Дворники / дальний","Тормоз / газ"]]}
 var pad_rows: Array[Node] = []
+var picker := ColorRect.new()
+var items := ItemList.new()
+var editing: OptionButton
 var pad_direction := Vector2i.ZERO
 var pad_delay := 0.0
 var pad_info := Label.new()
@@ -293,11 +296,6 @@ func _build() -> void:
 	title.text = "Настройки  ·  " + ("Телефон" if mobile else "ПК") + ("  /  Forward+" if forward else "  /  Mobile")
 	title.add_theme_font_size_override("font_size",22)
 	stack.add_child(title)
-	var guide := Label.new()
-	guide.text = "LB / RB разделы    ↑↓ выбор    ←→ правка    Y до / после    B отмена"
-	guide.add_theme_font_size_override("font_size", 14)
-	guide.modulate = Hud.ORANGE
-	stack.add_child(guide)
 	var tabs := HBoxContainer.new()
 	stack.add_child(tabs)
 	for name_key in CATEGORIES:
@@ -343,6 +341,20 @@ func _build() -> void:
 	info.modulate = Hud.ORANGE
 	stack.add_child(info)
 	_build_actions(stack)
+	add_child(picker)
+	picker.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	picker.color = Color(0,0,0,0.55)
+	picker.hide()
+	picker.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_finish_pick(false))
+	picker.add_child(items)
+	items.add_theme_constant_override("v_separation",16)
+	items.add_theme_font_size_override("font_size",20)
+	items.item_clicked.connect(func(index: int, _pos: Vector2, button: int):
+		if button == MOUSE_BUTTON_LEFT and not items.is_item_disabled(index):
+			items.select(index)
+			_finish_pick(true))
 	_section(CATEGORIES.size() - 1)
 
 func _build_rows(list: VBoxContainer, order: Array) -> void:
@@ -373,7 +385,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			hint.text = "Левый стик — руль, правый — обзор. RT / LT — газ и тормоз. После остановки отпустите LT и нажмите снова для заднего хода.\nA — ручник, B — сброс удержанием, X — режим, Y — камера.\nКрестовина ↑ фары, ↓ аварийка, ← → поворотники. L3 — дворники, R3 — дальний. Start — пауза и продолжение."
 			list.add_child(hint)
-			hint.text += "\nBack — круговое меню. Стик — выбор, A — подтвердить, B — назад. В ручном режиме LB / RB — передачи вниз / вверх. Если на них педали, переключайте крестовиной ← / →. В ручном режиме для заднего хода выберите R через N и нажмите газ."
+			hint.text += "\nВ ручном режиме LB / RB — передачи вниз / вверх. Если на них педали, переключайте крестовиной ← / →. В ручном режиме для заднего хода выберите R через N и нажмите газ."
 		var row := HBoxContainer.new()
 		list.add_child(row)
 		var label := Label.new()
@@ -458,7 +470,7 @@ func _section(index: int) -> void:
 func _describe(key: String) -> void:
 	active_key = key
 	if comparing:
-		info.text = "До изменений · Нажмите Y или «Показать после», чтобы вернуться к правкам."
+		info.text = "До изменений"
 		return
 	var hint: String = DETAILS.get(key, CATEGORY_HINTS[category.selected])
 	if key in FORWARD_ONLY and not forward:
@@ -640,7 +652,7 @@ func _apply() -> void:
 	var env: Environment = lab.get_node("World").environment
 	env.tonemap_exposure = _value("exposure")
 	env.glow_enabled = bool(state.glow)
-	env.glow_intensity = 0.36
+	preload("res://lab/LightingQuality.gd").configure_contrast(env, sun, forward)
 	if forward:
 		env.ssao_enabled = state.ao>0
 		env.ssao_intensity = 2.4 if state.ao==2 else 1.4
@@ -701,22 +713,57 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED and visible:
 		csv.button_pressed = false
 
+func _begin_pick(option: OptionButton) -> void:
+	if option.disabled: return
+	items.clear()
+	for i in option.item_count:
+		items.add_item(option.get_item_text(i))
+		items.set_item_disabled(i, option.is_item_disabled(i))
+	var index := maxi(option.selected, 0)
+	if option.is_item_disabled(index):
+		for i in option.item_count:
+			if not option.is_item_disabled(i):
+				index = i
+				break
+	if option.is_item_disabled(index): return
+	editing = option
+	items.size = Vector2(420, mini(500, 48 * items.item_count + 20))
+	items.position = (size - items.size) * 0.5
+	picker.show()
+	items.grab_focus()
+	items.select(index)
+	items.ensure_current_is_visible()
+
+func _finish_pick(confirm: bool) -> void:
+	if not editing: return
+	var option := editing
+	var selected := items.get_selected_items()
+	var index: int = -1 if selected.is_empty() else selected[0]
+	editing = null
+	pad_direction = Vector2i.ZERO
+	picker.hide()
+	option.grab_focus()
+	if confirm and index >= 0 and not option.is_item_disabled(index) and index != option.selected:
+		option.select(index)
+		option.item_selected.emit(index)
+
 func _navigate(dir: Vector2i) -> void:
+	if editing:
+		var selected := items.get_selected_items()
+		var next: int = -1 if selected.is_empty() else selected[0]
+		for i in items.item_count:
+			next = posmod(next + dir.x + dir.y, items.item_count)
+			if not items.is_item_disabled(next):
+				items.select(next)
+				items.ensure_current_is_visible()
+				break
+		return
 	var focus := get_viewport().gui_get_focus_owner()
 	var index := pad_rows.find(focus)
 	if index < 0:
 		preset.grab_focus()
 		return
-	if dir.x and focus is OptionButton and not focus.disabled:
-		var option := focus as OptionButton
-		var next := option.selected
-		for i in option.item_count:
-			next = posmod(next + dir.x,option.item_count)
-			if not option.is_item_disabled(next):
-				option.select(next)
-				option.item_selected.emit(next)
-				return
-		return
+	if dir.x and focus is OptionButton: return
 	for i in pad_rows.size():
 		index = posmod(index + dir.x + dir.y,pad_rows.size())
 		var row := pad_rows[index] as BaseButton
@@ -750,9 +797,13 @@ func _input(event: InputEvent) -> void:
 			return
 		if not event.pressed: return
 		pad_direction = Vector2i.ZERO
+		if editing and event.button_index not in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
+			return
 		match event.button_index:
 			JOY_BUTTON_START: _save()
-			JOY_BUTTON_B: _cancel()
+			JOY_BUTTON_B:
+				if editing: _finish_pick(false)
+				else: _cancel()
 			JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER:
 				_step_section(-1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1)
 			JOY_BUTTON_Y: _compare()
@@ -762,14 +813,22 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_DPAD_RIGHT: _navigate(Vector2i.RIGHT)
 			JOY_BUTTON_A:
 				var focus := get_viewport().gui_get_focus_owner()
-				if focus is OptionButton: _navigate(Vector2i.RIGHT)
+				if editing: _finish_pick(true)
+				elif focus is OptionButton: _begin_pick(focus)
 				elif focus is BaseButton and pad_rows.has(focus) and not focus.disabled:
 					if focus.toggle_mode: focus.button_pressed = not focus.button_pressed
 					focus.pressed.emit()
 		return
+	if visible and editing and event is InputEventKey:
+		get_viewport().set_input_as_handled()
+		if event.is_action_pressed("ui_cancel"): _finish_pick(false)
+		elif event.is_action_pressed("ui_accept"): _finish_pick(true)
+		elif event.is_action_pressed("ui_up",true): _navigate(Vector2i.UP)
+		elif event.is_action_pressed("ui_down",true): _navigate(Vector2i.DOWN)
+		return
 	if visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_save()
+		_cancel()
 
 func _cancel() -> void:
 	if comparing: _compare()

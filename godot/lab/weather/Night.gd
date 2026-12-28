@@ -134,7 +134,7 @@ func _update_light() -> void:
 	cabin.light_color = diffuse.lerp(Color("ffd6ac"), lamps)
 	cabin.light_energy = lerpf(0.38 + 0.10 * _clouds, 0.16, lamps)
 	if env.volumetric_fog_enabled:
-		env.volumetric_fog_density = 0.00065 + 0.00055 * evening + 0.0032 * _clouds
+		env.volumetric_fog_density = 0.00022 + 0.00055 * evening + 0.0032 * _clouds
 		env.volumetric_fog_albedo = Color("e4edff").lerp(twilight, 0.24 * evening)
 	sky.set_shader_parameter("twilight", evening * (1.0 - moon))
 	sky.set_shader_parameter("morning", morning)

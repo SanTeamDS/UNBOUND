@@ -60,6 +60,10 @@ var gear_pointer:=NO_POINTER
 var gear_press_pos:=Vector2.ZERO
 var gear_canceled:=false
 var keyboard_blocked:=false
+var pad_blocked:=true
+var pad_id:=-1
+var menu_index:=0
+var menu_axis_held:=false
 var panel_rect:=Rect2()
 var modal_rects:Dictionary={}
 var _previous_weapon:=0
@@ -77,7 +81,22 @@ func _ready()->void:
 	_active_style=_style(Color(0.10,0.42,0.37,0.88),10,Color(0.46,0.89,0.78,0.68))
 	_gear_style=_style(INK,22,Color(0.86,0.94,0.95,0.34))
 	resized.connect(_layout)
+	Input.joy_connection_changed.connect(_pad_connection)
+	for id in Input.get_connected_joypads():
+		_pad_connection(id,true)
 	_layout()
+
+func _pad_connection(id:int,connected:bool)->void:
+	if connected and pad_id<0:
+		pad_id=id
+		pad_blocked=true
+	elif not connected and pad_id==id:
+		pad_id=-1
+		_clear_gameplay()
+		for other in Input.get_connected_joypads():
+			if other!=id:
+				pad_id=other
+				break
 
 func _style(bg:Color,radius:int,border:Color)->StyleBoxFlat:
 	var st:=StyleBoxFlat.new()
@@ -115,7 +134,7 @@ func _layout_modal()->void:
 		var x:=panel_rect.position.x+20
 		for i in range(5):
 			var keys:=["resume","quality","metrics","reset","lab"]
-			modal_rects[keys[i]]=Rect2(Vector2(x,panel_rect.position.y+78+i*64),Vector2(380,54))
+			modal_rects[keys[i]]=Rect2(Vector2(x,panel_rect.position.y+72+i*59),Vector2(380,51))
 	elif picker_open:
 		var w:=316.0;var h:=250.0
 		panel_rect=Rect2(Vector2(size.x-w-35,size.y-h-65),Vector2(w,h))
@@ -159,6 +178,8 @@ func set_weapon_mode(mode:int)->void:
 func is_modal_open()->bool:return menu_open or picker_open
 
 func _clear_gameplay()->void:
+	pad_blocked=true
+	menu_axis_held=false
 	roles.clear();joystick_id=NO_POINTER;look_id=NO_POINTER
 	joy_value=Vector2.ZERO;look_sum=Vector2.ZERO
 	joy_origin=_default_joy();touch_origin=Vector2.ZERO
@@ -168,6 +189,7 @@ func _clear_gameplay()->void:
 
 func _set_menu(open:bool)->void:
 	if menu_open==open:return
+	menu_index=0
 	var was_modal:=is_modal_open()
 	_clear_gameplay()
 	picker_open=false;menu_open=open
@@ -277,8 +299,46 @@ func _process(delta:float)->void:
 		gear_press_time+=delta
 		if gear_press_time>=HOLD_GEAR:_set_picker(true)
 
+func _pad_event(event:InputEvent)->void:
+	if event.device!=pad_id:return
+	if event is InputEventJoypadMotion:
+		if not menu_open or event.axis!=JOY_AXIS_LEFT_Y:return
+		if absf(event.axis_value)<0.35:menu_axis_held=false
+		elif not menu_axis_held and absf(event.axis_value)>0.68:
+			menu_axis_held=true
+			menu_index=posmod(menu_index+int(signf(event.axis_value)),modal_rects.size())
+			queue_redraw()
+		return
+	if not event.pressed:return
+	var button:int=event.button_index
+	if button==JOY_BUTTON_START or (button==JOY_BUTTON_B and is_modal_open()):
+		if picker_open:_set_picker(false)
+		else:_set_menu(not menu_open)
+		return
+	if menu_open:
+		match button:
+			JOY_BUTTON_DPAD_UP:menu_index=posmod(menu_index-1,modal_rects.size())
+			JOY_BUTTON_DPAD_DOWN:menu_index=posmod(menu_index+1,modal_rects.size())
+			JOY_BUTTON_A:_modal_press(modal_rects.values()[menu_index].get_center())
+		queue_redraw()
+		return
+	if is_modal_open() or pad_blocked:return
+	if button==JOY_BUTTON_Y:
+		vehicle_edge=vehicle_state=="drive" or (vehicle_state=="foot" and vehicle_near)
+	elif vehicle_state=="drive":
+		match button:
+			JOY_BUTTON_BACK:vehicle_tool.emit("CAM")
+			JOY_BUTTON_DPAD_UP:vehicle_tool.emit("LIGHT")
+			JOY_BUTTON_DPAD_RIGHT:vehicle_tool.emit("MODE")
+	elif vehicle_state in ["foot","approach"] and button==JOY_BUTTON_A:
+		jump_edge=true
+
 func _input(event:InputEvent)->void:
 	if is_instance_valid(graphics_overlay) and graphics_overlay.visible:return
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		_pad_event(event)
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventScreenTouch:
 		if handle_touch(event.index,event.position,event.pressed,event.canceled):get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag:
@@ -316,6 +376,10 @@ func _input(event:InputEvent)->void:
 				if weapon_mode in [1,2]:aim_toggle=not aim_toggle;queue_redraw()
 			KEY_BACKSPACE:reset_requested.emit()
 
+func _stick(x:int,y:int)->Vector2:
+	var raw:=Vector2(Input.get_joy_axis(pad_id,x),Input.get_joy_axis(pad_id,y))
+	return raw.normalized()*clampf((raw.length()-0.15)/0.85,0,1)
+
 func sample_controls()->Dictionary:
 	# Desktop shift accelerates keyboard only. Touch speed comes from magnitude,
 	# so it never applies the same speed multiplier twice in the controller.
@@ -338,6 +402,23 @@ func sample_controls()->Dictionary:
 	data.steer=clampf(k.x+float(roles.values().has("RIGHT"))-float(roles.values().has("LEFT")),-1.,1.)
 	data.gas=maxf(-k.y,float(roles.values().has("GAS")));data.brake=maxf(k.y,float(roles.values().has("BRAKE")))
 	data.handbrake=float(vehicle_state=="drive" and (roles.values().has("HANDBRAKE") or Input.is_physical_key_pressed(KEY_SPACE)))
+	if pad_id>=0:
+		var left:=_stick(JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y)
+		var right:=_stick(JOY_AXIS_RIGHT_X,JOY_AXIS_RIGHT_Y)
+		var gas:=clampf((Input.get_joy_axis(pad_id,JOY_AXIS_TRIGGER_RIGHT)-0.05)/0.95,0,1)
+		var brake:=clampf((Input.get_joy_axis(pad_id,JOY_AXIS_TRIGGER_LEFT)-0.05)/0.95,0,1)
+		var a:=Input.is_joy_button_pressed(pad_id,JOY_BUTTON_A)
+		if pad_blocked:
+			pad_blocked=not (left.is_zero_approx() and gas==0 and brake==0 and not a)
+		else:
+			data.look_delta+=right*minf(get_process_delta_time(),0.05)*640.0
+			if vehicle_state=="drive":
+				if absf(left.x)>absf(data.steer):data.steer=left.x
+				data.gas=maxf(data.gas,gas)
+				data.brake=maxf(data.brake,brake)
+				data.handbrake=maxf(data.handbrake,float(a))
+			elif left.length_squared()>v.length_squared():
+				data.move=left
 	look_sum=Vector2.ZERO;jump_edge=false;attack_edge=false;vehicle_edge=false
 	return data
 
@@ -421,19 +502,19 @@ func _draw_modal()->void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color(0.01,0.03,0.045,0.53),true)
 	draw_style_box(_panel_style,panel_rect)
 	if menu_open:
-		_left_text("PAUSED",panel_rect.position+Vector2(24,43),21,LIGHT)
+		_left_text("Пауза",panel_rect.position+Vector2(24,43),21,LIGHT)
 		_left_text("Riverside Works",panel_rect.position+Vector2(24,62),12,MUTED)
-		var labels:Dictionary={"resume":"Resume","quality":"Graphics settings","metrics":"Performance overlay","reset":"Return to checkpoint","lab":"Vehicle test lab"}
-		var vals:Dictionary={"resume":"PLAY","quality":quality_status+"  >","metrics":"ON" if stats_status else "OFF","reset":">","lab":">"}
+		var labels:Dictionary={"resume":"Продолжить","quality":"Графика","metrics":"Статистика","reset":"К контрольной точке","lab":"Автополигон"}
+		var vals:Dictionary={"resume":"","quality":quality_status+"  >","metrics":"Вкл." if stats_status else "Выкл.","reset":">","lab":">"}
 		for key in modal_rects:
 			var r:Rect2=modal_rects[key]
-			draw_style_box(_active_style if key=="resume" else _row_style,r)
+			draw_style_box(_active_style if key==modal_rects.keys()[menu_index] else _row_style,r)
 			_left_text(labels[key],r.position+Vector2(15,33),16,LIGHT)
 			var value:String=vals[key]
 			var sw:=font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
 			_left_text(value,r.position+Vector2(r.size.x-sw-15,33),13,ACCENT if key!="reset" else MUTED)
-		_left_text("Motion: Kevin Iglesias · Quaternius CC0 · CMU",panel_rect.position+Vector2(24,342),11,MUTED)
-		_left_text("Ready clips · keviniglesias.com · mocap.cs.cmu.edu",panel_rect.position+Vector2(24,360),10,MUTED)
+		_left_text("Motion: Kevin Iglesias · Quaternius CC0 · CMU",panel_rect.position+Vector2(24,388),11,MUTED)
+		_left_text("Ready clips · keviniglesias.com · mocap.cs.cmu.edu",panel_rect.position+Vector2(24,406),10,MUTED)
 		_menu_icon()
 	elif picker_open:
 		_left_text("SELECT EQUIPMENT",panel_rect.position+Vector2(16,32),15,LIGHT)
@@ -457,6 +538,9 @@ func _draw()->void:
 	for n in car_buttons():
 		var r:Rect2=car_rect[n];draw_style_box(_active_style if roles.values().has(n) else _panel_style,r)
 		var cap:String={"LEFT":"◀","RIGHT":"▶","HANDBRAKE":"HAND"}.get(n,n)
+		if n=="EXIT" or n=="ENTER CAR":
+			cap="Выйти" if n=="EXIT" else "Сесть"
+			if not OS.has_feature("mobile"):cap+= " · Y" if pad_id>=0 else " · C"
 		_center_text(cap,r.get_center()-Vector2(0,5 if n=="BRAKE" else 0),16,LIGHT)
 		if n=="BRAKE":_center_text("AT STOP: TAP R",r.get_center()+Vector2(0,12),10,MUTED)
 	if vehicle_state not in ["foot","approach"]:
