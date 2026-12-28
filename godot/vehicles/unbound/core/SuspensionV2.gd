@@ -16,7 +16,8 @@ const SPRINGS := [
 ]
 
 static func support(stroke: float, travel: float, rate: float, freq: float,
-		damping: float, kind: int, front: bool) -> float:
+		damping: float, kind: int, front: bool, bump_scale := 1.0,
+		rebound_scale := 1.0, bump_stop_scale := 1.0) -> float:
 	var index := kind * 2 + (0 if front else 1)
 	var valves: Vector4 = VALVES[index]
 	var spring: Vector3 = SPRINGS[index]
@@ -26,16 +27,16 @@ static func support(stroke: float, travel: float, rate: float, freq: float,
 	var ramp := clampf(2.0 * fraction - 1.0, 0.0, 1.0)
 	var elastic := w * w * (minf(stroke, travel) + travel * spring.x * ramp * ramp)
 	var impact := smoothstep(0.9, 3.8, rate)
-	var damped_rate := rate * lerpf(valves.x, valves.y, impact)
+	var damped_rate := rate * lerpf(valves.x, valves.y, impact) * bump_scale
 	if rate < 0.0:
 		# Blend the slope of rebound force above 0.5 m/s. A deep stroke
 		# retains extra rebound control as the spring releases its energy.
 		var excess := maxf(-rate - 0.5, 0.0)
 		var bleed := excess * excess / (excess + 0.5)
 		var deep := smoothstep(0.35, 1.0, fraction)
-		damped_rate = rate * (valves.z + 0.18 * deep) + (valves.z - valves.w) * bleed
+		damped_rate = (rate * (valves.z + 0.18 * deep) + (valves.z - valves.w) * bleed) * rebound_scale
 	var damper := 2.0 * damping * w * damped_rate
 	# The stop can still compress after the visible wheel reaches its limit.
 	var bump := clampf(fraction - 0.7, 0.0, 0.5)
-	var stop := lerpf(spring.y, spring.z, impact) * bump * bump
+	var stop := lerpf(spring.y, spring.z, impact) * bump * bump * bump_stop_scale
 	return clampf(9.81 + elastic + damper + stop, 0.0, 65.0 + 55.0 * impact)

@@ -83,7 +83,10 @@ const CATEGORY_HINTS := [
 ]
 const OFF_ON := ["Выкл.","Вкл."]
 const LEVELS := [0,10,20,30,40,50,60,70,80,90,100]
-const AID := ["По режиму","Выкл.","Вкл."]
+# Every helper can follow the driving mode, be disabled, or use a selectable
+# intervention strength.  The old first three values remain compatible with
+# saved profiles and existing controller tests.
+const AID := ["По режиму","Выкл.","Полностью","Мягко"]
 const ROWS := {
 	"gi":["Глобальное освещение",OFF_ON],
 	"ssil":["Непрямой свет SSIL",OFF_ON],

@@ -29,6 +29,11 @@ extends Resource
 @export var diff_preload := 50.0 # Nm
 @export_range(0.0, 0.45) var diff_power_lock := 0.26 # fraction of axle torque
 @export_range(0.0, 0.45) var diff_coast_lock := 0.08
+@export_enum("Open", "Clutch LSD", "Locked") var differential_type := 1
+@export_range(0.0, 1.0) var diff_preload_response := 1.0
+@export_range(0.5, 2.0) var bump_damping_scale := 1.0
+@export_range(0.5, 2.0) var rebound_damping_scale := 1.0
+@export_range(0.0, 2.0) var bump_stop_scale := 1.0
 @export var steering_deg := 32.0
 @export var reverse_kmh := 42.0
 @export var handbrake_torque := 3600.0

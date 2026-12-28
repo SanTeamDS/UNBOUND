@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Suspension := preload("SuspensionV2.gd")
+const TireModel := preload("TireModel.gd")
 const SURFACES := {
 	"dry": Vector2(1, 1), "wet": Vector2(0.72, 1.1),
 	"gravel": Vector2(0.58, 2.3), "grass": Vector2(0.48, 3), "ice": Vector2(0.15, 0.6)
@@ -40,6 +41,7 @@ var profile := Vector2.ONE
 var road_wetness := 0.0
 var depth_mm := 0.0
 var hydro := 0.0
+var hydro_critical_speed_mps := 0.0
 var water_drag := Vector3.ZERO
 var paved := false
 var grounded := false
@@ -176,7 +178,8 @@ func _arc(space: PhysicsDirectSpaceState3D, zero: Vector3, up: Vector3, travel: 
 	compression = height
 	return best
 
-func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, freq: float, damping: float) -> void:
+func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, freq: float, damping: float,
+		bump_scale := 1.0, rebound_scale := 1.0, bump_stop_scale := 1.0) -> void:
 	var pose := state.transform
 	var up := pose.basis.y
 	var zero := pose * Vector3(rest.x, 0, rest.z)
@@ -216,7 +219,8 @@ func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, f
 	var rate := -velocity.dot(normal) / up.dot(normal)
 	var stroke := hub.update(state.step, compression, rate, tire_kind)
 	compression = clampf(stroke, -travel, travel)
-	load_n = weight_mass * Suspension.support(stroke, travel, rate, freq, damping, tire_kind, rest.z < 0)
+	load_n = weight_mass * Suspension.support(stroke, travel, rate, freq, damping, tire_kind, rest.z < 0,
+		bump_scale, rebound_scale, bump_stop_scale)
 
 func water_contact(dt: float, depth: float, tread: float, pressure: float) -> void:
 	depth_mm = depth if grounded and load_n > 0 else 0.0
@@ -227,12 +231,12 @@ func water_contact(dt: float, depth: float, tread: float, pressure: float) -> vo
 	var flow := velocity.slide(normal)
 	var speed := flow.length()
 	# Calibrated game model, not a road-safety threshold. Drainage limits lift.
-	var flooded := smoothstep(0.5, 6.0 + tread, depth_mm)
-	var critical := 23.0 * sqrt(pressure/230.0) * pow(clampf(load_n/3500.0,0.4,1.8),0.12)
-	var lift := flooded * smoothstep(0.58,1.32,speed/critical)
+	var critical := 23.0 * sqrt(pressure/230.0) * pow(clampf(load_n/3500.0,0.4,1.8),0.12) * sqrt(clampf(tread/8.0,0.125,1.5))
+	hydro_critical_speed_mps = critical
+	var lift := TireModel.aquaplaning_fraction(speed, depth_mm, pressure, load_n, tread)
 	hydro = lerpf(hydro, lift, 1.0-exp(-dt*(18.0 if lift > hydro else 9.0)))
 	# Drag of the displaced water opposes motion independently of tread friction.
-	water_drag = (-flow * speed * (0.5 * 1000 * 0.245 * depth_mm * 0.001 * 0.43)).limit_length(load_n*0.36)
+	water_drag = (-flow.normalized() * TireModel.water_drag(speed, depth_mm)).limit_length(load_n*0.36) if speed > 0.01 else Vector3.ZERO
 
 # Compute lateral deformation before torque allocation. The time bound also
 # lets a stopped/reversing tire relax. An unloaded patch has no memory.
@@ -352,4 +356,5 @@ func report() -> Dictionary:
 		"limit_n": limit_n, "longitudinal_n": force.x, "lateral_n": force.y,
 		"axle_torque_nm": axle_torque_nm, "brake_request_nm": brake_request_nm,
 		"depth_mm": depth_mm, "hydro": hydro, "water_drag_n": water_drag.length(),
+		"aquaplaning": hydro > 0.35, "aquaplaning_speed_mps": hydro_critical_speed_mps,
 		"abs": abs_active, "steering": angle}

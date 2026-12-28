@@ -46,6 +46,11 @@ var loaded_front_share := 0.5
 var payload_kg := 0.0
 var drive_mode := 0
 var assist_choices := {}
+## Runtime strength for each driver aid.  A value of zero means disabled,
+## 0.5 is the gentle intervention and 1.0 is the full intervention.  Keeping
+## this separate from the boolean flags lets the physics use a continuous
+## amount while old integrations can still query *_enabled.
+var assist_strength := {}
 var counter_enabled := true
 var speed_enabled := true
 @export_range(0.0, 1.0) var ackermann := 1.0
@@ -82,9 +87,18 @@ func set_assists(settings: Dictionary) -> void:
 			assist_choices[key] = settings[key]
 	_apply_assists()
 
+func get_assist_strength(key: String) -> float:
+	return float(assist_strength.get(key, 1.0))
+
 func _aid(key: String, default_on: bool) -> bool:
 	var choice: int = assist_choices.get("aid_" + key, 0)
-	return default_on if choice == 0 else choice == 2
+	var amount := default_on if choice == 0 else choice >= 2
+	# Keep this table available to the tire, brake and stability solvers.  The
+	# current boolean paths preserve handling for legacy presets.
+	# Choice 2 was the historical “Вкл.” value, so it remains full strength
+	# for existing settings files. Choice 3 adds the new gentle intervention.
+	assist_strength[key] = 0.0 if choice == 1 else (0.5 if choice == 3 else 1.0)
+	return amount
 
 func _apply_assists() -> void:
 	abs_enabled = _aid("abs", mode_profile.abs)
@@ -466,7 +480,20 @@ func _drive_capacity(wheel: Wheel) -> float:
 # before the low-grip wheel has spun up for an entire chassis tick.
 func _differential(torque: float, dt: float, first := 2) -> float:
 	var lock := spec.diff_power_lock if torque * signi(gear) > 0 else spec.diff_coast_lock
+	# VehicleSpec selects the axle differential character. Open allows
+	# natural wheel speed difference, LSD limits it with preload and lock,
+	# while locked couples both shafts for off-road and launch use.
+	match spec.differential_type:
+		0:
+			lock = 0.0
+		2:
+			lock = 1.0
+			# A locked axle should not create an infinite impulse on a split
+			# surface. Keep its transfer bounded by the requested torque.
+
+	var preload_torque := spec.diff_preload * spec.diff_preload_response
 	var capacity := spec.diff_preload + absf(torque) * lock
+	capacity = preload_torque + absf(torque) * lock
 	var delta := wheels[first+1].omega - wheels[first].omega
 	var half := absf(torque) * 0.5
 	var left := wheels[first].limit_n * wheels[first].rest.y
@@ -523,7 +550,8 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 		var share := spec.front_share if i < 2 else 1 - spec.front_share
 		# 0 gives parallel wheels, 1 gives the geometric inside/outside split.
 		wheel.angle = atan2(tan(steering), 1 - ackermann * curvature * wheel.rest.x) if i < 2 else 0.0
-		wheel.probe(state, spec.travel, spec.mass_kg * share / 2, spec.frequency[0 if i < 2 else 1] * mode_profile.spring, spec.damping * mode_profile.damping)
+		wheel.probe(state, spec.travel, spec.mass_kg * share / 2, spec.frequency[0 if i < 2 else 1] * mode_profile.spring, spec.damping * mode_profile.damping,
+			spec.bump_damping_scale, spec.rebound_damping_scale, spec.bump_stop_scale)
 	for i in range(0, 4, 2):
 		var left := wheels[i]
 		var right := wheels[i+1]
