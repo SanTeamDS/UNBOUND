@@ -1,0 +1,406 @@
+extends Node3D
+
+const CORE := "res://vehicles/unbound/core/"
+var hatch := false
+const SPAWN := Transform3D(Basis.IDENTITY, Vector3(0,0.15,0))
+var car: RigidBody3D
+var driver: Node
+var tire_effects: Node3D
+var vehicle_audio := preload("res://vehicles/unbound/audio/VehicleAudio.gd").new()
+var drive_mode := -1
+var view := preload("res://vehicles/unbound/view/VehicleView.gd").new()
+var hud := preload("res://lab/Hud.gd").new()
+var menu := preload("res://lab/Settings.gd").new()
+var headlights := false
+var night_active := false
+var cycle_night := false
+var last_weather := -1
+var road_water := 0.0
+var road_lights: Node
+var mirrors: Node
+var adaptive: Node
+const DRY_SECONDS := 150.0
+var weather_modules: Array[Node] = []
+const RAIN_RATE := [0.0, 0.0, 0.48, 1.0]
+const ROAD_WATER := [0.0, 0.85, 0.65, 1.0]
+var rig := preload("res://lab/camera/DriveCamera.gd").new()
+var camera_motion := 1.0
+var orbit := Vector2.ZERO
+var idle := 0.0
+var finger := -1
+var camera_mode := 0
+var base_fov := 47.0
+var sensitivity := 1.0
+var refresh := 0.0
+var hold := 0.0
+var snap := true
+var pad: int:
+	get: return driver.pad if driver else -1
+var reset_armed := true
+var dashboard := {}
+var compact_dashboard := false
+var lamp_state := -1
+@onready var contact: Node3D = $Contact
+@onready var arm: Node3D = $Arm
+@onready var camera: Camera3D = $Arm/Camera
+
+func _ready() -> void:
+	if ResourceLoader.exists(CORE+"Sport.tscn"):
+		car = load(CORE+"Sport.tscn").instantiate()
+		var saved := ConfigFile.new()
+		if hatch or (saved.load(menu.PATH) == OK and saved.get_value("lab","vehicle",0) == 1):
+			hatch = true
+			car.name = "Hatch"
+			car.spec = load(CORE+"Hatch.tres")
+			rig.eye = Vector3(-0.38,1.416,0.28)
+	else:
+		car = _preview()
+	car.position = SPAWN.origin if not car.freeze else Vector3.ZERO
+	add_child(car)
+	compact_dashboard = car.has_method("write_dashboard")
+	add_child(view)
+	view.attach(car)
+	vehicle_audio.name = "VehicleAudio"
+	add_child(vehicle_audio)
+	if car.has_method("set_command"):
+		vehicle_audio.bind_vehicle(car)
+	rig.bind_glass(car.get_node_or_null("VisualBody/Shell"))
+	if car.has_method("set_command") and ResourceLoader.exists("res://vehicles/unbound/view/effects/TireEffects.gd"):
+		tire_effects = load("res://vehicles/unbound/view/effects/TireEffects.gd").new()
+		tire_effects.name = "TireEffects"
+		add_child(tire_effects)
+		tire_effects.call("bind_vehicle", car)
+	if ResourceLoader.exists(CORE+"DriverInput.tscn") and car.has_method("set_command"):
+		driver = load(CORE+"DriverInput.tscn").instantiate()
+		add_child(driver)
+		driver.call("bind_vehicle",car)
+	var ui := CanvasLayer.new()
+	ui.layer = 20
+	add_child(ui)
+	ui.add_child(hud)
+	ui.add_child(menu)
+	for script in [preload("res://lab/weather/Night.gd"), preload("res://lab/weather/WetRoad.gd"), preload("res://lab/weather/Rain.gd")]:
+		var module: Node = script.new()
+		module.name = script.resource_path.get_file().get_basename()
+		add_child(module)
+		module.call("bind", self)
+		weather_modules.append(module)
+	road_lights = _bind_module(preload("res://lab/lights/RoadLights.gd"))
+	mirrors = _bind_module(preload("res://lab/camera/Mirrors.gd"))
+	adaptive = _bind_module(preload("res://lab/AdaptiveQuality.gd"))
+	menu.setup(self)
+	camera.keep_aspect = Camera3D.KEEP_HEIGHT
+	_follow(0.0)
+	_read()
+
+func _bind_module(script: Script) -> Node:
+	var module: Node = script.new()
+	module.name = script.resource_path.get_file().get_basename()
+	add_child(module)
+	module.call("bind", self)
+	return module
+
+func apply_quality(ceiling: float, fps: int) -> void:
+	if mirrors:
+		mirrors.set_quality(menu.state.mirrors)
+	if adaptive:
+		adaptive.configure(menu.state.adaptive, ceiling, fps)
+
+func _preview() -> RigidBody3D:
+	var body := RigidBody3D.new()
+	body.name = "Sport"
+	body.freeze = true
+	var geo: Dictionary = view.GEOMETRY.data
+	for id in ["VisualBody","WheelFL","WheelFR","WheelRL","WheelRR"]:
+		var part := Node3D.new()
+		part.name = id
+		body.add_child(part)
+		if id == "VisualBody": continue
+		var front: bool = id.begins_with("WheelF")
+		var axle := "front" if front else "rear"
+		part.position = Vector3(geo[axle+"_track"]*(-0.5 if id.ends_with("L") else 0.5),
+			geo[axle+"_radius"],geo.wheelbase*(-0.5 if front else 0.5))
+	return body
+
+func _physics_process(_dt: float) -> void:
+	if driver == null and car.has_method("set_command"):
+		car.call("set_command",float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A)),
+			float(Input.is_key_pressed(KEY_W)),float(Input.is_key_pressed(KEY_S)),float(Input.is_key_pressed(KEY_SPACE)))
+	if maxf(absf(car.position.x),absf(car.position.z)) > 988 or car.position.y < -3:
+		reset()
+
+func toggle_course() -> void:
+	var course := get_node_or_null("TestCourse")
+	if course:
+		remove_child(course)
+		course.queue_free()
+	else:
+		add_child(preload("res://lab/course/TestCourse.tscn").instantiate())
+	hud.course_button.text = "Трасса" if course else "Площадка"
+	apply_weather()
+	reset()
+
+func set_cycle_night(active: bool) -> void:
+	if menu.state.night == 4 and active != cycle_night:
+		cycle_night = active
+		apply_weather()
+
+func apply_weather() -> void:
+	var mode: int = menu.state.night
+	if mode != 4:
+		cycle_night = false
+	var night := cycle_night if mode == 4 else mode != 0
+	var weather: int = menu.state.weather
+	if night_active != night:
+		night_active = night
+		headlights = night
+		_read()
+	if last_weather != weather:
+		last_weather = weather
+		road_water = ROAD_WATER[weather]
+	_apply_water()
+	view.paint.set_shader_parameter("beads", menu.state.weather_fx > 0)
+	$Night.set_time_mode(mode)
+	$Rain.set_wiper_mode(menu.state.wipers)
+	for module in weather_modules:
+		module.call("apply_weather", night, RAIN_RATE[weather], road_water, menu.state.weather_fx)
+
+func _apply_water() -> void:
+	view.paint.set_shader_parameter("wetness", road_water)
+	if car.has_method("set_road_wetness"):
+		car.call("set_road_wetness", road_water)
+
+func _dry_road(dt: float) -> void:
+	if last_weather != 1 or road_water <= 0.0:
+		return
+	road_water = maxf(0.0, road_water - dt * ROAD_WATER[1] / DRY_SECONDS)
+	_apply_water()
+	$WetRoad.set_wetness(road_water)
+	$Rain.set_wetness(road_water)
+	if road_water == 0.0:
+		menu._change(0, "weather")
+
+func reset() -> void:
+	if tire_effects:
+		tire_effects.call("clear_tracks")
+	if car.has_method("reset_vehicle"):
+		car.call("reset_vehicle",SPAWN)
+	vehicle_audio.reset_audio()
+	hold = 0
+	_reset_camera()
+
+func _reset_camera() -> void:
+	orbit = Vector2.ZERO
+	finger = -1
+	idle = 0.0
+	snap = true
+	_follow(0.0)
+
+func pause_game(active: bool) -> void:
+	finger = -1
+	hold = 0
+	reset_armed = false
+	hud.reset_button.release_focus()
+	if driver and driver.has_method("set_enabled"):
+		driver.call("set_enabled",not active)
+	if car.has_method("set_command"):
+		car.call("set_command",0.0,0.0,0.0,0.0)
+	get_tree().paused = active
+	hud.visible = not active
+
+func _input(event: InputEvent) -> void:
+	# B also maps to ui_cancel on some platforms. Reserve it for hold-to-reset.
+	if event is InputEventJoypadButton:
+		if not event.pressed or menu.visible or not driver or not driver.focused:
+			return
+		if event.button_index == JOY_BUTTON_START:
+			driver.select_pad(event.device)
+			menu.open()
+		elif pad >= 0 and event.device != pad:
+			return
+		else:
+			match event.button_index:
+				JOY_BUTTON_A, JOY_BUTTON_B: pass
+				JOY_BUTTON_X: cycle_mode()
+				JOY_BUTTON_Y: change_view()
+				JOY_BUTTON_BACK: ignition()
+				JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
+					var direction := -1 if event.button_index == JOY_BUTTON_DPAD_LEFT else 1
+					if car.manual and driver.bumper_pedals: shift(direction)
+					else: toggle_signal(direction)
+				JOY_BUTTON_DPAD_UP: lights()
+				JOY_BUTTON_DPAD_DOWN: toggle_signal(2)
+				JOY_BUTTON_LEFT_STICK: cycle_wipers()
+				JOY_BUTTON_RIGHT_STICK: toggle_high()
+				JOY_BUTTON_LEFT_SHOULDER:
+					if not driver.bumper_pedals:
+						if car.manual: shift(-1)
+						else: cycle_wipers()
+				JOY_BUTTON_RIGHT_SHOULDER:
+					if not driver.bumper_pedals:
+						if car.manual: shift(1)
+						else: toggle_high()
+				_: return
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
+		menu.open()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_R: reset()
+			KEY_I: ignition()
+			KEY_K: gearbox()
+			KEY_Z: shift(-1)
+			KEY_X: shift(1)
+			KEY_C: change_view()
+			KEY_L: lights()
+			KEY_T: toggle_course()
+			KEY_M: cycle_mode()
+			KEY_N: menu._change((menu.state.night + 1) % 5, "night")
+			KEY_F: toggle_high()
+			KEY_Q: toggle_signal(-1)
+			KEY_E: toggle_signal(1)
+			KEY_H: toggle_signal(2)
+			KEY_V: cycle_wipers()
+			KEY_P: menu._change((menu.state.weather + 1) % RAIN_RATE.size(), "weather")
+	elif event is InputEventScreenTouch and not event.pressed and event.index == finger:
+		finger = -1
+
+func ignition() -> void:
+	if car.has_method("toggle_engine"):
+		car.toggle_engine()
+		_read()
+
+func gearbox() -> void:
+	if car.has_method("set_manual"):
+		menu._change(1-menu.state.manual,"manual")
+
+func shift(step: int) -> void:
+	if car.has_method("shift_manual") and car.shift_manual(step):
+		_read()
+
+func cycle_mode() -> void:
+	menu.state.drive = (drive_mode + 1) % 3
+	menu.controls.drive.select(menu.state.drive)
+	apply_mode(menu.state.drive)
+
+func apply_mode(index: int) -> void:
+	if drive_mode == index:
+		return
+	drive_mode = index
+	if car.has_method("set_drive_mode"):
+		car.call("set_drive_mode", index)
+	hud.mode_button.text = menu.ROWS.drive[1][index]
+	hud.mode_button.add_theme_color_override("font_color", [Color.WHITE, hud.ORANGE, Color("71d5ff")][index])
+
+func change_view() -> void:
+	camera_mode = (camera_mode + 1) % 4
+	rig.set_cabin(camera_mode == rig.CABIN)
+	vehicle_audio.set_cabin(camera_mode == rig.CABIN)
+	_reset_camera()
+
+func toggle_high() -> void:
+	if road_lights:
+		road_lights.toggle_high()
+		_read()
+
+func toggle_signal(value: int) -> void:
+	if road_lights:
+		road_lights.toggle_signal(value)
+		_read()
+
+func cycle_wipers() -> void:
+	menu._change((menu.state.wipers + 1) % 4, "wipers")
+
+func lights() -> void:
+	headlights = not headlights
+	_read()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed and finger < 0:
+		if event.position.y < get_viewport().get_visible_rect().size.y*0.61:
+			finger = event.index
+	elif event is InputEventScreenDrag and event.index == finger:
+		_rotate(event.relative)
+	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT and finger < 0:
+		_rotate(event.relative)
+
+func _rotate(motion: Vector2) -> void:
+	orbit.x = wrapf(orbit.x-motion.x*0.006*sensitivity,-PI,PI)
+	orbit.y = clampf(orbit.y+motion.y*0.004*sensitivity,-0.18,1.05)
+	if camera_mode >= rig.HOOD:
+		orbit.x = clampf(orbit.x,-0.95,0.95)
+		orbit.y = clampf(orbit.y,-0.16,0.16)
+	idle = 2.4
+
+func _process(dt: float) -> void:
+	_dry_road(dt)
+	var reset_down := pad >= 0 and Input.is_joy_button_pressed(pad, JOY_BUTTON_B)
+	if not reset_down:
+		reset_armed = true
+	elif not driver.focused:
+		reset_armed = false
+	var pressed := hud.reset_button.button_pressed or (reset_armed and reset_down)
+	hold = hold+dt if pressed else 0.0
+	if hold >= 0.65:
+		reset()
+		hold = -999
+	if hold>0 or hud.progress.value>0:
+		hud.progress.value = maxf(hold,0.0)/0.65
+	refresh -= dt
+	# Don't wait for the 15 Hz dashboard timer on brake or reverse edges.
+	if refresh <= 0.0 or (compact_dashboard and (car.braking != dashboard.get("braking", false) or car.gear != dashboard.get("gear", 1))):
+		_read()
+	_follow(dt)
+
+func _read() -> void:
+	refresh = 0.066
+	if compact_dashboard:
+		car.call(&"write_dashboard",dashboard)
+	elif car.has_method("get_telemetry"):
+		dashboard = car.call(&"get_telemetry")
+	dashboard.headlights = headlights
+	dashboard.wipers = menu.state.wipers
+	if road_lights:
+		dashboard.high = road_lights.high
+		dashboard.blink = road_lights.blink
+		dashboard.signal_mode = road_lights.signal_mode
+	if compact_dashboard:
+		dashboard.tcs = car.traction_control
+		dashboard.esc = absf(car.stability) > 0.01
+		dashboard.abs = false
+		for wheel in car.wheels:
+			if wheel.abs_active:
+				dashboard.abs = true
+				break
+	hud.display(dashboard,maxf(absf(car.position.x),absf(car.position.z))>900)
+	var lamps := int(headlights) | (int(dashboard.get("braking",false)) << 1) | (int(dashboard.get("gear",1)<0) << 2)
+	if lamps!=lamp_state:
+		lamp_state = lamps
+		view.update_lamps(dashboard,headlights)
+
+func _follow(dt: float) -> void:
+	var pose := car.get_global_transform_interpolated()
+	var back := pose.basis.z
+	var velocity := car.linear_velocity
+	var heading := atan2(back.x,back.z)
+	var speed := velocity.length()
+	if pad >= 0 and driver.focused:
+		var stick := Vector2(Input.get_joy_axis(pad,JOY_AXIS_RIGHT_X),Input.get_joy_axis(pad,JOY_AXIS_RIGHT_Y))
+		var zone: float = driver.deadzone
+		if stick.length() > zone:
+			var amount := (minf(stick.length(), 1.0) - zone) / (1.0 - zone)
+			_rotate(stick.normalized()*amount*dt*450)
+	idle -= dt
+	var smoothing := 1.0-exp(-4.0*dt)
+	if idle<0.0 and finger<0 and speed>1 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		orbit = orbit.lerp(Vector2.ZERO,smoothing)
+	rig.update(camera, arm, pose, velocity, car.angular_velocity.y, camera_mode, drive_mode == 2,
+		orbit, base_fov, clampf(camera_motion, 0.0, 1.0), dt, snap)
+	contact.position = Vector3(pose.origin.x,0.009,pose.origin.z)
+	contact.rotation.y = heading
+	contact.scale = Vector3.ONE*clampf(1.0-pose.origin.y,0.01,1.0)
+	snap = false
+
+
+

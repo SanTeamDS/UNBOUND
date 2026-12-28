@@ -1,0 +1,29 @@
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+uniform vec3 velocity;
+uniform float strength;
+uniform float clock;
+
+void vertex(){
+	vec3 seed = INSTANCE_CUSTOM.xyz;
+	vec3 wind = vec3(2.6,-14.0,1.1) * (0.8+0.4*INSTANCE_CUSTOM.w);
+	float near_layer = step(0.52,INSTANCE_CUSTOM.w);
+	vec3 box = mix(vec3(22.0,12.0,22.0),vec3(12.0,7.0,12.0),near_layer);
+	vec3 offset = mod(seed * box + wind * clock - CAMERA_POSITION_WORLD,box)-box*0.5;
+	vec3 pos = mat3(VIEW_MATRIX)*offset;
+	vec3 motion = mat3(VIEW_MATRIX)*(wind-velocity);
+	vec2 axis = motion.xy + motion.z*pos.xy/max(1.0,-pos.z);
+	vec2 side = normalize(vec2(axis.y,-axis.x)+vec2(0.00001));
+	float d = length(offset);
+	float width = max(0.0035,d*0.00135);
+	float exposure = (0.005+0.006*seed.y)*(1.0-0.42*near_layer);
+	exposure = min(exposure,0.049*d/max(1.0,length(axis)));
+	VERTEX = pos + vec3(side*VERTEX.x*width + axis*VERTEX.y*exposure,0.0);
+	MODELVIEW_MATRIX = mat4(1.0);
+	float radius = box.x*0.5;
+	COLOR.a = strength*smoothstep(1.1,2.4,-pos.z)*(1.0-smoothstep(radius*0.7,radius,d))*(0.6+seed.x);
+}
+void fragment(){
+	ALBEDO = vec3(0.68,0.81,0.96);
+	ALPHA = COLOR.a * (1.0-abs(UV.x*2.0-1.0)) * (1.0-abs(UV.y*2.0-1.0));
+}

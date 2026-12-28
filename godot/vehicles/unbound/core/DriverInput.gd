@@ -1,0 +1,249 @@
+extends Node
+
+@export var deadzone := 0.14
+@export_range(0.0, 0.3) var trigger_zone := 0.05
+@export var bumper_pedals := false
+@export var hide_touch_with_pad := false
+@export var steer_rate := 3.2
+@export var return_rate := 5.5
+@export var force_touch := false
+@export var left_handed := false
+@export_range(0.6, 1.3) var button_scale := 1.0
+@export_range(0.1, 1.0) var opacity := 0.76
+@onready var buttons: Control = $Touch/Buttons
+
+var vehicle: RigidBody3D
+var enabled := true
+var focused := true
+var touches: Dictionary[int, int] = {}
+var held_mask := 0
+var pad := -1
+const LABELS := ["‹", "›", "ГАЗ", "СТОП", "РУЧН."]
+var styles: Array[StyleBoxFlat] = [StyleBoxFlat.new(), StyleBoxFlat.new()]
+var regions: Array[Rect2] = []
+var steer := 0.0
+var steering_mode := 0
+var steering_finger := -1
+var analog := 0.0
+var slider := Rect2()
+var released := true
+var _pad_steering := false
+const SLIDER_SPAN := 0.36
+
+func set_steering_mode(index: int) -> void:
+	var mode := clampi(index, 0, 1)
+	if steering_mode != mode:
+		steering_mode = mode
+		_clear()
+
+func _ready() -> void:
+	Input.joy_connection_changed.connect(_refresh_pad)
+	_refresh_pad()
+	buttons.draw.connect(_draw_buttons)
+	buttons.resized.connect(_layout)
+	_layout()
+	_refresh()
+
+func bind_vehicle(car: RigidBody3D) -> void:
+	_clear()
+	vehicle = car
+	_refresh()
+
+func set_enabled(value: bool) -> void:
+	enabled = value
+	if not enabled:
+		released = false
+	_clear()
+	_refresh()
+
+func _clear() -> void:
+	_pad_steering = false
+	steering_finger = -1
+	analog = 0.0
+	touches.clear()
+	held_mask = 0
+	steer = 0
+	if is_instance_valid(vehicle):
+		vehicle.call("set_command", 0, 0, 0, 0)
+	if is_node_ready():
+		buttons.queue_redraw()
+
+func _refresh() -> void:
+	if is_node_ready():
+		buttons.visible = enabled and focused and is_instance_valid(vehicle) and (force_touch or DisplayServer.is_touchscreen_available())
+		if hide_touch_with_pad and pad >= 0:
+			buttons.visible = false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_PAUSED or what == NOTIFICATION_EXIT_TREE:
+		if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+			focused = false
+		released = false
+		_clear()
+		_refresh()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		focused = true
+		_refresh()
+
+func _layout() -> void:
+	steering_finger = -1
+	analog = 0.0
+	held_mask = 0
+	for id in touches:
+		touches[id] = -1
+	var area := buttons.get_rect()
+	if OS.has_feature("mobile"):
+		var safe := DisplayServer.get_display_safe_area()
+		area = area.intersection(buttons.get_screen_transform().affine_inverse() * Rect2(safe))
+	var size := minf(area.size.x / 7.5, area.size.y / 5.5) * button_scale
+	var y := area.end.y - size * 1.25
+	var x := area.position.x + size * 0.25
+	var r := area.end.x - size * 1.25
+	if left_handed:
+		x = r - size * 1.14
+		r = area.position.x + size * 1.39
+	regions = [
+		Rect2(x, y, size, size), Rect2(x + size * 1.14, y, size, size),
+		Rect2(r, y - size * 0.5, size, size * 1.5), Rect2(r - size * 1.14, y, size, size),
+		Rect2(r - size * 1.14, y - size, size, size * 0.84)]
+	slider = regions[0].merge(regions[1])
+	buttons.queue_redraw()
+
+func _draw_buttons() -> void:
+	var font := ThemeDB.fallback_font
+	for i in styles.size():
+		var style := styles[i]
+		style.set_corner_radius_all(roundi(regions[0].size.x * 0.2))
+		style.bg_color = Color("166b92") if i==1 else Color("182431")
+		style.bg_color.a = opacity
+	for i in regions.size():
+		if steering_mode == 1 and i < 2:
+			if i == 0:
+				var center := slider.get_center()
+				var span := slider.size.x * SLIDER_SPAN
+				buttons.draw_style_box(styles[0], slider)
+				buttons.draw_line(center-Vector2.RIGHT*span, center+Vector2.RIGHT*span, Color.WHITE, 3,true)
+				var mark := Vector2.UP * slider.size.y * 0.35
+				buttons.draw_line(center-mark,center+mark,Color.WHITE,2,true)
+				var thumb := center+Vector2.RIGHT*span*analog
+				buttons.draw_circle(thumb,slider.size.y*0.24,Color("ff972f"),true,-1,true)
+				buttons.draw_circle(thumb,slider.size.y*0.1,Color("182431"),true,-1,true)
+			continue
+		var rect := regions[i]
+		buttons.draw_style_box(styles[(held_mask >> i) & 1], rect)
+		var px := roundi(rect.size.x * (0.62 if i < 2 else 0.21))
+		var baseline := rect.get_center().y + (font.get_ascent(px) - font.get_descent(px)) * 0.5
+		buttons.draw_string(font, Vector2(rect.position.x, baseline), LABELS[i], HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, px)
+
+func _input(event: InputEvent) -> void:
+	if not buttons.visible or not (event is InputEventScreenTouch or event is InputEventScreenDrag):
+		return
+	var captured := touches.has(event.index)
+	if steering_mode == 1:
+		if event is InputEventScreenTouch and event.pressed and not event.canceled and slider.has_point(event.position):
+			if steering_finger >= 0 and event.index != steering_finger:
+				get_viewport().set_input_as_handled()
+				return
+			steering_finger = event.index
+		if event.index == steering_finger:
+			if event is InputEventScreenTouch and (not event.pressed or event.canceled):
+				steering_finger = -1
+				analog = 0.0
+			else:
+				var axis: float = (event.position.x - slider.get_center().x) / (slider.size.x * SLIDER_SPAN)
+				analog = _axis_value(axis, 0.055)
+			buttons.queue_redraw()
+			get_viewport().set_input_as_handled()
+			return
+	if event is InputEventScreenDrag and not captured:
+		return
+	if event is InputEventScreenDrag or (event.pressed and not event.canceled):
+		# Keep ownership in the gaps, but release the action until re-entry.
+		if captured:
+			touches[event.index] = -1
+		for i in range(2 if steering_mode == 1 else 0, regions.size()):
+			if regions[i].has_point(event.position):
+				touches[event.index] = i
+				captured = true
+				break
+	else:
+		touches.erase(event.index)
+	if captured:
+		var mask := 0
+		for id in touches:
+			if touches[id] >= 0:
+				mask |= 1 << touches[id]
+		if mask != held_mask:
+			held_mask = mask
+			buttons.queue_redraw()
+		get_viewport().set_input_as_handled()
+
+func _refresh_pad(device := -1, connected := false) -> void:
+	var pads := Input.get_connected_joypads()
+	if not connected:
+		pads.erase(device)
+	if pad not in pads:
+		select_pad(-1 if pads.is_empty() else pads[0])
+
+func select_pad(device: int) -> void:
+	if pad == device:
+		return
+	pad = device
+	_clear()
+	released = pad < 0
+	_refresh()
+
+func _pedal(axis: JoyAxis) -> float:
+	return clampf((Input.get_joy_axis(pad, axis) - trigger_zone) / (1.0 - trigger_zone), 0.0, 1.0)
+
+func _axis_value(axis: float, zone: float) -> float:
+	var value := clampf((absf(axis) - zone) / maxf(0.001, 1.0 - zone), 0.0, 1.0)
+	# Half gain near centre for small corrections, full lock at the edge.
+	return signf(axis) * value * (0.5 + 0.5 * value * value)
+
+func _digital_steer(target: float, dt: float) -> float:
+	# Consume only the time needed to cross neutral at the faster return rate.
+	var center_rate := return_rate * 1.35
+	if is_zero_approx(target):
+		return move_toward(steer, 0.0, dt * center_rate)
+	var current := steer
+	if current * target < 0.0:
+		var reversal := maxf(center_rate, steer_rate * 2.0)
+		var crossing := absf(current) / reversal
+		if dt <= crossing:
+			return move_toward(current, 0.0, dt * reversal)
+		dt -= crossing
+		current = 0.0
+	return move_toward(current, target, dt * steer_rate * 1.25)
+
+func _physics_process(dt: float) -> void:
+	if not enabled or not focused or not is_instance_valid(vehicle):
+		return
+	var left := Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or (held_mask & 1)!=0
+	var right := Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or (held_mask & 2)!=0
+	var target := float(right) - float(left)
+	var precise := steering_finger >= 0
+	if precise:
+		target = analog
+	var gas := float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) or (held_mask & 4)!=0)
+	var stop := float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) or (held_mask & 8)!=0)
+	var park := float(Input.is_key_pressed(KEY_SPACE) or (held_mask & 16)!=0)
+	if pad >= 0:
+		var axis := _axis_value(Input.get_joy_axis(pad, JOY_AXIS_LEFT_X), deadzone)
+		# Send the stick's final neutral sample directly, without slowing keyboard return.
+		if not precise and (axis != 0.0 or (_pad_steering and target == 0.0)):
+			precise = true
+			target = axis
+		_pad_steering = steering_finger < 0 and axis != 0.0
+		gas = maxf(gas, _pedal(JOY_AXIS_TRIGGER_RIGHT))
+		stop = maxf(stop, _pedal(JOY_AXIS_TRIGGER_LEFT))
+		if bumper_pedals:
+			gas = maxf(gas, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_RIGHT_SHOULDER)))
+			stop = maxf(stop, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_LEFT_SHOULDER)))
+		park = maxf(park, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_A)))
+	if not released:
+		released = maxf(gas, maxf(stop, park)) < 0.08 and is_zero_approx(target)
+		return
+	# VehicleController already limits the physical steering angle per tick.
+	steer = target if precise else _digital_steer(target, dt)
+	vehicle.call(&"set_command", steer, gas, stop, park)

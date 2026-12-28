@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b41c4axtr37ce"
+
+[deps]
+
+files=["res://tests/physics/results120-60.platform.translation", "res://tests/physics/results120-60.physics.translation", "res://tests/physics/results120-60.surface.translation", "res://tests/physics/results120-60.t100.translation", "res://tests/physics/results120-60.brake.translation"]
+
+source_file="res://tests/physics/results120-60.csv"
+dest_files=["res://tests/physics/results120-60.platform.translation", "res://tests/physics/results120-60.physics.translation", "res://tests/physics/results120-60.surface.translation", "res://tests/physics/results120-60.t100.translation", "res://tests/physics/results120-60.brake.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

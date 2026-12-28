@@ -1,0 +1,137 @@
+extends SceneTree
+
+const PAD := 12
+var lab: Node
+var checks := 0
+var failures := 0
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error(label)
+
+func axis(which: JoyAxis, value: float) -> void:
+	var e := InputEventJoypadMotion.new()
+	e.device = PAD
+	e.axis = which
+	e.axis_value = value
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+func button(which: JoyButton, down: bool, device := PAD) -> void:
+	var e := InputEventJoypadButton.new()
+	e.device = device
+	e.button_index = which
+	e.pressed = down
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+func tap(which: JoyButton, device := PAD) -> void:
+	button(which, true, device)
+	button(which, false, device)
+
+func tick() -> void:
+	lab.driver._physics_process(1.0/60)
+
+func run() -> void:
+	lab = load("res://lab/DrivingLab.tscn").instantiate()
+	root.add_child(lab)
+	current_scene = lab
+	await process_frame
+	var driver: Node = lab.driver
+	var car: Node = lab.car
+	driver.select_pad(PAD)
+	driver.trigger_zone = 0.1
+	driver.bumper_pedals = false
+	tick()
+	axis(JOY_AXIS_TRIGGER_RIGHT, 0.08)
+	tick()
+	check(car.throttle == 0, "Trigger noise")
+	axis(JOY_AXIS_TRIGGER_RIGHT, 0.55)
+	axis(JOY_AXIS_LEFT_X, -1.0)
+	button(JOY_BUTTON_A, true)
+	tick()
+	check(is_equal_approx(car.throttle, 0.5) and driver.steer == -1 and car.handbrake == 1, "Combined inputs")
+	button(JOY_BUTTON_A, false)
+	axis(JOY_AXIS_LEFT_X, 0)
+	axis(JOY_AXIS_TRIGGER_RIGHT, 0)
+	car.linear_velocity = Vector3.FORWARD * 12
+	axis(JOY_AXIS_TRIGGER_LEFT, 1)
+	tick()
+	check(car.brake == 1 and car.braking and car.handbrake == 0, "Brake lamps")
+	car.linear_velocity = Vector3.ZERO
+	tick()
+	check(car.gear > 0, "Held LT stays on brake")
+	axis(JOY_AXIS_TRIGGER_LEFT, 0)
+	tick()
+	axis(JOY_AXIS_TRIGGER_LEFT, 0.6)
+	tick()
+	check(car.gear < 0 and not car.braking, "Repress LT for reverse")
+	axis(JOY_AXIS_TRIGGER_LEFT, 0)
+	axis(JOY_AXIS_TRIGGER_RIGHT, 1)
+	tick()
+	check(car.gear > 0, "RT restores forward")
+	axis(JOY_AXIS_TRIGGER_RIGHT, 0)
+	var view: int = lab.camera_mode
+	tap(JOY_BUTTON_Y, PAD + 1)
+	check(lab.camera_mode == view, "Ignore other gamepad")
+	tap(JOY_BUTTON_Y)
+	check(lab.camera_mode == (view + 1) % 4, "Change camera")
+	axis(JOY_AXIS_RIGHT_X, 0.02)
+	lab._follow(0.016)
+	check(lab.orbit.x == 0, "Look drift")
+	axis(JOY_AXIS_RIGHT_X, 1)
+	lab._follow(0.016)
+	check(lab.orbit.x < 0, "Look right")
+	axis(JOY_AXIS_RIGHT_X, 0)
+	var mode: int = lab.drive_mode
+	tap(JOY_BUTTON_X)
+	check(lab.drive_mode == (mode + 1) % 3, "Drive mode")
+	var lights: bool = lab.headlights
+	tap(JOY_BUTTON_DPAD_UP)
+	check(lab.headlights != lights, "Headlights")
+	for i in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN]:
+		tap(i)
+		check(lab.road_lights.signal_mode == {JOY_BUTTON_DPAD_LEFT:-1, JOY_BUTTON_DPAD_RIGHT:1, JOY_BUTTON_DPAD_DOWN:2}[i], "Signals")
+	var wipers: int = lab.menu.state.wipers
+	tap(JOY_BUTTON_LEFT_SHOULDER)
+	check(lab.menu.state.wipers == (wipers+1)%4, "Wipers")
+	car.position.x = 9
+	button(JOY_BUTTON_B, true)
+	lab._process(0.3)
+	check(not paused and car.position.x == 9, "B does not pause or reset early")
+	lab._process(0.4)
+	check(car.position.x == 0, "Hold B resets")
+	button(JOY_BUTTON_B, false)
+	axis(JOY_AXIS_TRIGGER_RIGHT, 1)
+	tick()
+	tap(JOY_BUTTON_START)
+	check(paused and lab.menu.visible and car.throttle == 0, "Pause clears gas")
+	var profile: int = lab.menu.state.preset
+	lab.menu._change(1, "bumpers")
+	lab.menu._change(4, "trigger_zone")
+	check(driver.bumper_pedals and is_equal_approx(driver.trigger_zone,0.15) and lab.menu.state.preset == profile, "Independent options")
+	lab.menu._cancel()
+	tick()
+	check(car.throttle == 0, "Require release after pause")
+	axis(JOY_AXIS_TRIGGER_RIGHT, 0)
+	tick()
+	driver.bumper_pedals = true
+	button(JOY_BUTTON_RIGHT_SHOULDER, true)
+	tick()
+	check(car.throttle == 1, "Digital throttle")
+	button(JOY_BUTTON_RIGHT_SHOULDER, false)
+	button(JOY_BUTTON_LEFT_SHOULDER, true)
+	tick()
+	check(car.brake == 1, "Digital brake")
+	driver._refresh_pad(PAD,false)
+	check(car.brake == 0 and driver.pad != PAD and lab.pad == driver.pad, "Disconnect")
+	button(JOY_BUTTON_LEFT_SHOULDER, false)
+	lab.queue_free()
+	await process_frame
+	print("Gamepad checks ", checks, ", failures ", failures)
+	quit(1 if failures else 0)

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://vehicles/unbound/core/VehicleSpec.gd" id="1"]
+[resource]
+script = ExtResource("1")
+offroad = true
+front_drive = 0.45
+mass_kg = 2250.0
+front_share = 0.54
+com_height = 0.90
+frequency = Vector2(1.33,1.42)
+damping = 0.73
+travel = 0.18
+anti_roll = 12500.0
+grip = 0.94
+steering_deg = 36.0
+front_bias = 0.66
+diff_preload = 82.0
+diff_power_lock = 0.31
+coast_torque = 66.0
+wheel_inertia = 4.65
+brake_torque = 6350.0
+handbrake_torque = 5300.0
+drag = 0.98
+tread_mm = 10.0
+pressure_kpa = 215.0
+redline = 5800.0
+ratios = PackedFloat32Array(3.12,4.05,2.38,1.54,1.15,0.87,0.69)
+final_drive = 3.82

@@ -1,0 +1,38 @@
+# Generated Godot and local application data
+.godot/
+.local/
+.cache/
+__pycache__/
+*.pyc
+*.cache
+*.log
+*.gclock
+/build/
+/review/
+/godot/tests/physics/results*.translation
+# Android build outputs and credentials
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+key.properties
+local.properties
+keystores/
+# Tool workspaces and intermediate assets; source scripts remain tracked
+/tools/**
+!/tools/**/
+!/tools/**/*.py
+!/tools/**/*.ps1
+!/tools/**/*.md
+/tools/**/Godot/
+/tools/**/baseline/
+/tools/**/.godot/
+/tools/**/.local/
+/tools/**/__pycache__/

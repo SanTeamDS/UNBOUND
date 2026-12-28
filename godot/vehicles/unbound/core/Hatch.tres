@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://vehicles/unbound/core/VehicleSpec.gd" id="1"]
+[resource]
+script = ExtResource("1")
+hatch = true
+front_drive = 1.0
+mass_kg = 1170.0
+front_share = 0.61
+com_height = 0.56
+frequency = Vector2(1.55,1.66)
+anti_roll = 8900.0
+grip = 1.02
+front_bias = 0.68
+diff_preload = 14.0
+diff_power_lock = 0.12
+coast_torque = 28.0
+wheel_inertia = 1.18
+brake_torque = 3500.0
+drag = 0.48
+ratios = PackedFloat32Array(3.35,3.54,2.1,1.42,1.07,0.87,0.71)
+final_drive = 4.12
