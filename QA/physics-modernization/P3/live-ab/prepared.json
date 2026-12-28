@@ -1,0 +1,21 @@
+{
+  "source_snapshot": "C:\\Users\\isaev\\AppData\\Local\\Temp\\UNBOUND-Physics-AB-Desktop-20261229-003109-956434\\snapshot\\godot",
+  "project": "C:\\Users\\isaev\\AppData\\Local\\Temp\\UNBOUND-Physics-AB-Live-20261229-004940-836576\\godot",
+  "root": "C:\\Users\\isaev\\AppData\\Local\\Temp\\UNBOUND-Physics-AB-Live-20261229-004940-836576",
+  "instrumentation_sha256": {
+    "qa_ab/PhysicsAB.gd": "3afe128da91f112d48546826d71e3b90e00b810c5e020d88d9d3f63df4b9a967",
+    "lab/DrivingLab.gd": "864725a65b481290d43b201009c18c0a08e6b2fd5698e5d81383ca19bd4e36d5",
+    "vehicles/unbound/core/VehicleController.gd": "8870afb478ec5f4f5db3cc7e633cb56fe8be872fb77ad2eccd804bf3b9eeccc6",
+    "vehicles/unbound/core/DriverInput.gd": "da022c66e8a7aa50bdf01537f0290463a736665414026d755a6150f990ad3c0e",
+    "qa_ab/LiveTrace.gd": "96b91e95715a7501c2b6872fe3d0410526b3fc5da925f46da8a38f178806dec0"
+  },
+  "scope": "separate QA snapshot only; no main or active game's files written",
+  "smoke": {
+    "rows": 179,
+    "last_tick": 180,
+    "errors": 0,
+    "fields": 310,
+    "dropped": 0,
+    "first_tick": 2
+  }
+}

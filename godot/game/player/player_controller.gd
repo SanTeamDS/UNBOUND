@@ -402,13 +402,19 @@ func _physics_process(delta: float) -> void:
 	# vertical face before the skin enters it; do not brake vertical
 	# jump momentum or clip over low obstacles.
 	if not _release_face.is_empty():
-		# A retreating player looks away. Revalidate the actual former lip
-		# for the brief arms-release blend, not a fictional infinite wall.
+		# Grip retry ends before a normal-height drop finishes. Visual wall
+		# support is independent, and only lives while its real owner is
+		# still at the character; a thin unsupported shelf is not a wall.
 		var e:Vector3=_release_face.point
 		var forward:Vector3=_release_face.into
+		_release_face.ttl=float(_release_face.get("ttl",.9))-delta
+		var horizontal:=Vector3(e.x,global_position.y,e.z)-global_position
 		var q:=e-Vector3.UP*.045
-		var hit:=_ray(q-forward*.065,q+forward*.07)
-		if _grip_retry_delay<=0. or hit.is_empty() or hit.collider!=_release_face.owner or hit.normal.dot(forward)>-.7 or global_position.distance_to(Vector3(e.x,global_position.y,e.z))>1.1:
+		if _grip_retry_delay<=0.:
+			q=global_position+forward*horizontal.dot(forward)
+			q.y=minf(e.y-.045,global_position.y+1.05)
+		var hit:=_ray(q-forward*.065,q+forward*.07) if _release_face.ttl>0. and horizontal.length_squared()<1.21 else {}
+		if hit.is_empty() or hit.collider!=_release_face.owner or hit.normal.dot(forward)>-.7 or absf((hit.position-q).dot(forward))>.035:
 			_release_face={};_visual_wall_ttl=0.
 		else:
 			_remember_visual_wall(hit,e.y,true)
@@ -1016,6 +1022,7 @@ func _tick_air_hang(delta:float,direction:Vector3)->void:
 	if drop:
 		_release_face={"point":_air_grip.point,"into":_air_grip.into,"owner":_air_grip.face_owner}
 		_air_hanging=false;_air_grip={};_native_anchor_kind="";parkour_progress=0.;last_parkour_reason=""
+		_fall_apex=global_position.y;_landing_variant="normal"
 		velocity=Vector3.DOWN*.35;_grip_retry_delay=.35
 		_set_action("fall")
 
@@ -1503,6 +1510,9 @@ func _advance_parkour(delta: float) -> void:
 	_visual_velocity = velocity
 	_last_path_position = global_position
 	if collision != null and global_position.distance_to(desired)>0.025:
+		if _parkour_airborne and bool(_air_grip.get("caught",false)):_fall_apex=global_position.y;_landing_variant="normal"
+		if _air_grip.get("caught",false) and is_instance_valid(_air_grip.get("face_owner")):
+			_release_face={"point":_air_grip.point,"into":_air_grip.into,"owner":_air_grip.face_owner}
 		_air_grip={};_grip_retry_delay=.22
 		# Revalidate dynamically if geometry streams in or moves mid-action.
 		_parkour_points.clear()

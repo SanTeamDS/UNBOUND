@@ -1,0 +1,38 @@
+{
+  "type": "independent synthetic scalar oracle; no Godot/Jolt, no tire or ground load, stock nominal G before radius adjustment",
+  "seed": 6202,
+  "random_cases": 12000,
+  "axle_cases": 90,
+  "max_passive_kinetic_gain_J": 0.0,
+  "max_engine_impulse_residual_Nms": 4.440892098500626e-14,
+  "max_abs_slip_gain_rad_s": 0.0,
+  "airborne_0.4s_no_engine_input_from_3000rpm": {
+    "Sport RWD": {
+      "rpm": 2841.038,
+      "wheel_rad_s": [
+        0.0,
+        0.0,
+        21.45009,
+        21.45009
+      ]
+    },
+    "Hatch FWD": {
+      "rpm": 2833.66,
+      "wheel_rad_s": [
+        20.34585,
+        20.34585,
+        0.0,
+        0.0
+      ]
+    },
+    "Offroad AWD": {
+      "rpm": 2707.987,
+      "wheel_rad_s": [
+        16.33345,
+        16.33345,
+        19.96311,
+        19.96311
+      ]
+    }
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "B-handProp.L": {
+    "p": [
+      0.74449896812439,
+      1.39523088932037,
+      -0.00359101127833128
+    ],
+    "parent": "LeftHand"
+  },
+  "B-handProp.R": {
+    "p": [
+      -0.74449896812439,
+      1.39523088932037,
+      -0.00359101174399257
+    ],
+    "parent": "RightHand"
+  },
+  "Chest": {
+    "p": [
+      0.0,
+      1.26356196403503,
+      0.0245260000228882
+    ],
+    "parent": "Spine"
+  },
+  "Head": {
+    "p": [
+      0.0,
+      1.60706400871277,
+      0.0168329998850822
+    ],
+    "parent": "Neck"
+  },
+  "Hips": {
+    "p": [
+      0.0,
+      0.979712009429932,
+      0.0167720001190901
+    ],
+    "parent": "Root"
+  },
+  "Jaw": {
+    "p": [
+      0.0,
+      1.60706400871277,
+      0.0168329998850822
+    ],
+    "parent": "Head"
+  },
+  "LeftFoot": {
+    "p": [
+      0.118253998458385,
+      0.128403037786484,
+      -0.0116341002285481
+    ],
+    "parent": "LeftLowerLeg"
+  },
+  "LeftHand": {
+    "p": [
+      0.629169940948486,
+      1.42477095127106,
+      -0.00982600636780262
+    ],
+    "parent": "LeftLowerArm"
+  },
+  "LeftIndexDistal": {
+    "p": [
+      0.859388887882233,
+      1.41100597381592,
+      0.0552979744970798
+    ],
+    "parent": "LeftIndexIntermediate"
+  },
+  "LeftIndexIntermediate": {
+    "p": [
+      0.822107911109924,
+      1.41799902915955,
+      0.0500019788742065
+    ],
+    "parent": "LeftIndexProximal"
+  },
+  "LeftIndexProximal": {
+    "p": [
+      0.771140933036804,
+      1.42182898521423,
+      0.042351983487606
+    ],
+    "parent": "LeftHand"
+  },
+  "LeftLittleDistal": {
+    "p": [
+      0.842459917068481,
+      1.41612195968628,
+      -0.0445940122008324
+    ],
+    "parent": "LeftLittleIntermediate"
+  },
+  "LeftLittleIntermediate": {
+    "p": [
+      0.807314932346344,
+      1.42170596122742,
+      -0.0451470129191875
+    ],
+    "parent": "LeftLittleProximal"
+  },
+  "LeftLittleProximal": {
+    "p": [
+      0.764969944953918,
+      1.42254495620728,
+      -0.0442980155348778
+    ],
+    "parent": "LeftHand"
+  },
+  "LeftLowerArm": {
+    "p": [
+      0.433646947145462,
+      1.43737995624542,
+      -0.0135190039873123
+    ],
+    "parent": "LeftUpperArm"
+  },
+  "LeftLowerLeg": {
+    "p": [
+      0.118431001901627,
+      0.514515042304993,
+      0.0273749940097332
+    ],
+    "parent": "LeftUpperLeg"
+  },
+  "LeftMiddleDistal": {
+    "p": [
+      0.866169929504395,
+      1.42024481296539,
+      0.0208399835973978
+    ],
+    "parent": "LeftMiddleIntermediate"
+  },
+  "LeftMiddleIntermediate": {
+    "p": [
+      0.827381908893585,
+      1.42774486541748,
+      0.0172899849712849
+    ],
+    "parent": "LeftMiddleProximal"
+  },
+  "LeftMiddleProximal": {
+    "p": [
+      0.77373993396759,
+      1.4292368888855,
+      0.0128819867968559
+    ],
+    "parent": "LeftHand"
+  },
+  "LeftRingDistal": {
+    "p": [
+      0.859884917736053,
+      1.41851782798767,
+      -0.0124730141833425
+    ],
+    "parent": "LeftRingIntermediate"
+  },
+  "LeftRingIntermediate": {
+    "p": [
+      0.822100937366486,
+      1.42468082904816,
+      -0.014686013571918
+    ],
+    "parent": "LeftRingProximal"
+  },
+  "LeftRingProximal": {
+    "p": [
+      0.772168934345245,
+      1.42581188678741,
+      -0.0153260137885809
+    ],
+    "parent": "LeftHand"
+  },
+  "LeftShoulder": {
+    "p": [
+      0.0,
+      1.45393896102905,
+      0.00648600235581398
+    ],
+    "parent": "Chest"
+  },
+  "LeftThumbDistal": {
+    "p": [
+      0.749335944652557,
+      1.37461388111115,
+      0.0842189639806747
+    ],
+    "parent": "LeftThumbProximal"
+  },
+  "LeftThumbMetacarpal": {
+    "p": [
+      0.678241968154907,
+      1.40836691856384,
+      0.0385469943284988
+    ],
+    "parent": "LeftHand"
+  },
+  "LeftThumbProximal": {
+    "p": [
+      0.71794593334198,
+      1.38877189159393,
+      0.0660929754376411
+    ],
+    "parent": "LeftThumbMetacarpal"
+  },
+  "LeftToes": {
+    "p": [
+      0.118253998458385,
+      0.0306621640920639,
+      0.136464953422546
+    ],
+    "parent": "LeftFoot"
+  },
+  "LeftUpperArm": {
+    "p": [
+      0.200130969285965,
+      1.45393800735474,
+      -0.0176100004464388
+    ],
+    "parent": "LeftShoulder"
+  },
+  "LeftUpperLeg": {
+    "p": [
+      0.0869510024785995,
+      0.925307035446167,
+      0.013442000374198
+    ],
+    "parent": "Hips"
+  },
+  "Neck": {
+    "p": [
+      0.0,
+      1.53369200229645,
+      0.00648500025272369
+    ],
+    "parent": "Chest"
+  },
+  "RightFoot": {
+    "p": [
+      -0.118254192173481,
+      0.128402799367905,
+      -0.0116323567926884
+    ],
+    "parent": "RightLowerLeg"
+  },
+  "RightHand": {
+    "p": [
+      -0.629169940948486,
+      1.42477095127106,
+      -0.00982600823044777
+    ],
+    "parent": "RightLowerArm"
+  },
+  "RightIndexDistal": {
+    "p": [
+      -0.859388887882233,
+      1.41100597381592,
+      0.0552979782223701
+    ],
+    "parent": "RightIndexIntermediate"
+  },
+  "RightIndexIntermediate": {
+    "p": [
+      -0.822107911109924,
+      1.41799902915955,
+      0.0500019788742065
+    ],
+    "parent": "RightIndexProximal"
+  },
+  "RightIndexProximal": {
+    "p": [
+      -0.771140933036804,
+      1.42182898521423,
+      0.0423519797623158
+    ],
+    "parent": "RightHand"
+  },
+  "RightLittleDistal": {
+    "p": [
+      -0.84245890378952,
+      1.41612088680267,
+      -0.0445940159261227
+    ],
+    "parent": "RightLittleIntermediate"
+  },
+  "RightLittleIntermediate": {
+    "p": [
+      -0.807313919067383,
+      1.42170584201813,
+      -0.0451470129191875
+    ],
+    "parent": "RightLittleProximal"
+  },
+  "RightLittleProximal": {
+    "p": [
+      -0.764969944953918,
+      1.42254388332367,
+      -0.0442980118095875
+    ],
+    "parent": "RightHand"
+  },
+  "RightLowerArm": {
+    "p": [
+      -0.433647960424423,
+      1.43737995624542,
+      -0.0136000048369169
+    ],
+    "parent": "RightUpperArm"
+  },
+  "RightLowerLeg": {
+    "p": [
+      -0.118432007730007,
+      0.514514923095703,
+      0.0273739956319332
+    ],
+    "parent": "RightUpperLeg"
+  },
+  "RightMiddleDistal": {
+    "p": [
+      -0.866169929504395,
+      1.42024385929108,
+      0.0208399780094624
+    ],
+    "parent": "RightMiddleIntermediate"
+  },
+  "RightMiddleIntermediate": {
+    "p": [
+      -0.827381908893585,
+      1.42774486541748,
+      0.0172899793833494
+    ],
+    "parent": "RightMiddleProximal"
+  },
+  "RightMiddleProximal": {
+    "p": [
+      -0.77373993396759,
+      1.4292368888855,
+      0.0128819812089205
+    ],
+    "parent": "RightHand"
+  },
+  "RightRingDistal": {
+    "p": [
+      -0.859884917736053,
+      1.41851687431335,
+      -0.0124730188399553
+    ],
+    "parent": "RightRingIntermediate"
+  },
+  "RightRingIntermediate": {
+    "p": [
+      -0.822100937366486,
+      1.42467987537384,
+      -0.0146860182285309
+    ],
+    "parent": "RightRingProximal"
+  },
+  "RightRingProximal": {
+    "p": [
+      -0.772168934345245,
+      1.42581188678741,
+      -0.015326015651226
+    ],
+    "parent": "RightHand"
+  },
+  "RightShoulder": {
+    "p": [
+      0.0,
+      1.45393896102905,
+      0.00648600235581398
+    ],
+    "parent": "Chest"
+  },
+  "RightThumbDistal": {
+    "p": [
+      -0.749334931373596,
+      1.37461388111115,
+      0.0842189937829971
+    ],
+    "parent": "RightThumbProximal"
+  },
+  "RightThumbMetacarpal": {
+    "p": [
+      -0.678241968154907,
+      1.40836691856384,
+      0.0385469831526279
+    ],
+    "parent": "RightHand"
+  },
+  "RightThumbProximal": {
+    "p": [
+      -0.71794593334198,
+      1.38877189159393,
+      0.0660929903388023
+    ],
+    "parent": "RightThumbMetacarpal"
+  },
+  "RightToes": {
+    "p": [
+      -0.118254221975803,
+      0.0306596979498863,
+      0.13646724820137
+    ],
+    "parent": "RightFoot"
+  },
+  "RightUpperArm": {
+    "p": [
+      -0.200130969285965,
+      1.45393800735474,
+      -0.0176100004464388
+    ],
+    "parent": "RightShoulder"
+  },
+  "RightUpperLeg": {
+    "p": [
+      -0.0869510024785995,
+      0.925306022167206,
+      0.0134419994428754
+    ],
+    "parent": "Hips"
+  },
+  "Root": {
+    "p": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "parent": ""
+  },
+  "Spine": {
+    "p": [
+      0.0,
+      1.063236951828,
+      0.0233229994773865
+    ],
+    "parent": "Hips"
+  }
+}

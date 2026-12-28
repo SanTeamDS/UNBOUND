@@ -1,0 +1,250 @@
+diff --git a/godot/vehicles/unbound/core/VehicleController.gd b/godot/vehicles/unbound/core/VehicleController.gd
+--- a/godot/vehicles/unbound/core/VehicleController.gd
++++ b/godot/vehicles/unbound/core/VehicleController.gd
+@@ -5,6 +5,10 @@
+ const Wheel := preload("Wheel.gd")
+ const VehicleSpec := preload("VehicleSpec.gd")
+ @export var spec: VehicleSpec
++# QA flag only; OFF retains the shipping ABI, data and physics path.
++@export var experimental_p2_powertrain := false
++const P2Engine := preload("P2Powertrain.gd")
++var _p2: P2Engine
+ @export_flags_3d_physics var road_mask := 1
+ @export var abs_enabled := true
+ @export var tcs_enabled := true
+@@ -344,6 +348,8 @@
+ 	_coast_engagement = 0.0
+ 	brake_system.reset()
+ 	rpm = 900 if engine_running else 0
++	if _p2 != null:
++		_p2.reset(rpm)
+ 	steering = 0
+ 	steering_limit = 0
+ 	steering_grip.reset()
+@@ -381,7 +387,42 @@
+ 		"acceleration": acceleration, "tcs": traction_control, "esc": absf(stability) > 0.01 or esc_torque_cut > 0.01,
+ 		"slip_angle": atan2(local_v.x, maxf(0.1, absf(local_v.z)))}
+ 
++# Experimental torque source only. The original autobox, anti-slip decisions, wheel
++# substeps and all chassis/ground contact remain owned by VehicleController/Wheel.
++func _p2_engine_j() -> float:
++	return 0.52 if spec.offroad else (0.21 if spec.hatch else 0.32)
++
++func _p2_free_rev(dt: float, pedal: float) -> void:
++	var net := P2Engine.net_torque(_p2.rpm_value(), pedal, spec.torque(_p2.rpm_value()), spec.coast_torque, spec.redline)
++	_p2.predict(dt, 0.0, 0.0, _front_drive, _p2_engine_j(), spec.wheel_inertia, net, 0.0, spec.efficiency)
++	_p2.commit(dt, 0.0, 0.0)
++	rpm = _p2.rpm_value()
++
++func _p2_request(dt: float, axle: float, ratio: float) -> float:
++	var signed_g := float(signi(gear)) * ratio * spec.final_drive
++	var cap := 600.0 if spec.offroad else (290.0 if spec.hatch else 720.0)
++	var shaft_rpm := signed_g * axle * 60.0 / TAU
++	# Slip a launching clutch instead of constraining a slow wheel to idle RPM.
++	var engage := maxf(smoothstep(820.0, 1680.0, _p2.rpm_value()) * smoothstep(0.0, 0.18, engine_demand), smoothstep(820.0, 1550.0, shaft_rpm))
++	var ramp := minf(spec.shift_ramp, 0.5 * spec.shift_duration)
++	engage *= 1.0 - smoothstep(0.0, maxf(0.001, ramp), shift_time)
++	if handbrake > 0.2 or (manual and gear > 1 and shaft_rpm < 0.0):
++		engage = 0.0
++	var net := P2Engine.net_torque(_p2.rpm_value(), engine_demand, spec.torque(_p2.rpm_value()), spec.coast_torque, spec.redline)
++	return _p2.predict(dt, axle, signed_g, _front_drive, _p2_engine_j(), spec.wheel_inertia, net, cap * engage, spec.efficiency)
++
++func _p2_commit(dt: float, requested: float, allowed: float) -> float:
++	var out := _p2.commit(dt, requested, allowed)
++	rpm = _p2.rpm_value()
++	return out
++
+ func _powertrain(dt: float, speed: float, beta: float) -> float:
++	if experimental_p2_powertrain and engine_running:
++		if _p2 == null:
++			_p2 = P2Engine.new()
++			_p2.reset(rpm)
++	else:
++		_p2 = null
+ 	esc_torque_cut = 0.0
+ 	# Keep the gearbox settled during the short neutral phase of a transition.
+ 	var sliding := speed > 6.0 and (absf(beta) > 0.14 or (drive_mode == 1 and absf(steering) > 0.065))
+@@ -404,6 +445,8 @@
+ 				engine_running = true
+ 				if not manual:
+ 					_shift(1)
++		elif _p2 != null:
++			_p2_free_rev(dt, throttle)
+ 		else:
+ 			var free_rpm := lerpf(900,spec.redline,throttle) if engine_running else 0.0
+ 			rpm = move_toward(rpm,free_rpm,dt*(8200 if rpm < free_rpm else 4400))
+@@ -439,25 +482,33 @@
+ 	engine_demand = move_toward(engine_demand, request, dt * (response if request > engine_demand else 9.0))
+ 	if not supported:
+ 		engine_demand = minf(engine_demand, request)
+-	var clutch := 900 + 2200 * engine_demand if gear <= 1 else 900.0
+-	rpm = move_toward(rpm, minf(spec.redline, maxf(clutch, output * ratio)), dt * 22000)
+-	var torque := spec.torque(rpm) * engine_demand * ratio * spec.final_drive * spec.efficiency
+-	if manual and gear > 1:
+-		# Anti-stall clutch slips below idle. Tall gears cannot launch like first.
+-		torque *= lerpf(1.0 / gear, 1.0, smoothstep(0,1300,output*ratio))
+-	# Rev limiting must use axle speed even while the tachometer catches up.
+-	var headroom := (spec.redline - output * ratio) * TAU / (60.0 * ratio * spec.final_drive)
+-	var last_force := 0.0
+-	for i in 4:
+-		if (_front_drive if i < 2 else 1.0-_front_drive) > 0:
+-			last_force += wheels[i].force.x * signi(gear)
+-	var resistance := maxf(0.0, last_force * spec.rear_radius)
+-	torque = minf(torque, maxf(0.0, resistance + 2.0 * spec.wheel_inertia * headroom / dt))
++	var p2_request := 0.0
++	var torque := 0.0
++	if _p2 != null:
++		p2_request = _p2_request(dt, axle, ratio)
++		torque = maxf(0.0, p2_request * signi(gear))
++	else:
++		var clutch := 900 + 2200 * engine_demand if gear <= 1 else 900.0
++		rpm = move_toward(rpm, minf(spec.redline, maxf(clutch, output * ratio)), dt * 22000)
++		torque = spec.torque(rpm) * engine_demand * ratio * spec.final_drive * spec.efficiency
++		if manual and gear > 1:
++			# Anti-stall clutch slips below idle. Tall gears cannot launch like first.
++			torque *= lerpf(1.0 / gear, 1.0, smoothstep(0,1300,output*ratio))
++		# Rev limiting must use axle speed even while the tachometer catches up.
++		var headroom := (spec.redline - output * ratio) * TAU / (60.0 * ratio * spec.final_drive)
++		var last_force := 0.0
++		for i in 4:
++			if (_front_drive if i < 2 else 1.0-_front_drive) > 0:
++				last_force += wheels[i].force.x * signi(gear)
++		var resistance := maxf(0.0, last_force * spec.rear_radius)
++		torque = minf(torque, maxf(0.0, resistance + 2.0 * spec.wheel_inertia * headroom / dt))
+ 	if gear < 0:
+ 		torque *= 1.0 - smoothstep(spec.reverse_kmh - 4.0, spec.reverse_kmh, -speed * 3.6)
+ 	traction_control = false
+ 	if handbrake > 0.2:
+ 		_coast_engagement = 0.0
++		if _p2 != null:
++			return _p2_commit(dt, p2_request, 0.0)
+ 		return 0.0
+ 	if service > 0.05:
+ 		torque = 0.0
+@@ -496,6 +547,14 @@
+ 		capacity *= 1.0 - (0.29 if drive_mode == 0 else 0.10) * smoothstep(0.25, 0.85, split)
+ 		traction_control = torque > capacity
+ 		torque = minf(torque, capacity)
++	if _p2 != null:
++		var p2_coast := maxf(0.0, -p2_request * signi(gear))
++		if supported:
++			p2_coast = minf(p2_coast, _axle_capacity(true) * spec.coast_grip_share)
++		var allowed := (torque - p2_coast) * signi(gear)
++		if manual and speed * signi(gear) < -1.5:
++			allowed = 0.0
++		return _p2_commit(dt, p2_request, allowed)
+ 	var drag := _engine_braking(dt, axle, ratio, supported)
+ 	var output_torque := (torque - drag) * signi(gear)
+ 	if shift_time <= 0.0:
+@@ -556,6 +615,10 @@
+ # contact's capacity. This lets a nearly locked axle transmit torque
+ # before the low-grip wheel has spun up for an entire chassis tick.
+ func _differential(torque: float, dt: float, first := 2) -> float:
++	if experimental_p2_powertrain:
++		return P2Engine.transfer(spec.differential_type, torque, float(signi(gear)), dt,
++			wheels[first].omega, wheels[first + 1].omega, spec.wheel_inertia,
++			spec.diff_preload * spec.diff_preload_response, spec.diff_power_lock, spec.diff_coast_lock)
+ 	var lock := spec.diff_power_lock if torque * signi(gear) > 0 else spec.diff_coast_lock
+ 	# VehicleSpec selects the axle differential character. Open allows
+ 	# natural wheel speed difference, LSD limits it with preload and lock,
+@@ -765,4 +828,14 @@
+ 		if i == esc_wheel:
+ 			stopping += absf(stability) * 1150
+ 		_apply_contact(state, wheel, motor, stopping, abs_enabled and (i < 2 or handbrake < 0.1))
++	# Split-step spool: Tire() still owns contact + brakes + hub losses; remove
++	# only differential speed generated by those forces, resetting neither mean
++	# wheel speed nor chassis state. Wheel.force/slip are the last contact sample.
++	if experimental_p2_powertrain and spec.differential_type == 2:
++		for first in range(0, 4, 2):
++			if (first == 0 and spec.front_drive <= 0.0) or (first == 2 and spec.front_drive >= 1.0):
++				continue
++			var shared_omega := P2Engine.spool_speed(wheels[first].omega, wheels[first + 1].omega)
++			wheels[first].omega = shared_omega
++			wheels[first + 1].omega = shared_omega
+ 	state.apply_central_force(-v * v.length() * spec.drag)
+diff --git a/godot/vehicles/unbound/core/P2Powertrain.gd b/godot/vehicles/unbound/core/P2Powertrain.gd
+new file mode 100644
+--- /dev/null
++++ b/godot/vehicles/unbound/core/P2Powertrain.gd
+@@ -0,0 +1,81 @@
++extends RefCounted
++## QA-only candidate. Inputs SI, engine rotation is unsigned; the gearbox ratio is signed.
++## One instance per vehicle. Values are deliberately not production calibration.
++var omega := 0.0
++var _free := 0.0
++var _inertia := 0.3
++var _leverage := 0.0
++var last_clutch_nm := 0.0
++var last_axle_nm := 0.0
++
++func reset(engine_rpm: float) -> void:
++	omega = maxf(engine_rpm, 0.0) * TAU / 60.0
++	_free = omega
++	_leverage = 0.0
++	last_clutch_nm = 0.0
++	last_axle_nm = 0.0
++
++func rpm_value() -> float:
++	return omega * 60.0 / TAU
++
++## Compute the impulse which would synchronise a free engine and the four shafts.
++## The two axle sums keep the game's dynamic centre split (squared weights
++## follow from kinetic energy, not from vehicle mass or number of grounded tires).
++## Returns torque at ALL wheels combined, expressed in wheel coordinates.
++func predict(dt: float, shaft_rad_s: float, g: float, front_share: float,
++		engine_j: float, wheel_j: float, engine_net_nm: float, clutch_cap_nm: float,
++		efficiency: float) -> float:
++	_inertia = maxf(engine_j, 0.001)
++	_free = maxf(0.0, omega + engine_net_nm * maxf(dt, 0.0) / _inertia)
++	_leverage = 0.0
++	if dt <= 0.0 or is_zero_approx(g) or clutch_cap_nm <= 0.0:
++		return 0.0
++	var slip := _free - g * shaft_rad_s
++	var eta := clampf(efficiency, 0.1, 1.0)
++	var k := eta if slip >= 0.0 else 1.0 / eta
++	_leverage = k * g
++	var f := clampf(front_share, 0.0, 1.0)
++	var inv_out := (f * f + (1.0-f) * (1.0-f)) / (2.0 * maxf(wheel_j, 0.001))
++	var j := slip / (1.0 / _inertia + k * g * g * inv_out)
++	var hi := minf(clutch_cap_nm * dt, _free * _inertia)
++	j = clampf(j, -clutch_cap_nm * dt, hi)
++	return _leverage * j / dt
++
++## Caller must pass only requested torque or a reduction toward zero. Reaction is based on
++## actual applied torque, never pre-TCS/pre-ESC demand. Wheel.tire alone integrates wheels.
++func commit(dt: float, requested_nm: float, limited_nm: float) -> float:
++	last_axle_nm = clampf(limited_nm, minf(requested_nm, 0.0), maxf(requested_nm, 0.0)) if dt > 0.0 and not is_zero_approx(_leverage) else 0.0
++	last_clutch_nm = last_axle_nm / _leverage if not is_zero_approx(_leverage) else 0.0
++	omega = maxf(0.0, _free - last_clutch_nm * maxf(dt, 0.0) / _inertia)
++	return last_axle_nm
++
++## Net crank torque with passive drag, fuel cut and a bounded idle governor.
++static func net_torque(rpm: float, pedal: float, full_load: float,
++		coast_at_limit: float, redline: float) -> float:
++	var gas := clampf(pedal, 0.0, 1.0)
++	var limiter := 1.0 - smoothstep(redline - 120.0, redline, rpm)
++	var idle := (1.0 - smoothstep(770.0, 920.0, rpm)) * minf(full_load * 0.36, 140.0)
++	var drag := maxf(coast_at_limit, 0.0) * clampf(rpm / maxf(redline, 1.0), 0.0, 2.0) * (1.0 - gas)
++	return maxf(full_load * gas, idle) * limiter - drag
++
++## Symmetrical, equal wheel inertia per current VehicleSpec. Return transfer Nm to ADD
++## to left and SUBTRACT from right. Lock is a pre-contact velocity projection, not a
++## permanent engine constraint. A locked pair is projected again after contacts to
++## enforce equal hub speed at tick end; never apply that correction to chassis position.
++static func transfer(mode: int, axle_nm: float, gear_sign: float, dt: float,
++		left_rad_s: float, right_rad_s: float, wheel_j: float, preload_nm: float,
++		power_lock: float, coast_lock: float) -> float:
++	if mode == 0 or dt <= 0.0:
++		return 0.0
++	var sync_nm := (right_rad_s - left_rad_s) * maxf(wheel_j, 0.0) / (2.0 * dt)
++	if mode == 2:
++		return sync_nm
++	var lock_fraction := power_lock if axle_nm * gear_sign > 0.0 else coast_lock
++	var bound := maxf(0.0, preload_nm) + absf(axle_nm) * clampf(lock_fraction, 0.0, 1.0)
++	return clampf(sync_nm, -bound, bound)
++
++## Equal inertia is guaranteed by VehicleSpec.wheel_inertia for all four wheels.
++## Inelastic locking conserves axle angular momentum, dissipating I*(wR-wL)^2/4.
++## This does not claim substep-exact ground forces on a split-friction surface.
++static func spool_speed(left_rad_s: float, right_rad_s: float) -> float:
++	return 0.5 * (left_rad_s + right_rad_s)

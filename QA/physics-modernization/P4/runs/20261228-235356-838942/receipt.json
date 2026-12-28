@@ -1,0 +1,42 @@
+{
+  "scenario": "default",
+  "id": "20261228-235356-838942",
+  "git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "engine": "Godot_v4.8-stable_win64.exe",
+  "mode": "stock",
+  "population": 25,
+  "exit": 0,
+  "engine_errors": [],
+  "functional": true,
+  "physical_android": false,
+  "poll_ms": 25,
+  "process_cpu_seconds": 1.125,
+  "sampled_wall_s": 2.986531800008379,
+  "logical_core_equivalents": 0.3766911171000569,
+  "summary": {
+    "id": "20261228-235356-838942",
+    "os": "Windows",
+    "engine": "4.8-stable (official)",
+    "count": 25,
+    "mode": "stock",
+    "headless": true,
+    "diagnostic_only": true,
+    "physics_Hz_observed": 59.99432053765577,
+    "asleep_at_end": 0,
+    "app_frame_interval_ms": null,
+    "mean_application_frames_per_s": null,
+    "viewport_gpu_ms": null,
+    "viewport_render_cpu_ms": null,
+    "sampled_engine_physics_ms_NOT_trace": {
+      "n": 180,
+      "p50": 6.797,
+      "p95": 8.762,
+      "p99": 8.762
+    },
+    "wall_over_33_333ms_fraction": null,
+    "measured_ray_calls_per_s": 53994.88848389019,
+    "measured_substeps_per_s": 71993.18464518692,
+    "measured_wheel_probes_per_s": 5999.432053765577,
+    "timed_ray_wrapper_us_per_call": 1.123716049382716
+  }
+}

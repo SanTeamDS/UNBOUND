@@ -63,13 +63,14 @@ func drive(item: Dictionary) -> void:
 	fx.bind_vehicle(car)
 	car.set_payload(1,60.0)
 	car.ackermann = 1.0
-	if item.has("tires"):
+	if item.entry > 0 and item.gear == 1:
 		car.set_manual(true)
 	for i in 90:
 		await physics_frame
 	# Same run-up for all profiles, then switch at the start of the manoeuvre.
 	if item.entry > 0:
-		for i in 900:
+		# High-speed runs need more runway with progressive pedal travel.
+		for i in 1800:
 			var error: float = item.entry - car.linear_velocity.length() * 3.6
 			var cruise := 0.055 + 0.20 * smoothstep(100,160,item.entry)
 			car.set_command(0,clampf(cruise + error * 0.045,0,0.65),0,0)
@@ -111,6 +112,18 @@ func drive(item: Dictionary) -> void:
 			var lock := maxf(car.steering_limit, 0.01)
 			var angle := atan(car.spec.wheelbase / radius) + 0.12 * error + 0.075 * radial_speed + 0.003 * velocity.length_squared() / radius
 			steering *= clampf(angle / lock, -1.0, 1.0)
+			if not car.speed_enabled:
+				# The path controller asks for a wheel angle. The manual
+				# steering input has a fixed progressive ratio.
+				var low := -1.0
+				var high := 1.0
+				for iteration in 16:
+					var mid := (low + high) * 0.5
+					if car.steering_rack.direct(mid, lock) < steering * lock:
+						low = mid
+					else:
+						high = mid
+				steering = (low + high) * 0.5
 		car.set_command(steering,cmd[1],cmd[2],cmd[3],false)
 		await physics_frame
 		var v := car.global_basis.inverse()*car.linear_velocity

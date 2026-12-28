@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNBOUND · Сравнение графики</title>
+<style>
+body{background:#10151d;color:#eef2f8;font:16px system-ui;margin:0}
+main{max-width:1920px;margin:auto}
+header,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px}
+strong{letter-spacing:.14em;margin-right:auto}
+select{background:#202b39;border:1px solid #53667c;padding:8px;color:inherit;font:inherit;border-radius:6px}
+figure{margin:0;position:relative;aspect-ratio:16/9;--pos:45%;touch-action:pan-y;cursor:ew-resize}
+img{position:absolute;width:100%;height:100%;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+figure:after{content:"";position:absolute;left:var(--pos);height:100%;width:2px;background:#ff982e}
+input{flex:1;accent-color:#ff982e}
+small{display:block;color:#bbc8d6;padding:0 16px 16px}
+</style>
+<main>
+<header><strong>UNBOUND</strong>
+<select id="device" aria-label="Рендерер"><option value="forward_plus">ПК · Forward+</option><option value="mobile">Mobile · Баланс</option></select>
+<select id="angle" aria-label="Ракурс"><option value="detail">Кузов</option><option value="start">Старт</option><option value="track">Трасса</option></select>
+</header>
+<figure><img id="updated" alt="После правок"><img id="old" alt="До правок"></figure>
+<footer>До<input type="range" min="0" max="100" value="45" aria-label="Граница сравнения">После</footer>
+<small>Перетащите границу на кадре. Оба рендерера запущены на ПК при 1920 × 1080. Для каждого использованы исходные и обновлённые пресеты.</small>
+</main>
+<script>
+const figure=document.querySelector('figure'), slider=document.querySelector('input')
+const select=id=>document.getElementById(id)
+function refresh(){
+  const file=select('device').value+'_'+select('angle').value+'.png'
+  select('old').src='before/'+file
+  select('updated').src='after/'+file
+}
+function split(){figure.style.setProperty('--pos',slider.value+'%')}
+function drag(event){
+  const rect=figure.getBoundingClientRect()
+  slider.value=(event.clientX-rect.left)*100/rect.width
+  split()
+}
+figure.onpointerdown=e=>{figure.setPointerCapture(e.pointerId);drag(e)}
+figure.onpointermove=e=>{if(figure.hasPointerCapture(e.pointerId))drag(e)}
+slider.oninput=split
+document.querySelectorAll('select').forEach(el=>el.onchange=refresh)
+refresh()
+</script>
+</html>

@@ -1,0 +1,12 @@
+diff --git a/godot/vehicles/unbound/core/VehicleController.gd b/godot/vehicles/unbound/core/VehicleController.gd
+--- a/godot/vehicles/unbound/core/VehicleController.gd
++++ b/godot/vehicles/unbound/core/VehicleController.gd
+@@ -556,6 +556,8 @@
+ # contact's capacity. This lets a nearly locked axle transmit torque
+ # before the low-grip wheel has spun up for an entire chassis tick.
+ func _differential(torque: float, dt: float, first := 2) -> float:
++	if spec.differential_type == 0:
++		return 0.0 # No inter-shaft preload in an open differential.
+ 	var lock := spec.diff_power_lock if torque * signi(gear) > 0 else spec.diff_coast_lock
+ 	# VehicleSpec selects the axle differential character. Open allows
+ 	# natural wheel speed difference, LSD limits it with preload and lock,

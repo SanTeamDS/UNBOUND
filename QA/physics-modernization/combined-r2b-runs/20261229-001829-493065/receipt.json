@@ -1,0 +1,1154 @@
+{
+  "pin": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "initial_index_sha256": "099bd596ef11eddb0dc1feee259aa205884e15d0ca7ab64a21f34e6995c537cc",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
+  "physics": "Jolt, fixed 60 Hz headless; not frame rate or CPU benchmark",
+  "scenarios": {
+    "A_profile": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "QA_PROFILE_ISOLATED=true",
+        "ENGINE=4.8-stable (official) hz=60 jolt=Jolt Physics scene=res://game/World.tscn"
+      ],
+      "sha256": "07156a87cadc893d8608f8556f41583c764bfd5b2e0145b61007901182ba3979",
+      "result": "PASS"
+    },
+    "A_MAIN": {
+      "exit": 0,
+      "errors": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+      ],
+      "warnings": [
+        "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "observations": [],
+      "sha256": "05225d0f0bef1889999842b4ad0ee4a557c8f0cebaacdd7957e0cdf77f52f520",
+      "result": "FAIL"
+    },
+    "A_migration_WorldIntegrationTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "PASS player grounded",
+        "PASS 55-joint actor",
+        "PASS resident 9 cells",
+        "PASS actual RigidBody Sport",
+        "PASS original controller intact",
+        "PASS dedicated vehicle/support layers",
+        "PASS experimental real Sport seat enabled",
+        "PASS four real wheel contacts",
+        "PASS vehicle presentation modules",
+        "PASS one WorldEnvironment",
+        "PASS one sun",
+        "PASS fixed 60 default / adaptive off",
+        "PASS night and rain combined",
+        "PASS wet tires and headlamps",
+        "PASS render scale set",
+        "PASS actual world density/detail",
+        "PASS single shared modal",
+        "PASS graphics overlay visible",
+        "PASS FPS independent of physics",
+        "PASS resume hands and physics",
+        "PASS focus loss keeps the user paused",
+        "PASS explicit reset releases overlay and pause",
+        "PASS restore dry day",
+        "PASS player owns input / no spontaneous driving",
+        "PASS parked body stable",
+        "WORLD INTEGRATION 25/25"
+      ],
+      "sha256": "890bd83b51615ba7464bc062e7fb7c52aae06ca75299cf8afd0eaa5f6a871be7",
+      "result": "PASS"
+    },
+    "A_integration_DrivingLabTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Speed after 2 seconds: 47.0591571807861 km/h",
+        "DrivingLab integration failures: 0"
+      ],
+      "sha256": "bf80a56711807db35588f0daf5d426514123230a5adcdfee11654c223ad27cef",
+      "result": "PASS"
+    },
+    "A_integration_RiversideParkingTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "PASS Two parked models",
+        "PASS Hatch spec",
+        "PASS Hatch layers",
+        "PASS Hatch wheel support",
+        "PASS Hatch parked",
+        "PASS Hatch steering marker",
+        "PASS Hatch wet tires and paint",
+        "PASS Hatch rejects Sport profile",
+        "PASS Hatch no input owner",
+        "PASS Offroad spec",
+        "PASS Offroad layers",
+        "PASS Offroad wheel support",
+        "PASS Offroad parked",
+        "PASS Offroad steering marker",
+        "PASS Offroad wet tires and paint",
+        "PASS Offroad rejects Sport profile",
+        "PASS Offroad no input owner",
+        "PASS Hatch reset after impact",
+        "PASS Offroad reset after impact",
+        "RIVERSIDE PARKING 19/19"
+      ],
+      "sha256": "1232c8f36e3f91126ecfa5742310cb5a283b6d4af5952de70b635b710fa02b5c",
+      "result": "PASS"
+    },
+    "A_integration_VehicleCityRouteTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "PASS claim actual parked vehicle (3.999976, 0.000075, 12.0)",
+        "PASS new actual wheels use dedicated road mask 32",
+        "PASS 4 grounded, correct city pavement { \"speed_kmh\": 0.00000810869569, \"manual\": false, \"engine_running\": true, \"starter\": 0.0, \"hydro\": 0.0, \"gear\": 1, \"rpm\": 900.0, \"braking\": false, \"wheels\": [{ \"temperature_c\": 20.0000004622916, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": -0.00002044223254, \"contact\": true, \"contact_point\": (5.340036, -0.0, 11.14124), \"load_n\": 3623.59434633246, \"compression\": -0.0000780835253, \"omega\": 0.0, \"slip_angle\": -0.00000000000026, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4194.67945172117, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": 0.00555616198108, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 2816.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": 0.00000083283118 }, { \"temperature_c\": 20.0000004622916, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": 0.00002044221185, \"contact\": true, \"contact_point\": (5.340036, -0.0, 12.85876), \"load_n\": 3623.59434628803, \"compression\": -0.00007808354712, \"omega\": 0.0, \"slip_angle\": -0.00000000000031, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4194.6794516754, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": -0.00555615546182, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 2816.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": -0.0000008328314 }, { \"temperature_c\": 20.0000004622917, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": -0.00001860014561, \"contact\": true, \"contact_point\": (2.659916, -0.0, 11.15899), \"load_n\": 3481.50209282393, \"compression\": -0.0000710472741, \"omega\": 0.0, \"slip_angle\": -0.00000000000035, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4047.96334611902, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": -0.01041958387941, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 5184.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": -0.00000137778761 }, { \"temperature_c\": 20.0000004622917, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": 0.00001860012674, \"contact\": true, \"contact_point\": (2.659916, -0.0, 12.84101), \"load_n\": 3481.50209278378, \"compression\": -0.00007104729593, \"omega\": 0.0, \"slip_angle\": -0.00000000000027, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4047.96334607746, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": 0.01041959132999, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 5184.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": 0.00000137778807 }], \"acceleration\": (0.0, 0.000127, -0.000001), \"tcs\": false, \"esc\": false, \"slip_angle\": 0.00000000097095 }",
+        "WAYPOINT 1 (3.999976, 0.000075, 12.0)",
+        "WAYPOINT 2 (16.33141, 0.001284, 12.22063)",
+        "WAYPOINT 3 (18.58949, 0.006515, 12.08629)",
+        "WAYPOINT 4 (20.65617, -0.000371, 11.43615)",
+        "WAYPOINT 5 (22.22952, -0.000112, 10.10349)",
+        "WAYPOINT 6 (23.36452, 0.000012, 7.859688)",
+        "WAYPOINT 7 (23.26615, 0.000059, -13.84842)",
+        "WAYPOINT 8 (22.64002, -0.000535, -16.71861)",
+        "WAYPOINT 9 (21.12917, -0.000067, -18.84655)",
+        "WAYPOINT 10 (18.82471, 0.000009, -20.14462)",
+        "WAYPOINT 11 (-17.12998, 0.000022, -20.21649)",
+        "WAYPOINT 12 (-20.2676, -0.000441, -19.44824)",
+        "WAYPOINT 13 (-22.20606, -0.000068, -17.86681)",
+        "WAYPOINT 14 (-23.40397, 0.000005, -15.36391)",
+        "WAYPOINT 15 (-23.25721, 0.000049, 7.941542)",
+        "WAYPOINT 16 (-22.54515, -0.000204, 10.45856)",
+        "WAYPOINT 17 (-21.26786, -0.000061, 12.057)",
+        "WAYPOINT 18 (-19.07233, 0.000015, 13.2685)",
+        "PASS actual base Sport district loop [18, 141.098743080423, (-4.581227, -0.000368, 13.4177)]",
+        "PASS movable cone reacts to actual chassis 2.32045674324036",
+        "PASS road support not props [6972, 0]",
+        "PASS no large launch 0.00669938325882",
+        "PASS service brake complete 0.00000633481523",
+        "PASS driver release and park false",
+        "TRACE [[3.99997591972351,12.0,1,0.000015234980310197,-1.57079637050629],[23.5432605743408,7.16851139068604,6,3.90063834190369,-0.369308710098267],[21.8118839263916,-18.1175193786621,8,4.0684175491333,0.49699455499649],[-1.90792000293732,-20.2702388763428,10,5.47033596038818,1.57108199596405],[-23.6118125915527,-14.4125127792358,14,3.90092325210571,2.83641719818115],[-22.1527805328369,11.0879249572754,16,4.00040054321289,-2.702472448349]]",
+        "TOTAL=9 FAIL=0"
+      ],
+      "sha256": "c95765b20ceece46db1bd253b9de1cce614ac83f1351cefeaf05f4ad3933e042",
+      "result": "PASS"
+    },
+    "A_integration_VehicleAdapterTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "engine=4.8-stable (official) physics=Jolt Physics hz=60",
+        "PASS dedicated chassis world/player/prop/vehicle layers",
+        "PASS actual four suspension rays use support bit32 only and find dry floor",
+        "PASS no fake seat/anchor",
+        "PASS unclaimed command rejected",
+        "PASS parked real chassis holds",
+        "PASS single owner",
+        "PASS held gas requires neutral after transfer",
+        "PASS owner neutral release",
+        "PASS foreign command rejected",
+        "PASS owner normal gas",
+        "PASS actual new RigidBody accelerates",
+        "PASS brake",
+        "PASS held brake stops without reversing",
+        "PASS release brake",
+        "PASS conflicting pedals hold brake and preserve direction 1",
+        "PASS new brake press selects native reverse",
+        "PASS conflicting pedals hold brake and preserve direction -1",
+        "PASS native reverse moves backwards",
+        "PASS forward request brakes in reverse",
+        "PASS native forward recovery",
+        "PASS modal rejects commands",
+        "PASS no stale throttle after modal",
+        "PASS resume requires release",
+        "PASS neutral after modal",
+        "PASS nonfinite input fail-safe",
+        "PASS owner-only release",
+        "PASS native reset and park",
+        "PASS dynamic prop is not suspension road support",
+        "VehicleAdapter checks 28, failures 0"
+      ],
+      "sha256": "cc5f95b043960b51b6471a62fccfa77fe9923110414a5a3ab6f45a045ce50688",
+      "result": "PASS"
+    },
+    "A_integration_Assists": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Assist overrides PASS"
+      ],
+      "sha256": "5920cafc26f684fb658cbdae90525746e323eb2fe943c4e737210171d9f743d2",
+      "result": "PASS"
+    },
+    "A_physics_drivetrain": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Drive: shifts 2 peak shift acceleration step 1.941 m/s2",
+        "Drive: dry lift dv 1.071 slip 0.017",
+        "Drive: ice lift dv 0.588 slip 0.055",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drivetrain failures 0"
+      ],
+      "sha256": "4e084abeb3e96a2e72d4dd0ef42a6fb87a97a7ded42f71273115c2db0bd91925",
+      "result": "PASS"
+    },
+    "A_physics_axles": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Front share 1.0 acceleration s 7.75 stop m 40.9316177368164",
+        "Front share 0.0 acceleration s 4.68333333333333 stop m 36.0016326904297",
+        "Front share 0.45 acceleration s 3.8 stop m 36.0220184326172",
+        "Axle failures 0"
+      ],
+      "sha256": "093944ba7432a74542cd2b43c38250ed79441ccc2394d83bdadd088da44daae9",
+      "result": "PASS"
+    },
+    "A_physics_offroad": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Offroad 0-100 7.4 s, 100-0 43.4806060791016 m, powered ticks 441",
+        "Roll 4.21062507377115 deg, yaw -0.36824268102646",
+        "Offroad failures 0"
+      ],
+      "sha256": "553e1eda6f2d958c9cbf69c939afaa423d1ae7c0bc06559f364d2152015efb25",
+      "result": "PASS"
+    },
+    "A_physics_maneuvers": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Coast m/s2 0.781 rear slip -0.0093",
+        "Turn 19.960 m/s yaw 0.251 rad/s ay 5.008 m/s2 outer 9312 inner 4898 N beta -1.65 deg",
+        "Power arc dv 4.060 heading 12.99 deg peak beta 1.99 rear slip 0.116 assist 57 front 6031 N",
+        "Brake arc dv -10.254 heading 14.20 deg peak beta 1.92 rear slip 0.120 assist 59 front 10062 N",
+        "Wet ABS true peak braking slip 0.125",
+        "Wet ABS false peak braking slip 1.000",
+        "Lane x 2.718 m peak beta 3.431 deg yaw 0.486 end yaw -0.0000",
+        "Wet mode 0 peak beta 5.16 deg ESC ticks 16 exit 20.82 m/s",
+        "Wet mode 1 peak beta 8.01 deg ESC ticks 11 exit 18.43 m/s",
+        "Catch peak 15.56 deg rebound 0.84 deg recovery 0.550 s exit 10.61 m/s",
+        "Digital drift 1 time in 12..32 deg 2.600 s peak 27.61 rebound 0.12 heading 79.62 exit 20.06 m/s",
+        "Digital drift -1 time in 12..32 deg 2.600 s peak 27.61 rebound 0.12 heading 79.62 exit 20.06 m/s",
+        "Split drive dv 2.034 peak ice slip 0.121 yaw -0.110 x 0.347",
+        "Maneuver failures 0"
+      ],
+      "sha256": "cf02fd97e8b27e6441464a8e5e31e55d48e42e73ad6704e13a1eb172ee48f6a5",
+      "result": "PASS"
+    },
+    "A_physics_curbs": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "0.05 yaw 0 dir 1 km/h 24.7 peak vy 0.159 load 5859 early true late true",
+        "0.05 yaw 0 dir -1 km/h 24.0 peak vy 0.157 load 5524 early true late true",
+        "0.05 yaw 35 dir 1 km/h 27.6 peak vy 0.148 load 5948 early true late true",
+        "0.05 yaw 35 dir -1 km/h 26.6 peak vy 0.129 load 5699 early true late true",
+        "0.10 yaw 0 dir 1 km/h 24.7 peak vy 0.345 load 9064 early true late true",
+        "0.10 yaw 0 dir -1 km/h 24.0 peak vy 0.325 load 8224 early true late true",
+        "0.10 yaw 35 dir 1 km/h 27.6 peak vy 0.283 load 8912 early true late true",
+        "0.10 yaw 35 dir -1 km/h 26.6 peak vy 0.266 load 8046 early true late true",
+        "0.15 yaw 0 dir 1 km/h 24.7 peak vy 0.625 load 8221 early true late true",
+        "0.15 yaw 0 dir -1 km/h 24.0 peak vy 0.526 load 7418 early true late true",
+        "0.15 yaw 35 dir 1 km/h 27.6 peak vy 0.483 load 9262 early true late true",
+        "0.15 yaw 35 dir -1 km/h 26.6 peak vy 0.451 load 9042 early true late true",
+        "0.15 yaw 0 dir 1 km/h 9.4 peak vy 0.570 load 7408 early true late true",
+        "0.15 yaw 35 dir 1 km/h 10.4 peak vy 0.279 load 7678 early true late true",
+        "0.15 yaw 0 dir -1 km/h 9.6 peak vy 0.540 load 7608 early true late true",
+        "0.15 yaw 35 dir -1 km/h 10.6 peak vy 0.265 load 7930 early true late true",
+        "Curb failures 0"
+      ],
+      "sha256": "43cbf9a54b3f5d723c489a22d58baf567d2e6b7120db20f0dacf385139d9852e",
+      "result": "PASS"
+    },
+    "A_physics_p0_drift": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "right held 223 (3.717 s) peak 23.785 rebound 1.096 heading 99.01 counter 228",
+        "stable tail 109 recovery 0.683 s exit 19.642 m/s beta -0.000003 yaw 0.0000000",
+        "profile violations 0 interventions 0 shifts 0 off dry 0",
+        "left held 223 (3.717 s) peak 23.785 rebound 1.096 heading 99.01 counter 228",
+        "stable tail 109 recovery 0.683 s exit 19.642 m/s beta 0.000003 yaw -0.0000000",
+        "profile violations 0 interventions 0 shifts 0 off dry 0",
+        "Drift failures 0"
+      ],
+      "sha256": "e92622b7c7eee31fafda9458adf58f16bf57098cb0c87a507d89606c2566129c",
+      "result": "PASS"
+    },
+    "A_physics_tread_contact": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Tread failures 0 peak N 4890.22554744172 max step m 0.00281753958149"
+      ],
+      "sha256": "9c0c2809c3d61952272636f7fbc9d3945379b5f95ffbb7bbddb51d344c7dc026",
+      "result": "PASS"
+    },
+    "A_physics_drift_transition": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "VehicleSpec 1450.0 -1 swings 9.77 / 24.18 changes 1 exit 12.03 beta 0.00",
+        "VehicleSpec 1450.0 1 swings 9.77 / 24.18 changes 1 exit 12.03 beta -0.00",
+        "VehicleSpec 1585.0 -1 swings 10.36 / 25.20 changes 1 exit 12.34 beta 0.00",
+        "VehicleSpec 1585.0 1 swings 10.36 / 25.20 changes 1 exit 12.34 beta 0.00",
+        "Hatch 1170.0 -1 swings 8.75 / 20.91 changes 1 exit 13.57 beta -0.00",
+        "Hatch 1170.0 1 swings 8.75 / 20.91 changes 1 exit 13.57 beta 0.00",
+        "Hatch 1545.0 -1 swings 11.12 / 27.20 changes 1 exit 11.40 beta -0.00",
+        "Hatch 1545.0 1 swings 11.12 / 27.20 changes 1 exit 11.40 beta 0.00",
+        "Offroad 2250.0 -1 swings 9.24 / 21.09 changes 1 exit 12.90 beta -0.00",
+        "Offroad 2250.0 1 swings 9.24 / 21.09 changes 1 exit 12.90 beta 0.00",
+        "Offroad 2775.0 -1 swings 10.97 / 24.56 changes 1 exit 11.95 beta 0.00",
+        "Offroad 2775.0 1 swings 10.97 / 24.56 changes 1 exit 11.95 beta -0.00",
+        "Transition failures 0"
+      ],
+      "sha256": "4930e9d544dbedb48cf7ae5a2e3f895ae0fe54e9067858af8f5ae94053af3a6a",
+      "result": "PASS"
+    },
+    "A_brakes_BrakeSystemTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "BrakeSystem: 126 checks, 0 failures"
+      ],
+      "sha256": "93e6394f519891b2ac259fbb6750e3471ac288798bfbb302832a92d5406a1282",
+      "result": "PASS"
+    },
+    "A_open": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "OPEN_FAULT {\"cases\":108,\"max_bias_Nm\":50.0,\"nonzero_intershaft_bias\":80}"
+      ],
+      "sha256": "9f8746b6b72b84b43d8544c537ceeabf4d6b3524c63924b09d6721e693287f33",
+      "result": "PASS"
+    },
+    "A_menu": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "P3 mode=false scene=res://game/World.tscn front_drive=0.0 full_rad=0.38 soft_rad=0.38 checks=267 failures=0"
+      ],
+      "sha256": "d49cd8509b471c23a9e523ff85857b2c00ea75923463dae44af82c8d41630d93",
+      "result": "PASS"
+    },
+    "A_MAIN_1": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [],
+      "sha256": "5a9efbc2ee4cd3d294a315aef44d7dbbe5bf96627424c8fbfdbcab61d344d80b",
+      "result": "PASS"
+    },
+    "A_MAIN_2": {
+      "exit": 0,
+      "errors": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+      ],
+      "warnings": [
+        "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "observations": [],
+      "sha256": "05225d0f0bef1889999842b4ad0ee4a557c8f0cebaacdd7957e0cdf77f52f520",
+      "result": "FAIL"
+    },
+    "A_MAIN_3": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [],
+      "sha256": "5a9efbc2ee4cd3d294a315aef44d7dbbe5bf96627424c8fbfdbcab61d344d80b",
+      "result": "PASS"
+    },
+    "B_profile": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "QA_PROFILE_ISOLATED=true",
+        "ENGINE=4.8-stable (official) hz=60 jolt=Jolt Physics scene=res://game/World.tscn"
+      ],
+      "sha256": "07156a87cadc893d8608f8556f41583c764bfd5b2e0145b61007901182ba3979",
+      "result": "PASS"
+    },
+    "B_MAIN": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [],
+      "sha256": "5a9efbc2ee4cd3d294a315aef44d7dbbe5bf96627424c8fbfdbcab61d344d80b",
+      "result": "PASS"
+    },
+    "B_migration_WorldIntegrationTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "PASS player grounded",
+        "PASS 55-joint actor",
+        "PASS resident 9 cells",
+        "PASS actual RigidBody Sport",
+        "PASS original controller intact",
+        "PASS dedicated vehicle/support layers",
+        "PASS experimental real Sport seat enabled",
+        "PASS four real wheel contacts",
+        "PASS vehicle presentation modules",
+        "PASS one WorldEnvironment",
+        "PASS one sun",
+        "PASS fixed 60 default / adaptive off",
+        "PASS night and rain combined",
+        "PASS wet tires and headlamps",
+        "PASS render scale set",
+        "PASS actual world density/detail",
+        "PASS single shared modal",
+        "PASS graphics overlay visible",
+        "PASS FPS independent of physics",
+        "PASS resume hands and physics",
+        "PASS focus loss keeps the user paused",
+        "PASS explicit reset releases overlay and pause",
+        "PASS restore dry day",
+        "PASS player owns input / no spontaneous driving",
+        "PASS parked body stable",
+        "WORLD INTEGRATION 25/25"
+      ],
+      "sha256": "890bd83b51615ba7464bc062e7fb7c52aae06ca75299cf8afd0eaa5f6a871be7",
+      "result": "PASS"
+    },
+    "B_integration_DrivingLabTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Speed after 2 seconds: 47.0591571807861 km/h",
+        "DrivingLab integration failures: 0"
+      ],
+      "sha256": "bf80a56711807db35588f0daf5d426514123230a5adcdfee11654c223ad27cef",
+      "result": "PASS"
+    },
+    "B_integration_RiversideParkingTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "PASS Two parked models",
+        "PASS Hatch spec",
+        "PASS Hatch layers",
+        "PASS Hatch wheel support",
+        "PASS Hatch parked",
+        "PASS Hatch steering marker",
+        "PASS Hatch wet tires and paint",
+        "PASS Hatch rejects Sport profile",
+        "PASS Hatch no input owner",
+        "PASS Offroad spec",
+        "PASS Offroad layers",
+        "PASS Offroad wheel support",
+        "PASS Offroad parked",
+        "PASS Offroad steering marker",
+        "PASS Offroad wet tires and paint",
+        "PASS Offroad rejects Sport profile",
+        "PASS Offroad no input owner",
+        "PASS Hatch reset after impact",
+        "PASS Offroad reset after impact",
+        "RIVERSIDE PARKING 19/19"
+      ],
+      "sha256": "1232c8f36e3f91126ecfa5742310cb5a283b6d4af5952de70b635b710fa02b5c",
+      "result": "PASS"
+    },
+    "B_integration_VehicleCityRouteTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "PASS claim actual parked vehicle (3.999976, 0.000075, 12.0)",
+        "PASS new actual wheels use dedicated road mask 32",
+        "PASS 4 grounded, correct city pavement { \"speed_kmh\": 0.00000810869569, \"manual\": false, \"engine_running\": true, \"starter\": 0.0, \"hydro\": 0.0, \"gear\": 1, \"rpm\": 900.0, \"braking\": false, \"wheels\": [{ \"temperature_c\": 20.0000004622916, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": -0.00002044223254, \"contact\": true, \"contact_point\": (5.340036, -0.0, 11.14124), \"load_n\": 3623.59434633246, \"compression\": -0.0000780835253, \"omega\": 0.0, \"slip_angle\": -0.00000000000026, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4194.67945172117, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": 0.00555616198108, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 2816.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": 0.00000083283118 }, { \"temperature_c\": 20.0000004622916, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": 0.00002044221185, \"contact\": true, \"contact_point\": (5.340036, -0.0, 12.85876), \"load_n\": 3623.59434628803, \"compression\": -0.00007808354712, \"omega\": 0.0, \"slip_angle\": -0.00000000000031, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4194.6794516754, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": -0.00555615546182, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 2816.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": -0.0000008328314 }, { \"temperature_c\": 20.0000004622917, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": -0.00001860014561, \"contact\": true, \"contact_point\": (2.659916, -0.0, 11.15899), \"load_n\": 3481.50209282393, \"compression\": -0.0000710472741, \"omega\": 0.0, \"slip_angle\": -0.00000000000035, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4047.96334611902, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": -0.01041958387941, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 5184.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": -0.00000137778761 }, { \"temperature_c\": 20.0000004622917, \"pressure_bar\": 2.30000000520403, \"wear\": 0.00000000038671, \"aligning_nm\": -0.0, \"camber_rad\": 0.00001860012674, \"contact\": true, \"contact_point\": (2.659916, -0.0, 12.84101), \"load_n\": 3481.50209278378, \"compression\": -0.00007104729593, \"omega\": 0.0, \"slip_angle\": -0.00000000000027, \"slip\": 0.0000000295372, \"surface\": \"dry\", \"unknown_surface\": false, \"limit_n\": 4047.96334607746, \"longitudinal_n\": 0.00040152136353, \"lateral_n\": 0.01041959132999, \"axle_torque_nm\": 0.0, \"brake_request_nm\": 5184.0, \"depth_mm\": 0.0, \"hydro\": 0.0, \"water_drag_n\": 0.0, \"aquaplaning\": false, \"aquaplaning_speed_mps\": 0.0, \"abs\": false, \"steering\": 0.00000137778807 }], \"acceleration\": (0.0, 0.000127, -0.000001), \"tcs\": false, \"esc\": false, \"slip_angle\": 0.00000000097095 }",
+        "WAYPOINT 1 (3.999976, 0.000075, 12.0)",
+        "WAYPOINT 2 (16.33141, 0.001284, 12.22063)",
+        "WAYPOINT 3 (18.58949, 0.006515, 12.08629)",
+        "WAYPOINT 4 (20.65617, -0.000371, 11.43615)",
+        "WAYPOINT 5 (22.22952, -0.000112, 10.10349)",
+        "WAYPOINT 6 (23.36452, 0.000012, 7.859688)",
+        "WAYPOINT 7 (23.26615, 0.000059, -13.84842)",
+        "WAYPOINT 8 (22.64002, -0.000535, -16.71861)",
+        "WAYPOINT 9 (21.12917, -0.000067, -18.84655)",
+        "WAYPOINT 10 (18.82471, 0.000009, -20.14462)",
+        "WAYPOINT 11 (-17.12998, 0.000022, -20.21649)",
+        "WAYPOINT 12 (-20.2676, -0.000441, -19.44824)",
+        "WAYPOINT 13 (-22.20606, -0.000068, -17.86681)",
+        "WAYPOINT 14 (-23.40397, 0.000005, -15.36391)",
+        "WAYPOINT 15 (-23.25721, 0.000049, 7.941542)",
+        "WAYPOINT 16 (-22.54515, -0.000204, 10.45856)",
+        "WAYPOINT 17 (-21.26786, -0.000061, 12.057)",
+        "WAYPOINT 18 (-19.07233, 0.000015, 13.2685)",
+        "PASS actual base Sport district loop [18, 141.098743080423, (-4.581227, -0.000368, 13.4177)]",
+        "PASS movable cone reacts to actual chassis 2.32045674324036",
+        "PASS road support not props [6972, 0]",
+        "PASS no large launch 0.00669938325882",
+        "PASS service brake complete 0.00000633481523",
+        "PASS driver release and park false",
+        "TRACE [[3.99997591972351,12.0,1,0.000015234980310197,-1.57079637050629],[23.5432605743408,7.16851139068604,6,3.90063834190369,-0.369308710098267],[21.8118839263916,-18.1175193786621,8,4.0684175491333,0.49699455499649],[-1.90792000293732,-20.2702388763428,10,5.47033596038818,1.57108199596405],[-23.6118125915527,-14.4125127792358,14,3.90092325210571,2.83641719818115],[-22.1527805328369,11.0879249572754,16,4.00040054321289,-2.702472448349]]",
+        "TOTAL=9 FAIL=0"
+      ],
+      "sha256": "c95765b20ceece46db1bd253b9de1cce614ac83f1351cefeaf05f4ad3933e042",
+      "result": "PASS"
+    },
+    "B_integration_VehicleAdapterTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "engine=4.8-stable (official) physics=Jolt Physics hz=60",
+        "PASS dedicated chassis world/player/prop/vehicle layers",
+        "PASS actual four suspension rays use support bit32 only and find dry floor",
+        "PASS no fake seat/anchor",
+        "PASS unclaimed command rejected",
+        "PASS parked real chassis holds",
+        "PASS single owner",
+        "PASS held gas requires neutral after transfer",
+        "PASS owner neutral release",
+        "PASS foreign command rejected",
+        "PASS owner normal gas",
+        "PASS actual new RigidBody accelerates",
+        "PASS brake",
+        "PASS held brake stops without reversing",
+        "PASS release brake",
+        "PASS conflicting pedals hold brake and preserve direction 1",
+        "PASS new brake press selects native reverse",
+        "PASS conflicting pedals hold brake and preserve direction -1",
+        "PASS native reverse moves backwards",
+        "PASS forward request brakes in reverse",
+        "PASS native forward recovery",
+        "PASS modal rejects commands",
+        "PASS no stale throttle after modal",
+        "PASS resume requires release",
+        "PASS neutral after modal",
+        "PASS nonfinite input fail-safe",
+        "PASS owner-only release",
+        "PASS native reset and park",
+        "PASS dynamic prop is not suspension road support",
+        "VehicleAdapter checks 28, failures 0"
+      ],
+      "sha256": "cc5f95b043960b51b6471a62fccfa77fe9923110414a5a3ab6f45a045ce50688",
+      "result": "PASS"
+    },
+    "B_integration_Assists": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Assist overrides PASS"
+      ],
+      "sha256": "5920cafc26f684fb658cbdae90525746e323eb2fe943c4e737210171d9f743d2",
+      "result": "PASS"
+    },
+    "B_physics_drivetrain": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Drive: shifts 2 peak shift acceleration step 1.941 m/s2",
+        "Drive: dry lift dv 1.071 slip 0.017",
+        "Drive: ice lift dv 0.588 slip 0.055",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drivetrain failures 0"
+      ],
+      "sha256": "4e084abeb3e96a2e72d4dd0ef42a6fb87a97a7ded42f71273115c2db0bd91925",
+      "result": "PASS"
+    },
+    "B_physics_axles": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Front share 1.0 acceleration s 7.75 stop m 40.9316177368164",
+        "Front share 0.0 acceleration s 4.68333333333333 stop m 36.0016326904297",
+        "Front share 0.45 acceleration s 3.8 stop m 36.0220184326172",
+        "Axle failures 0"
+      ],
+      "sha256": "093944ba7432a74542cd2b43c38250ed79441ccc2394d83bdadd088da44daae9",
+      "result": "PASS"
+    },
+    "B_physics_offroad": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Offroad 0-100 7.4 s, 100-0 43.4806060791016 m, powered ticks 441",
+        "Roll 4.21062507377115 deg, yaw -0.36824268102646",
+        "Offroad failures 0"
+      ],
+      "sha256": "553e1eda6f2d958c9cbf69c939afaa423d1ae7c0bc06559f364d2152015efb25",
+      "result": "PASS"
+    },
+    "B_physics_maneuvers": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Coast m/s2 0.781 rear slip -0.0093",
+        "Turn 19.960 m/s yaw 0.251 rad/s ay 5.008 m/s2 outer 9312 inner 4898 N beta -1.65 deg",
+        "Power arc dv 4.060 heading 12.99 deg peak beta 1.99 rear slip 0.116 assist 57 front 6031 N",
+        "Brake arc dv -10.254 heading 14.20 deg peak beta 1.92 rear slip 0.120 assist 59 front 10062 N",
+        "Wet ABS true peak braking slip 0.125",
+        "Wet ABS false peak braking slip 1.000",
+        "Lane x 2.718 m peak beta 3.431 deg yaw 0.486 end yaw -0.0000",
+        "Wet mode 0 peak beta 5.16 deg ESC ticks 16 exit 20.82 m/s",
+        "Wet mode 1 peak beta 8.01 deg ESC ticks 11 exit 18.43 m/s",
+        "Catch peak 15.56 deg rebound 0.84 deg recovery 0.550 s exit 10.61 m/s",
+        "Digital drift 1 time in 12..32 deg 2.600 s peak 27.61 rebound 0.12 heading 79.62 exit 20.06 m/s",
+        "Digital drift -1 time in 12..32 deg 2.600 s peak 27.61 rebound 0.12 heading 79.62 exit 20.06 m/s",
+        "Split drive dv 2.034 peak ice slip 0.121 yaw -0.110 x 0.347",
+        "Maneuver failures 0"
+      ],
+      "sha256": "cf02fd97e8b27e6441464a8e5e31e55d48e42e73ad6704e13a1eb172ee48f6a5",
+      "result": "PASS"
+    },
+    "B_physics_curbs": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "0.05 yaw 0 dir 1 km/h 24.7 peak vy 0.159 load 5859 early true late true",
+        "0.05 yaw 0 dir -1 km/h 24.0 peak vy 0.157 load 5524 early true late true",
+        "0.05 yaw 35 dir 1 km/h 27.6 peak vy 0.148 load 5948 early true late true",
+        "0.05 yaw 35 dir -1 km/h 26.6 peak vy 0.129 load 5699 early true late true",
+        "0.10 yaw 0 dir 1 km/h 24.7 peak vy 0.345 load 9064 early true late true",
+        "0.10 yaw 0 dir -1 km/h 24.0 peak vy 0.325 load 8224 early true late true",
+        "0.10 yaw 35 dir 1 km/h 27.6 peak vy 0.283 load 8912 early true late true",
+        "0.10 yaw 35 dir -1 km/h 26.6 peak vy 0.266 load 8046 early true late true",
+        "0.15 yaw 0 dir 1 km/h 24.7 peak vy 0.625 load 8221 early true late true",
+        "0.15 yaw 0 dir -1 km/h 24.0 peak vy 0.526 load 7418 early true late true",
+        "0.15 yaw 35 dir 1 km/h 27.6 peak vy 0.483 load 9262 early true late true",
+        "0.15 yaw 35 dir -1 km/h 26.6 peak vy 0.451 load 9042 early true late true",
+        "0.15 yaw 0 dir 1 km/h 9.4 peak vy 0.570 load 7408 early true late true",
+        "0.15 yaw 35 dir 1 km/h 10.4 peak vy 0.279 load 7678 early true late true",
+        "0.15 yaw 0 dir -1 km/h 9.6 peak vy 0.540 load 7608 early true late true",
+        "0.15 yaw 35 dir -1 km/h 10.6 peak vy 0.265 load 7930 early true late true",
+        "Curb failures 0"
+      ],
+      "sha256": "43cbf9a54b3f5d723c489a22d58baf567d2e6b7120db20f0dacf385139d9852e",
+      "result": "PASS"
+    },
+    "B_physics_p0_drift": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "right held 223 (3.717 s) peak 23.785 rebound 1.096 heading 99.01 counter 228",
+        "stable tail 109 recovery 0.683 s exit 19.642 m/s beta -0.000003 yaw 0.0000000",
+        "profile violations 0 interventions 0 shifts 0 off dry 0",
+        "left held 223 (3.717 s) peak 23.785 rebound 1.096 heading 99.01 counter 228",
+        "stable tail 109 recovery 0.683 s exit 19.642 m/s beta 0.000003 yaw -0.0000000",
+        "profile violations 0 interventions 0 shifts 0 off dry 0",
+        "Drift failures 0"
+      ],
+      "sha256": "e92622b7c7eee31fafda9458adf58f16bf57098cb0c87a507d89606c2566129c",
+      "result": "PASS"
+    },
+    "B_physics_tread_contact": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Tread failures 0 peak N 4890.22554744172 max step m 0.00281753958149"
+      ],
+      "sha256": "9c0c2809c3d61952272636f7fbc9d3945379b5f95ffbb7bbddb51d344c7dc026",
+      "result": "PASS"
+    },
+    "B_physics_drift_transition": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "VehicleSpec 1450.0 -1 swings 9.77 / 24.18 changes 1 exit 12.03 beta 0.00",
+        "VehicleSpec 1450.0 1 swings 9.77 / 24.18 changes 1 exit 12.03 beta -0.00",
+        "VehicleSpec 1585.0 -1 swings 10.36 / 25.20 changes 1 exit 12.34 beta 0.00",
+        "VehicleSpec 1585.0 1 swings 10.36 / 25.20 changes 1 exit 12.34 beta 0.00",
+        "Hatch 1170.0 -1 swings 8.75 / 20.91 changes 1 exit 13.57 beta -0.00",
+        "Hatch 1170.0 1 swings 8.75 / 20.91 changes 1 exit 13.57 beta 0.00",
+        "Hatch 1545.0 -1 swings 11.12 / 27.20 changes 1 exit 11.40 beta -0.00",
+        "Hatch 1545.0 1 swings 11.12 / 27.20 changes 1 exit 11.40 beta 0.00",
+        "Offroad 2250.0 -1 swings 9.24 / 21.09 changes 1 exit 12.90 beta -0.00",
+        "Offroad 2250.0 1 swings 9.24 / 21.09 changes 1 exit 12.90 beta 0.00",
+        "Offroad 2775.0 -1 swings 10.97 / 24.56 changes 1 exit 11.95 beta 0.00",
+        "Offroad 2775.0 1 swings 10.97 / 24.56 changes 1 exit 11.95 beta -0.00",
+        "Transition failures 0"
+      ],
+      "sha256": "4930e9d544dbedb48cf7ae5a2e3f895ae0fe54e9067858af8f5ae94053af3a6a",
+      "result": "PASS"
+    },
+    "B_brakes_BrakeSystemTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "BrakeSystem: 126 checks, 0 failures"
+      ],
+      "sha256": "93e6394f519891b2ac259fbb6750e3471ac288798bfbb302832a92d5406a1282",
+      "result": "PASS"
+    },
+    "B_open": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "OPEN_FAULT {\"cases\":108,\"max_bias_Nm\":0.0,\"nonzero_intershaft_bias\":0}"
+      ],
+      "sha256": "50f81ceed539e9881384218e63cc3bdb32910f7d791257d12c35d6d04372fec9",
+      "result": "PASS"
+    },
+    "B_menu": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "P3 mode=false scene=res://game/World.tscn front_drive=0.0 full_rad=0.38 soft_rad=0.38 checks=271 failures=0"
+      ],
+      "sha256": "07df80e6cac35c2eb8bf9d43157e68d757701091bcaa181843fecd5cb8826b6e",
+      "result": "PASS"
+    },
+    "B_MAIN_1": {
+      "exit": 0,
+      "errors": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+      ],
+      "warnings": [
+        "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "observations": [],
+      "sha256": "05225d0f0bef1889999842b4ad0ee4a557c8f0cebaacdd7957e0cdf77f52f520",
+      "result": "FAIL"
+    },
+    "B_MAIN_2": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [],
+      "sha256": "5a9efbc2ee4cd3d294a315aef44d7dbbe5bf96627424c8fbfdbcab61d344d80b",
+      "result": "PASS"
+    },
+    "B_MAIN_3": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [],
+      "sha256": "5a9efbc2ee4cd3d294a315aef44d7dbbe5bf96627424c8fbfdbcab61d344d80b",
+      "result": "PASS"
+    },
+    "C_menu_sport": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "P3 mode=true scene=res://game/World.tscn front_drive=0.0 full_rad=0.38 soft_rad=0.19 checks=271 failures=0",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.490853011608124,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":0.000236316753443294,\"end_speed_kmh\":77.4130599975586,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"83302f156971b77776189675085b8b3826e635a090b1e5827b00ca963eb47fe8\",\"side\":-1,\"tail_settled_ticks\":78,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0115331242785163,\"abs_correction_peak_rad\":0.0995535401576616,\"abs_yaw_peak_rad_s\":0.486817419528961,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":0.000255378151735375,\"end_speed_kmh\":77.9896705627441,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"a73c47d05bda8e661eb9de35070e2be37cd5deab3e152adba80e7450070aeaea\",\"side\":-1,\"tail_settled_ticks\":78,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.00668794636236972,\"abs_correction_peak_rad\":0.0502256323602859,\"abs_yaw_peak_rad_s\":0.488311529159546,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":0.000253061963993431,\"end_speed_kmh\":77.7318283081055,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"8b3f58e02663f01c5f45261884241808b1e71f40f43562de5edce66f21d001ff\",\"side\":-1,\"tail_settled_ticks\":78,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.490853011608124,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":-0.000236316732482227,\"end_speed_kmh\":77.4130668640137,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"19e9c26c8da4837831ac7ca82dc006f2add6464876fe81aab6ddd031153a877d\",\"side\":1,\"tail_settled_ticks\":78,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0115331238704999,\"abs_correction_peak_rad\":0.0995535401576616,\"abs_yaw_peak_rad_s\":0.486817389726639,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":-0.000255378151735375,\"end_speed_kmh\":77.9896705627441,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"cb9e565cafe7cf1dd452ceae5d46e30293e1d2d550ebaf42c7cdf6befb34f074\",\"side\":1,\"tail_settled_ticks\":78,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.00668794553785728,\"abs_correction_peak_rad\":0.0502256318047332,\"abs_yaw_peak_rad_s\":0.488311529159546,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":-0.000252429309083455,\"end_speed_kmh\":77.7318283081055,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"8b51a0551f711ae0f45ceb187604c90339462f78c77ba23812a360ad23d7f4e8\",\"side\":1,\"tail_settled_ticks\":78,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.47664675116539,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":-0.00244056314853309,\"end_speed_kmh\":77.0839370727539,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"5aa3fcb574143ac0a13af887a6dcf4d45a1eee29057faf1c82c21c77f724c6d1\",\"side\":-1,\"tail_settled_ticks\":68,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0175005180559853,\"abs_correction_peak_rad\":0.107367582030591,\"abs_yaw_peak_rad_s\":0.438700705766678,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":-0.0022082621048575,\"end_speed_kmh\":77.8772735595703,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"cb2e4efad940e703c93953b7c3157fcb86e0084e5bd19aef1b447df484390b27\",\"side\":-1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0111650359331015,\"abs_correction_peak_rad\":0.0540200802995726,\"abs_yaw_peak_rad_s\":0.455922424793243,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":-0.00227560049053079,\"end_speed_kmh\":77.5393547058106,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"006c0cd0c857503a276da9612983b02f1dfaf7a47f0d8d6278908b703244d073\",\"side\":-1,\"tail_settled_ticks\":68,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.47664675116539,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":0.00244056314853309,\"end_speed_kmh\":77.0839370727539,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"3abe37671c7ace41d598af34a0e237e3d15f19c410fe8d3e67ce012ed5762f2e\",\"side\":1,\"tail_settled_ticks\":68,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0175005181886301,\"abs_correction_peak_rad\":0.107367582030591,\"abs_yaw_peak_rad_s\":0.438700646162033,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":0.0022082621048575,\"end_speed_kmh\":77.8772735595703,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"f892b1ce43bbfa5baa93e13e4bdcc33bc49c73f2f2e4c225b4a33dffe17b59e3\",\"side\":1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0111650357967157,\"abs_correction_peak_rad\":0.0540200802995726,\"abs_yaw_peak_rad_s\":0.455922394990921,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":0.00227560049053079,\"end_speed_kmh\":77.5393547058106,\"model\":\"VehicleSpec\",\"sha_trace_1e4\":\"ce6a22c057d8831c15f65e7df736681c90742137880414d2add39727e6588852\",\"side\":1,\"tail_settled_ticks\":68,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD_DONE checks=319 failures=0"
+      ],
+      "sha256": "d9ff0b1dd023fb1346310564433da8dbcdbbef12c1f5280e9ecce4e4eabcf38f",
+      "result": "PASS"
+    },
+    "C_menu_hatch": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "P3 mode=true scene=res://game/World.tscn front_drive=1.0 full_rad=0.38 soft_rad=0.19 checks=271 failures=0",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.455060064792633,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":0.00164280033377142,\"end_speed_kmh\":72.412996673584,\"model\":\"Hatch\",\"sha_trace_1e4\":\"0161144dd58b53561e309c55d3a121889c76223440f7aa824612ac5b891f1966\",\"side\":-1,\"tail_settled_ticks\":73,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0143136283518566,\"abs_correction_peak_rad\":0.104386535873158,\"abs_yaw_peak_rad_s\":0.43895012140274,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":0.00164675074435317,\"end_speed_kmh\":72.9560165405273,\"model\":\"Hatch\",\"sha_trace_1e4\":\"e9a3595f457372d94b543bcef9c5f79cbbf3c696552a4d885056281157db6eac\",\"side\":-1,\"tail_settled_ticks\":73,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.00807171380832088,\"abs_correction_peak_rad\":0.0522902261791764,\"abs_yaw_peak_rad_s\":0.44678145647049,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":0.00165097054240338,\"end_speed_kmh\":72.7099639892578,\"model\":\"Hatch\",\"sha_trace_1e4\":\"0daf8c7606c14c2e5cd6cac6cff29a7aa929857ea4f864d03931b25a8b51e2c8\",\"side\":-1,\"tail_settled_ticks\":73,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.455060064792633,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":-0.00164280048954762,\"end_speed_kmh\":72.412996673584,\"model\":\"Hatch\",\"sha_trace_1e4\":\"3d6e267c8d7d2f0bfca0f990afdd0fa92ceac43b32e171cfdc95209aa119629e\",\"side\":1,\"tail_settled_ticks\":73,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0143136275479844,\"abs_correction_peak_rad\":0.104386535873158,\"abs_yaw_peak_rad_s\":0.43895012140274,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":-0.00164675074435317,\"end_speed_kmh\":72.9560165405273,\"model\":\"Hatch\",\"sha_trace_1e4\":\"5ec903afbe4e2bea565abec816f8e3fd4aefcbd767001bbb8b9b3dfc1f8a2c38\",\"side\":1,\"tail_settled_ticks\":73,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.00807171310977401,\"abs_correction_peak_rad\":0.0522902256108498,\"abs_yaw_peak_rad_s\":0.446781426668167,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":-0.00165097054240338,\"end_speed_kmh\":72.7099639892578,\"model\":\"Hatch\",\"sha_trace_1e4\":\"6956658d4f41ac5bb04fa8280706366f3035cfe7ecb46ade6a96e9013c490083\",\"side\":1,\"tail_settled_ticks\":73,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.43108919262886,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":-0.0220688226467743,\"end_speed_kmh\":72.2692199707031,\"model\":\"Hatch\",\"sha_trace_1e4\":\"ae35498f1b84c5576434e388e31f698ed6ff4e54063b1c60ae5bf0cffbc1605b\",\"side\":-1,\"tail_settled_ticks\":62,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":11.0011401242155,\"abs_correction_integral_rad_s\":0.0211944239032937,\"abs_correction_peak_rad\":0.110905692577977,\"abs_yaw_peak_rad_s\":0.402260005474091,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":-0.0212549596688003,\"end_speed_kmh\":72.8881759643555,\"model\":\"Hatch\",\"sha_trace_1e4\":\"3f1190d184853278e11ccb6a82430cb5d0eb0db0f80114ac70b28860f6c97ce3\",\"side\":-1,\"tail_settled_ticks\":62,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0127696127345444,\"abs_correction_peak_rad\":0.0555270215397265,\"abs_yaw_peak_rad_s\":0.419928729534149,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":-0.0218672295603672,\"end_speed_kmh\":72.6172462463379,\"model\":\"Hatch\",\"sha_trace_1e4\":\"cafc100214a0236e20490660ebf90233732dbdfd1e0c698d204e1bf6f54240c6\",\"side\":-1,\"tail_settled_ticks\":62,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.43108919262886,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":0.0220688226467743,\"end_speed_kmh\":72.2692199707031,\"model\":\"Hatch\",\"sha_trace_1e4\":\"809ebd6f1d6857b894abefc5b0cd4b4ebfecc36ab684e5a8f90b6ede8316a235\",\"side\":1,\"tail_settled_ticks\":62,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":11.0011401242155,\"abs_correction_integral_rad_s\":0.0211944240561146,\"abs_correction_peak_rad\":0.110905692577977,\"abs_yaw_peak_rad_s\":0.402260005474091,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":0.0212542849724946,\"end_speed_kmh\":72.8881759643555,\"model\":\"Hatch\",\"sha_trace_1e4\":\"8423e672a369475bc8bef4b2ec27194b4c4d21f7ae57deb0ad84b4ba07cd0c22\",\"side\":1,\"tail_settled_ticks\":62,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.012769613765966,\"abs_correction_peak_rad\":0.0555270215397265,\"abs_yaw_peak_rad_s\":0.419928789138794,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":0.0218679088417372,\"end_speed_kmh\":72.6172462463379,\"model\":\"Hatch\",\"sha_trace_1e4\":\"73f73aa12b5000530c02496acfaf7a6e1c0cbb2f27568c5d8547dc47fcfbef60\",\"side\":1,\"tail_settled_ticks\":62,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD_DONE checks=319 failures=0"
+      ],
+      "sha256": "9492c724b3d504c1059b89c0cc3ebfa2a2a35aa4f43dd5814712fcf277b2904e",
+      "result": "PASS"
+    },
+    "C_menu_offroad": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "P3 mode=true scene=res://game/World.tscn front_drive=0.45 full_rad=0.38 soft_rad=0.19 checks=271 failures=0",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.479481935501099,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":0.00204157408673996,\"end_speed_kmh\":71.577424621582,\"model\":\"Offroad\",\"sha_trace_1e4\":\"9f4ac9c3279b6da580557083ff3a7e088c44dcf0b66c31b1fec24d516e46425c\",\"side\":-1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.015803539538448,\"abs_correction_peak_rad\":0.105862202880149,\"abs_yaw_peak_rad_s\":0.458377361297607,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":0.00203999340119555,\"end_speed_kmh\":72.1511787414551,\"model\":\"Offroad\",\"sha_trace_1e4\":\"2db1f2741dcce43f6b2c94136b39b60a1804c6f1f1623ee88030c93b1be0dcff\",\"side\":-1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.00927287130028643,\"abs_correction_peak_rad\":0.0531093161968345,\"abs_yaw_peak_rad_s\":0.467866510152817,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":0.00206278855006469,\"end_speed_kmh\":71.9021873474121,\"model\":\"Offroad\",\"sha_trace_1e4\":\"90be80976ea349558a803fe34a48ef4c15642b4aa1943ba92b0e8d5d2d8ae473\",\"side\":-1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.479482024908066,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":-0.00204123056089694,\"end_speed_kmh\":71.577424621582,\"model\":\"Offroad\",\"sha_trace_1e4\":\"338bd80ab65e0deb1da5c9b58641a9ab1f4006c250c2b9260e0a152939b9458a\",\"side\":1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.01580354139495,\"abs_correction_peak_rad\":0.105862202880149,\"abs_yaw_peak_rad_s\":0.458377420902252,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":-0.00203999320705417,\"end_speed_kmh\":72.1511787414551,\"model\":\"Offroad\",\"sha_trace_1e4\":\"396f52043daf46688a9b507474ffe6b082e22f2b46d4c1c41bf8d652e1e255fb\",\"side\":1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9966987966901,\"abs_correction_integral_rad_s\":0.00927287169893454,\"abs_correction_peak_rad\":0.0531093167697404,\"abs_yaw_peak_rad_s\":0.467866539955139,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":-0.00206278855006469,\"end_speed_kmh\":71.9021873474121,\"model\":\"Offroad\",\"sha_trace_1e4\":\"ba0814e24adfd019c48aa0a07f19d18267556c9f32f44dbab102d626d75a9561\",\"side\":1,\"tail_settled_ticks\":69,\"ticks\":150,\"wet\":false}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9970667181649,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.43701308965683,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":-0.0362653555509639,\"end_speed_kmh\":71.4570350646973,\"model\":\"Offroad\",\"sha_trace_1e4\":\"6a4cd08b0862073dedc9bfd980b2b7c15def1fff28892266d625880aaffa8594\",\"side\":-1,\"tail_settled_ticks\":57,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":11.0137478389157,\"abs_correction_integral_rad_s\":0.0235355721254011,\"abs_correction_peak_rad\":0.112057872664334,\"abs_yaw_peak_rad_s\":0.422013878822327,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":-0.039075625669408,\"end_speed_kmh\":72.1193939208984,\"model\":\"Offroad\",\"sha_trace_1e4\":\"882cd02024ab26cd1df25661dca9d2f00a7e142733fa529ddd65fb31cfa85fb2\",\"side\":-1,\"tail_settled_ticks\":58,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":11.0052700709364,\"abs_correction_integral_rad_s\":0.0149274224998072,\"abs_correction_peak_rad\":0.0561621039292797,\"abs_yaw_peak_rad_s\":0.438263803720474,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":-0.0387815469184907,\"end_speed_kmh\":71.8470977783203,\"model\":\"Offroad\",\"sha_trace_1e4\":\"b19dc4dd156f1b2ca75e0278970b209b204d7e4bc5c1de62252ab315458e3423\",\"side\":-1,\"tail_settled_ticks\":57,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":10.9970667181649,\"abs_correction_integral_rad_s\":0.0,\"abs_correction_peak_rad\":0.0,\"abs_yaw_peak_rad_s\":0.43701308965683,\"airborne_ticks\":0,\"choice\":1,\"end_beta_deg\":0.0362653555509639,\"end_speed_kmh\":71.4570350646973,\"model\":\"Offroad\",\"sha_trace_1e4\":\"627498ff2efe63a608c1d5f84e27569ca4ce3d768d0bb02c382afaae6c1e8fe9\",\"side\":1,\"tail_settled_ticks\":57,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":11.0137478389157,\"abs_correction_integral_rad_s\":0.0235355735910206,\"abs_correction_peak_rad\":0.112057872664334,\"abs_yaw_peak_rad_s\":0.422013878822327,\"airborne_ticks\":0,\"choice\":2,\"end_beta_deg\":0.039075625669408,\"end_speed_kmh\":72.1193939208984,\"model\":\"Offroad\",\"sha_trace_1e4\":\"1fda88176c6b3814596b98a2c539130fe204e12859fc593a067911d7a5dbe217\",\"side\":1,\"tail_settled_ticks\":58,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD {\"abs_beta_peak_deg\":11.0052700709364,\"abs_correction_integral_rad_s\":0.0149274253526307,\"abs_correction_peak_rad\":0.0561621039292797,\"abs_yaw_peak_rad_s\":0.438263803720474,\"airborne_ticks\":0,\"choice\":3,\"end_beta_deg\":0.0387815469184907,\"end_speed_kmh\":71.8470977783203,\"model\":\"Offroad\",\"sha_trace_1e4\":\"35dab660c41d67397377f0d6b528200d24fc1796205af38d4a0074449382b160\",\"side\":1,\"tail_settled_ticks\":57,\"ticks\":150,\"wet\":true}",
+        "P3_ROAD_DONE checks=319 failures=0"
+      ],
+      "sha256": "53dca76314a7d3a88adfd074d81cca664563d28ca23c3d4189dab808a030bda8",
+      "result": "PASS"
+    },
+    "C_integration_DrivingLabTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Speed after 2 seconds: 47.0591571807861 km/h",
+        "DrivingLab integration failures: 0"
+      ],
+      "sha256": "bf80a56711807db35588f0daf5d426514123230a5adcdfee11654c223ad27cef",
+      "result": "PASS"
+    },
+    "C_physics_drivetrain": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Drive: shifts 2 peak shift acceleration step 1.941 m/s2",
+        "Drive: dry lift dv 1.071 slip 0.017",
+        "Drive: ice lift dv 0.588 slip 0.055",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drivetrain failures 0"
+      ],
+      "sha256": "4e084abeb3e96a2e72d4dd0ef42a6fb87a97a7ded42f71273115c2db0bd91925",
+      "result": "PASS"
+    },
+    "C_physics_maneuvers": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Coast m/s2 0.781 rear slip -0.0093",
+        "Turn 19.960 m/s yaw 0.251 rad/s ay 5.008 m/s2 outer 9312 inner 4898 N beta -1.65 deg",
+        "Power arc dv 4.060 heading 12.99 deg peak beta 1.99 rear slip 0.116 assist 57 front 6031 N",
+        "Brake arc dv -10.254 heading 14.20 deg peak beta 1.92 rear slip 0.120 assist 59 front 10062 N",
+        "Wet ABS true peak braking slip 0.125",
+        "Wet ABS false peak braking slip 1.000",
+        "Lane x 2.718 m peak beta 3.431 deg yaw 0.486 end yaw -0.0000",
+        "Wet mode 0 peak beta 5.16 deg ESC ticks 16 exit 20.82 m/s",
+        "Wet mode 1 peak beta 8.04 deg ESC ticks 11 exit 18.38 m/s",
+        "Catch peak 15.53 deg rebound 0.84 deg recovery 0.550 s exit 10.61 m/s",
+        "Digital drift 1 time in 12..32 deg 2.683 s peak 27.06 rebound 0.11 heading 78.45 exit 20.36 m/s",
+        "Digital drift -1 time in 12..32 deg 2.683 s peak 27.06 rebound 0.11 heading 78.45 exit 20.36 m/s",
+        "Split drive dv 2.034 peak ice slip 0.121 yaw -0.110 x 0.347",
+        "Maneuver failures 0"
+      ],
+      "sha256": "d305ac212429b56d3484c775e1fe759bb7a956f322aeb39c373ec707c8a97156",
+      "result": "PASS"
+    },
+    "C_physics_p0_drift": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "right held 223 (3.717 s) peak 23.640 rebound 1.070 heading 99.76 counter 228",
+        "stable tail 110 recovery 0.667 s exit 19.705 m/s beta -0.000001 yaw 0.0000001",
+        "profile violations 0 interventions 0 shifts 0 off dry 0",
+        "left held 223 (3.717 s) peak 23.640 rebound 1.070 heading 99.76 counter 228",
+        "stable tail 110 recovery 0.667 s exit 19.705 m/s beta 0.000001 yaw -0.0000000",
+        "profile violations 0 interventions 0 shifts 0 off dry 0",
+        "Drift failures 0"
+      ],
+      "sha256": "679ab61be182a551f15ecca9e4ee306aee11162a8861d6eade64c7d6df13949d",
+      "result": "PASS"
+    },
+    "C_physics_drift_transition": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "VehicleSpec 1450.0 -1 swings 9.75 / 24.06 changes 1 exit 12.72 beta 0.00",
+        "VehicleSpec 1450.0 1 swings 9.75 / 24.06 changes 1 exit 12.72 beta -0.00",
+        "VehicleSpec 1585.0 -1 swings 10.35 / 25.12 changes 1 exit 12.64 beta 0.00",
+        "VehicleSpec 1585.0 1 swings 10.35 / 25.12 changes 1 exit 12.64 beta 0.00",
+        "Hatch 1170.0 -1 swings 8.75 / 20.90 changes 1 exit 13.58 beta -0.00",
+        "Hatch 1170.0 1 swings 8.75 / 20.90 changes 1 exit 13.58 beta 0.00",
+        "Hatch 1545.0 -1 swings 11.14 / 27.28 changes 1 exit 11.26 beta -0.00",
+        "Hatch 1545.0 1 swings 11.14 / 27.28 changes 1 exit 11.26 beta 0.00",
+        "Offroad 2250.0 -1 swings 9.25 / 21.11 changes 1 exit 12.90 beta -0.00",
+        "Offroad 2250.0 1 swings 9.25 / 21.11 changes 1 exit 12.90 beta 0.00",
+        "Offroad 2775.0 -1 swings 10.99 / 24.62 changes 1 exit 11.91 beta 0.00",
+        "Offroad 2775.0 1 swings 10.99 / 24.62 changes 1 exit 11.91 beta -0.00",
+        "Transition failures 0"
+      ],
+      "sha256": "e928d3f4523496771cdefb3460b19491b4c6ecca7daf68043f67b9c596c7280a",
+      "result": "PASS"
+    },
+    "C_physics_offroad": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Offroad 0-100 7.4 s, 100-0 43.4806060791016 m, powered ticks 441",
+        "Roll 4.21062507377115 deg, yaw -0.36824268102646",
+        "Offroad failures 0"
+      ],
+      "sha256": "553e1eda6f2d958c9cbf69c939afaa423d1ae7c0bc06559f364d2152015efb25",
+      "result": "PASS"
+    },
+    "C_physics_curbs": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "0.05 yaw 0 dir 1 km/h 24.7 peak vy 0.159 load 5859 early true late true",
+        "0.05 yaw 0 dir -1 km/h 24.0 peak vy 0.157 load 5524 early true late true",
+        "0.05 yaw 35 dir 1 km/h 27.6 peak vy 0.148 load 5948 early true late true",
+        "0.05 yaw 35 dir -1 km/h 26.6 peak vy 0.129 load 5699 early true late true",
+        "0.10 yaw 0 dir 1 km/h 24.7 peak vy 0.345 load 9064 early true late true",
+        "0.10 yaw 0 dir -1 km/h 24.0 peak vy 0.325 load 8224 early true late true",
+        "0.10 yaw 35 dir 1 km/h 27.6 peak vy 0.283 load 8912 early true late true",
+        "0.10 yaw 35 dir -1 km/h 26.6 peak vy 0.266 load 8046 early true late true",
+        "0.15 yaw 0 dir 1 km/h 24.7 peak vy 0.625 load 8221 early true late true",
+        "0.15 yaw 0 dir -1 km/h 24.0 peak vy 0.526 load 7418 early true late true",
+        "0.15 yaw 35 dir 1 km/h 27.6 peak vy 0.482 load 9262 early true late true",
+        "0.15 yaw 35 dir -1 km/h 26.6 peak vy 0.451 load 9042 early true late true",
+        "0.15 yaw 0 dir 1 km/h 9.4 peak vy 0.570 load 7408 early true late true",
+        "0.15 yaw 35 dir 1 km/h 10.4 peak vy 0.279 load 7678 early true late true",
+        "0.15 yaw 0 dir -1 km/h 9.6 peak vy 0.540 load 7608 early true late true",
+        "0.15 yaw 35 dir -1 km/h 10.6 peak vy 0.265 load 7930 early true late true",
+        "Curb failures 0"
+      ],
+      "sha256": "e633f9c8ca6414fc1ac2b4bddec436cc3a618094cff4aceea41937a51d3c8644",
+      "result": "PASS"
+    },
+    "C_brakes_BrakeSystemTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "BrakeSystem: 126 checks, 0 failures"
+      ],
+      "sha256": "93e6394f519891b2ac259fbb6750e3471ac288798bfbb302832a92d5406a1282",
+      "result": "PASS"
+    },
+    "C_brakes_StoppingTest": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "5.0 km/h, 0.123 m, 7.69 m/s², 12 ticks",
+        "19.9 km/h, 2.155 m, 7.09 m/s², 48 ticks",
+        "49.8 km/h, 9.617 m, 9.95 m/s², 94 ticks",
+        "99.9 km/h, 35.357 m, 10.89 m/s², 167 ticks",
+        "159.8 km/h, 86.922 m, 11.33 m/s², 253 ticks",
+        "219.6 km/h, 158.766 m, 11.71 m/s², 334 ticks",
+        "269.4 km/h, 231.856 m, 12.07 m/s², 398 ticks",
+        "Handbrake 20 km/h, speed drop 4.05 m/s in 1 s",
+        "Handbrake 100 km/h, speed drop 4.22 m/s in 1 s",
+        "Handbrake 220 km/h, speed drop 5.20 m/s in 1 s",
+        "Stopping failures 0"
+      ],
+      "sha256": "8dd1aae725aba9f574f32d10da5df0aca18aa80e19e025d7c87569885c149c21",
+      "result": "PASS"
+    },
+    "D1_physics_maneuvers": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Coast m/s2 0.781 rear slip -0.0093",
+        "Turn 19.960 m/s yaw 0.251 rad/s ay 5.008 m/s2 outer 9312 inner 4898 N beta -1.65 deg",
+        "Power arc dv 4.060 heading 12.99 deg peak beta 1.99 rear slip 0.116 assist 57 front 6031 N",
+        "Brake arc dv -10.254 heading 14.20 deg peak beta 1.92 rear slip 0.120 assist 59 front 10062 N",
+        "Wet ABS true peak braking slip 0.125",
+        "Wet ABS false peak braking slip 1.000",
+        "Lane x 2.718 m peak beta 3.431 deg yaw 0.486 end yaw -0.0000",
+        "Wet mode 0 peak beta 5.16 deg ESC ticks 16 exit 20.82 m/s",
+        "Wet mode 1 peak beta 8.04 deg ESC ticks 11 exit 18.38 m/s",
+        "Catch peak 15.53 deg rebound 0.84 deg recovery 0.550 s exit 10.61 m/s",
+        "Digital drift 1 time in 12..32 deg 2.683 s peak 27.06 rebound 0.11 heading 78.45 exit 20.36 m/s",
+        "Digital drift -1 time in 12..32 deg 2.683 s peak 27.06 rebound 0.11 heading 78.45 exit 20.36 m/s",
+        "Split drive dv 2.034 peak ice slip 0.121 yaw -0.110 x 0.347",
+        "Maneuver failures 0"
+      ],
+      "sha256": "d305ac212429b56d3484c775e1fe759bb7a956f322aeb39c373ec707c8a97156",
+      "result": "PASS"
+    },
+    "D3_physics_maneuvers": {
+      "exit": 0,
+      "errors": [],
+      "warnings": [],
+      "observations": [
+        "Coast m/s2 0.781 rear slip -0.0093",
+        "Turn 19.960 m/s yaw 0.251 rad/s ay 5.008 m/s2 outer 9312 inner 4898 N beta -1.65 deg",
+        "Power arc dv 4.060 heading 12.99 deg peak beta 1.99 rear slip 0.116 assist 57 front 6031 N",
+        "Brake arc dv -10.254 heading 14.20 deg peak beta 1.92 rear slip 0.120 assist 59 front 10062 N",
+        "Wet ABS true peak braking slip 0.125",
+        "Wet ABS false peak braking slip 1.000",
+        "Lane x 2.718 m peak beta 3.431 deg yaw 0.486 end yaw -0.0000",
+        "Wet mode 0 peak beta 5.16 deg ESC ticks 16 exit 20.82 m/s",
+        "Wet mode 1 peak beta 8.01 deg ESC ticks 11 exit 18.43 m/s",
+        "Catch peak 15.56 deg rebound 0.84 deg recovery 0.550 s exit 10.61 m/s",
+        "Digital drift 1 time in 12..32 deg 2.600 s peak 27.61 rebound 0.12 heading 79.62 exit 20.06 m/s",
+        "Digital drift -1 time in 12..32 deg 2.600 s peak 27.61 rebound 0.12 heading 79.62 exit 20.06 m/s",
+        "Split drive dv 2.034 peak ice slip 0.121 yaw -0.110 x 0.347",
+        "Maneuver failures 0"
+      ],
+      "sha256": "cf02fd97e8b27e6441464a8e5e31e55d48e42e73ad6704e13a1eb172ee48f6a5",
+      "result": "PASS"
+    }
+  },
+  "patch": {
+    "sha256": "dbb28dd523e274700d0b12bd2dba54acf8a13e976a4514aba35450b3a648aeae",
+    "live_apply_check": true,
+    "paths": [
+      "godot/vehicles/unbound/core/VehicleController.gd",
+      "godot/vehicles/unbound/core/Wheel.gd",
+      "godot/vehicles/unbound/core/TireCurveP1R2B.gd"
+    ],
+    "components": {
+      "P1\\revision-2b\\P1R2B-opt-in.patch": "15ace3b03f7e58ff7633c84cde98f80cb58b0320b0cf3d5b8c4b20d3689e00d9",
+      "P3\\candidate.patch": "030f62a3ec06c619b59acf54061a502c8190950945ba4563d510ff5c8a943f2c",
+      "P2\\revision-2\\open-only.patch": "e3f6e9dd38ef8da9959f921849353e4077d4a76923ca689071777d6e1d99266e"
+    },
+    "policy": "P1R2B/P3 explicit debug-only launch flags, default off; independent P2 open-only fix, no R1/R2/P4/P5",
+    "snapshot_apply_check": true
+  },
+  "candidate_sources": {
+    "godot/vehicles/unbound/core/VehicleController.gd": "bcd73b1f656110ee69d7bfd4bea7cd48305fdd2ff734e672e4ae76bd99124e64",
+    "godot/vehicles/unbound/core/Wheel.gd": "9f983d665d13a20d711e2f99a16148f6b29d686715d5e6795064bf63289485d8",
+    "godot/vehicles/unbound/core/TireCurveP1R2B.gd": "04890d964cf22d79a12e4caf30fb6a3aa65c8c74fdc9f4993541a046f388d3c5"
+  },
+  "generated_native_assets": {
+    "equipment_native.res": {
+      "size": 122903,
+      "sha256": "747d42a768df028d251018ce88ee741ca9bcb09ab9fb52e41f491575db8eb3f1"
+    },
+    "jump_native.res": {
+      "size": 180460,
+      "sha256": "3fd3dcfbe4fffff2b8b5ff0e359976be384459470c32b1e87c0ab8b7213f111a"
+    },
+    "kevin_ground_native.res": {
+      "size": 531522,
+      "sha256": "9c87627cb99db30782d984cb8c7fda2ac73121818d7c676f99904e459996a9a8"
+    },
+    "landing_motion.res": {
+      "size": 99326,
+      "sha256": "e6877ef88e4479627e462cae2f22beb3efe950492873846e9d92281c9bd94fb5"
+    },
+    "native_body.scn": {
+      "size": 768787,
+      "sha256": "dfb417d023dd9b9c847759d5624b9471613e8b05fdc3f4130228d3c73ae2705c"
+    },
+    "parkour_native.res": {
+      "size": 124520,
+      "sha256": "07a427f47882d7519ac5178d43420d0f5ca443ba293e6d2e7bccb1b56a8a9058"
+    }
+  },
+  "snapshot": {
+    "tracked_files": 474,
+    "source_bytes": 57676756,
+    "import_cache_bytes": 64750036,
+    "path_scope": "single disposable copy, original imported assets reused by copying, not reimported"
+  },
+  "qa_scripts": {
+    "test_open_review.gd": "a5468a99ac286e6a1360ae70b5eb8486d376e3d04dc7e4754940a2a5c0e3d506",
+    "check_review.gd": "33bbacacaf1359171377a550d59ea824701041d1fe2b92fc1b104fbfdb6909bb"
+  },
+  "default_stock_trace_identical": {
+    "physics/axles": true,
+    "physics/curbs": true,
+    "physics/drift_transition": true,
+    "physics/drivetrain": true,
+    "physics/maneuvers": true,
+    "physics/offroad": true,
+    "physics/p0_drift": true,
+    "physics/tread_contact": true
+  },
+  "world_shutdown_counts": {
+    "A": {
+      "exit_zero": 4,
+      "prior_leak_signature": 2,
+      "warnings": [
+        [
+          "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        [],
+        [
+          "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        []
+      ],
+      "errors": [
+        [
+          "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+        ],
+        [],
+        [
+          "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+        ],
+        []
+      ]
+    },
+    "B": {
+      "exit_zero": 4,
+      "prior_leak_signature": 1,
+      "warnings": [
+        [],
+        [
+          "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        [],
+        []
+      ],
+      "errors": [
+        [],
+        [
+          "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+        ],
+        [],
+        []
+      ]
+    }
+  },
+  "world_shutdown_compatible_with_prior_fault": true,
+  "default_candidate_pass": true,
+  "simultaneous_opt_in_experiment_pass": true,
+  "ending_index_sha256": "099bd596ef11eddb0dc1feee259aa205884e15d0ca7ab64a21f34e6995c537cc",
+  "index_unchanged": true,
+  "live_source_clean": true
+}

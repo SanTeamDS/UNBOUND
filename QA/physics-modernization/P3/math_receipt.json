@@ -1,0 +1,78 @@
+{
+  "scope": "pinned GDScript scalar expressions on deterministic host inputs; not measured vehicle motion, FPS or CPU",
+  "baseline": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "sha256_source_lf": "82410d2c930025c91e0cc50226191e0fe746c0088761a5165768ff7c822458c6",
+  "sha256_candidate_lf": "e25902bedc941d15a27ba5444845648105b46deef4a5607502372acdf5c6c636",
+  "grid_vectors": 5292,
+  "reversal_ticks": 84,
+  "live_full_to_soft_ticks": 10,
+  "raw_zero_crossing_trace": [
+    {
+      "tick": 1,
+      "full_rad": 0.04,
+      "soft_rad": 0.02,
+      "old_soft_rad": 0.04
+    },
+    {
+      "tick": 10,
+      "full_rad": 0.38,
+      "soft_rad": 0.19,
+      "old_soft_rad": 0.38
+    },
+    {
+      "tick": 28,
+      "full_rad": 0.38,
+      "soft_rad": 0.19,
+      "old_soft_rad": 0.38
+    },
+    {
+      "tick": 29,
+      "full_rad": 0.34,
+      "soft_rad": 0.17,
+      "old_soft_rad": 0.34
+    },
+    {
+      "tick": 38,
+      "full_rad": -0.02,
+      "soft_rad": -0.01,
+      "old_soft_rad": -0.02
+    },
+    {
+      "tick": 48,
+      "full_rad": -0.38,
+      "soft_rad": -0.19,
+      "old_soft_rad": -0.38
+    },
+    {
+      "tick": 56,
+      "full_rad": -0.38,
+      "soft_rad": -0.19,
+      "old_soft_rad": -0.38
+    },
+    {
+      "tick": 57,
+      "full_rad": -0.34,
+      "soft_rad": -0.17,
+      "old_soft_rad": -0.34
+    },
+    {
+      "tick": 66,
+      "full_rad": 0.0,
+      "soft_rad": 0.0,
+      "old_soft_rad": 0.0
+    },
+    {
+      "tick": 76,
+      "full_rad": 0.0,
+      "soft_rad": 0.0,
+      "old_soft_rad": 0.0
+    },
+    {
+      "tick": 84,
+      "full_rad": 0.0,
+      "soft_rad": 0.0,
+      "old_soft_rad": 0.0
+    }
+  ],
+  "result": "PASS"
+}

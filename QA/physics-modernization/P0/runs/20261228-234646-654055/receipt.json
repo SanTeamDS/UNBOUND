@@ -1,0 +1,35 @@
+{
+  "started": "2026-12-28T23:46:46.654055+07:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "starting_godot_status": "",
+  "starting_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
+  "physics_ticks_per_second": 60,
+  "renderer": "dummy (headless)",
+  "main": "res://game/World.tscn",
+  "test_entry": "res://lab/DrivingLab.tscn; main World.tscn",
+  "runner_sha256": "8dbd5416bdb900e583f8e247c4f87b94ed85ece5d0ec2f92c9392924ee6eae13",
+  "scenarios": {
+    "profile_probe": {
+      "exit": 0,
+      "elapsed_wall_s": 0.2138,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "8c3aea29000f1de588211cf5faa355eeefd25e8d57460cafea4e5ecb0f1c8f70"
+    },
+    "bench": {
+      "exit": 0,
+      "elapsed_wall_s": 23.6183,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "59638783d0b67a945eb4b97a584eff8d2f4696caff15e8d54242428d1fb16525"
+    }
+  },
+  "performance": "No FPS from fixed-fps. Wall seconds include startup/exit. Timed physics callbacks and headless loop are from separate bench script, not process-wide CPU utilization.",
+  "ending_godot_status": "",
+  "ending_git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "ending_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

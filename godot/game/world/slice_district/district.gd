@@ -404,10 +404,9 @@ func apply_modes()->void:
 	water_map.apply_weather(mat.asphalt, wetness, rainfall if enable_effects and detail > 0 else 0.0)
 	for n in detail_nodes:n.visible=int(n.get_meta("rank"))<=density
 	for key in ["brick","bricklit","cast","whitewash","setts","asphalt"]:
-		mat[key].normal_enabled=detail>0
-		mat[key].texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC if detail==2 else BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	for key in ["setts","asphalt"]:
-		mat[key].roughness=lerpf(.92,.32,wetness);mat[key].albedo_color=(Color("#b1b1b4") if key=="asphalt" else Color("#c1bba8")).lerp(Color("#898f97"),wetness)
+		Palette.set_detail(mat[key], detail)
+	Palette.wet_asphalt(mat.asphalt, wetness)
+	Palette.wet_pavers(mat.setts, wetness)
 	for key in ["light","room"]:
 		mat[key].emission=Color("#edc28b");mat[key].emission_enabled=night_active and enable_lamps;mat[key].emission_energy_multiplier=1.6 if key=="light" else .45
 	for idx in range(8):

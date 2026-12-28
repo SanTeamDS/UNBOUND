@@ -1,0 +1,13 @@
+effects/SmokeEnvelope 0
+effects/TestTireEffects 0
+physics/p0_corner_drive 0
+physics/p0_launch_symmetry 0
+physics/steering_grip 0
+physics/maneuvers 0
+physics/p0_drift 0
+integration/Assists 0
+integration/DrivingLabTest 0
+migration/WorldIntegrationTest 0
+telemetry/test 0
+physics/adaptive_steering 1
+migration/character_smoke 0

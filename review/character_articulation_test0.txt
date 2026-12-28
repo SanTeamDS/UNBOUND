@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIT garment changed=744/3871 peak_lift_mm=91.920018196106
+SURFACE 0 skin verts=8660 rough=1.0 tex=res://native_assets/slice_human/skin.webp
+SURFACE 1 outfit verts=3871 rough=1.0 tex=res://native_assets/slice_human/outfit.webp
+SURFACE 2 boot verts=1904 rough=1.0 tex=res://native_assets/slice_human/boot.webp
+SURFACE 3 hair verts=2061 rough=0.94999998807907 tex=res://native_assets/slice_human/hair.webp
+SURFACE 4 eye verts=96 rough=0.34999999403954 tex=res://native_assets/slice_human/eye.webp
+SURFACE 5 brow verts=126 rough=0.94999998807907 tex=res://native_assets/slice_human/brow.webp
+ARTICULATION cases=136 peak_hand_position_mm=0.0002384185791 peak_basis_error=0.00000035041498 peak_forearm_roll_deg=31.9999485256975 weighted_vertices={ "LeftLowerArm": 494, "LeftHand": 649, "RightLowerArm": 491, "RightHand": 646 } seam_vertices=577 failures=0

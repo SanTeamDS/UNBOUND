@@ -1,0 +1,350 @@
+{
+  "commit": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "os": "Windows DS-PC",
+  "engine": "Godot 4.8/Jolt",
+  "physical_android": false,
+  "rendered": false,
+  "fps": null,
+  "gpu_ms": null,
+  "in_game_gain": null,
+  "notes": "One exploratory headless ABBA per population; 6 s warm-up + 3 s, fixed cap, not fixed timestep. Process CPU is kernel+user CPU divided by sampled elapsed time. Percentiles use Godot coarse sampled physics monitor; not per-tick timings. No claim for Riverside, smartphone or frame rate.",
+  "validation": [
+    {
+      "id": "20261228-235104-556031",
+      "git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+      "engine": "Godot_v4.8-stable_win64.exe",
+      "mode": "validate",
+      "population": 3,
+      "exit": 0,
+      "engine_errors": [],
+      "functional": true,
+      "physical_android": false,
+      "poll_ms": 25,
+      "process_cpu_seconds": null,
+      "sampled_wall_s": null,
+      "logical_core_equivalents": null,
+      "validation": {
+        "count": 3,
+        "failures": [],
+        "sleeps": 4,
+        "wakes": 4
+      }
+    },
+    {
+      "scenario": "approaching_mover_tire_heat_wetness",
+      "id": "20261228-235355-000552",
+      "git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+      "engine": "Godot_v4.8-stable_win64.exe",
+      "mode": "validate",
+      "population": 3,
+      "exit": 0,
+      "engine_errors": [],
+      "functional": true,
+      "physical_android": false,
+      "poll_ms": 25,
+      "process_cpu_seconds": null,
+      "sampled_wall_s": null,
+      "logical_core_equivalents": null,
+      "validation": {
+        "count": 3,
+        "failures": [],
+        "sleeps": 4,
+        "wakes": 4
+      }
+    }
+  ],
+  "abba": [
+    {
+      "n": 1,
+      "runs": [
+        {
+          "id": "20261228-235112-864577",
+          "mode": "stock",
+          "active_end_m": "(-54.76859, 0.000051, 3.865567)",
+          "active_end_mps": 3.71956944465637,
+          "ticks": 181,
+          "measured_s": 3.016664,
+          "cpu_core_equivalents": 0.09849167648721155,
+          "physics_monitor_p50_ms": 0.905,
+          "physics_monitor_p95_ms": 0.928,
+          "physics_monitor_p99_ms": 0.928,
+          "asleep": 0
+        },
+        {
+          "id": "20261228-235122-670764",
+          "mode": "sleep",
+          "active_end_m": "(-54.73539, 0.000051, 3.746207)",
+          "active_end_mps": 3.71956706047058,
+          "ticks": 180,
+          "measured_s": 3.000027,
+          "cpu_core_equivalents": 0.23506324952400384,
+          "physics_monitor_p50_ms": 1.506,
+          "physics_monitor_p95_ms": 1.809,
+          "physics_monitor_p99_ms": 1.8089999999999997,
+          "asleep": 0
+        },
+        {
+          "id": "20261228-235132-458174",
+          "mode": "sleep",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 181,
+          "measured_s": 3.01635,
+          "cpu_core_equivalents": 0.248847727189319,
+          "physics_monitor_p50_ms": 0.904,
+          "physics_monitor_p95_ms": 1.24,
+          "physics_monitor_p99_ms": 1.24,
+          "asleep": 0
+        },
+        {
+          "id": "20261228-235142-270001",
+          "mode": "stock",
+          "active_end_m": "(-54.73539, 0.000051, 3.746207)",
+          "active_end_mps": 3.71956706047058,
+          "ticks": 180,
+          "measured_s": 3.000295,
+          "cpu_core_equivalents": 0.14024437676118748,
+          "physics_monitor_p50_ms": 1.442,
+          "physics_monitor_p95_ms": 1.581,
+          "physics_monitor_p99_ms": 1.581,
+          "asleep": 0
+        }
+      ],
+      "median_process_core_eq_stock_sleep": [
+        0.11936802662419951,
+        0.24195548835666142
+      ],
+      "delta_core_eq": 0.1225874617324619,
+      "median_monitor_p95_ms_stock_sleep": [
+        1.2545,
+        1.5245
+      ]
+    },
+    {
+      "n": 3,
+      "runs": [
+        {
+          "id": "20261228-235152-045564",
+          "mode": "stock",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 181,
+          "measured_s": 3.016746,
+          "cpu_core_equivalents": 0.14020041705701305,
+          "physics_monitor_p50_ms": 2.041,
+          "physics_monitor_p95_ms": 2.605,
+          "physics_monitor_p99_ms": 2.6049999999999995,
+          "asleep": 0
+        },
+        {
+          "id": "20261228-235201-835752",
+          "mode": "sleep",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 180,
+          "measured_s": 3.000005,
+          "cpu_core_equivalents": 0.09332879780235377,
+          "physics_monitor_p50_ms": 1.495,
+          "physics_monitor_p95_ms": 1.713,
+          "physics_monitor_p99_ms": 1.713,
+          "asleep": 2
+        },
+        {
+          "id": "20261228-235211-634815",
+          "mode": "sleep",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 180,
+          "measured_s": 3.000108,
+          "cpu_core_equivalents": 0.11932364353949873,
+          "physics_monitor_p50_ms": 1.176,
+          "physics_monitor_p95_ms": 1.36,
+          "physics_monitor_p99_ms": 1.3600000000000003,
+          "asleep": 2
+        },
+        {
+          "id": "20261228-235221-429301",
+          "mode": "stock",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 180,
+          "measured_s": 3.000165,
+          "cpu_core_equivalents": 0.1362628315983887,
+          "physics_monitor_p50_ms": 1.918,
+          "physics_monitor_p95_ms": 2.034,
+          "physics_monitor_p99_ms": 2.034,
+          "asleep": 0
+        }
+      ],
+      "median_process_core_eq_stock_sleep": [
+        0.13823162432770086,
+        0.10632622067092626
+      ],
+      "delta_core_eq": -0.031905403656774606,
+      "median_monitor_p95_ms_stock_sleep": [
+        2.3194999999999997,
+        1.5365000000000002
+      ]
+    },
+    {
+      "n": 10,
+      "runs": [
+        {
+          "id": "20261228-235231-235767",
+          "mode": "stock",
+          "active_end_m": "(-54.73539, 0.000051, 3.746207)",
+          "active_end_mps": 3.71956706047058,
+          "ticks": 180,
+          "measured_s": 3.000103,
+          "cpu_core_equivalents": 0.2588424644506123,
+          "physics_monitor_p50_ms": 3.415,
+          "physics_monitor_p95_ms": 3.886,
+          "physics_monitor_p99_ms": 3.886,
+          "asleep": 0
+        },
+        {
+          "id": "20261228-235241-037182",
+          "mode": "sleep",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 180,
+          "measured_s": 3.000036,
+          "cpu_core_equivalents": 0.17141985742255625,
+          "physics_monitor_p50_ms": 1.275,
+          "physics_monitor_p95_ms": 1.525,
+          "physics_monitor_p99_ms": 1.525,
+          "asleep": 9
+        },
+        {
+          "id": "20261228-235250-805800",
+          "mode": "sleep",
+          "active_end_m": "(-54.76859, 0.000051, 3.865567)",
+          "active_end_mps": 3.71956944465637,
+          "ticks": 181,
+          "measured_s": 3.016304,
+          "cpu_core_equivalents": 0.16472690848294105,
+          "physics_monitor_p50_ms": 1.12,
+          "physics_monitor_p95_ms": 1.556,
+          "physics_monitor_p99_ms": 1.556,
+          "asleep": 9
+        },
+        {
+          "id": "20261228-235300-602549",
+          "mode": "stock",
+          "active_end_m": "(-54.76859, 0.000051, 3.865567)",
+          "active_end_mps": 3.71956944465637,
+          "ticks": 181,
+          "measured_s": 3.015593,
+          "cpu_core_equivalents": 0.2420390054653915,
+          "physics_monitor_p50_ms": 4.048,
+          "physics_monitor_p95_ms": 4.198,
+          "physics_monitor_p99_ms": 4.198,
+          "asleep": 0
+        }
+      ],
+      "median_process_core_eq_stock_sleep": [
+        0.2504407349580019,
+        0.16807338295274865
+      ],
+      "delta_core_eq": -0.08236735200525325,
+      "median_monitor_p95_ms_stock_sleep": [
+        4.042,
+        1.5405
+      ]
+    },
+    {
+      "n": 25,
+      "runs": [
+        {
+          "id": "20261228-235310-370143",
+          "mode": "stock",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 181,
+          "measured_s": 3.016276,
+          "cpu_core_equivalents": 0.5395425595485701,
+          "physics_monitor_p50_ms": 5.505,
+          "physics_monitor_p95_ms": 5.69,
+          "physics_monitor_p99_ms": 5.69,
+          "asleep": 0
+        },
+        {
+          "id": "20261228-235320-157940",
+          "mode": "sleep",
+          "active_end_m": "(-54.76859, 0.000051, 3.865567)",
+          "active_end_mps": 3.71956944465637,
+          "ticks": 181,
+          "measured_s": 3.016719,
+          "cpu_core_equivalents": 0.16084478019623,
+          "physics_monitor_p50_ms": 1.921,
+          "physics_monitor_p95_ms": 2.0,
+          "physics_monitor_p99_ms": 2.0,
+          "asleep": 24
+        },
+        {
+          "id": "20261228-235329-943763",
+          "mode": "sleep",
+          "active_end_m": "(-54.75178, 0.000051, 3.805945)",
+          "active_end_mps": 3.71956872940063,
+          "ticks": 180,
+          "measured_s": 3.000913,
+          "cpu_core_equivalents": 0.15146132054708233,
+          "physics_monitor_p50_ms": 1.333,
+          "physics_monitor_p95_ms": 3.158,
+          "physics_monitor_p99_ms": 3.158,
+          "asleep": 24
+        },
+        {
+          "id": "20261228-235339-721213",
+          "mode": "stock",
+          "active_end_m": "(-54.73539, 0.000051, 3.746207)",
+          "active_end_mps": 3.71956706047058,
+          "ticks": 180,
+          "measured_s": 3.001033,
+          "cpu_core_equivalents": 0.3584147709859567,
+          "physics_monitor_p50_ms": 7.084,
+          "physics_monitor_p95_ms": 7.228,
+          "physics_monitor_p99_ms": 7.228,
+          "asleep": 0
+        }
+      ],
+      "median_process_core_eq_stock_sleep": [
+        0.4489786652672634,
+        0.15615305037165617
+      ],
+      "delta_core_eq": -0.2928256148956072,
+      "median_monitor_p95_ms_stock_sleep": [
+        6.459,
+        2.5789999999999997
+      ]
+    }
+  ],
+  "diagnostic_counts_only": [
+    {
+      "id": "20261228-235356-838942",
+      "population": 25,
+      "mode": "stock",
+      "measured_s": 3.000284,
+      "ticks": 180,
+      "ray_calls": 162000,
+      "sum_ray_wrapper_us": 182042,
+      "tire_substeps": 216000,
+      "wheel_probes": 18000,
+      "ray_calls_per_s": 53994.88848389019,
+      "asleep_at_end": 0
+    },
+    {
+      "id": "20261228-235406-889467",
+      "population": 25,
+      "mode": "sleep",
+      "measured_s": 3.016506,
+      "ticks": 181,
+      "ray_calls": 6516,
+      "sum_ray_wrapper_us": 9361,
+      "tire_substeps": 8688,
+      "wheel_probes": 724,
+      "ray_calls_per_s": 2160.1150470113434,
+      "asleep_at_end": 24
+    }
+  ]
+}

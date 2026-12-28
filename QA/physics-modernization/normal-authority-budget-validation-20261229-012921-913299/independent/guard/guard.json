@@ -1,0 +1,285 @@
+{
+  "exit": 0,
+  "rows": [
+    {
+      "esc_peak": 0.00238304724356872,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 1.0,
+      "gain_ticks": 79,
+      "gear": 1,
+      "label": "positive",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "wet-auto",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.85
+    },
+    {
+      "esc_peak": 0.114364851168376,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "hatch-auto",
+      "mode": 3,
+      "model": "Hatch",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0099837328250906,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "offroad-auto",
+      "mode": 3,
+      "model": "Offroad",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0317958334749336,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "other-mode-0",
+      "mode": 0,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "other-mode-1",
+      "mode": 1,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "other-mode-2",
+      "mode": 2,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.96,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "override-tcs-1",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {
+        "aid_tcs": 1
+      },
+      "severe_ESC_ticks": 3,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.00238711105957282,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "override-tcs-2",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {
+        "aid_tcs": 2
+      },
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.00315042738892863,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "override-tcs-3",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {
+        "aid_tcs": 3
+      },
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "override-esc-1",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {
+        "aid_esc": 1
+      },
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.00238711105957282,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "override-esc-2",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {
+        "aid_esc": 2
+      },
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.00119355552978641,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "override-esc-3",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {
+        "aid_esc": 3
+      },
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.00214423342568167,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "start-off",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {
+        "aid_start": 1
+      },
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.00848519206531364,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 2,
+      "label": "second",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": -1,
+      "label": "reverse",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "service-brake",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.0,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0,
+      "gain_ticks": 0,
+      "gear": 1,
+      "label": "handbrake",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 0,
+      "wet": 0.0
+    },
+    {
+      "esc_peak": 0.96,
+      "force_overshoot_N": 0.0,
+      "gain_at_severe_max": 0.0,
+      "gain_peak": 0.0445976885718239,
+      "gain_ticks": 29,
+      "gear": 1,
+      "label": "oversteer",
+      "mode": 3,
+      "model": "VehicleSpec",
+      "overrides": {},
+      "severe_ESC_ticks": 8,
+      "wet": 0.0
+    }
+  ]
+}

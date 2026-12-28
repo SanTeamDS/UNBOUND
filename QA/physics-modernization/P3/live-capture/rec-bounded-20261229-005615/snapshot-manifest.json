@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-12-29T00:56:15.9667526+07:00",
+  "row_bytes": 1240,
+  "files": [
+    {
+      "sha256": "4297123F9DD6393B18755CA53E8A1778D8B24D3EF0AD90CE535524159A2290E1",
+      "source_length_at_open": 6803,
+      "name": "events.jsonl",
+      "captured": 6803
+    },
+    {
+      "sha256": "CF6290A2471F5138A8495B63D44719FA1206503BFC3FD40290D75FCA071E01EE",
+      "source_length_at_open": 13462680,
+      "name": "part_0001.f32",
+      "captured": 13462680
+    },
+    {
+      "sha256": "689F059BBB96AFC66977C96112B41F295E5D1F93862FACFDB50AB6FD42102B58",
+      "source_length_at_open": 2380800,
+      "name": "part_0002.f32",
+      "captured": 2380800
+    },
+    {
+      "sha256": "FFE461EB1EFB450B198D1A3D3638EEB41D1BBEB6D1395A435229581EEF3E957E",
+      "source_length_at_open": 5478,
+      "name": "schema.json",
+      "captured": 5478
+    }
+  ],
+  "blind_warning": "Keep p1_active/p3_active and mapping private",
+  "source": "C:\\Users\\isaev\\AppData\\Local\\Temp\\UNBOUND-Physics-AB-Desktop-20261229-003109-956434\\player-profile\\APPDATA\\Godot\\app_userdata\\UNBOUND Physics QA\\physics_live\\20261229005242-761274266"
+}

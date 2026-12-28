@@ -1,0 +1,42 @@
+{
+  "STOCK_open": {
+    "exit": 0,
+    "lines": [
+      "OPEN_FAULT {\"cases\":108,\"max_bias_Nm\":50.0,\"nonzero_intershaft_bias\":80}"
+    ]
+  },
+  "OPEN_ONLY_open": {
+    "exit": 0,
+    "lines": [
+      "OPEN_FAULT {\"cases\":108,\"max_bias_Nm\":0.0,\"nonzero_intershaft_bias\":0}"
+    ]
+  },
+  "OPEN_ONLY_drivetrain": {
+    "exit": 0,
+    "lines": [
+      "Drive: shifts 2 peak shift acceleration step 1.941 m/s2",
+      "Drive: dry lift dv 1.071 slip 0.017",
+      "Drive: ice lift dv 0.588 slip 0.055",
+      "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+      "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+      "Drivetrain failures 0"
+    ]
+  },
+  "OPEN_ONLY_axles": {
+    "exit": 0,
+    "lines": [
+      "Front share 1.0 acceleration s 7.75 stop m 40.9316177368164",
+      "Front share 0.0 acceleration s 4.68333333333333 stop m 36.0016326904297",
+      "Front share 0.45 acceleration s 3.8 stop m 36.0220184326172",
+      "Axle failures 0"
+    ]
+  },
+  "OPEN_ONLY_offroad": {
+    "exit": 0,
+    "lines": [
+      "Offroad 0-100 7.4 s, 100-0 43.4806060791016 m, powered ticks 441",
+      "Roll 4.21062507377115 deg, yaw -0.36824268102646",
+      "Offroad failures 0"
+    ]
+  }
+}

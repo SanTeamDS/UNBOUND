@@ -14,7 +14,7 @@ static func transfer(spec: Spec, wheels: Array[Wheel], gear: int, torque: float,
 	# while locked couples both shafts for off-road and launch use.
 	match spec.differential_type:
 		0:
-			lock = 0.0
+			return 0.0
 		2:
 			lock = 1.0
 			# A locked axle should not create an infinite impulse on a split
@@ -33,3 +33,28 @@ static func transfer(spec: Spec, wheels: Array[Wheel], gear: int, torque: float,
 	reaction *= 1.0 - smoothstep(0.0, 3.0, absf(delta))
 	var transfer := delta * spec.wheel_inertia / (2.0 * dt) + signf((left - right) * torque) * reaction
 	return clampf(transfer, -capacity, capacity)
+
+# Reflected crank inertia resists the mean axle speed only. The difference
+# between wheel speeds still sees just the two hubs and the clutch LSD.
+static func integrate_pair(left: Wheel, right: Wheel, dt: float, inertia: float, reflected: float, use_abs: bool) -> void:
+	var count := clampi(roundi(dt * 720.0), 1, 48)
+	var step := dt / (count * inertia)
+	var common_step := dt / (count * (2.0 * inertia + reflected))
+	for wheel in [left, right]:
+		wheel.begin_tire(dt, wheel.axle_torque_nm, wheel.brake_request_nm, inertia, use_abs, count)
+	for j in count:
+		var a := left.net_torque()
+		var b := right.net_torque()
+		var mean := (a + b) * common_step
+		var split := (a - b) * 0.5 * step
+		var free_sum := left.omega + right.omega + 2.0 * mean
+		left.advance_hub(mean + split, step)
+		right.advance_hub(mean - split, step)
+		# Brake impulses are limited by ABS and hub speed. Return the part
+		# carried by the flywheel to the common rotation only.
+		if left.brake_request_nm > 0.0 or right.brake_request_nm > 0.0:
+			var reaction := (free_sum - left.omega - right.omega) * (0.5 - common_step / step)
+			left.omega += reaction
+			right.omega += reaction
+	left.force = left.end_tire(dt, count)
+	right.force = right.end_tire(dt, count)

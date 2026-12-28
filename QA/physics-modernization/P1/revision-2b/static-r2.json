@@ -1,0 +1,30 @@
+{
+  "type": "stationary prescribed force curves not driving data",
+  "cases": 61236,
+  "shapes": 315,
+  "csv_rows": 360,
+  "by_class": {
+    "Sport": {
+      "n": 20412,
+      "max_change_fraction": 0.03879723758752396,
+      "max_change_n": 214.43965395015965,
+      "dry_nominal_pure_exact": true,
+      "peak_magnitude": 0.9999990579290104
+    },
+    "Hatch": {
+      "n": 20412,
+      "max_change_fraction": 0.0285248929170141,
+      "max_change_n": 131.33416544803413,
+      "dry_nominal_pure_exact": true,
+      "peak_magnitude": 0.9999877569751399
+    },
+    "Offroad": {
+      "n": 20412,
+      "max_change_fraction": 0.021591335269287804,
+      "max_change_n": 160.10846350446448,
+      "dry_nominal_pure_exact": true,
+      "peak_magnitude": 0.9999912310142522
+    }
+  },
+  "note": "Inherited stock load capacity, relaxation and low-speed adhesion; modified only beyond peak."
+}

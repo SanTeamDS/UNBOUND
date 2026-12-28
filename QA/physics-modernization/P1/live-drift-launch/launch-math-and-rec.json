@@ -1,0 +1,809 @@
+{
+  "records": 15417,
+  "math_grid_cases": 71407,
+  "kind": "same recorded input/state only; not a new chassis trajectory",
+  "groups": {
+    "1.5-3m/s": {
+      "ticks": 65,
+      "rear_contact_total_N": 8112.120849609375,
+      "rear_slip_ratio": 6.225773334503174,
+      "rear_longitudinal_slip_mps": 15.564433606336479,
+      "rear_lateral_slip_mps": 0.3353593200445175,
+      "rear_longitudinal_force_fraction": 0.8202306484333561,
+      "rear_lateral_force_fraction": 0.03821425086474729,
+      "front_lateral_force_fraction": 0.43474530326911864,
+      "rpm": 6800.0,
+      "raw_torque_nm": 7345.11328125,
+      "after_rev_nm": 3250.07470703125,
+      "actual_rack_deg": 29.85431631492427,
+      "target_rack_deg": 30.403036637370167,
+      "rack_sign_opposite_driver": 0,
+      "target_beta_12_32_ticks": 0,
+      "source_mask_counts": {
+        "12": 65
+      }
+    },
+    "3-6m/s": {
+      "ticks": 82,
+      "rear_contact_total_N": 8264.57421875,
+      "rear_slip_ratio": 3.0746012926101685,
+      "rear_longitudinal_slip_mps": 12.962855296563248,
+      "rear_lateral_slip_mps": 0.6777676343917847,
+      "rear_longitudinal_force_fraction": 0.8180372734542256,
+      "rear_lateral_force_fraction": 0.07786315420535189,
+      "front_lateral_force_fraction": 0.6147005920114911,
+      "rpm": 6800.0,
+      "raw_torque_nm": 7345.11328125,
+      "after_rev_nm": 3253.2479248046875,
+      "actual_rack_deg": 12.657849576953378,
+      "target_rack_deg": 25.541765608829483,
+      "rack_sign_opposite_driver": 18,
+      "target_beta_12_32_ticks": 0,
+      "source_mask_counts": {
+        "12": 82
+      }
+    },
+    "6-10m/s": {
+      "ticks": 144,
+      "rear_contact_total_N": 7952.05810546875,
+      "rear_slip_ratio": 1.284083366394043,
+      "rear_longitudinal_slip_mps": 10.236562224243244,
+      "rear_lateral_slip_mps": 2.535524368286133,
+      "rear_longitudinal_force_fraction": 0.7971828538477521,
+      "rear_lateral_force_fraction": 0.21178351481067648,
+      "front_lateral_force_fraction": 0.8503768483858647,
+      "rpm": 6800.0,
+      "raw_torque_nm": 7345.11328125,
+      "after_rev_nm": 2833.9908447265625,
+      "actual_rack_deg": 19.008057021440415,
+      "target_rack_deg": 20.498087548314437,
+      "rack_sign_opposite_driver": 0,
+      "target_beta_12_32_ticks": 41,
+      "source_mask_counts": {
+        "12": 144
+      }
+    },
+    "10-15m/s": {
+      "ticks": 274,
+      "rear_contact_total_N": 8015.023193359375,
+      "rear_slip_ratio": 0.5513770580291748,
+      "rear_longitudinal_slip_mps": 6.148023802837997,
+      "rear_lateral_slip_mps": 3.968816637992859,
+      "rear_longitudinal_force_fraction": 0.7280063940247782,
+      "rear_lateral_force_fraction": 0.41913921770889995,
+      "front_lateral_force_fraction": 0.7355340424924972,
+      "rpm": 6785.02490234375,
+      "raw_torque_nm": 7347.7626953125,
+      "after_rev_nm": 2669.6024169921875,
+      "actual_rack_deg": 16.836751837124407,
+      "target_rack_deg": 20.4788725186319,
+      "rack_sign_opposite_driver": 4,
+      "target_beta_12_32_ticks": 135,
+      "source_mask_counts": {
+        "12": 274
+      }
+    },
+    "15-25m/s": {
+      "ticks": 605,
+      "rear_contact_total_N": 8271.101318359375,
+      "rear_slip_ratio": 0.748315691947937,
+      "rear_longitudinal_slip_mps": 11.721836324954893,
+      "rear_lateral_slip_mps": 9.476934432983398,
+      "rear_longitudinal_force_fraction": 0.7085460221063788,
+      "rear_lateral_force_fraction": 0.42390513110914274,
+      "front_lateral_force_fraction": 0.8421488249942317,
+      "rpm": 6795.5419921875,
+      "raw_torque_nm": 4718.0205078125,
+      "after_rev_nm": 2804.3935546875,
+      "actual_rack_deg": 21.894031365597886,
+      "target_rack_deg": 27.231006286809745,
+      "rack_sign_opposite_driver": 7,
+      "target_beta_12_32_ticks": 170,
+      "source_mask_counts": {
+        "12": 605
+      }
+    }
+  },
+  "selected_ticks": [
+    {
+      "tick": 8973,
+      "plane_speed": 1.1132920008094516e-05,
+      "body_forward": -1.0160029887629207e-05,
+      "beta_deg": -0.00026077883927933096,
+      "steer": 0.0,
+      "gas": 0.4592120051383972,
+      "raw_trigger": 0.4862514138221741,
+      "stick": 0.028976917266845703,
+      "engine_demand": 0.04416666924953461,
+      "rpm": 997.1666870117188,
+      "shaft_equivalent_rpm": 0.003745651314530779,
+      "handbrake": 0.0,
+      "raw_torque_nm": 236.40460205078125,
+      "after_rev_nm": 236.40460205078125,
+      "proposed_clutch_same_state_nm": 140.0060301071827,
+      "rear_slip": [
+        0.018289638683199883,
+        0.01828952692449093
+      ],
+      "rear_load_N": [
+        3481.52587890625,
+        3481.329345703125
+      ],
+      "rear_force_N": [
+        [
+          250.9899444580078,
+          39.0101203918457
+        ],
+        [
+          250.98870849609375,
+          -39.02060317993164
+        ]
+      ]
+    },
+    {
+      "tick": 8976,
+      "plane_speed": 0.03670765459537506,
+      "body_forward": 0.03670765459537506,
+      "beta_deg": 3.7459318729288684e-05,
+      "steer": 0.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": 0.028976917266845703,
+      "engine_demand": 0.17666667699813843,
+      "rpm": 1288.6666259765625,
+      "shaft_equivalent_rpm": 64.1525920447225,
+      "handbrake": 0.0,
+      "raw_torque_nm": 1010.3543090820312,
+      "after_rev_nm": 1010.3543090820312,
+      "proposed_clutch_same_state_nm": 560.0241204287308,
+      "rear_slip": [
+        0.07816667854785919,
+        0.0781666487455368
+      ],
+      "rear_load_N": [
+        3584.02001953125,
+        3583.98291015625
+      ],
+      "rear_force_N": [
+        [
+          1133.6121826171875,
+          39.70785903930664
+        ],
+        [
+          1133.612548828125,
+          -39.61579132080078
+        ]
+      ]
+    },
+    {
+      "tick": 8979,
+      "plane_speed": 0.13570289313793182,
+      "body_forward": 0.13570289313793182,
+      "beta_deg": 0.0004492983813399013,
+      "steer": 0.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": 0.028976917266845703,
+      "engine_demand": 0.30916666984558105,
+      "rpm": 1580.166748046875,
+      "shaft_equivalent_rpm": 160.64426449418988,
+      "handbrake": 0.0,
+      "raw_torque_nm": 1881.4078369140625,
+      "after_rev_nm": 1881.4078369140625,
+      "proposed_clutch_same_state_nm": 980.0421635143779,
+      "rear_slip": [
+        0.14555621147155762,
+        0.1455562710762024
+      ],
+      "rear_load_N": [
+        3774.65576171875,
+        3774.62158203125
+      ],
+      "rear_force_N": [
+        [
+          2128.519287109375,
+          38.979393005371094
+        ],
+        [
+          2128.519775390625,
+          -39.01395034790039
+        ]
+      ]
+    },
+    {
+      "tick": 8982,
+      "plane_speed": 0.30421191453933716,
+      "body_forward": 0.30421191453933716,
+      "beta_deg": 0.00034663210037814713,
+      "steer": 0.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": 0.028976917266845703,
+      "engine_demand": 0.44166669249534607,
+      "rpm": 1871.666748046875,
+      "shaft_equivalent_rpm": 290.84756409936745,
+      "handbrake": 0.0,
+      "raw_torque_nm": 2849.565185546875,
+      "after_rev_nm": 2849.565185546875,
+      "proposed_clutch_same_state_nm": 1400.060301071827,
+      "rear_slip": [
+        0.22367362678050995,
+        0.22421462833881378
+      ],
+      "rear_load_N": [
+        4002.696533203125,
+        4002.605712890625
+      ],
+      "rear_force_N": [
+        [
+          3231.577392578125,
+          33.54196548461914
+        ],
+        [
+          3230.903076171875,
+          -33.567508697509766
+        ]
+      ]
+    },
+    {
+      "tick": 8985,
+      "plane_speed": 0.5486806035041809,
+      "body_forward": 0.5486806035041809,
+      "beta_deg": 0.0003739528570581981,
+      "steer": 0.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": 0.11607539653778076,
+      "engine_demand": 0.5741667151451111,
+      "rpm": 2163.166748046875,
+      "shaft_equivalent_rpm": 480.4821793345127,
+      "handbrake": 0.0,
+      "raw_torque_nm": 3914.826416015625,
+      "after_rev_nm": 3914.826416015625,
+      "proposed_clutch_same_state_nm": 1820.0784386292764,
+      "rear_slip": [
+        0.3578794598579407,
+        0.36508700251579285
+      ],
+      "rear_load_N": [
+        4245.81884765625,
+        4245.79638671875
+      ],
+      "rear_force_N": [
+        [
+          4416.20947265625,
+          20.102373123168945
+        ],
+        [
+          4407.24169921875,
+          -19.200777053833008
+        ]
+      ]
+    },
+    {
+      "tick": 8988,
+      "plane_speed": 0.8558799028396606,
+      "body_forward": 0.8558720350265503,
+      "beta_deg": -0.21050889815923918,
+      "steer": -1.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": -1.0,
+      "engine_demand": 0.7066667079925537,
+      "rpm": 2454.666748046875,
+      "shaft_equivalent_rpm": 1419.4826298929183,
+      "handbrake": 0.0,
+      "raw_torque_nm": 5077.19140625,
+      "after_rev_nm": 5077.19140625,
+      "proposed_clutch_same_state_nm": 2240.0964817149234,
+      "rear_slip": [
+        2.481832504272461,
+        2.5033347606658936
+      ],
+      "rear_load_N": [
+        4413.66064453125,
+        4466.00732421875
+      ],
+      "rear_force_N": [
+        [
+          4163.4736328125,
+          3.0848302841186523
+        ],
+        [
+          4134.20947265625,
+          1.4508064985275269
+        ]
+      ]
+    },
+    {
+      "tick": 8991,
+      "plane_speed": 1.1216137409210205,
+      "body_forward": 1.1210464239120483,
+      "beta_deg": -1.8223913738682516,
+      "steer": -1.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": -1.0,
+      "engine_demand": 0.8391667008399963,
+      "rpm": 3504.586669921875,
+      "shaft_equivalent_rpm": 6836.782995264366,
+      "handbrake": 0.0,
+      "raw_torque_nm": 7136.697265625,
+      "after_rev_nm": 3383.51708984375,
+      "proposed_clutch_same_state_nm": 2660.11452480057,
+      "rear_slip": [
+        6.665099143981934,
+        6.450565338134766
+      ],
+      "rear_load_N": [
+        4171.29931640625,
+        4523.31005859375
+      ],
+      "rear_force_N": [
+        [
+          3813.738525390625,
+          -0.4838901460170746
+        ],
+        [
+          4047.1123046875,
+          -1.2780615091323853
+        ]
+      ]
+    },
+    {
+      "tick": 8994,
+      "plane_speed": 1.36846125125885,
+      "body_forward": 1.3651738166809082,
+      "beta_deg": -3.9722672665501655,
+      "steer": -1.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": -1.0,
+      "engine_demand": 0.971666693687439,
+      "rpm": 4604.5869140625,
+      "shaft_equivalent_rpm": 6830.840856667055,
+      "handbrake": 0.0,
+      "raw_torque_nm": 8624.37109375,
+      "after_rev_nm": 3292.135498046875,
+      "proposed_clutch_same_state_nm": 3080.1325678862177,
+      "rear_slip": [
+        6.715889930725098,
+        6.215724945068359
+      ],
+      "rear_load_N": [
+        3853.848876953125,
+        4564.09130859375
+      ],
+      "rear_force_N": [
+        [
+          3552.641845703125,
+          -11.339019775390625
+        ],
+        [
+          4077.970458984375,
+          -16.938356399536133
+        ]
+      ]
+    },
+    {
+      "tick": 8997,
+      "plane_speed": 1.5956673622131348,
+      "body_forward": 1.586377739906311,
+      "beta_deg": -6.1855414019949615,
+      "steer": -1.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": -1.0,
+      "engine_demand": 1.0,
+      "rpm": 5704.5869140625,
+      "shaft_equivalent_rpm": 6825.60194071717,
+      "handbrake": 0.0,
+      "raw_torque_nm": 8755.5458984375,
+      "after_rev_nm": 3207.353515625,
+      "proposed_clutch_same_state_nm": 3169.9476661047515,
+      "rear_slip": [
+        6.750019550323486,
+        6.000175952911377
+      ],
+      "rear_load_N": [
+        3601.562255859375,
+        4581.0595703125
+      ],
+      "rear_force_N": [
+        [
+          3343.274658203125,
+          -32.715938568115234
+        ],
+        [
+          4089.8662109375,
+          -55.149906158447266
+        ]
+      ]
+    },
+    {
+      "tick": 9000,
+      "plane_speed": 1.8011616468429565,
+      "body_forward": 1.7824485301971436,
+      "beta_deg": -8.266291938294938,
+      "steer": -1.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": -1.0,
+      "engine_demand": 1.0,
+      "rpm": 6800.0,
+      "shaft_equivalent_rpm": 6822.6754026679555,
+      "handbrake": 0.0,
+      "raw_torque_nm": 7345.11328125,
+      "after_rev_nm": 3133.01171875,
+      "proposed_clutch_same_state_nm": 3169.9476661047515,
+      "rear_slip": [
+        6.781905651092529,
+        5.811670303344727
+      ],
+      "rear_load_N": [
+        3397.70361328125,
+        4578.099609375
+      ],
+      "rear_force_N": [
+        [
+          3172.493896484375,
+          -61.392913818359375
+        ],
+        [
+          4085.084228515625,
+          -116.9425277709961
+        ]
+      ]
+    },
+    {
+      "tick": 9003,
+      "plane_speed": 1.9845843315124512,
+      "body_forward": 1.95365571975708,
+      "beta_deg": -10.128577166444765,
+      "steer": -1.0,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": -1.0,
+      "engine_demand": 1.0,
+      "rpm": 6800.0,
+      "shaft_equivalent_rpm": 6824.75955791524,
+      "handbrake": 0.0,
+      "raw_torque_nm": 7345.11328125,
+      "after_rev_nm": 3052.4345703125,
+      "proposed_clutch_same_state_nm": 3169.9476661047515,
+      "rear_slip": [
+        6.798069953918457,
+        5.642405033111572
+      ],
+      "rear_load_N": [
+        3238.909912109375,
+        4553.1796875
+      ],
+      "rear_force_N": [
+        [
+          3037.986572265625,
+          -94.5455093383789
+        ],
+        [
+          4061.014892578125,
+          -199.0460968017578
+        ]
+      ]
+    },
+    {
+      "tick": 9030,
+      "plane_speed": 4.080038547515869,
+      "body_forward": 4.05647611618042,
+      "beta_deg": 6.160603527561598,
+      "steer": 0.9504172205924988,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": 0.9782711267471313,
+      "engine_demand": 1.0,
+      "rpm": 6800.0,
+      "shaft_equivalent_rpm": 6825.533288374281,
+      "handbrake": 0.0,
+      "raw_torque_nm": 7345.11328125,
+      "after_rev_nm": 3074.90283203125,
+      "proposed_clutch_same_state_nm": 3172.1567455098493,
+      "rear_slip": [
+        2.5543200969696045,
+        4.317888259887695
+      ],
+      "rear_load_N": [
+        4785.95166015625,
+        3035.016357421875
+      ],
+      "rear_force_N": [
+        [
+          4298.59326171875,
+          86.1558609008789
+        ],
+        [
+          2821.889892578125,
+          37.63548278808594
+        ]
+      ]
+    },
+    {
+      "tick": 9060,
+      "plane_speed": 6.267082214355469,
+      "body_forward": 6.221596717834473,
+      "beta_deg": -6.907248218002481,
+      "steer": -0.8324783444404602,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": -0.9229419231414795,
+      "engine_demand": 1.0,
+      "rpm": 6787.20263671875,
+      "shaft_equivalent_rpm": 6787.202551550581,
+      "handbrake": 0.0,
+      "raw_torque_nm": 7358.962890625,
+      "after_rev_nm": 3088.59912109375,
+      "proposed_clutch_same_state_nm": 4512.174862674796,
+      "rear_slip": [
+        2.323882579803467,
+        1.3869433403015137
+      ],
+      "rear_load_N": [
+        3331.773193359375,
+        4549.60791015625
+      ],
+      "rear_force_N": [
+        [
+          3101.922119140625,
+          -14.917769432067871
+        ],
+        [
+          4050.3994140625,
+          -19.60512351989746
+        ]
+      ]
+    },
+    {
+      "tick": 9090,
+      "plane_speed": 8.48949909210205,
+      "body_forward": 8.233407974243164,
+      "beta_deg": 14.108853683570416,
+      "steer": 0.9062533974647522,
+      "gas": 1.0,
+      "raw_trigger": 1.0,
+      "stick": 0.9581903219223022,
+      "engine_demand": 1.0,
+      "rpm": 6796.7822265625,
+      "shaft_equivalent_rpm": 6796.782336586621,
+      "handbrake": 0.0,
+      "raw_torque_nm": 7348.5908203125,
+      "after_rev_nm": 3005.507568359375,
+      "proposed_clutch_same_state_nm": 6687.43125826341,
+      "rear_slip": [
+        0.9948078989982605,
+        1.2462174892425537
+      ],
+      "rear_load_N": [
+        4468.9873046875,
+        3395.777099609375
+      ],
+      "rear_force_N": [
+        [
+          3917.452392578125,
+          -975.8912963867188
+        ],
+        [
+          3055.027099609375,
+          -597.1333618164062
+        ]
+      ]
+    },
+    {
+      "tick": 10170,
+      "plane_speed": 11.21654224395752,
+      "body_forward": -9.222311973571777,
+      "beta_deg": -34.69373073812091,
+      "steer": 1.0,
+      "gas": 0.0,
+      "raw_trigger": 0.0,
+      "stick": 1.0,
+      "engine_demand": 0.0,
+      "rpm": 3703.9833984375,
+      "shaft_equivalent_rpm": 3703.983388579727,
+      "handbrake": 0.0,
+      "raw_torque_nm": 0.0,
+      "after_rev_nm": 0.0,
+      "proposed_clutch_same_state_nm": 0.0,
+      "rear_slip": [
+        0.0079168900847435,
+        -0.05722321942448616
+      ],
+      "rear_load_N": [
+        5223.74951171875,
+        1255.9158935546875
+      ],
+      "rear_force_N": [
+        [
+          46.49404525756836,
+          4505.5546875
+        ],
+        [
+          -149.71705627441406,
+          1164.8668212890625
+        ]
+      ]
+    },
+    {
+      "tick": 10200,
+      "plane_speed": 8.278206825256348,
+      "body_forward": -5.79858922958374,
+      "beta_deg": -45.53572372469445,
+      "steer": 1.0,
+      "gas": 0.0,
+      "raw_trigger": 0.0,
+      "stick": 1.0,
+      "engine_demand": 0.0,
+      "rpm": 900.0,
+      "shaft_equivalent_rpm": 0.0,
+      "handbrake": 1.0,
+      "raw_torque_nm": 0.0,
+      "after_rev_nm": 0.0,
+      "proposed_clutch_same_state_nm": 0.0,
+      "rear_slip": [
+        1.0,
+        1.0
+      ],
+      "rear_load_N": [
+        5221.75634765625,
+        2079.2568359375
+      ],
+      "rear_force_N": [
+        [
+          3013.239501953125,
+          2904.357666015625
+        ],
+        [
+          1416.4697265625,
+          1112.9986572265625
+        ]
+      ]
+    },
+    {
+      "tick": 10230,
+      "plane_speed": 5.636573791503906,
+      "body_forward": -5.134978771209717,
+      "beta_deg": -24.354610429189567,
+      "steer": 1.0,
+      "gas": 0.0,
+      "raw_trigger": 0.0,
+      "stick": 1.0,
+      "engine_demand": 0.0,
+      "rpm": 900.0,
+      "shaft_equivalent_rpm": 0.0,
+      "handbrake": 1.0,
+      "raw_torque_nm": 0.0,
+      "after_rev_nm": 0.0,
+      "proposed_clutch_same_state_nm": 0.0,
+      "rear_slip": [
+        1.0,
+        1.0
+      ],
+      "rear_load_N": [
+        4351.45703125,
+        3976.502197265625
+      ],
+      "rear_force_N": [
+        [
+          2936.493896484375,
+          2017.7623291015625
+        ],
+        [
+          2785.9140625,
+          1623.0203857421875
+        ]
+      ]
+    },
+    {
+      "tick": 10260,
+      "plane_speed": 3.313399076461792,
+      "body_forward": -3.054737091064453,
+      "beta_deg": -22.789440137482586,
+      "steer": 1.0,
+      "gas": 0.0,
+      "raw_trigger": 0.0,
+      "stick": 1.0,
+      "engine_demand": 0.0,
+      "rpm": 900.0,
+      "shaft_equivalent_rpm": 0.0,
+      "handbrake": 1.0,
+      "raw_torque_nm": 0.0,
+      "after_rev_nm": 0.0,
+      "proposed_clutch_same_state_nm": 0.0,
+      "rear_slip": [
+        1.0,
+        1.0
+      ],
+      "rear_load_N": [
+        4719.2333984375,
+        3179.002197265625
+      ],
+      "rear_force_N": [
+        [
+          3562.7177734375,
+          1608.2745361328125
+        ],
+        [
+          2381.156494140625,
+          1231.4627685546875
+        ]
+      ]
+    },
+    {
+      "tick": 10320,
+      "plane_speed": 0.012015087530016899,
+      "body_forward": 0.00755441514775157,
+      "beta_deg": -0.5353034830384672,
+      "steer": 0.0,
+      "gas": 0.0,
+      "raw_trigger": 0.0,
+      "stick": 0.057663798332214355,
+      "engine_demand": 0.0,
+      "rpm": 900.0,
+      "shaft_equivalent_rpm": 0.0,
+      "handbrake": 1.0,
+      "raw_torque_nm": 0.0,
+      "after_rev_nm": 0.0,
+      "proposed_clutch_same_state_nm": 0.0,
+      "rear_slip": [
+        -0.0017964871367439628,
+        -0.0013814251869916916
+      ],
+      "rear_load_N": [
+        3524.06103515625,
+        3376.761962890625
+      ],
+      "rear_force_N": [
+        [
+          -48.84199523925781,
+          -644.76513671875
+        ],
+        [
+          -37.557498931884766,
+          803.1331176757812
+        ]
+      ]
+    },
+    {
+      "tick": 10410,
+      "plane_speed": 0.00011928888852708042,
+      "body_forward": -0.00011711655679391697,
+      "beta_deg": -0.0012984176480421849,
+      "steer": 0.0,
+      "gas": 0.0,
+      "raw_trigger": 0.0,
+      "stick": 0.057663798332214355,
+      "engine_demand": 0.0,
+      "rpm": 900.0,
+      "shaft_equivalent_rpm": 0.045632852600102636,
+      "handbrake": 0.0,
+      "raw_torque_nm": 0.0,
+      "after_rev_nm": 0.0,
+      "proposed_clutch_same_state_nm": 0.0,
+      "rear_slip": [
+        -4.9959059111870374e-09,
+        4.995906355276247e-09
+      ],
+      "rear_load_N": [
+        3481.467529296875,
+        3481.443603515625
+      ],
+      "rear_force_N": [
+        [
+          -0.00020570225024130195,
+          -732.4708862304688
+        ],
+        [
+          -4.171521868556738e-05,
+          732.4618530273438
+        ]
+      ]
+    }
+  ]
+}

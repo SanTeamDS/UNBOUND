@@ -1,0 +1,80 @@
+capture (1920, 1129)
+R4 HumanM_BodyMesh world [P: (17.66912, 0.003166, -0.327817), S: (0.675194, 1.765549, 0.522403)]
+Sport day
+mode=-1 view=0 pixels=1474
+mode=-1 view=1 pixels=1097
+mode=-1 view=2 pixels=1438
+mode=-1 view=3 pixels=0
+mode=1 view=0 pixels=1548
+mode=1 view=1 pixels=1166
+mode=1 view=2 pixels=0
+mode=1 view=3 pixels=1483
+mode=2 view=0 pixels=3022
+mode=2 view=1 pixels=2263
+mode=2 view=2 pixels=1438
+mode=2 view=3 pixels=1483
+Hatch day
+mode=-1 view=0 pixels=302
+mode=-1 view=1 pixels=0
+mode=-1 view=2 pixels=222
+mode=-1 view=3 pixels=54
+mode=1 view=0 pixels=302
+mode=1 view=1 pixels=0
+mode=1 view=2 pixels=54
+mode=1 view=3 pixels=234
+mode=2 view=0 pixels=604
+mode=2 view=1 pixels=0
+mode=2 view=2 pixels=222
+mode=2 view=3 pixels=234
+Offroad day
+mode=-1 view=0 pixels=312
+mode=-1 view=1 pixels=424
+mode=-1 view=2 pixels=70
+mode=-1 view=3 pixels=0
+mode=1 view=0 pixels=322
+mode=1 view=1 pixels=467
+mode=1 view=2 pixels=0
+mode=1 view=3 pixels=70
+mode=2 view=0 pixels=634
+mode=2 view=1 pixels=891
+mode=2 view=2 pixels=70
+mode=2 view=3 pixels=70
+Sport night
+mode=-1 view=0 pixels=4683
+mode=-1 view=1 pixels=2409
+mode=-1 view=2 pixels=4244
+mode=-1 view=3 pixels=0
+mode=1 view=0 pixels=4790
+mode=1 view=1 pixels=2452
+mode=1 view=2 pixels=0
+mode=1 view=3 pixels=4256
+mode=2 view=0 pixels=9473
+mode=2 view=1 pixels=4861
+mode=2 view=2 pixels=4244
+mode=2 view=3 pixels=4256
+Hatch night
+mode=-1 view=0 pixels=343
+mode=-1 view=1 pixels=416
+mode=-1 view=2 pixels=432
+mode=-1 view=3 pixels=185
+mode=1 view=0 pixels=343
+mode=1 view=1 pixels=502
+mode=1 view=2 pixels=185
+mode=1 view=3 pixels=432
+mode=2 view=0 pixels=686
+mode=2 view=1 pixels=943
+mode=2 view=2 pixels=461
+mode=2 view=3 pixels=461
+Offroad night
+mode=-1 view=0 pixels=1245
+mode=-1 view=1 pixels=3360
+mode=-1 view=2 pixels=116
+mode=-1 view=3 pixels=0
+mode=1 view=0 pixels=1247
+mode=1 view=1 pixels=3487
+mode=1 view=2 pixels=0
+mode=1 view=3 pixels=117
+mode=2 view=0 pixels=2492
+mode=2 view=1 pixels=6847
+mode=2 view=2 pixels=116
+mode=2 view=3 pixels=117

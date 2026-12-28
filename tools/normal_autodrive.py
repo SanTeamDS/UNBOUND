@@ -88,11 +88,12 @@ def lift_cases():
                                tires=tires,no_drag=no_drag,replay=True,aids=OFF,commands=commands)
 
 
-def circles():
+def circles(unassisted=False):
+    profile, aids, pedal, ticks = ("off", OFF, .5, 300) if unassisted else ("auto", {}, 1, 240)
     for radius,speed in [(12,25),(16,30),(22,35),(30,40),(45,50)]:
         for sign in [1,-1]:
-            yield dict(id=f"circle{radius}_auto_{sign}", radius=radius, entry=speed,gear=1,
-                       replay=False,aids={},commands=[[sign,1,0,0]]*240)
+            yield dict(id=f"circle{radius}_{profile}_{sign}", radius=radius, entry=speed,gear=1,
+                       replay=False,aids=aids,commands=[[sign,pedal,0,0]]*ticks)
 
 
 def steering_cases():
@@ -115,6 +116,23 @@ def steering_cases():
                 yield dict(id=f"{name}_{profile}_{sign}", entry=speed, gear=1 if speed==50 else 2,
                            replay=False, aids=aids, grip_scale=grip,
                            gravity_scale=gravity, commands=commands)
+
+
+def catch_cases():
+    # Open-loop reaction-delay sweep. No saved game state or yaw feedback.
+    for sign in [1,-1]:
+        for delay in [24,30,36,42,48,54,60,66]:
+            commands = []
+            for i in range(210):
+                if i < delay:
+                    steer, gas = min(1,(i+1)/12), 1
+                elif i < delay + 30:
+                    steer, gas = -.74, .10
+                else:
+                    steer, gas = 0, .15
+                commands.append([steer*sign,gas,0,0])
+            yield dict(id=f"catch{delay}_off_{sign}",entry=50,gear=1,
+                       replay=False,aids=OFF,commands=commands)
 
 
 def handling_cases():
@@ -161,6 +179,102 @@ def summarize(out,items):
             w.writerow({k:round(v,4) if isinstance(v,float) else v for k,v in row.items()})
 
 
+def read_traces(out):
+    traces = {}
+    with (out / "ticks.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            traces.setdefault(row.pop("case"), []).append({k: float(v) for k,v in row.items()})
+    return traces
+
+
+def verify_unassisted(traces):
+    for name,rows in traces.items():
+        if any(r["contacts"] != 4 or r["force_use"] > 1.0001 or
+               any(r[k] for k in ("tcs", "esc", "counter", "esc_brake", "tcs_brake")) or
+               not r["raw_nm"] == r["start_nm"] == r["esc_nm"] == r["tcs_nm"]
+               for r in rows):
+            raise ValueError(f"{name}: contact or intervention")
+
+
+def verify_off_circles(out):
+    from compare_circles import sample
+    traces = read_traces(out)
+    verify_unassisted(traces)
+    cases, stations = sample(out)
+    for case in cases:
+        name = case["id"]
+        end = stations[name,90]
+        if end["peak_m"] > .15 or end["beta_deg"] > 6 or end["kmh"] < case["entry"] + 12:
+            raise ValueError(f"{name}: {end}")
+        # The runner checks entry gear before issuing commands. Tick 0
+        # already includes the first automatic shift at higher entry speeds.
+        gears = [case["gear"]] + [r["gear"] for r in traces[name]]
+        if gears[-1] != 2 or any(a > b for a,b in zip(gears,gears[1:])):
+            raise ValueError(f"{name}: unexpected gear sequence")
+    print("Unassisted circle checks passed through 90 degrees")
+
+
+def verify_catch(out):
+    traces = read_traces(out)
+    verify_unassisted(traces)
+    failures = []
+    for case in catch_cases():
+        name = case["id"]
+        rows = traces[name]
+        # Late corrections are a diagnostic of the limit, including spins.
+        delay = next(i for i, cmd in enumerate(case["commands"]) if cmd[1] < 1)
+        if delay > 42:
+            continue
+        if (max(abs(r["beta"]) for r in rows) >= 30 or rows[-1]["kmh"] < 45 or
+                any(abs(r["beta"]) > 1 or abs(r["yaw"]) > 2 for r in rows[-30:])):
+            failures.append((name, "recovery"))
+        if name.endswith("_1"):
+            mirror = traces[name[:-1]+"-1"]
+            if any(abs(a["beta"]+b["beta"]) > .15 or abs(a["kmh"]-b["kmh"]) > .2
+                   for a,b in zip(rows,mirror)):
+                failures.append((name, "asymmetry"))
+    if failures:
+        raise ValueError(failures)
+    print("Catch checks passed through 0.70 s")
+
+
+def verify_handling(out):
+    """Check the trajectory and the separate interventions at every physics tick."""
+    traces = read_traces(out)
+    failures = []
+    for case in handling_cases():
+        name = case["id"]
+        maneuver, profile, side = name.split("_")
+        z = traces[name]
+        def check(ok, reason):
+            if not ok:
+                failures.append(f"{name}: {reason}")
+        def peak(key):
+            return max(abs(r[key]) for r in z)
+        expected = [1.0 if s=="dry" else .72 for s in case["surfaces"]]
+        check([z[3]["fl_mu"], z[3]["fr_mu"]] == expected, "surface")
+        check(peak("force_use") <= 1.0001 and all(r["contacts"]==4 for r in z), "contact")
+        check(peak("beta") < 7 and abs(z[-1]["beta"]) < 1 and abs(z[-1]["yaw"]) < 2, "recovery")
+        check(z[-1]["kmh"] > (60 if maneuver in ("power","dry") else 52), "exit speed")
+        if maneuver=="power":
+            check(abs(sum(r["yaw"] for r in z)/60) > 37, "wide line")
+        if profile != "traction":
+            check(peak("tcs_brake")==peak("tcs")==0 and all(r["tcs_nm"]==r["esc_nm"] for r in z), "TCS off")
+        if profile != "esc":
+            check(peak("esc_brake")==peak("esc")==0 and all(r["esc_nm"]==r["start_nm"] for r in z), "ESC off")
+        if profile != "catch":
+            check(peak("counter")==0, "counter off")
+        if maneuver=="power" and profile!="off":
+            check(peak({"catch":"counter","traction":"tcs_brake","esc":"esc_brake"}[profile])>0, "inactive")
+        if side=="1":
+            mirror = traces[name[:-1]+"-1"]
+            check(all(abs(r["beta"]+m["beta"]) < .15 and abs(r["kmh"]-m["kmh"]) < .2
+                      for r,m in zip(z,mirror)), "asymmetry")
+    if failures:
+        raise ValueError(failures)
+    print("Handling checks passed")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out",type=Path)
@@ -171,21 +285,31 @@ def main():
     revision.add_argument("--baseline",action="store_true")
     revision.add_argument("--previous",action="store_true",help="Disable only the axle revision")
     revision.add_argument("--pre-lift",action="store_true")
-    parser.add_argument("--handling",action="store_true")
-    parser.add_argument("--steering",action="store_true")
-    parser.add_argument("--circles",action="store_true")
-    parser.add_argument("--lift",action="store_true",help="Reproduce 025519 lift-off with fresh and hot tires")
+    suite=parser.add_mutually_exclusive_group()
+    suite.add_argument("--catch",action="store_true")
+    suite.add_argument("--handling",action="store_true")
+    suite.add_argument("--steering",action="store_true")
+    suite.add_argument("--circles",action="store_true")
+    suite.add_argument("--circles-off",action="store_true",help="Half pedal on five radii with all aids off")
+    suite.add_argument("--lift",action="store_true",help="Reproduce 025519 lift-off with fresh and hot tires")
     parser.add_argument("--quick",action="store_true")
     args=parser.parse_args()
     out=args.out.resolve()
-    items=list(handling_cases() if args.handling else steering_cases() if args.steering else lift_cases() if args.lift else circles() if args.circles else cases(args.live,args.linear))
+    if args.circles or args.circles_off:
+        items = list(circles(args.circles_off))
+    elif args.catch or args.handling:
+        items = list(catch_cases() if args.catch else handling_cases())
+    elif args.steering or args.lift:
+        items = list(steering_cases() if args.steering else lift_cases())
+    else:
+        items = list(cases(args.live,args.linear))
     for item in items:
         item["baseline"]=args.baseline
         if args.pre_lift:
             item["pre_lift"]=True
         if args.previous:
             item["previous"]=True
-    if args.quick:
+    if args.quick and not (args.handling or args.catch or args.circles_off):
         items=[x for x in items if x["replay"] or x["id"].endswith("_auto_1") or x["id"]=="arc_pair_1"]
     out.mkdir(parents=True,exist_ok=False)
     (out/"cases.json").write_text(json.dumps(items))
@@ -196,6 +320,12 @@ def main():
     subprocess.run([args.engine,"--headless","--path",ROOT/"godot","--fixed-fps","60",
         "--script","res://tests/physics/normal_autodrive.gd","--",out],env=env,check=True,timeout=420)
     summarize(out,items)
+    if args.circles_off:
+        verify_off_circles(out)
+    if args.catch:
+        verify_catch(out)
+    if args.handling:
+        verify_handling(out)
     print(len(items),"cases",out)
 
 if __name__=="__main__":

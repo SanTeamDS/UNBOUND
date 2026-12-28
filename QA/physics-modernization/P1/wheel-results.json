@@ -1,0 +1,24 @@
+{
+  "kind": "Godot standalone real Wheel.tire + TireFlex A/B; not whole-world, Android or timings",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "pin": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "patched_wheel_sha256": "aa9c82b752f9dc911f90d26c76d3235b4260fe0edd3615e98125772001057bf3",
+  "results": [
+    {
+      "changed_states": 0,
+      "checks": 42985,
+      "failed": 0,
+      "max_vector_delta_n": 0.0,
+      "mode": "control",
+      "peak_force_to_limit": 0.999999928193934
+    },
+    {
+      "changed_states": 5399,
+      "checks": 37153,
+      "failed": 0,
+      "max_vector_delta_n": 1005.75823974609,
+      "mode": "candidate",
+      "peak_force_to_limit": 0.999382972717285
+    }
+  ]
+}

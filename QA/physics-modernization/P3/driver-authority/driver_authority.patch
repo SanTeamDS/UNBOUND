@@ -1,0 +1,99 @@
+diff --git a/godot/vehicles/unbound/core/VehicleController.gd b/godot/vehicles/unbound/core/VehicleController.gd
+--- a/godot/vehicles/unbound/core/VehicleController.gd
++++ b/godot/vehicles/unbound/core/VehicleController.gd
+@@ -54,6 +54,9 @@
+ ## amount while old integrations can still query *_enabled.
+ var assist_strength := {}
+ var counter_enabled := true
++# QA opt-in: Normal Auto only. No changes to explicit Full/Soft/Off.
++const DriverAuthority := preload("DriverAuthority.gd")
++var p3_auto_driver_authority := OS.is_debug_build() and OS.get_cmdline_user_args().has("--unbound-p3-driver-authority")
+ var p3_counter_strength := OS.is_debug_build() and OS.get_cmdline_user_args().has("--unbound-p3-counter-strength")
+ var speed_enabled := true
+ @export_range(0.0, 1.0) var ackermann := 1.0
+@@ -69,6 +72,8 @@
+ var start_enabled := false
+ var split_enabled := false
+ var correction := 0.0
++# Applied countersteer contribution, separated from the slewed state.
++var counter_applied := 0.0
+ const RoadModes := preload("RoadModes.gd")
+ const TrackModes := preload("TrackModes.gd")
+ var mode_profile: Dictionary = RoadModes.profile(0)
+@@ -134,6 +139,7 @@
+ 		drift_control.reset()
+ 	if not counter_enabled:
+ 		correction = 0.0
++		counter_applied = 0.0
+ 	if not stability_enabled:
+ 		stability = 0.0
+ 		esc_torque_cut = 0.0
+@@ -350,6 +356,7 @@
+ 	steering_grip.reset()
+ 	steering_rack.reset()
+ 	correction = 0
++	counter_applied = 0
+ 	stability = 0
+ 	esc_torque_cut = 0.0
+ 	traction_control = false
+@@ -611,7 +618,16 @@
+ 	# Scale AFTER the cap, and scale slew as well: gentle stays proportional
+ 	# at saturation and during slide reversal. Never scale the driver command.
+ 	var counter_gain := get_assist_strength("counter") if p3_counter_strength and counter_enabled else 1.0
+-	correction = move_toward(correction, clampf(assist, -0.38, 0.38) * counter_gain, dt * 2.4 * counter_gain)
++	var requested_angle := steer * max_angle
++	var priority := p3_auto_driver_authority and drive_mode == 3 and counter_enabled and int(assist_choices.get("aid_counter",0)) == 0
++	var correction_target := clampf(assist, -0.38, 0.38) * counter_gain
++	if priority:
++		correction_target = DriverAuthority.protect(correction_target, steer, requested_angle)
++	correction = move_toward(correction, correction_target, dt * 2.4 * counter_gain)
++	# A quick intentional reversal can leave old state on the opposing side.
++	# Discard only the residual beyond the same envelope from the *target*;
++	# correction state and the actual rack keep their original slew limits.
++	counter_applied = DriverAuthority.protect(correction, steer, requested_angle) if priority else correction
+ 	# Caster pulls a released rack toward the direction of travel of the
+ 	# front contact patches. Full steering input always overrides it.
+ 	var align := 0.0
+@@ -620,7 +636,7 @@
+ 		align = drift_control.align(dt, speed, front_speed, beta, steer, slide, spec.front_drive)
+ 	else:
+ 		drift_control.reset()
+-	var target := clampf(steer * max_angle + correction + align, -lock, lock)
++	var target := clampf(requested_angle + counter_applied + align, -lock, lock)
+ 	if speed_enabled:
+ 		target = steering_rack.update(dt, speed, steering, target, steer, slide, wheels[0], wheels[1])
+ 	var rate := 2.8 * steering_rack.return_gain if is_zero_approx(steer) else 1.65 + 0.65 * slide
+diff --git a/godot/lab/telemetry/Telemetry.gd b/godot/lab/telemetry/Telemetry.gd
+--- a/godot/lab/telemetry/Telemetry.gd
++++ b/godot/lab/telemetry/Telemetry.gd
+@@ -172,7 +172,7 @@
+ 	for wheel in car.wheels:
+ 		row += ",%.2f,%.3f,%.4f,%.2f,%.3f" % [wheel.condition.temperature_c, wheel.condition.pressure_bar,
+ 			wheel.condition.wear * 100, wheel.flex.aligning_nm, rad_to_deg(wheel.camber_rad)]
+-	row += ",%.3f,%.3f,%.3f,%.3f" % [rad_to_deg(car.steering_limit), rad_to_deg(car.correction),
++	row += ",%.3f,%.3f,%.3f,%.3f" % [rad_to_deg(car.steering_limit), rad_to_deg(car.counter_applied),
+ 		rad_to_deg(car.wheels[0].angle), rad_to_deg(car.wheels[1].angle)]
+ 	var w = car.wheels
+ 	row += ",%.1f,%.1f,%.3f,%.1f,%.1f,%.1f,%.1f" % [car.mass, car.payload_kg,
+diff --git a/godot/vehicles/unbound/core/DriverAuthority.gd b/godot/vehicles/unbound/core/DriverAuthority.gd
+new file mode 100644
+--- /dev/null
++++ b/godot/vehicles/unbound/core/DriverAuthority.gd
+@@ -0,0 +1,17 @@
++extends RefCounted
++## Normal Auto only: preserve deliberate driver's share without increasing lock.
++## All values are radians. The caller owns the standard rack rate and filter.
++const WEAK_INPUT := 0.20
++const STRONG_INPUT := 0.80
++const OPPOSING_FRACTION := 0.35
++const LEGACY_CAP := 0.38
++
++static func protect(value: float, driver: float, requested_angle: float) -> float:
++	if value * requested_angle >= 0.0:
++		return value
++	# Weak/neutral corrections remain at their original authority. A strong
++	# conflicting command retains at least 65% of its available rack angle.
++	var authority := smoothstep(WEAK_INPUT, STRONG_INPUT, absf(driver))
++	var envelope := lerpf(LEGACY_CAP, absf(requested_angle) * OPPOSING_FRACTION, authority)
++	return clampf(value, -envelope, envelope)
++\n

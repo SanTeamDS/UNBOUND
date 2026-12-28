@@ -1,0 +1,678 @@
+{
+  "snapshot": "rec-final-bounded-20261229-005700",
+  "rows": 15417,
+  "status": "Open-loop replay only, not a new game trajectory",
+  "windows": {
+    "launch-turn": {
+      "ticks": [
+        598,
+        725
+      ],
+      "n": 128,
+      "gear_counts": {
+        "1": 128
+      },
+      "seconds_tick60": [
+        9.966666666666667,
+        12.083333333333334
+      ],
+      "signed_speed_start_end_mps": [
+        0.5419,
+        8.1648
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 7995.91992,
+        "after_rev": 7658.07593,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 3494.88379,
+        "after_tcs": 3494.88379,
+        "final_torque": 3494.88379,
+        "rpm": 3100.0,
+        "steering": -0.43965
+      },
+      "mean_esc_brake_Nm": 0.0,
+      "mean_tcs_brake_Nm": 481.70054,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 6401.5708,
+      "rear_long_slip_abs_median": 0.16013,
+      "beta_abs_deg_median": 8.64718,
+      "rack_abs_deg_median": 25.18982,
+      "yaw_error_abs_median": 0.09865,
+      "yaw_abs_deg_s_median": 54.42216,
+      "gain_median": 0.69665,
+      "gain_peak": 1,
+      "replayed_tcs_cap_median_Nm": 3494.88378,
+      "replay_after_tcs_median_Nm": 3494.88378,
+      "cap_reconstruction_error_peak_Nm": 0.00022,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.87055,
+          "spin_factor": 1.0,
+          "pre_spin": 0.08021,
+          "side_response": -0.57989,
+          "slip_angle": 0.06349,
+          "load": 2707.6001,
+          "limit": 3234.4176,
+          "axle_capacity_base": 1396.29805
+        },
+        "RR": {
+          "lateral_factor_orig": 0.93691,
+          "spin_factor": 1.0,
+          "pre_spin": 0.06187,
+          "side_response": -0.41436,
+          "slip_angle": 0.04801,
+          "load": 5051.1272,
+          "limit": 5635.41113,
+          "axle_capacity_base": 2432.80694
+        }
+      }
+    },
+    "steady-turn-1": {
+      "ticks": [
+        10712,
+        10803
+      ],
+      "n": 92,
+      "gear_counts": {
+        "1": 92
+      },
+      "seconds_tick60": [
+        178.53333333333333,
+        180.05
+      ],
+      "signed_speed_start_end_mps": [
+        6.3548,
+        7.2985
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 8030.34399,
+        "after_rev": 4801.2666,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 1136.52777,
+        "after_tcs": 1136.52777,
+        "final_torque": 1136.52777,
+        "rpm": 3127.38513,
+        "steering": -0.3976
+      },
+      "mean_esc_brake_Nm": 47.18244,
+      "mean_tcs_brake_Nm": 293.99791,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 1952.26712,
+      "rear_long_slip_abs_median": 0.09975,
+      "beta_abs_deg_median": 3.15994,
+      "rack_abs_deg_median": 22.78068,
+      "yaw_error_abs_median": 0.03379,
+      "yaw_abs_deg_s_median": 68.89716,
+      "gain_median": 0.80131,
+      "gain_peak": 0.98916,
+      "replayed_tcs_cap_median_Nm": 1539.59292,
+      "replay_after_tcs_median_Nm": 1539.59292,
+      "cap_reconstruction_error_peak_Nm": 0.00021,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.07993,
+          "side_response": -1.71062,
+          "slip_angle": 0.17386,
+          "load": 1433.04297,
+          "limit": 1595.85266,
+          "axle_capacity_base": 688.92958
+        },
+        "RR": {
+          "lateral_factor_orig": 0.479,
+          "spin_factor": 1.0,
+          "pre_spin": 0.02372,
+          "side_response": -1.18027,
+          "slip_angle": 0.13425,
+          "load": 5323.83081,
+          "limit": 5096.0459,
+          "axle_capacity_base": 2199.96297
+        }
+      }
+    },
+    "steady-turn-2": {
+      "ticks": [
+        10808,
+        10910
+      ],
+      "n": 103,
+      "gear_counts": {
+        "1": 103
+      },
+      "seconds_tick60": [
+        180.13333333333333,
+        181.83333333333334
+      ],
+      "signed_speed_start_end_mps": [
+        7.2783,
+        7.0409
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 8258.99121,
+        "after_rev": 4503.29297,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 921.47632,
+        "after_tcs": 921.47632,
+        "final_torque": 921.47632,
+        "rpm": 3309.27734,
+        "steering": 0.38279
+      },
+      "mean_esc_brake_Nm": 74.82077,
+      "mean_tcs_brake_Nm": 258.60697,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 1552.44342,
+      "rear_long_slip_abs_median": 0.06867,
+      "beta_abs_deg_median": 1.36502,
+      "rack_abs_deg_median": 21.93206,
+      "yaw_error_abs_median": 0.12912,
+      "yaw_abs_deg_s_median": 68.94094,
+      "gain_median": 0.21591,
+      "gain_peak": 0.96925,
+      "replayed_tcs_cap_median_Nm": 1339.25336,
+      "replay_after_tcs_median_Nm": 1339.25336,
+      "cap_reconstruction_error_peak_Nm": 0.00028,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.31344,
+          "spin_factor": 1.0,
+          "pre_spin": 0.02128,
+          "side_response": 1.25769,
+          "slip_angle": -0.14437,
+          "load": 5352.74561,
+          "limit": 5219.28955,
+          "axle_capacity_base": 2253.16725
+        },
+        "RR": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.06965,
+          "side_response": 1.80255,
+          "slip_angle": -0.18377,
+          "load": 1301.85144,
+          "limit": 1438.14417,
+          "axle_capacity_base": 620.84682
+        }
+      }
+    },
+    "steady-turn-3": {
+      "ticks": [
+        11306,
+        11402
+      ],
+      "n": 97,
+      "gear_counts": {
+        "1": 97
+      },
+      "seconds_tick60": [
+        188.43333333333334,
+        190.03333333333333
+      ],
+      "signed_speed_start_end_mps": [
+        7.4476,
+        7.28
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 8138.15479,
+        "after_rev": 4640.82227,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 953.30573,
+        "after_tcs": 953.30573,
+        "final_torque": 953.30573,
+        "rpm": 3213.15015,
+        "steering": -0.39216
+      },
+      "mean_esc_brake_Nm": 70.95276,
+      "mean_tcs_brake_Nm": 253.78064,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 1596.35388,
+      "rear_long_slip_abs_median": 0.06293,
+      "beta_abs_deg_median": 2.61855,
+      "rack_abs_deg_median": 22.46896,
+      "yaw_error_abs_median": 0.04183,
+      "yaw_abs_deg_s_median": 68.76891,
+      "gain_median": 0.73306,
+      "gain_peak": 0.99765,
+      "replayed_tcs_cap_median_Nm": 1448.75727,
+      "replay_after_tcs_median_Nm": 1448.75727,
+      "cap_reconstruction_error_peak_Nm": 0.00022,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.05004,
+          "side_response": -1.7624,
+          "slip_angle": 0.17795,
+          "load": 1371.68396,
+          "limit": 1546.3302,
+          "axle_capacity_base": 667.55073
+        },
+        "RR": {
+          "lateral_factor_orig": 0.37576,
+          "spin_factor": 1.0,
+          "pre_spin": 0.0223,
+          "side_response": -1.21937,
+          "slip_angle": 0.13831,
+          "load": 5358.81543,
+          "limit": 5173.49707,
+          "axle_capacity_base": 2233.39864
+        }
+      }
+    },
+    "higher-speed-esc-transition": {
+      "ticks": [
+        11629,
+        11712
+      ],
+      "n": 84,
+      "gear_counts": {
+        "2": 84
+      },
+      "seconds_tick60": [
+        193.81666666666666,
+        195.2
+      ],
+      "signed_speed_start_end_mps": [
+        19.8564,
+        19.1212
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 5699.23242,
+        "after_rev": 3200.5885,
+        "launch_limit": 4162.66748,
+        "after_launch": 3200.5885,
+        "esc_cut": 0.91604,
+        "after_esc": 223.29257,
+        "tcs_cap": 718.85315,
+        "after_tcs": 223.29257,
+        "final_torque": 223.29257,
+        "rpm": 5451.08521,
+        "steering": -0.05031
+      },
+      "mean_esc_brake_Nm": 295.40215,
+      "mean_tcs_brake_Nm": 157.72565,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 621.40058,
+      "rear_long_slip_abs_median": 0.02565,
+      "beta_abs_deg_median": 7.15865,
+      "rack_abs_deg_median": 3.20119,
+      "yaw_error_abs_median": 0.31484,
+      "yaw_abs_deg_s_median": 34.43202,
+      "gain_median": 0.0,
+      "gain_peak": 0,
+      "replayed_tcs_cap_median_Nm": 718.85315,
+      "replay_after_tcs_median_Nm": 223.29257,
+      "cap_reconstruction_error_peak_Nm": 0.00022,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.05011,
+          "side_response": -1.69448,
+          "slip_angle": 0.16894,
+          "load": 1286.45642,
+          "limit": 1466.83167,
+          "axle_capacity_base": 633.23122
+        },
+        "RR": {
+          "lateral_factor_orig": 0.26602,
+          "spin_factor": 1.0,
+          "pre_spin": 0.00936,
+          "side_response": -1.42395,
+          "slip_angle": 0.16097,
+          "load": 5502.65723,
+          "limit": 5323.59814,
+          "axle_capacity_base": 2298.19727
+        }
+      }
+    },
+    "high-slip-esc-recovery": {
+      "ticks": [
+        11720,
+        11898
+      ],
+      "n": 179,
+      "gear_counts": {
+        "2": 179
+      },
+      "seconds_tick60": [
+        195.33333333333334,
+        198.3
+      ],
+      "signed_speed_start_end_mps": [
+        18.7539,
+        11.2365
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 5699.23242,
+        "after_rev": 4595.36621,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.96,
+        "after_esc": 166.50668,
+        "tcs_cap": 414.4342,
+        "after_tcs": 166.50668,
+        "final_torque": 166.50668,
+        "rpm": 4398.80811,
+        "steering": -0.05391
+      },
+      "mean_esc_brake_Nm": 705.54265,
+      "mean_tcs_brake_Nm": 54.47926,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 424.54486,
+      "rear_long_slip_abs_median": 0.03784,
+      "beta_abs_deg_median": 13.96185,
+      "rack_abs_deg_median": 3.38002,
+      "yaw_error_abs_median": 0.92321,
+      "yaw_abs_deg_s_median": 39.69906,
+      "gain_median": 0,
+      "gain_peak": 0,
+      "replayed_tcs_cap_median_Nm": 414.4342,
+      "replay_after_tcs_median_Nm": 166.50668,
+      "cap_reconstruction_error_peak_Nm": 0.00022,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.01203,
+          "side_response": 2.53765,
+          "slip_angle": -0.27925,
+          "load": 5473.97607,
+          "limit": 5393.23242,
+          "axle_capacity_base": 2328.25839
+        },
+        "RR": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.07028,
+          "side_response": 3.03059,
+          "slip_angle": -0.29441,
+          "load": 1218.08105,
+          "limit": 1372.20825,
+          "axle_capacity_base": 592.38229
+        }
+      }
+    },
+    "post-slide-low-speed": {
+      "ticks": [
+        11999,
+        12027
+      ],
+      "n": 29,
+      "gear_counts": {
+        "1": 29
+      },
+      "seconds_tick60": [
+        199.98333333333332,
+        200.45
+      ],
+      "signed_speed_start_end_mps": [
+        3.3183,
+        2.3683
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 7995.91992,
+        "after_rev": 6435.55322,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 411.6304,
+        "after_tcs": 411.6304,
+        "final_torque": 411.6304,
+        "rpm": 3100.0,
+        "steering": 0.49199
+      },
+      "mean_esc_brake_Nm": 0.0,
+      "mean_tcs_brake_Nm": 244.01175,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 405.65027,
+      "rear_long_slip_abs_median": 0.1044,
+      "beta_abs_deg_median": 13.47118,
+      "rack_abs_deg_median": 28.18907,
+      "yaw_error_abs_median": null,
+      "yaw_abs_deg_s_median": 77.10176,
+      "gain_median": 0,
+      "gain_peak": 0.05,
+      "replayed_tcs_cap_median_Nm": 411.6304,
+      "replay_after_tcs_median_Nm": 411.6304,
+      "cap_reconstruction_error_peak_Nm": 2e-05,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.02104,
+          "side_response": 5.68746,
+          "slip_angle": -0.59342,
+          "load": 4834.89844,
+          "limit": 4799.79102,
+          "axle_capacity_base": 2072.06974
+        },
+        "RR": {
+          "lateral_factor_orig": 0.14142,
+          "spin_factor": 1.0,
+          "pre_spin": 0.04958,
+          "side_response": 8.56173,
+          "slip_angle": -0.78869,
+          "load": 1565.65979,
+          "limit": 1732.48022,
+          "axle_capacity_base": 747.9117
+        }
+      }
+    },
+    "release-steer": {
+      "ticks": [
+        12039,
+        12058
+      ],
+      "n": 20,
+      "gear_counts": {
+        "1": 20
+      },
+      "seconds_tick60": [
+        200.65,
+        200.96666666666667
+      ],
+      "signed_speed_start_end_mps": [
+        2.9454,
+        4.3689
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 7995.91992,
+        "after_rev": 7995.91992,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 3674.16016,
+        "after_tcs": 3664.44153,
+        "final_torque": 3664.44153,
+        "rpm": 3100.0,
+        "steering": 0.0
+      },
+      "mean_esc_brake_Nm": 0.0,
+      "mean_tcs_brake_Nm": 156.04658,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 7719.16064,
+      "rear_long_slip_abs_median": 0.22232,
+      "beta_abs_deg_median": 0.94834,
+      "rack_abs_deg_median": 0.0,
+      "yaw_error_abs_median": 0.00727,
+      "yaw_abs_deg_s_median": 0.67443,
+      "gain_median": 0.0,
+      "gain_peak": 0,
+      "replayed_tcs_cap_median_Nm": 3674.16016,
+      "replay_after_tcs_median_Nm": 3665.52014,
+      "cap_reconstruction_error_peak_Nm": 0.00015,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.99713,
+          "spin_factor": 1.0,
+          "pre_spin": 0.07832,
+          "side_response": -0.05608,
+          "slip_angle": -0.00079,
+          "load": 4053.6189,
+          "limit": 4105.17871,
+          "axle_capacity_base": 1807.38105
+        },
+        "RR": {
+          "lateral_factor_orig": 0.99682,
+          "spin_factor": 1.0,
+          "pre_spin": 0.07694,
+          "side_response": -0.06425,
+          "slip_angle": -0.00033,
+          "load": 4235.302,
+          "limit": 4236.46924,
+          "axle_capacity_base": 1863.41183
+        }
+      }
+    },
+    "straight-launch-after-mark": {
+      "ticks": [
+        12272,
+        12314
+      ],
+      "n": 43,
+      "gear_counts": {
+        "1": 43
+      },
+      "seconds_tick60": [
+        204.53333333333333,
+        205.23333333333332
+      ],
+      "signed_speed_start_end_mps": [
+        0.1792,
+        4.1324
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 7995.91992,
+        "after_rev": 7995.91992,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 3700.52734,
+        "after_tcs": 3699.90234,
+        "final_torque": 3699.90234,
+        "rpm": 3100.0,
+        "steering": 0.0
+      },
+      "mean_esc_brake_Nm": 0.0,
+      "mean_tcs_brake_Nm": 4.69693,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 8462.40674,
+      "rear_long_slip_abs_median": 0.35176,
+      "beta_abs_deg_median": 0.00018,
+      "rack_abs_deg_median": 0.0,
+      "yaw_error_abs_median": 0.00027,
+      "yaw_abs_deg_s_median": 0.01071,
+      "gain_median": 0,
+      "gain_peak": 0,
+      "replayed_tcs_cap_median_Nm": 3700.52734,
+      "replay_after_tcs_median_Nm": 3699.90234,
+      "cap_reconstruction_error_peak_Nm": 0.00029,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.99999,
+          "spin_factor": 1.0,
+          "pre_spin": 0.09188,
+          "side_response": 0.00607,
+          "slip_angle": -0.00033,
+          "load": 4257.90137,
+          "limit": 4302.35889,
+          "axle_capacity_base": 1857.32829
+        },
+        "RR": {
+          "lateral_factor_orig": 0.99999,
+          "spin_factor": 1.0,
+          "pre_spin": 0.09288,
+          "side_response": -0.00444,
+          "slip_angle": 0.00017,
+          "load": 4257.57666,
+          "limit": 4269.74072,
+          "axle_capacity_base": 1843.24703
+        }
+      }
+    },
+    "straight-matched-speed": {
+      "ticks": [
+        12341,
+        12365
+      ],
+      "n": 25,
+      "gear_counts": {
+        "1": 25
+      },
+      "seconds_tick60": [
+        205.68333333333334,
+        206.08333333333334
+      ],
+      "signed_speed_start_end_mps": [
+        6.665,
+        8.9103
+      ],
+      "median_stages_Nm_and_flags": {
+        "raw_torque": 8353.89551,
+        "after_rev": 7429.44678,
+        "launch_limit": 4162.66748,
+        "after_launch": 4162.66748,
+        "esc_cut": 0.0,
+        "after_esc": 4162.66748,
+        "tcs_cap": 3703.66113,
+        "after_tcs": 3703.66113,
+        "final_torque": 3703.66113,
+        "rpm": 3384.7749,
+        "steering": 0.0
+      },
+      "mean_esc_brake_Nm": 0.0,
+      "mean_tcs_brake_Nm": 5.93199,
+      "mean_base_brake_Nm": 0.0,
+      "rear_force_N_median": 8461.25049,
+      "rear_long_slip_abs_median": 0.12904,
+      "beta_abs_deg_median": 0.00216,
+      "rack_abs_deg_median": 0.0,
+      "yaw_error_abs_median": 0.00056,
+      "yaw_abs_deg_s_median": 0.0322,
+      "gain_median": 0,
+      "gain_peak": 0,
+      "replayed_tcs_cap_median_Nm": 3703.66113,
+      "replay_after_tcs_median_Nm": 3703.66113,
+      "cap_reconstruction_error_peak_Nm": 0.00018,
+      "wheel": {
+        "RL": {
+          "lateral_factor_orig": 0.99998,
+          "spin_factor": 1.0,
+          "pre_spin": 0.09916,
+          "side_response": 0.00711,
+          "slip_angle": -0.0004,
+          "load": 4259.8125,
+          "limit": 4306.50781,
+          "axle_capacity_base": 1859.11938
+        },
+        "RR": {
+          "lateral_factor_orig": 0.99999,
+          "spin_factor": 1.0,
+          "pre_spin": 0.1008,
+          "side_response": -0.0047,
+          "slip_angle": 0.00013,
+          "load": 4257.81104,
+          "limit": 4272.86279,
+          "axle_capacity_base": 1844.59483
+        }
+      }
+    }
+  },
+  "scalar_property_samples": 12000
+}

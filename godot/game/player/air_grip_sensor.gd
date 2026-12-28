@@ -27,6 +27,28 @@ func scan(p,dir:Vector3)->Dictionary:
 	sample_us.append(Time.get_ticks_usec()-ts)
 	sample_q.append(broad_rays+narrow_rays+overlap_queries-before)
 	return result
+# Cheap necessary condition before probing a second ledge on a corner.
+# A weighted fingertip has to be within the same lateral/depth envelope
+# as the physical strip used below. Height, obstacles and top still get
+# checked by the full narrow phase. Never grants contact by itself.
+func _pads_can_meet_pair(chains:Array,edge:Vector3,into:Vector3,lat:Vector3)->bool:
+	for half in [.183,.12]:
+		var both:=true
+		for i in 2:
+			var target:=edge+lat*float(half)*(-1. if i==0 else 1.)+into*.037
+			var possible:=false
+			var pads:PackedVector3Array=chains[i].get("pads",PackedVector3Array())
+			for v:Vector3 in pads:
+				if not v.is_finite():continue
+				var offset:=v-target
+				# Lip can shift by <=.08 m along into after the face test.
+				var depth:=offset.dot(into)
+				if absf(offset.dot(lat))<=.055+CONTACT_EPS+.001 and depth>=-.037-.08-CONTACT_EPS and depth<=.04+.08+CONTACT_EPS:
+					possible=true;break
+			if not possible:both=false;break
+		if both:return true
+	return false
+
 func _scan(p,dir:Vector3)->Dictionary:
 	dir.y=0.;dir=dir.normalized()
 	if dir.length_squared()<.5:return {}
@@ -80,6 +102,7 @@ func _scan(p,dir:Vector3)->Dictionary:
 		var highest:=minf(chains[0].shoulder.y+chains[0].length,chains[1].shoulder.y+chains[1].length)+ARM_PREVIEW
 		for shift in [0.,.16,-.16]:
 			var edge:=surface+lateral*float(shift)
+			if not best.is_empty() and not _pads_can_meet_pair(chains,edge,into,lateral):continue
 			var probe:=edge+into*.055
 			var top:Dictionary=_probe(p,Vector3(probe.x,highest+.10,probe.z),Vector3(probe.x,pos.y+.72,probe.z))
 			if top.is_empty() or top.normal.y<.74 or top.position.y+.02<face.position.y:continue
@@ -123,7 +146,7 @@ func _scan(p,dir:Vector3)->Dictionary:
 				var s:Vector3=chains[i].shoulder
 				slack=minf(slack,float(chains[i].length)-s.distance_to(anchors[i]))
 				var samples:PackedVector3Array=chains[i].get("pads",PackedVector3Array())
-				if samples.is_empty():samples.append(chains[i].hand)
+				# No weighted skin samples means preview only, not a fictional contact at a joint.
 				var closest:=INF;var mark:=anchors[i]
 				# Grip surface != the single interior IK goal. Measure the
 				# nearest skinned fingertip against a small physical top strip
@@ -146,11 +169,10 @@ func _scan(p,dir:Vector3)->Dictionary:
 					if actual.is_empty() or actual.normal.y<.74 or absf(actual.position.y-m.y)>.020:
 						contact=false;break
 			var weight:=smoothstep(-ARM_PREVIEW,-.045,slack)
-			# Score surviving pairs by attainable margin, never by absolute
-			# height or collider ID. Actual current reach is checked again
-			# every tick even after arms start preparing.
-			if best.is_empty() or slack>best.margin+.004:
+			# Central preview remains the stable target on a straight wall. A
+			# real catch on an adjacent offset/face ALWAYS beats that preview.
+			# Do not reserve an option for a future frame or raise the arms' reach.
+			if best.is_empty() or contact:
 				best={"point":edge,"into":into,"left":anchors[0],"right":anchors[1],"margin":slack,"tip_error":tip_dist,"weight":weight,"caught":false,"distance":dist,"height":edge.y-pos.y,"owner":top.collider,"anchor_owners":anchor_owners.duplicate(),"face_owner":lip.collider,"can_grip":contact}
-			if absf(float(shift))<.001:return best
-		if not best.is_empty() and best.margin>-.14:return best
+				if contact:return best
 	return best

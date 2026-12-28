@@ -6,6 +6,7 @@ const SIDES = ["Left", "Right"]
 # Farthest middle-finger vertices measured on the accepted skin in distal
 # bone space. Unlike a wrist joint these describe the visible fingertip.
 const TIP_LOCAL = [Vector3(-.009653,.043379,-.000411), Vector3(.009654,.043379,-.000401)]
+const TIP_AXES_LEGACY = [Vector3(-.089498,.977874,.189082),Vector3(.089498,.977870,.189105)]
 var sk:Skeleton3D
 var chains:Array=[]
 var anchors:Array[Vector3]=[Vector3.ZERO,Vector3.ZERO]
@@ -20,6 +21,11 @@ var wall_n:=Vector3.BACK
 var overhead_request:=0.
 var overhead:=0.
 var grip_mix:=0.
+# Representative distal point is measured in each bound skin, not copied
+# from a previous character. Old certified points round within 0.01 mm
+# to keep the checkpoint's pose and reach bit-for-bit unchanged.
+var tip_local:Array[Vector3]=[Vector3.ZERO,Vector3.ZERO]
+var tip_samples:Array=[[],[]]
 var probes:Array=[[],[]]
 var pad_samples:Array=[[],[]]
 var head_id:=-1
@@ -27,15 +33,36 @@ var previous:Array=[[],[]]
 var previous_tip:Array[Vector3]=[Vector3.ZERO,Vector3.ZERO]
 var prev_hand_basis:Array[Quaternion]=[Quaternion.IDENTITY,Quaternion.IDENTITY]
 var recovery:=0.
+# A late recovery may still be visibly different from the live gait.
+# Keep the accepted timed release, then rejoin the current motion.
+const REJOIN_WAIT:=.12
+const REJOIN_FADE:=.20
+var _recover_from_grip:=false
+var _rejoin_wait:=0.
+var _rejoin_elapsed:=0.
+var _rejoin_rotations:Array=[[],[]]
 var actor:Node3D
 
 func configure(skeleton:Skeleton3D,mesh:MeshInstance3D)->void:
-	sk=skeleton;head_id=sk.find_bone("Head");actor=sk.get_parent().get_parent()
+	# Rebinding after a skin swap must never retain old targets or chain IDs.
+	chains.clear();probes=[[],[]];pad_samples=[[],[]];previous=[[],[]];tip_local=[Vector3.ZERO,Vector3.ZERO];tip_samples=[[],[]]
+	previous_tip=[Vector3.ZERO,Vector3.ZERO];prev_hand_basis=[Quaternion.IDENTITY,Quaternion.IDENTITY]
+	requested=0.;caught=false;weight=0.;engaged=false;overhead_request=0.;overhead=0.;grip_mix=0.;recovery=0.;_recover_from_grip=false
+	_reset_rejoin()
+	ledge_front=Vector3.INF;wall_point=Vector3.INF;outward=Vector3.ZERO;wall_n=Vector3.BACK
+	sk=skeleton;actor=null;head_id=-1
+	if not is_instance_valid(sk) or not is_instance_valid(mesh) or mesh.mesh==null or mesh.skin==null:return
+	head_id=sk.find_bone("Head")
+	if head_id<0 or sk.get_parent()==null:return
+	actor=sk.get_parent().get_parent() as Node3D
+	if actor==null:return
 	for s in range(2):
 		var side:String=SIDES[s]
 		var ids:Dictionary={}
-		for n in ["UpperArm","LowerArm","Hand","MiddleProximal","MiddleIntermediate","MiddleDistal","IndexProximal","LittleProximal"]:
+		for n in ["UpperArm","LowerArm","Hand","MiddleProximal","MiddleIntermediate","MiddleDistal","IndexProximal","LittleProximal","UpperLeg","LowerLeg","Foot"]:
 			ids[n]=sk.find_bone(side+n)
+			if int(ids[n])<0:
+				chains.clear();return
 		var fingers:Array[int]=[]
 		for i in sk.get_bone_count():
 			var name:=String(sk.get_bone_name(i))
@@ -45,55 +72,121 @@ func configure(skeleton:Skeleton3D,mesh:MeshInstance3D)->void:
 		chains.append(ids)
 	_make_probes(mesh)
 
+# Rest-chain anatomy is independent of exporter bone axis convention.
+# Use the actual direction from a distal joint's parent to that joint,
+# expressed in the distal bone's own rest coordinates (not world +Y).
+func _distal_axis(id:int)->Vector3:
+	var par:=sk.get_bone_parent(id)
+	if par<0:return Vector3.ZERO
+	var t:=sk.get_bone_global_rest(id);var p:=sk.get_bone_global_rest(par)
+	if absf(t.basis.determinant())<.000001:return Vector3.ZERO
+	var axis:=t.basis.inverse()*(t.origin-p.origin)
+	return axis.normalized() if axis.length_squared()>.000001 else Vector3.ZERO
+
 # Skin-based clearance: cardinal extremities of the native fingers and palm.
 # They are selected once at setup. No physics raycasts in the visual layer.
 func _make_probes(mesh:MeshInstance3D)->void:
 	var rows:Dictionary={}
 	var extrema:Dictionary={}
+	var arrays:Array=[]
+	var axes:Dictionary={};var projections:Dictionary={};var points:Dictionary={};var keys:Dictionary={}
+	for s in 2:
+		var c:Dictionary=chains[s]
+		if sk.get_bone_parent(c.MiddleDistal)!=int(c.MiddleIntermediate):
+			chains.clear();return
+		for id:int in c.fingers:
+			if not String(sk.get_bone_name(id)).ends_with("Distal"):continue
+			var axis:=_distal_axis(id)
+			if axis.length_squared()>.9:axes[id]=axis
+		if not axes.has(c.MiddleDistal):
+			chains.clear();return
+	var bind_bones:=PackedInt32Array()
+	for bind in mesh.skin.get_bind_count():
+		var id:=sk.find_bone(mesh.skin.get_bind_name(bind))
+		if id<0:id=mesh.skin.get_bind_bone(bind)
+		bind_bones.append(id if id>=0 and id<sk.get_bone_count() else -1)
 	for surf in mesh.mesh.get_surface_count():
 		var a:=mesh.mesh.surface_get_arrays(surf)
-		if a[Mesh.ARRAY_VERTEX]==null or a[Mesh.ARRAY_BONES]==null:continue
+		arrays.append(a)
+		if a[Mesh.ARRAY_VERTEX]==null or a[Mesh.ARRAY_BONES]==null or a[Mesh.ARRAY_WEIGHTS]==null:continue
 		var vs:PackedVector3Array=a[Mesh.ARRAY_VERTEX];var bs:PackedInt32Array=a[Mesh.ARRAY_BONES];var ws:PackedFloat32Array=a[Mesh.ARRAY_WEIGHTS]
+		if vs.is_empty() or ws.size()!=bs.size() or bs.size()%vs.size()!=0:continue
 		@warning_ignore("integer_division")
 		var n:int=bs.size()/vs.size()
+		if n<1:continue
 		for i in vs.size():
 			var best:=0
 			for k in range(1,n):
 				if ws[i*n+k]>ws[i*n+best]:best=k
-			var bind:=bs[i*n+best];var name:=String(mesh.skin.get_bind_name(bind));var side:=0 if name.begins_with("Left") else 1
-			var id:=sk.find_bone(name)
+			var bind:=bs[i*n+best]
+			if ws[i*n+best]<=.0001 or bind<0 or bind>=bind_bones.size():continue
+			var id:=bind_bones[bind]
+			if id<0:continue
+			var side:=0 if String(sk.get_bone_name(id)).begins_with("Left") else 1
 			if id!=chains[side].Hand and not id in chains[side].fingers:continue
 			var v:=mesh.skin.get_bind_pose(bind)*vs[i]
+			# Indices are local to each surface. A finger split across glove
+			# materials needs the surface AND index for each individual extreme.
+			var key:=Vector2i(surf,i)
+			if axes.has(id):
+				var projection:float=v.dot(axes[id])
+				if projection>float(projections.get(id,-INF)):
+					projections[id]=projection;points[id]=v;keys[id]=key
 			if not rows.has(id):
 				rows[id]=[side,v,v,v,v,v,v]
-				extrema[id]=[i,i,i,i,i,i,surf]
+				extrema[id]=[key,key,key,key,key,key]
 			for k in range(3):
-				if v[k]<rows[id][1+2*k][k]:rows[id][1+2*k]=v;extrema[id][2*k]=i
-				if v[k]>rows[id][2+2*k][k]:rows[id][2+2*k]=v;extrema[id][1+2*k]=i
+				if v[k]<rows[id][1+2*k][k]:rows[id][1+2*k]=v;extrema[id][2*k]=key
+				if v[k]>rows[id][2+2*k][k]:rows[id][2+2*k]=v;extrema[id][1+2*k]=key
+	# Preserve the exact certified old hand points/pad sequence only if
+	# both their observed geometry and anatomical rest axes still agree.
+	var legacy:Array[bool]=[false,false]
+	for s in 2:
+		var mid:int=chains[s].MiddleDistal
+		if not points.has(mid):
+			chains.clear();return
+		var candidate:Vector3=rows[mid][4]
+		var legacy_axis:Vector3=TIP_AXES_LEGACY[s]
+		legacy[s]=candidate.distance_to(TIP_LOCAL[s])<=.00001 and Vector3(axes[mid]).distance_to(legacy_axis)<.0003
+		tip_local[s]=TIP_LOCAL[s] if legacy[s] else points[mid]
+	# For a different rig, add the real anatomical extremum to the old
+	# Cartesian support directions; only one additional point per digit.
+	for id in points:
+		var s:int=rows[id][0]
+		if legacy[s]:continue
+		if not extrema[id].has(keys[id]):
+			extrema[id].append(keys[id]);rows[id].append(points[id])
 	for id in rows:
 		var row:Array=rows[id];probes[row[0]].append([id,row.slice(1)])
-	# Distal-only visible surfaces; store real weighted vertices (not bone
-	# centers or enclosing radii). Physics can compare them to the lip.
 	for id in extrema:
-		var name:=String(sk.get_bone_name(id))
-		if not name.ends_with("Distal"):continue
-		var sel:Array=extrema[id];var surf:int=sel[6]
-		var a:=mesh.mesh.surface_get_arrays(surf)
-		var pts:PackedVector3Array=a[Mesh.ARRAY_VERTEX];var ids:PackedInt32Array=a[Mesh.ARRAY_BONES];var wts:PackedFloat32Array=a[Mesh.ARRAY_WEIGHTS]
-		@warning_ignore("integer_division")
-		var n:int=ids.size()/pts.size()
+		if not String(sk.get_bone_name(id)).ends_with("Distal"):continue
 		var used:Dictionary={};var side:int=rows[id][0]
-		for k in 6:
-			var idx:int=sel[k]
-			if used.has(idx):continue
-			used[idx]=true;var names:=PackedInt32Array();var weights:=PackedFloat32Array();var local:=PackedVector3Array()
+		for key:Vector2i in extrema[id]:
+			if used.has(key):continue
+			used[key]=true
+			var a:Array=arrays[key.x]
+			var pts:PackedVector3Array=a[Mesh.ARRAY_VERTEX];var ids:PackedInt32Array=a[Mesh.ARRAY_BONES];var wts:PackedFloat32Array=a[Mesh.ARRAY_WEIGHTS]
+			@warning_ignore("integer_division")
+			var n:int=ids.size()/pts.size()
+			var names:=PackedInt32Array();var weights:=PackedFloat32Array();var local:=PackedVector3Array()
+			var valid:=true
 			for j in n:
-				var w:=wts[idx*n+j]
+				var k:=key.y*n+j;var w:=wts[k]
 				if w<.0001:continue
-				var bind:=ids[idx*n+j]
-				names.append(sk.find_bone(mesh.skin.get_bind_name(bind)))
-				weights.append(w);local.append(mesh.skin.get_bind_pose(bind)*pts[idx])
-			pad_samples[side].append([names,weights,local,surf,idx])
+				var bind:=ids[k]
+				if bind<0 or bind>=bind_bones.size() or bind_bones[bind]<0:
+					valid=false;break
+				names.append(bind_bones[bind]);weights.append(w);local.append(mesh.skin.get_bind_pose(bind)*pts[key.y])
+			if valid and not names.is_empty():
+				var sample:Array=[names,weights,local,key.x,key.y]
+				pad_samples[side].append(sample)
+				if not legacy[side] and id==chains[side].MiddleDistal and keys[id]==key:
+					tip_samples[side]=sample
+	# No unseen representative can stand in for a missing weighted digit.
+	for s in 2:
+		if pad_samples[s].is_empty() or (not legacy[s] and tip_samples[s].is_empty()):
+			chains.clear();return
+
 func _pads(s:int)->PackedVector3Array:
 	var pts:=PackedVector3Array();var bones:Dictionary={}
 	for p in pad_samples[s]:
@@ -111,6 +204,7 @@ func set_wall(n:Vector3,w:float,p:Vector3)->void:
 
 func set_contact(l:Vector3,r:Vector3,n:Vector3,w:float,is_caught:bool,front:Vector3)->void:
 	requested=clampf(w,0.,1.);caught=is_caught and requested>0.
+	if caught:_recover_from_grip=true
 	if requested>.0001 and n.length_squared()>.8:
 		anchors[0]=l;anchors[1]=r;outward=n.normalized();engaged=true
 		ledge_front=front if front.is_finite() else (l+r)*.5+outward*.037-Vector3.UP*.009
@@ -118,7 +212,12 @@ func set_contact(l:Vector3,r:Vector3,n:Vector3,w:float,is_caught:bool,front:Vect
 func _bone(i:int)->Transform3D:
 	return sk.global_transform*sk.get_bone_global_pose(i)
 func _tip(s:int,c:Dictionary)->Vector3:
-	return _bone(c.MiddleDistal)*Vector3(TIP_LOCAL[s])
+	if not tip_samples[s].is_empty():
+		var p:Array=tip_samples[s]
+		var v:=Vector3.ZERO
+		for i in p[0].size():v+=(_bone(p[0][i])*p[2][i])*p[1][i]
+		return v
+	return _bone(c.MiddleDistal)*tip_local[s]
 func get_chains()->Array:
 	var result:Array=[]
 	for s in range(chains.size()):
@@ -274,10 +373,10 @@ func _route_clear(s:int)->void:
 	var c:Dictionary=chains[s]
 	var side_axis:Vector3=actor.global_basis.x.normalized()*(1. if s==1 else -1.)
 	var head:=_bone(head_id).origin+Vector3.UP*.096
-	var name:String=SIDES[s]
-	var knee:=_bone(sk.find_bone(name+"LowerLeg")).origin
-	var hip:=_bone(sk.find_bone(name+"UpperLeg")).origin
-	var foot:=_bone(sk.find_bone(name+"Foot")).origin
+	var knee:=_bone(c.LowerLeg).origin
+	var hip:=_bone(c.UpperLeg).origin
+	var foot:=_bone(c.Foot).origin
+	var leg_segments:=[[hip.lerp(knee,.40),knee,.095],[knee,foot,.078]]
 	var shift:=0.
 	for group in probes[s]:
 		var t:=_bone(group[0])
@@ -289,7 +388,7 @@ func _route_clear(s:int)->void:
 				var off:=d-side_axis*d.dot(side_axis)-Vector3.UP*d.y
 				var head_slice:=1.-pow(d.y/.129,2.)-off.length_squared()/(.141*.141)
 				if head_slice>0.:shift=maxf(shift,.117*sqrt(head_slice)-d.dot(side_axis)+.005)
-			for seg in [[hip.lerp(knee,.40),knee,.095],[knee,foot,.078]]:
+			for seg in leg_segments:
 				var axis_pt:=Geometry3D.get_closest_point_to_segment(p,seg[0],seg[1])
 				var kd:=p-axis_pt
 				var dep:float=kd.dot(side_axis)
@@ -310,7 +409,39 @@ func _rate(s:int,dt:float)->void:
 	var w:=actor.to_global(limited)-_tip(s,c)
 	_nudge(s,w)
 	
+func _reset_rejoin()->void:
+	_rejoin_wait=0.;_rejoin_elapsed=0.;_rejoin_rotations=[[],[]]
+
+# Never expose a fast moving authored frame simply because a minimum
+# timeout elapsed. A seamless return requires actual pose convergence.
+func _can_rejoin(dt:float)->bool:
+	for s in 2:
+		if previous[s].size()!=3:continue
+		var c:Dictionary=chains[s]
+		if previous_tip[s].distance_to(actor.to_local(_tip(s,c)))>8.*dt+.002:return false
+		for i in 3:
+			var id:int=[c.UpperArm,c.LowerArm,c.Hand][i]
+			if sk.get_bone_pose_rotation(id).angle_to(previous[s][i])>22.*dt:return false
+	return true
+
+# Bounded fallback if two independently animated arms have not converged:
+# unwind the final local rotation differences relative to the live source
+# pose, not old world targets. No old wall or support position is retained.
+func _rejoin(s:int)->void:
+	var c:Dictionary=chains[s]
+	var ids:Array=[c.UpperArm,c.LowerArm,c.Hand]
+	var alpha:=1.-smoothstep(0.,REJOIN_FADE,_rejoin_elapsed)
+	if _rejoin_rotations[s].is_empty():
+		for i in 3:
+			var q:=sk.get_bone_pose_rotation(ids[i])
+			_rejoin_rotations[s].append((previous[s][i]*q.inverse()).normalized() if previous[s].size()==3 else Quaternion.IDENTITY)
+	for i in 3:
+		var q:=sk.get_bone_pose_rotation(ids[i])
+		var offset:=Quaternion.IDENTITY.slerp(_rejoin_rotations[s][i],alpha)
+		sk.set_bone_pose_rotation(ids[i],(offset*q).normalized())
+
 func apply(dt:float,phase:float)->void:
+	if chains.size()!=2:return
 	if not engaged:
 		_remember();return
 	overhead=move_toward(overhead,overhead_request,dt*7.)
@@ -330,10 +461,15 @@ func apply(dt:float,phase:float)->void:
 	# blend. The former .22 s timer could end on the steepest crouch frame
 	# and expose an unfiltered authored wrist a half-metre away. No plane
 	# is retained by this timer: clearance still requires a current face.
-	if weight>.0001:recovery=.8
+	if weight>.0001:
+		recovery=.8
+		if _rejoin_wait>0. or _rejoin_elapsed>0.:_reset_rejoin()
 	else:recovery=maxf(0.,recovery-dt)
-	if weight<.0001 and recovery<=0.:
+	var ending:=weight<.0001 and recovery<=0.
+	var fade:=ending and _recover_from_grip and _rejoin_wait>=REJOIN_WAIT
+	if ending and (not _recover_from_grip or (not fade and _can_rejoin(dt)) or (fade and _rejoin_elapsed>=REJOIN_FADE)):
 		if requested<.0001 and overhead<.0001:engaged=false;grip_mix=0.
+		_recover_from_grip=false;_reset_rejoin()
 		_remember();return
 	var front:=Vector3.INF;var normal:=Vector3.ZERO
 	if requested>.0001:front=ledge_front;normal=outward
@@ -349,8 +485,11 @@ func apply(dt:float,phase:float)->void:
 		if caught and s==1:alpha*=1.-smoothstep(.59,.69,phase)
 		if alpha>.0001:_arm(s,alpha)
 		if front.is_finite():_clear_hand(s,front,normal)
-		_rate(s,dt)
+		if fade:_rejoin(s)
+		else:_rate(s,dt)
 		if not caught and alpha>.001:_route_clear(s)
 		if front.is_finite():_clear_hand(s,front,normal)
+	if fade:_rejoin_elapsed+=dt
+	elif ending:_rejoin_wait+=dt
 	sk.force_update_all_bone_transforms()
 	_remember()

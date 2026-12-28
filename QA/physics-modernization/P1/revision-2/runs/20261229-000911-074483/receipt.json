@@ -1,0 +1,408 @@
+{
+  "pin": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "native": "headless Godot 4.8, Jolt 60Hz, actual car body; no FPS measurement",
+  "scenarios": {
+    "A_physics_p1_trace_maneuvers": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 718,
+      "log_sha256": "7e6a0197fc1220395eeaa09c7a3e3446e01ddd608b5a42fa2e41fc6646b7f9ac"
+    },
+    "A_physics_p1_trace_manual": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 838,
+      "log_sha256": "884f5d9bcd1f7b4371f111d5a70f0b440650c046c88861b0171e761d56b68f6a"
+    },
+    "A_physics_maneuvers": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "7e6a0197fc1220395eeaa09c7a3e3446e01ddd608b5a42fa2e41fc6646b7f9ac"
+    },
+    "A_physics_p0_drift": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "884f5d9bcd1f7b4371f111d5a70f0b440650c046c88861b0171e761d56b68f6a"
+    },
+    "A_physics_drift_transition": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "5141592d6b8a42227857942725dc0b2f6c0fc02169665ec442dd50ed8dee2351"
+    },
+    "A_physics_tire_curves": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "62fa5be66139cc9c8ac6c020a50a444c1419b6205c5b3c9a00bde10d1ca82b35"
+    },
+    "A_physics_tire_flex": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "27fbbc992064f89738ba2102922f5b53f1d2a831b80bd2ab4e43402f8f2a19e1"
+    },
+    "A_physics_tire_condition": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "d9489b5a1a9a435b57210a8f3a1d9d1ae1e0fcce2e1bbe6c23cf9d7ba8e6806d"
+    },
+    "A_physics_tires_next": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "a4ae190a2ef72a741cedeb5fbcba23867b16c12e4552e65722e3e2c32a161da2"
+    },
+    "A_physics_axles": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "4b28bfe0b395df02f68189fd7a28d8c108e7812533d5b3556d316367b486a5c2"
+    },
+    "A_physics_offroad": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "e2b3d5ee8605882aca569516bbb069de7c1b0fb5c04b7e54ffad74ee2171638a"
+    },
+    "A_physics_drivetrain": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "54ebf705146c46c2c63c0dabc6033b95aecb13e9e4632ebdbda253649cdafe13"
+    },
+    "A_physics_curbs": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "977dfea158bdea37e668760f361aed2f4f9721a173ccbb8c23f5c9a07460dbeb"
+    },
+    "A_physics_tread_contact": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "9c8962af169012c6193b0255851bb15db19ab93aa2e93ea73354254eb66be56d"
+    },
+    "A_integration_DrivingLabTest": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "02eed187cf4de982902567804ca8ab8e87deca3fd3145c63240de9547b8acbce"
+    },
+    "A_brakes_BrakeSystemTest": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 0,
+      "log_sha256": "764c918650f6d28e89301fcd47d134d6e22daa7bb6552c568cee8c5656b58c27"
+    },
+    "R1_physics_p1_trace_maneuvers": {
+      "exit": 1,
+      "errors": [
+        "ERROR: Sustained drift",
+        "ERROR: Sustained drift"
+      ],
+      "trace_count": 718,
+      "log_sha256": "fd706f2f0c2153da19e5355d84fd7fddd4bc9832b7bc04319e9c7629cbd2a636"
+    },
+    "R1_physics_p1_trace_manual": {
+      "exit": 0,
+      "errors": [],
+      "trace_count": 838,
+      "log_sha256": "809420d7ddf9deff4ece1a3ffb284b713d6565bccbe450c6f7fad7695f62e45e"
+    }
+  },
+  "traces": {
+    "A_physics_p1_trace_maneuvers_sha256": "db32e44b96b98b817c6218de349461da34f670e9c2af18aa0a637481c4cf79fd",
+    "A_physics_p1_trace_manual_sha256": "7ab361580ca8ddcd8919a8631ce82a4b97ca14daa22aacb41ec5fb8c0e2f1b79",
+    "A": {
+      "manual/1": {
+        "sample_count": 419,
+        "gas_ticks": 228,
+        "angle_in_target_s": 3.716666666666667,
+        "continuous_target_s": 3.716666666666667,
+        "peak_angle_deg": 23.7852213960167,
+        "rebound_deg": 1.09638056555623,
+        "gas_heading_deg": 99.01209950375114,
+        "gas_avg_speed_mps": 19.850995891972588,
+        "gas_min_speed_mps": 16.2847785949707,
+        "exit_speed_mps": 19.6423988342285,
+        "exit_beta_deg": -2.78181656744199e-06,
+        "exit_yaw_rps": 2.3749342048518e-08,
+        "gas_start_body_kinetic_kj": 197.25217445774862,
+        "gas_end_body_kinetic_kj": 354.2636530957576,
+        "gas_signed_shaft_work_kj_approx": 563.7316546052655,
+        "gas_tread_dissipation_kj_approx": 371.1568700448,
+        "peak_yaw_rps": 0.983468770980835,
+        "peak_yaw_accel_rps2": 9.07211601734166,
+        "recovery_s": 0.6833333333333333,
+        "gas_front_mean_use": 0.7167625383880841,
+        "gas_rear_mean_use": 0.8402718409575775,
+        "gas_rear_mean_slip": 0.46547689691989746,
+        "gas_rear_max_slip": 0.861534782821573,
+        "gas_rear_mean_slip_angle_deg": 23.565296803067454,
+        "gas_caster_avg_deg": 0.0,
+        "gas_peak_force_ratio": 0.9820076052889218,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      },
+      "manual/-1": {
+        "sample_count": 419,
+        "gas_ticks": 228,
+        "angle_in_target_s": 3.716666666666667,
+        "continuous_target_s": 3.716666666666667,
+        "peak_angle_deg": 23.7852160101553,
+        "rebound_deg": 1.09638185410187,
+        "gas_heading_deg": 99.01210593551261,
+        "gas_avg_speed_mps": 19.85099545696325,
+        "gas_min_speed_mps": 16.2847785949707,
+        "exit_speed_mps": 19.6423988342285,
+        "exit_beta_deg": 2.78181656744199e-06,
+        "exit_yaw_rps": -2.74618940920845e-08,
+        "gas_start_body_kinetic_kj": 197.25217445774862,
+        "gas_end_body_kinetic_kj": 354.2636530957576,
+        "gas_signed_shaft_work_kj_approx": 563.731655971607,
+        "gas_tread_dissipation_kj_approx": 371.1568687996509,
+        "peak_yaw_rps": 0.98346883058548,
+        "peak_yaw_accel_rps2": 9.07211780548098,
+        "recovery_s": 0.6833333333333333,
+        "gas_front_mean_use": 0.7167625230378244,
+        "gas_rear_mean_use": 0.8402718419134266,
+        "gas_rear_mean_slip": 0.46547693467604895,
+        "gas_rear_max_slip": 0.861534767040252,
+        "gas_rear_mean_slip_angle_deg": 23.565296804510925,
+        "gas_caster_avg_deg": 0.0,
+        "gas_peak_force_ratio": 0.9820074676626585,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      },
+      "digital/1": {
+        "sample_count": 359,
+        "gas_ticks": 198,
+        "angle_in_target_s": 2.6,
+        "continuous_target_s": 1.45,
+        "peak_angle_deg": 27.6135343076359,
+        "rebound_deg": 0.121526211296333,
+        "gas_heading_deg": 79.6248950280436,
+        "gas_avg_speed_mps": 19.108093666307855,
+        "gas_min_speed_mps": 16.0776596069336,
+        "exit_speed_mps": 20.0599575042725,
+        "exit_beta_deg": -0.000433101934776034,
+        "exit_yaw_rps": -3.0108560622466e-06,
+        "gas_start_body_kinetic_kj": 193.71577310588955,
+        "gas_end_body_kinetic_kj": 360.48527102693583,
+        "gas_signed_shaft_work_kj_approx": 453.1684838222656,
+        "gas_tread_dissipation_kj_approx": 256.68264650820475,
+        "peak_yaw_rps": 1.57125210762024,
+        "peak_yaw_accel_rps2": 8.247359991073559,
+        "recovery_s": 0.8833333333333333,
+        "gas_front_mean_use": 0.7201647793861502,
+        "gas_rear_mean_use": 0.8559285361431921,
+        "gas_rear_mean_slip": 0.36301589415047814,
+        "gas_rear_max_slip": 0.783313938056107,
+        "gas_rear_mean_slip_angle_deg": 18.432480603550026,
+        "gas_caster_avg_deg": 8.862938394297263,
+        "gas_peak_force_ratio": 0.9992233925859525,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      },
+      "digital/-1": {
+        "sample_count": 359,
+        "gas_ticks": 198,
+        "angle_in_target_s": 2.6,
+        "continuous_target_s": 1.45,
+        "peak_angle_deg": 27.6135293206867,
+        "rebound_deg": 0.121528848204403,
+        "gas_heading_deg": 79.6249029343433,
+        "gas_avg_speed_mps": 19.108092163548328,
+        "gas_min_speed_mps": 16.0776596069336,
+        "exit_speed_mps": 20.0599536895752,
+        "exit_beta_deg": 0.00042765423368453,
+        "exit_yaw_rps": 3.0971546038927e-06,
+        "gas_start_body_kinetic_kj": 193.71577310588955,
+        "gas_end_body_kinetic_kj": 360.48520935709314,
+        "gas_signed_shaft_work_kj_approx": 453.168434414723,
+        "gas_tread_dissipation_kj_approx": 256.6826569873629,
+        "peak_yaw_rps": 1.57125210762024,
+        "peak_yaw_accel_rps2": 8.247359991073619,
+        "recovery_s": 0.8833333333333333,
+        "gas_front_mean_use": 0.7201648143381227,
+        "gas_rear_mean_use": 0.8559285179058663,
+        "gas_rear_mean_slip": 0.3630159377885397,
+        "gas_rear_max_slip": 0.783313887042468,
+        "gas_rear_mean_slip_angle_deg": 18.432484156741587,
+        "gas_caster_avg_deg": 8.862940902502585,
+        "gas_peak_force_ratio": 0.9992234412819074,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      }
+    },
+    "R1_physics_p1_trace_maneuvers_sha256": "e2cf1b85fc0f88b3cd18c5e29144eaf9e16819f3f65e22dec3b25d3dd70c8325",
+    "R1_physics_p1_trace_manual_sha256": "4b2240004f10ac59093248d1cffa3647cf6161cadf8004e3553ba94c5d7b2ecf",
+    "R1": {
+      "manual/1": {
+        "sample_count": 419,
+        "gas_ticks": 228,
+        "angle_in_target_s": 3.7333333333333334,
+        "continuous_target_s": 3.7333333333333334,
+        "peak_angle_deg": 24.0976594818271,
+        "rebound_deg": 1.26872017104072,
+        "gas_heading_deg": 94.44199411767237,
+        "gas_avg_speed_mps": 19.71628544623392,
+        "gas_min_speed_mps": 16.2885437011719,
+        "exit_speed_mps": 19.4731540679932,
+        "exit_beta_deg": -3.50749232978473e-06,
+        "exit_yaw_rps": 2.83637035636275e-07,
+        "gas_start_body_kinetic_kj": 197.38549392120495,
+        "gas_end_body_kinetic_kj": 348.41763349327425,
+        "gas_signed_shaft_work_kj_approx": 544.0707590456211,
+        "gas_tread_dissipation_kj_approx": 357.73393701871254,
+        "peak_yaw_rps": 1.00025761127472,
+        "peak_yaw_accel_rps2": 8.556434512138322,
+        "recovery_s": 0.7333333333333333,
+        "gas_front_mean_use": 0.6657196832899485,
+        "gas_rear_mean_use": 0.7996610322683991,
+        "gas_rear_mean_slip": 0.48118117076120304,
+        "gas_rear_max_slip": 0.853893813738223,
+        "gas_rear_mean_slip_angle_deg": 24.023360412484553,
+        "gas_caster_avg_deg": 0.0,
+        "gas_peak_force_ratio": 0.935681296544868,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      },
+      "manual/-1": {
+        "sample_count": 419,
+        "gas_ticks": 228,
+        "angle_in_target_s": 3.7333333333333334,
+        "continuous_target_s": 3.7333333333333334,
+        "peak_angle_deg": 24.0976557079717,
+        "rebound_deg": 1.26872082128406,
+        "gas_heading_deg": 94.44198327474707,
+        "gas_avg_speed_mps": 19.716287638011732,
+        "gas_min_speed_mps": 16.2885475158691,
+        "exit_speed_mps": 19.4731540679932,
+        "exit_beta_deg": 2.80599413866835e-06,
+        "exit_yaw_rps": -2.96738051019929e-07,
+        "gas_start_body_kinetic_kj": 197.38553955501337,
+        "gas_end_body_kinetic_kj": 348.41763349327425,
+        "gas_signed_shaft_work_kj_approx": 544.0706843093268,
+        "gas_tread_dissipation_kj_approx": 357.73391897188407,
+        "peak_yaw_rps": 1.00025773048401,
+        "peak_yaw_accel_rps2": 8.556435406208042,
+        "recovery_s": 0.7333333333333333,
+        "gas_front_mean_use": 0.6657197674988646,
+        "gas_rear_mean_use": 0.7996610267629658,
+        "gas_rear_mean_slip": 0.4811809994941265,
+        "gas_rear_max_slip": 0.853893491005948,
+        "gas_rear_mean_slip_angle_deg": 24.02336002315383,
+        "gas_caster_avg_deg": 0.0,
+        "gas_peak_force_ratio": 0.9356812857204734,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      },
+      "digital/1": {
+        "sample_count": 359,
+        "gas_ticks": 198,
+        "angle_in_target_s": 2.1166666666666667,
+        "continuous_target_s": 1.4666666666666666,
+        "peak_angle_deg": 28.1178465748535,
+        "rebound_deg": 0.0714392741284748,
+        "gas_heading_deg": 68.19253971873448,
+        "gas_avg_speed_mps": 19.130849578163843,
+        "gas_min_speed_mps": 16.1019172668457,
+        "exit_speed_mps": 21.0511798858643,
+        "exit_beta_deg": -8.04044142163141e-05,
+        "exit_yaw_rps": -2.45492606154585e-06,
+        "gas_start_body_kinetic_kj": 194.27231631940887,
+        "gas_end_body_kinetic_kj": 374.184314344702,
+        "gas_signed_shaft_work_kj_approx": 455.37597878728565,
+        "gas_tread_dissipation_kj_approx": 244.53947701787843,
+        "peak_yaw_rps": 1.5141270160675,
+        "peak_yaw_accel_rps2": 7.638391256332441,
+        "recovery_s": 0.5833333333333334,
+        "gas_front_mean_use": 0.6661534062483803,
+        "gas_rear_mean_use": 0.8291912076395282,
+        "gas_rear_mean_slip": 0.36752952799824756,
+        "gas_rear_max_slip": 0.779336228624355,
+        "gas_rear_mean_slip_angle_deg": 17.913868510999887,
+        "gas_caster_avg_deg": 8.71761463334197,
+        "gas_peak_force_ratio": 0.980850189242691,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      },
+      "digital/-1": {
+        "sample_count": 359,
+        "gas_ticks": 198,
+        "angle_in_target_s": 2.1166666666666667,
+        "continuous_target_s": 1.4666666666666666,
+        "peak_angle_deg": 28.1178565646813,
+        "rebound_deg": 0.0714392980134751,
+        "gas_heading_deg": 68.19253211659164,
+        "gas_avg_speed_mps": 19.13084954926462,
+        "gas_min_speed_mps": 16.1019172668457,
+        "exit_speed_mps": 21.0511817932129,
+        "exit_beta_deg": 8.37503658577575e-05,
+        "exit_yaw_rps": 2.44584089159616e-06,
+        "gas_start_body_kinetic_kj": 194.27231631940887,
+        "gas_end_body_kinetic_kj": 374.1844400061056,
+        "gas_signed_shaft_work_kj_approx": 455.3761217978813,
+        "gas_tread_dissipation_kj_approx": 244.53942195463503,
+        "peak_yaw_rps": 1.5141270160675,
+        "peak_yaw_accel_rps2": 7.638391256332381,
+        "recovery_s": 0.5833333333333334,
+        "gas_front_mean_use": 0.6661533748441691,
+        "gas_rear_mean_use": 0.8291912747889937,
+        "gas_rear_mean_slip": 0.3675294888483425,
+        "gas_rear_max_slip": 0.77933632482611,
+        "gas_rear_mean_slip_angle_deg": 17.913860402850172,
+        "gas_caster_avg_deg": 8.717607964643292,
+        "gas_peak_force_ratio": 0.9808502499612086,
+        "tcs_esc_ticks": 0,
+        "gas_shifts": 0
+      }
+    }
+  },
+  "patches": {
+    "R1": "90735e8a2fd463b0828f4ada313b6c4053bfd4731ae9013741d22753cbd6ec1f",
+    "R2": "3a804771f8ddc701619f5b15fe5df979bad98ecf64939150ee7273d2709f394c"
+  },
+  "generated_native_assets": {
+    "equipment_native.res": {
+      "size": 122903,
+      "sha256": "747d42a768df028d251018ce88ee741ca9bcb09ab9fb52e41f491575db8eb3f1"
+    },
+    "jump_native.res": {
+      "size": 180460,
+      "sha256": "3fd3dcfbe4fffff2b8b5ff0e359976be384459470c32b1e87c0ab8b7213f111a"
+    },
+    "kevin_ground_native.res": {
+      "size": 531522,
+      "sha256": "9c87627cb99db30782d984cb8c7fda2ac73121818d7c676f99904e459996a9a8"
+    },
+    "landing_motion.res": {
+      "size": 99326,
+      "sha256": "e6877ef88e4479627e462cae2f22beb3efe950492873846e9d92281c9bd94fb5"
+    },
+    "native_body.scn": {
+      "size": 768787,
+      "sha256": "dfb417d023dd9b9c847759d5624b9471613e8b05fdc3f4130228d3c73ae2705c"
+    },
+    "parkour_native.res": {
+      "size": 124520,
+      "sha256": "07a427f47882d7519ac5178d43420d0f5ca443ba293e6d2e7bccb1b56a8a9058"
+    }
+  },
+  "snapshot": {
+    "tracked_files": 474,
+    "source_bytes": 57676756,
+    "import_cache_bytes": 64750036,
+    "path_scope": "single disposable copy, original imported assets reused by copying, not reimported"
+  },
+  "qa_scripts": {
+    "test_open_review.gd": "a5468a99ac286e6a1360ae70b5eb8486d376e3d04dc7e4754940a2a5c0e3d506",
+    "check_review.gd": "010d353b95c2c839bf626393eb1a1f1acf78dc98fa30edf831f7f288dbb37b1f"
+  }
+}

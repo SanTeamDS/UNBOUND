@@ -35,7 +35,10 @@ var _weight:=0.
 var _mode:=0
 var _carry:=0.
 
+var _clearance:=preload("res://game/player/native_gesture_clearance.gd").new()
+
 func configure_display(sk:Skeleton3D)->void:
+	_clearance.setup(sk)
 	_spine=sk.find_bone("Spine");_chest=sk.find_bone("Chest");_left=sk.find_bone("LeftUpperArm");_right=sk.find_bone("RightUpperArm");_item=sk.find_bone("B-handProp.R");_support=sk.find_bone("B-handProp.L")
 
 func _rotate_branch(sk:Skeleton3D,bone:int,q:Quaternion)->void:
@@ -63,7 +66,25 @@ func _axis_angle(sk:Skeleton3D,pivot:Vector3,target:Vector3,axis:Vector3,mode:in
 	if from.length_squared()<.5 or to.length_squared()<.5:return 0.
 	return atan2(axis.dot(from.cross(to)),clampf(from.dot(to),-1.,1.))
 
+var _exchange:=preload("res://game/player/native_item_exchange.gd").new()
+
+func get_display_mode(requested:int)->int:
+	return _exchange.displayed if _exchange.selected == requested else requested
+
 func compose_display(dt:float,sk:Skeleton3D,cam:Camera3D,mode:int,wanted:bool,special:bool,carry:float)->void:
+	var dip:float=_exchange.suspend(mode) if special else _exchange.advance(mode,dt,wanted)
+	if wanted and not special and mode in [0,3]:_clearance.apply(sk)
+	# Body-local pitch lowers the attached item at the transition midpoint;
+	# never twist the wrist/socket, move the feet, or delay input. Both
+	# shoulders rotate about their shared axis to preserve two-hand spacing.
+	if dip>0.0 and _left>=0 and _right>=0:
+		var line:=sk.get_bone_global_pose(_right).origin-sk.get_bone_global_pose(_left).origin
+		if line.length_squared()>.00001:
+			var axle:=line.normalized()
+			if axle.dot(Vector3.RIGHT)<0.:axle=-axle
+			var swing:=Quaternion(axle,deg_to_rad(8.)*dip)
+			_rotate_branch(sk,_right,swing)
+			if mode==2 or _exchange.displayed==2:_rotate_branch(sk,_left,swing)
 	if special or mode not in [1,2] or not is_instance_valid(cam) or mini(mini(_left,_right),mini(_spine,mini(_chest,_item)))<0:
 		_mode=0;_weight=0.;_carry=0.;return
 	if mode!=_mode:_weight=0.;_carry=0.;_mode=mode

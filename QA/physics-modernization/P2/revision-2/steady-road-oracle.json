@@ -1,0 +1,10 @@
+{
+  "seed": 62022,
+  "cases": 12000,
+  "description": "algebraic equilibrium only; not a gameplay measure",
+  "R1_fraction_of_required_crank_torque_range": [
+    0.013457931328234437,
+    0.9263858065164672
+  ],
+  "R2_max_abs_crank_torque_error_Nm": 1.7564616427989677e-11
+}

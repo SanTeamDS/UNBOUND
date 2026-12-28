@@ -1,0 +1,639 @@
+{
+  "cabin_entry": {
+    "source_frame": 84,
+    "t": 0.50595238095238,
+    "exiting": false,
+    "contacts": {
+      "LeftUpperArm": {
+        "actual_car_m": [
+          -0.79114,
+          1.1624,
+          0.03801
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerArm": {
+        "actual_car_m": [
+          -0.85585,
+          0.94243,
+          0.17958
+        ],
+        "native_anchor_error_mm": 35.47
+      },
+      "LeftHand": {
+        "actual_car_m": [
+          -1.05168,
+          1.07096,
+          0.15457
+        ],
+        "native_anchor_error_mm": 44.07
+      },
+      "LeftMiddleProximal": {
+        "actual_car_m": [
+          -1.05867,
+          0.97439,
+          0.10125
+        ],
+        "native_anchor_error_mm": 56.99
+      },
+      "LeftMiddleDistal": {
+        "actual_car_m": [
+          -1.04155,
+          0.91312,
+          0.0762
+        ],
+        "native_anchor_error_mm": 75.8
+      },
+      "LeftUpperLeg": {
+        "actual_car_m": [
+          -0.94103,
+          0.63248,
+          0.26223
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerLeg": {
+        "actual_car_m": [
+          -1.31417,
+          0.45931,
+          0.23541
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftFoot": {
+        "actual_car_m": [
+          -1.4719,
+          0.1364,
+          0.38188
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftToes": {
+        "actual_car_m": [
+          -1.47717,
+          0.03866,
+          0.23388
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightUpperArm": {
+        "actual_car_m": [
+          -0.49442,
+          0.92404,
+          0.15625
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerArm": {
+        "actual_car_m": [
+          -0.34016,
+          0.85403,
+          0.36582
+        ],
+        "native_anchor_error_mm": 35.46
+      },
+      "RightHand": {
+        "actual_car_m": [
+          -0.52758,
+          0.96374,
+          0.27453
+        ],
+        "native_anchor_error_mm": 17.02
+      },
+      "RightMiddleProximal": {
+        "actual_car_m": [
+          -0.51187,
+          0.86966,
+          0.21866
+        ],
+        "native_anchor_error_mm": 51.86
+      },
+      "RightMiddleDistal": {
+        "actual_car_m": [
+          -0.508,
+          0.8253,
+          0.16679
+        ],
+        "native_anchor_error_mm": 73.13
+      },
+      "RightUpperLeg": {
+        "actual_car_m": [
+          -0.77016,
+          0.63482,
+          0.29446
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerLeg": {
+        "actual_car_m": [
+          -0.59954,
+          0.7447,
+          -0.06435
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightFoot": {
+        "actual_car_m": [
+          -0.89504,
+          0.50238,
+          -0.1319
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightToes": {
+        "actual_car_m": [
+          -0.87781,
+          0.40463,
+          -0.27899
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftSole": {
+        "min_car_y": 0.01199623469797359
+      },
+      "RightSole": {
+        "min_car_y": 0.37797751375237143
+      }
+    }
+  },
+  "cabin_settle": {
+    "source_frame": 145,
+    "t": 0.869047619047617,
+    "exiting": false,
+    "contacts": {
+      "LeftUpperArm": {
+        "actual_car_m": [
+          -0.54088,
+          1.05516,
+          0.23848
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerArm": {
+        "actual_car_m": [
+          -0.79213,
+          0.97918,
+          0.17754
+        ],
+        "native_anchor_error_mm": 35.47
+      },
+      "LeftHand": {
+        "actual_car_m": [
+          -1.01704,
+          0.95559,
+          0.11153
+        ],
+        "native_anchor_error_mm": 74.69
+      },
+      "LeftMiddleProximal": {
+        "actual_car_m": [
+          -1.01418,
+          0.88772,
+          0.02433
+        ],
+        "native_anchor_error_mm": 73.32
+      },
+      "LeftMiddleDistal": {
+        "actual_car_m": [
+          -1.00069,
+          0.83309,
+          -0.01451
+        ],
+        "native_anchor_error_mm": 84.09
+      },
+      "LeftUpperLeg": {
+        "actual_car_m": [
+          -0.4335,
+          0.52582,
+          0.27639
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerLeg": {
+        "actual_car_m": [
+          -0.63711,
+          0.55699,
+          -0.08069
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftFoot": {
+        "actual_car_m": [
+          -0.44641,
+          0.4333,
+          -0.39524
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftToes": {
+        "actual_car_m": [
+          -0.44641,
+          0.33556,
+          -0.54334
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightUpperArm": {
+        "actual_car_m": [
+          -0.14447,
+          1.04614,
+          0.27873
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerArm": {
+        "actual_car_m": [
+          0.02545,
+          0.84813,
+          0.2114
+        ],
+        "native_anchor_error_mm": 35.46
+      },
+      "RightHand": {
+        "actual_car_m": [
+          -0.17811,
+          0.91026,
+          0.1104
+        ],
+        "native_anchor_error_mm": 28.05
+      },
+      "RightMiddleProximal": {
+        "actual_car_m": [
+          -0.17565,
+          0.83882,
+          0.02607
+        ],
+        "native_anchor_error_mm": 15.79
+      },
+      "RightMiddleDistal": {
+        "actual_car_m": [
+          -0.18354,
+          0.78129,
+          -0.01001
+        ],
+        "native_anchor_error_mm": 34.23
+      },
+      "RightUpperLeg": {
+        "actual_car_m": [
+          -0.26026,
+          0.52817,
+          0.29137
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerLeg": {
+        "actual_car_m": [
+          -0.07892,
+          0.55931,
+          -0.07751
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightFoot": {
+        "actual_car_m": [
+          -0.25309,
+          0.43238,
+          -0.40025
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightToes": {
+        "actual_car_m": [
+          -0.25309,
+          0.33464,
+          -0.54835
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftSole": {
+        "min_car_y": 0.308900752336407
+      },
+      "RightSole": {
+        "min_car_y": 0.307977308919429
+      }
+    }
+  },
+  "cabin_drive": {
+    "source_frame": 167,
+    "t": 0.999999999999998,
+    "exiting": false,
+    "contacts": {
+      "LeftUpperArm": {
+        "actual_car_m": [
+          -0.53982,
+          1.06509,
+          0.28128
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerArm": {
+        "actual_car_m": [
+          -0.68909,
+          0.878,
+          0.15747
+        ],
+        "native_anchor_error_mm": 35.47
+      },
+      "LeftHand": {
+        "actual_car_m": [
+          -0.51151,
+          1.03025,
+          0.12951
+        ],
+        "native_anchor_error_mm": 18.69
+      },
+      "LeftMiddleProximal": {
+        "actual_car_m": [
+          -0.50043,
+          0.98374,
+          0.02984
+        ],
+        "native_anchor_error_mm": 23.4
+      },
+      "LeftMiddleDistal": {
+        "actual_car_m": [
+          -0.48637,
+          0.93765,
+          -0.01865
+        ],
+        "native_anchor_error_mm": 44.62
+      },
+      "LeftUpperLeg": {
+        "actual_car_m": [
+          -0.43324,
+          0.53455,
+          0.30068
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerLeg": {
+        "actual_car_m": [
+          -0.60624,
+          0.55882,
+          -0.0727
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftFoot": {
+        "actual_car_m": [
+          -0.44091,
+          0.4324,
+          -0.40025
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftToes": {
+        "actual_car_m": [
+          -0.44091,
+          0.33466,
+          -0.54835
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightUpperArm": {
+        "actual_car_m": [
+          -0.14432,
+          1.05294,
+          0.32894
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerArm": {
+        "actual_car_m": [
+          -0.01505,
+          0.87474,
+          0.17354
+        ],
+        "native_anchor_error_mm": 35.46
+      },
+      "RightHand": {
+        "actual_car_m": [
+          -0.19252,
+          1.02213,
+          0.12583
+        ],
+        "native_anchor_error_mm": 26.88
+      },
+      "RightMiddleProximal": {
+        "actual_car_m": [
+          -0.19811,
+          0.9819,
+          0.02302
+        ],
+        "native_anchor_error_mm": 19.54
+      },
+      "RightMiddleDistal": {
+        "actual_car_m": [
+          -0.21146,
+          0.93978,
+          -0.02915
+        ],
+        "native_anchor_error_mm": 38.76
+      },
+      "RightUpperLeg": {
+        "actual_car_m": [
+          -0.26035,
+          0.53689,
+          0.31921
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerLeg": {
+        "actual_car_m": [
+          -0.10929,
+          0.56114,
+          -0.06358
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightFoot": {
+        "actual_car_m": [
+          -0.25309,
+          0.43238,
+          -0.40025
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightToes": {
+        "actual_car_m": [
+          -0.25309,
+          0.33464,
+          -0.54835
+        ],
+        "native_anchor_error_mm": 0.01
+      },
+      "LeftSole": {
+        "min_car_y": 0.3079977949813598
+      },
+      "RightSole": {
+        "min_car_y": 0.3079771021442209
+      }
+    },
+    "triangle_intersections": 558,
+    "regions": {
+      "foot/leg/knee": 114,
+      "foot/foot": 90,
+      "arm/arm": 232,
+      "arm/hand": 76,
+      "shoulder/shoulder": 15,
+      "hand/hand": 31
+    }
+  },
+  "cabin_exit": {
+    "source_frame": 169,
+    "t": 0.993589743589744,
+    "exiting": true,
+    "contacts": {
+      "LeftUpperArm": {
+        "actual_car_m": [
+          -0.53983,
+          1.06507,
+          0.28117
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerArm": {
+        "actual_car_m": [
+          -0.69008,
+          0.87705,
+          0.15997
+        ],
+        "native_anchor_error_mm": 35.47
+      },
+      "LeftHand": {
+        "actual_car_m": [
+          -0.51179,
+          1.02831,
+          0.13112
+        ],
+        "native_anchor_error_mm": 18.5
+      },
+      "LeftMiddleProximal": {
+        "actual_car_m": [
+          -0.50072,
+          0.9818,
+          0.03146
+        ],
+        "native_anchor_error_mm": 23.36
+      },
+      "LeftMiddleDistal": {
+        "actual_car_m": [
+          -0.48658,
+          0.93573,
+          -0.01704
+        ],
+        "native_anchor_error_mm": 44.58
+      },
+      "LeftUpperLeg": {
+        "actual_car_m": [
+          -0.43324,
+          0.53452,
+          0.30061
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftLowerLeg": {
+        "actual_car_m": [
+          -0.60633,
+          0.5588,
+          -0.07274
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftFoot": {
+        "actual_car_m": [
+          -0.44091,
+          0.4324,
+          -0.40025
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "LeftToes": {
+        "actual_car_m": [
+          -0.44091,
+          0.33466,
+          -0.54835
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightUpperArm": {
+        "actual_car_m": [
+          -0.14432,
+          1.05292,
+          0.32876
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerArm": {
+        "actual_car_m": [
+          -0.01504,
+          0.87469,
+          0.1734
+        ],
+        "native_anchor_error_mm": 35.46
+      },
+      "RightHand": {
+        "actual_car_m": [
+          -0.19252,
+          1.02214,
+          0.12586
+        ],
+        "native_anchor_error_mm": 26.85
+      },
+      "RightMiddleProximal": {
+        "actual_car_m": [
+          -0.19811,
+          0.98191,
+          0.02306
+        ],
+        "native_anchor_error_mm": 19.56
+      },
+      "RightMiddleDistal": {
+        "actual_car_m": [
+          -0.21145,
+          0.93979,
+          -0.02912
+        ],
+        "native_anchor_error_mm": 38.79
+      },
+      "RightUpperLeg": {
+        "actual_car_m": [
+          -0.26034,
+          0.53687,
+          0.31911
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightLowerLeg": {
+        "actual_car_m": [
+          -0.10915,
+          0.56112,
+          -0.06363
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightFoot": {
+        "actual_car_m": [
+          -0.25309,
+          0.43238,
+          -0.40025
+        ],
+        "native_anchor_error_mm": 0.0
+      },
+      "RightToes": {
+        "actual_car_m": [
+          -0.25309,
+          0.33464,
+          -0.54835
+        ],
+        "native_anchor_error_mm": 0.01
+      },
+      "LeftSole": {
+        "min_car_y": 0.30799759668531146
+      },
+      "RightSole": {
+        "min_car_y": 0.3079770622342237
+      }
+    }
+  }
+}

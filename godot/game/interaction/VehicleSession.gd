@@ -369,7 +369,8 @@ func _physics_process(dt: float) -> void:
 		# Keep parked and stop phase progression if a moving body, a new prop,
 		# or a door obstruction enters the swept path after initial validation.
 		# Never force the avatar through a solid collider to finish a timer.
-		if not car.can_transition() or not door_clear() or not exit_floor().is_finite():
+		var safe_floor:=exit_floor() if car.can_transition() and door_clear() else Vector3.INF
+		if not safe_floor.is_finite():
 			pose.apply(phase,state=="exit")
 			blocked_seconds += dt
 			if blocked_seconds >= 8.0 and host.has_method("reset_player"):
@@ -382,6 +383,10 @@ func _physics_process(dt: float) -> void:
 			camera_follow(dt)
 			return
 		blocked_seconds = 0.0
+		# Give the presentation the same validated support as the capsule.
+		# release() still independently validates before restoring controls.
+		if state=="exit" and pose.has_method("set_validated_exit_floor"):
+			pose.set_validated_exit_floor(safe_floor)
 		phase=minf(1.0,phase+dt/2.8) if state=="enter" else maxf(0.0,phase-dt/2.6)
 	car.set_door_ratio(pose.door(phase))
 	pose.apply(phase,state=="exit")

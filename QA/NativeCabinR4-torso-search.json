@@ -1,0 +1,179 @@
+[
+  {
+    "score": 0.0,
+    "hip_z": 0.28,
+    "hip_y": 0.585,
+    "pelvis_deg": 15,
+    "spine_deg": -6,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0,
+    "cushion_pen_m": 0.003314766101539135,
+    "butt_float_m": 0.001708607655018568,
+    "back_pen_m": 0.007260680198669434,
+    "back_gap_m": 0.044012486934661865,
+    "actual_triangle_pairs": {
+      "torso": 360,
+      "pelvis": 165
+    }
+  },
+  {
+    "score": 0.0,
+    "hip_z": 0.3,
+    "hip_y": 0.585,
+    "pelvis_deg": 10,
+    "spine_deg": -6,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0,
+    "cushion_pen_m": 0.00925182644277811,
+    "butt_float_m": 0.0,
+    "back_pen_m": 0.0,
+    "back_gap_m": 0.04346759617328644,
+    "actual_triangle_pairs": {
+      "pelvis": 185,
+      "torso": 363,
+      "head": 57
+    }
+  },
+  {
+    "score": 0.0,
+    "hip_z": 0.32,
+    "hip_y": 0.585,
+    "pelvis_deg": 0,
+    "spine_deg": 6,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0,
+    "cushion_pen_m": 0.0,
+    "butt_float_m": 0.01012575626373291,
+    "back_pen_m": 0.0,
+    "back_gap_m": 0.046137385070323944,
+    "actual_triangle_pairs": {
+      "pelvis": 204,
+      "torso": 420,
+      "head": 8
+    }
+  },
+  {
+    "score": 0.0,
+    "hip_z": 0.32,
+    "hip_y": 0.585,
+    "pelvis_deg": 5,
+    "spine_deg": 0,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0,
+    "cushion_pen_m": 0.00069932866608724,
+    "butt_float_m": 0.005914270877838135,
+    "back_pen_m": 0.0014359354972839355,
+    "back_gap_m": 0.037521157413721085,
+    "actual_triangle_pairs": {
+      "pelvis": 205,
+      "torso": 462
+    }
+  },
+  {
+    "score": 0.0018372535705566406,
+    "hip_z": 0.28,
+    "hip_y": 0.585,
+    "pelvis_deg": 10,
+    "spine_deg": 0,
+    "neck_deg": -12,
+    "roof_pen_m": 0.00045931339263916016,
+    "cushion_pen_m": 0.007108226418495178,
+    "butt_float_m": 0.00016282289288938046,
+    "back_pen_m": 0.0,
+    "back_gap_m": 0.0529726967215538,
+    "actual_triangle_pairs": {
+      "pelvis": 156,
+      "torso": 345,
+      "head": 8
+    }
+  },
+  {
+    "score": 0.00558086121082306,
+    "hip_z": 0.28,
+    "hip_y": 0.585,
+    "pelvis_deg": 5,
+    "spine_deg": 6,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0012742280960083008,
+    "cushion_pen_m": 0.006737172603607178,
+    "butt_float_m": 0.0015065966872498393,
+    "back_pen_m": 0.0,
+    "back_gap_m": 0.0613827109336853,
+    "actual_triangle_pairs": {
+      "pelvis": 149,
+      "torso": 303,
+      "head": 16
+    }
+  },
+  {
+    "score": 0.006977558135986328,
+    "hip_z": 0.3,
+    "hip_y": 0.585,
+    "pelvis_deg": 0,
+    "spine_deg": 12,
+    "neck_deg": -12,
+    "roof_pen_m": 0.001744389533996582,
+    "cushion_pen_m": 0.0019262507557868958,
+    "butt_float_m": 0.005446135066449642,
+    "back_pen_m": 0.0,
+    "back_gap_m": 0.05257052555680275,
+    "actual_triangle_pairs": {
+      "pelvis": 157,
+      "torso": 370,
+      "head": 20
+    }
+  },
+  {
+    "score": 0.007909465789794921,
+    "hip_z": 0.3,
+    "hip_y": 0.585,
+    "pelvis_deg": 5,
+    "spine_deg": 6,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0017524957656860352,
+    "cushion_pen_m": 0.006734210066497326,
+    "butt_float_m": 0.0,
+    "back_pen_m": 0.008299827575683594,
+    "back_gap_m": 0.04447814077138901,
+    "actual_triangle_pairs": {
+      "pelvis": 176,
+      "torso": 373,
+      "head": 20
+    }
+  },
+  {
+    "score": 0.008030990600585939,
+    "hip_z": 0.28,
+    "hip_y": 0.585,
+    "pelvis_deg": 0,
+    "spine_deg": 12,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0012661218643188477,
+    "cushion_pen_m": 0.006633847951889038,
+    "butt_float_m": 0.00287783145904541,
+    "back_pen_m": 0.0,
+    "back_gap_m": 0.06847572326660156,
+    "actual_triangle_pairs": {
+      "torso": 261,
+      "pelvis": 139,
+      "head": 16
+    }
+  },
+  {
+    "score": 0.008699435949325561,
+    "hip_z": 0.32,
+    "hip_y": 0.585,
+    "pelvis_deg": 10,
+    "spine_deg": -6,
+    "neck_deg": -12,
+    "roof_pen_m": 0.0,
+    "cushion_pen_m": 0.006781702861189842,
+    "butt_float_m": 0.0,
+    "back_pen_m": 0.01089981198310852,
+    "back_gap_m": 0.030935104936361313,
+    "actual_triangle_pairs": {
+      "pelvis": 208,
+      "torso": 483
+    }
+  }
+]

@@ -1,0 +1,16 @@
+character_smoke 0
+WorldIntegrationTest 0
+DrivingLabTest 0
+CityGraphicsTest 0
+WorldSettingsTest 0
+DisplayEffectsTest 0
+LightingQualityTest 0
+WeatherTest 0
+MirrorsTest 0
+AdaptiveQualityTest 0
+RiversideWaterTest 0
+CityPresentationTest 0
+NightTest 0
+SettingsTest 0
+SettingsMenuTest 0
+world_smoke 0

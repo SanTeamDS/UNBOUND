@@ -1,0 +1,6 @@
+; Isolated QA project; not the UNBOUND game.
+config_version=5
+[application]
+config/name="UNBOUND P2 pure powertrain QA"
+[rendering]
+renderer/rendering_method="gl_compatibility"

@@ -1,0 +1,44 @@
+{
+  "head": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "status": "Applied to live working tree; not staged, committed, or pushed",
+  "tested_controller_sha256": "83d7d6855efd44db23834505c2a8ce88c08e56b3d013b7ece299244f3256d6c4",
+  "live_files": {
+    "godot/vehicles/unbound/core/VehicleController.gd": {
+      "bytes": 40426,
+      "sha256": "83d7d6855efd44db23834505c2a8ce88c08e56b3d013b7ece299244f3256d6c4",
+      "normalized_sha256": "83d7d6855efd44db23834505c2a8ce88c08e56b3d013b7ece299244f3256d6c4",
+      "matches_snapshot_normalized": true
+    },
+    "godot/lab/telemetry/Telemetry.gd": {
+      "bytes": 10771,
+      "sha256": "57ea8a178ff419bb53eda16d8c7bb4924f8ff53db56084c66eb2b3ed6694857d",
+      "normalized_sha256": "62c80cae91ce899397d3aa91802c455db38fbad5b0ba6251140e7dbb0d48cb5c",
+      "matches_snapshot_normalized": true
+    },
+    "godot/vehicles/unbound/core/DriverAuthority.gd": {
+      "bytes": 769,
+      "sha256": "12f0a743139dfd3020351dfda768d2cd78eb4e2b1c13b13a99609387713c5cd4",
+      "normalized_sha256": "12f0a743139dfd3020351dfda768d2cd78eb4e2b1c13b13a99609387713c5cd4",
+      "matches_snapshot_normalized": true
+    },
+    "godot/vehicles/unbound/core/NormalCornerBudget.gd": {
+      "bytes": 1214,
+      "sha256": "4cc1407341d13c35467ac91b2252705c240f4c797682d7037116419adcbdfe8a",
+      "normalized_sha256": "4cc1407341d13c35467ac91b2252705c240f4c797682d7037116419adcbdfe8a",
+      "matches_snapshot_normalized": true
+    }
+  },
+  "patch_sha256": "46b04c9814ee456d71130e748e5b3ab51203ba5e5e7a2bd6bdebce6be0a66e0c",
+  "patch_forward_checked": true,
+  "reverse_patch_checked": true,
+  "p0_corner_drive_stock_match": 36,
+  "final_scenarios": [
+    "D3_speed",
+    "D3_corner",
+    "D3_authority",
+    "D3_normal",
+    "D3_lab",
+    "D3_world"
+  ],
+  "proof_dir": "D:\\DS\\Work\\TeamDS\\UNBOUND\\QA\\physics-modernization\\normal-authority-budget-validation-20261229-012921-913299"
+}

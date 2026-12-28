@@ -1,0 +1,299 @@
+{
+  "rest": {
+    "edge_factors": {
+      "arm": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      },
+      "face/head": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      },
+      "foot": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      },
+      "hand": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      },
+      "leg/knee": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      },
+      "pelvis/thigh": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      },
+      "shoulder": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      },
+      "trunk": {
+        "p01": 1.0,
+        "p50": 1.0,
+        "p99": 1.0
+      }
+    },
+    "display_vs_driver_origins_mm": {
+      "LeftHand": 0.0,
+      "LeftMiddleDistal": 0.0,
+      "LeftFoot": 0.0,
+      "RightHand": 0.0,
+      "RightMiddleDistal": 0.0,
+      "RightFoot": 0.0
+    },
+    "crossing_triangle_pairs": 0,
+    "new_versus_bind": 0,
+    "locations": {}
+  },
+  "idle": {
+    "edge_factors": {
+      "arm": {
+        "p01": 0.8216,
+        "p50": 1.0,
+        "p99": 1.1685
+      },
+      "face/head": {
+        "p01": 0.8892,
+        "p50": 1.0,
+        "p99": 1.0485
+      },
+      "foot": {
+        "p01": 0.9264,
+        "p50": 1.0,
+        "p99": 1.0772
+      },
+      "hand": {
+        "p01": 0.8831,
+        "p50": 0.9993,
+        "p99": 1.1132
+      },
+      "leg/knee": {
+        "p01": 0.9582,
+        "p50": 1.0,
+        "p99": 1.0757
+      },
+      "pelvis/thigh": {
+        "p01": 0.921,
+        "p50": 0.9994,
+        "p99": 1.1064
+      },
+      "shoulder": {
+        "p01": 0.2907,
+        "p50": 0.9928,
+        "p99": 1.9276
+      },
+      "trunk": {
+        "p01": 0.8845,
+        "p50": 1.0,
+        "p99": 1.3019
+      }
+    },
+    "display_vs_driver_origins_mm": {
+      "LeftHand": 71.792,
+      "LeftMiddleDistal": 32.401,
+      "LeftFoot": 0.0,
+      "RightHand": 72.137,
+      "RightMiddleDistal": 37.975,
+      "RightFoot": 0.002
+    },
+    "crossing_triangle_pairs": 0,
+    "new_versus_bind": 0,
+    "locations": {}
+  },
+  "walk": {
+    "edge_factors": {
+      "arm": {
+        "p01": 0.7648,
+        "p50": 1.0,
+        "p99": 1.23
+      },
+      "face/head": {
+        "p01": 0.6787,
+        "p50": 1.0,
+        "p99": 1.2679
+      },
+      "foot": {
+        "p01": 0.7591,
+        "p50": 1.0,
+        "p99": 1.237
+      },
+      "hand": {
+        "p01": 0.8304,
+        "p50": 0.9996,
+        "p99": 1.1303
+      },
+      "leg/knee": {
+        "p01": 0.5138,
+        "p50": 1.0,
+        "p99": 1.4302
+      },
+      "pelvis/thigh": {
+        "p01": 0.8138,
+        "p50": 1.0026,
+        "p99": 1.2472
+      },
+      "shoulder": {
+        "p01": 0.293,
+        "p50": 0.9971,
+        "p99": 1.9602
+      },
+      "trunk": {
+        "p01": 0.891,
+        "p50": 1.0,
+        "p99": 1.2415
+      }
+    },
+    "display_vs_driver_origins_mm": {
+      "LeftHand": 68.763,
+      "LeftMiddleDistal": 29.123,
+      "LeftFoot": 0.0,
+      "RightHand": 71.305,
+      "RightMiddleDistal": 27.954,
+      "RightFoot": 0.002
+    },
+    "crossing_triangle_pairs": 0,
+    "new_versus_bind": 0,
+    "locations": {}
+  },
+  "brace": {
+    "edge_factors": {
+      "arm": {
+        "p01": 0.7609,
+        "p50": 1.0,
+        "p99": 1.3525
+      },
+      "face/head": {
+        "p01": 0.9162,
+        "p50": 1.0,
+        "p99": 1.2978
+      },
+      "foot": {
+        "p01": 0.7436,
+        "p50": 1.0,
+        "p99": 1.5576
+      },
+      "hand": {
+        "p01": 0.6842,
+        "p50": 0.9951,
+        "p99": 1.3701
+      },
+      "leg/knee": {
+        "p01": 0.4637,
+        "p50": 1.0,
+        "p99": 1.8412
+      },
+      "pelvis/thigh": {
+        "p01": 0.3002,
+        "p50": 0.9984,
+        "p99": 1.7382
+      },
+      "shoulder": {
+        "p01": 0.658,
+        "p50": 1.0011,
+        "p99": 1.5475
+      },
+      "trunk": {
+        "p01": 0.4225,
+        "p50": 1.0,
+        "p99": 1.9782
+      }
+    },
+    "display_vs_driver_origins_mm": {
+      "LeftHand": 72.482,
+      "LeftMiddleDistal": 43.471,
+      "LeftFoot": 0.0,
+      "RightHand": 66.95,
+      "RightMiddleDistal": 51.811,
+      "RightFoot": 0.0
+    },
+    "crossing_triangle_pairs": 683,
+    "new_versus_bind": 683,
+    "locations": {
+      "trunk/trunk": 76,
+      "arm/leg/knee": 142,
+      "leg/knee/leg/knee": 295,
+      "hand/hand": 93,
+      "pelvis/thigh/pelvis/thigh": 34,
+      "pelvis/thigh/trunk": 43
+    }
+  },
+  "seat": {
+    "edge_factors": {
+      "arm": {
+        "p01": 0.3563,
+        "p50": 1.0,
+        "p99": 1.4457
+      },
+      "face/head": {
+        "p01": 0.6545,
+        "p50": 1.0,
+        "p99": 1.2551
+      },
+      "foot": {
+        "p01": 0.7958,
+        "p50": 1.0,
+        "p99": 1.239
+      },
+      "hand": {
+        "p01": 0.4966,
+        "p50": 0.9991,
+        "p99": 1.4052
+      },
+      "leg/knee": {
+        "p01": 0.4659,
+        "p50": 1.0,
+        "p99": 1.7883
+      },
+      "pelvis/thigh": {
+        "p01": 0.2281,
+        "p50": 1.023,
+        "p99": 1.7596
+      },
+      "shoulder": {
+        "p01": 0.4376,
+        "p50": 0.9992,
+        "p99": 2.3844
+      },
+      "trunk": {
+        "p01": 0.835,
+        "p50": 1.0,
+        "p99": 1.3861
+      }
+    },
+    "display_vs_driver_origins_mm": {
+      "LeftHand": 7.891,
+      "LeftMiddleDistal": 60.11,
+      "LeftFoot": 0.0,
+      "RightHand": 5.883,
+      "RightMiddleDistal": 62.648,
+      "RightFoot": 0.006
+    },
+    "crossing_triangle_pairs": 2773,
+    "new_versus_bind": 2773,
+    "locations": {
+      "hand/trunk": 140,
+      "leg/knee/leg/knee": 257,
+      "hand/shoulder": 481,
+      "shoulder/shoulder": 121,
+      "arm/arm": 762,
+      "arm/hand": 148,
+      "arm/shoulder": 212,
+      "arm/trunk": 300,
+      "pelvis/thigh/pelvis/thigh": 85,
+      "leg/knee/trunk": 183,
+      "shoulder/trunk": 10,
+      "pelvis/thigh/trunk": 49,
+      "hand/hand": 24,
+      "leg/knee/pelvis/thigh": 1
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "source": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "patch_sha256": "6f5989a796aca30a1c0741dfce6e0385a657cf59806c59d1898da2d6b1de229b",
+  "scenarios": {
+    "STOCK_stock_drivetrain": {
+      "exit": 0,
+      "lines": [
+        "Drive: shifts 2 peak shift acceleration step 1.941 m/s2",
+        "Drive: dry lift dv 1.071 slip 0.017",
+        "Drive: ice lift dv 0.588 slip 0.055",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drivetrain failures 0"
+      ]
+    },
+    "STOCK_axles": {
+      "exit": 0,
+      "lines": [
+        "Front share 1.0 acceleration s 7.75 stop m 40.9316177368164",
+        "Front share 0.0 acceleration s 4.68333333333333 stop m 36.0016326904297",
+        "Front share 0.45 acceleration s 3.8 stop m 36.0220184326172",
+        "Axle failures 0"
+      ]
+    },
+    "STOCK_offroad": {
+      "exit": 0,
+      "lines": [
+        "Offroad 0-100 7.4 s, 100-0 43.4806060791016 m, powered ticks 441",
+        "Roll 4.21062507377115 deg, yaw -0.36824268102646",
+        "Offroad failures 0"
+      ]
+    },
+    "PATCH_OFF_stock_drivetrain": {
+      "exit": 0,
+      "lines": [
+        "Drive: shifts 2 peak shift acceleration step 1.941 m/s2",
+        "Drive: dry lift dv 1.071 slip 0.017",
+        "Drive: ice lift dv 0.588 slip 0.055",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drive: split launch v 2.150 tread overspeed 0.310 m/s bias 846.7 Nm",
+        "Drivetrain failures 0"
+      ]
+    },
+    "PATCH_OFF_axles": {
+      "exit": 0,
+      "lines": [
+        "Front share 1.0 acceleration s 7.75 stop m 40.9316177368164",
+        "Front share 0.0 acceleration s 4.68333333333333 stop m 36.0016326904297",
+        "Front share 0.45 acceleration s 3.8 stop m 36.0220184326172",
+        "Axle failures 0"
+      ]
+    },
+    "PATCH_OFF_offroad": {
+      "exit": 0,
+      "lines": [
+        "Offroad 0-100 7.4 s, 100-0 43.4806060791016 m, powered ticks 441",
+        "Roll 4.21062507377115 deg, yaw -0.36824268102646",
+        "Offroad failures 0"
+      ]
+    },
+    "PATCH_ON_scalar": {
+      "exit": 0,
+      "lines": [
+        "P2_QA {\"checks\":30053,\"failures\":0,\"max_clutch_abs_Nm_after_0.73_limit\":452.6,\"max_output_error_Nm\":0.0,\"max_passive_energy_increase_J\":0.0000000000145519152283669}"
+      ]
+    },
+    "PATCH_ON_stock_drivetrain": {
+      "exit": 1,
+      "lines": [
+        "Drive: shifts 2 peak shift acceleration step 5.500 m/s2",
+        "ERROR: Torque discontinuity during shift",
+        "Drive: dry lift dv 1.071 slip 0.017",
+        "Drive: ice lift dv 0.588 slip 0.055",
+        "Drive: split launch v 1.721 tread overspeed 0.365 m/s bias 680.7 Nm",
+        "ERROR: Split launch tracking",
+        "Drive: split launch v 1.721 tread overspeed 0.365 m/s bias 680.7 Nm",
+        "ERROR: Split launch tracking",
+        "Drivetrain failures 3"
+      ],
+      "tail": [
+        "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+        "",
+        "Drive: shifts 2 peak shift acceleration step 5.500 m/s2",
+        "ERROR: Torque discontinuity during shift",
+        "   at: push_error (core/variant/variant_utility.cpp:1024)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] check (res://tests/physics/maneuvers.gd:16)",
+        "       [1] launch (res://tests/physics/drivetrain.gd:45)",
+        "Drive: dry lift dv 1.071 slip 0.017",
+        "Drive: ice lift dv 0.588 slip 0.055",
+        "Drive: split launch v 1.721 tread overspeed 0.365 m/s bias 680.7 Nm",
+        "ERROR: Split launch tracking",
+        "   at: push_error (core/variant/variant_utility.cpp:1024)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] check (res://tests/physics/maneuvers.gd:16)",
+        "       [1] split_launch (res://tests/physics/drivetrain.gd:85)",
+        "Drive: split launch v 1.721 tread overspeed 0.365 m/s bias 680.7 Nm",
+        "ERROR: Split launch tracking",
+        "   at: push_error (core/variant/variant_utility.cpp:1024)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] check (res://tests/physics/maneuvers.gd:16)",
+        "       [1] split_launch (res://tests/physics/drivetrain.gd:85)",
+        "Drivetrain failures 3"
+      ]
+    },
+    "PATCH_ON_axles": {
+      "exit": 0,
+      "lines": [
+        "Front share 1.0 acceleration s 7.93333333333333 stop m 40.8600463867188",
+        "Front share 0.0 acceleration s 4.85 stop m 35.8247451782227",
+        "Front share 0.45 acceleration s 3.95 stop m 35.9321060180664",
+        "Axle failures 0"
+      ]
+    },
+    "PATCH_ON_offroad": {
+      "exit": 0,
+      "lines": [
+        "Offroad 0-100 7.86666666666667 s, 100-0 43.4430084228516 m, powered ticks 444",
+        "Roll 4.99436110649979 deg, yaw -0.45852246880531",
+        "Offroad failures 0"
+      ]
+    }
+  },
+  "engine": "4.8.stable.official.6b1d9928d",
+  "default_off_stock_trace_identical": true
+}

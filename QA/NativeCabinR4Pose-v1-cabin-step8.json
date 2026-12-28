@@ -1,0 +1,658 @@
+{
+  "frames": [
+    {
+      "frame": 32,
+      "t": 0.196428571428572,
+      "exiting": false,
+      "contacts": {}
+    },
+    {
+      "frame": 40,
+      "t": 0.244047619047619,
+      "exiting": false,
+      "contacts": {}
+    },
+    {
+      "frame": 48,
+      "t": 0.291666666666667,
+      "exiting": false,
+      "contacts": {}
+    },
+    {
+      "frame": 56,
+      "t": 0.339285714285714,
+      "exiting": false,
+      "contacts": {}
+    },
+    {
+      "frame": 64,
+      "t": 0.386904761904762,
+      "exiting": false,
+      "contacts": {}
+    },
+    {
+      "frame": 72,
+      "t": 0.434523809523809,
+      "exiting": false,
+      "contacts": {}
+    },
+    {
+      "frame": 80,
+      "t": 0.482142857142856,
+      "exiting": false,
+      "contacts": {
+        "head / dashboard": 393,
+        "shoe / door inner": 80
+      }
+    },
+    {
+      "frame": 88,
+      "t": 0.529761904761904,
+      "exiting": false,
+      "contacts": {
+        "head / dashboard": 398,
+        "thigh / dashboard": 24,
+        "shoe / door inner": 142
+      }
+    },
+    {
+      "frame": 96,
+      "t": 0.577380952380951,
+      "exiting": false,
+      "contacts": {
+        "head / dashboard": 1405,
+        "shin / dashboard": 497,
+        "shoe / dashboard": 234,
+        "torso / driver seat/trim": 52,
+        "pelvis / driver seat/trim": 11,
+        "thigh / driver seat/trim": 381,
+        "thigh / dashboard": 7
+      }
+    },
+    {
+      "frame": 104,
+      "t": 0.624999999999999,
+      "exiting": false,
+      "contacts": {
+        "head / dashboard": 562,
+        "torso / dashboard": 7,
+        "torso / driver seat/trim": 284,
+        "pelvis / driver seat/trim": 277,
+        "thigh / driver seat/trim": 328,
+        "shoe / dashboard": 722,
+        "head / center console": 3,
+        "shin / dashboard": 8,
+        "shoe / door inner": 152
+      }
+    },
+    {
+      "frame": 112,
+      "t": 0.672619047619046,
+      "exiting": false,
+      "contacts": {
+        "torso / driver seat/trim": 363,
+        "thigh / driver seat/trim": 453,
+        "pelvis / driver seat/trim": 329,
+        "shin / dashboard": 29,
+        "shoe / dashboard": 520,
+        "thigh / dashboard": 24,
+        "shoe / door inner": 150
+      }
+    },
+    {
+      "frame": 120,
+      "t": 0.720238095238094,
+      "exiting": false,
+      "contacts": {
+        "torso / driver seat/trim": 267,
+        "thigh / driver seat/trim": 580,
+        "pelvis / driver seat/trim": 241,
+        "shin / dashboard": 45,
+        "shoe / dashboard": 492,
+        "head / dashboard": 123,
+        "shoe / door inner": 151
+      }
+    },
+    {
+      "frame": 128,
+      "t": 0.767857142857141,
+      "exiting": false,
+      "contacts": {
+        "thigh / driver seat/trim": 926,
+        "pelvis / driver seat/trim": 138,
+        "thigh / center console": 115,
+        "shin / center console": 91,
+        "shin / dashboard": 60,
+        "shoe / dashboard": 512,
+        "thigh / dashboard": 25,
+        "torso / driver seat/trim": 172,
+        "head / driver seat/trim": 60,
+        "head / dashboard": 91
+      }
+    },
+    {
+      "frame": 136,
+      "t": 0.815476190476189,
+      "exiting": false,
+      "contacts": {
+        "shin / dashboard": 743,
+        "thigh / driver seat/trim": 872,
+        "pelvis / driver seat/trim": 139,
+        "thigh / center console": 151,
+        "shin / center console": 115,
+        "shoe / dashboard": 711,
+        "thigh / dashboard": 39,
+        "torso / driver seat/trim": 233,
+        "head / driver seat/trim": 150,
+        "head / dashboard": 100,
+        "head / cabin": 40
+      }
+    },
+    {
+      "frame": 144,
+      "t": 0.863095238095236,
+      "exiting": false,
+      "contacts": {
+        "shin / dashboard": 369,
+        "thigh / driver seat/trim": 790,
+        "pelvis / driver seat/trim": 142,
+        "shin / center console": 87,
+        "thigh / center console": 225,
+        "shoe / dashboard": 1271,
+        "thigh / dashboard": 93,
+        "torso / driver seat/trim": 256,
+        "torso / center console": 6,
+        "head / cabin": 77,
+        "head / driver seat/trim": 146,
+        "head / dashboard": 75
+      }
+    },
+    {
+      "frame": 152,
+      "t": 0.910714285714284,
+      "exiting": false,
+      "contacts": {
+        "thigh / driver seat/trim": 960,
+        "thigh / center console": 188,
+        "shin / dashboard": 282,
+        "thigh / dashboard": 89,
+        "shin / center console": 65,
+        "shoe / dashboard": 971,
+        "torso / driver seat/trim": 282,
+        "pelvis / driver seat/trim": 175,
+        "torso / center console": 6,
+        "head / cabin": 163,
+        "head / driver seat/trim": 163,
+        "head / dashboard": 8
+      }
+    },
+    {
+      "frame": 160,
+      "t": 0.958333333333331,
+      "exiting": false,
+      "contacts": {
+        "pelvis / driver seat/trim": 193,
+        "thigh / driver seat/trim": 997,
+        "thigh / center console": 154,
+        "shin / dashboard": 279,
+        "shoe / dashboard": 975,
+        "thigh / dashboard": 82,
+        "torso / driver seat/trim": 293,
+        "torso / center console": 6,
+        "shin / center console": 52,
+        "head / cabin": 163,
+        "head / driver seat/trim": 153,
+        "forearm / door inner": 27,
+        "upperarm / door inner": 8
+      }
+    },
+    {
+      "frame": 162,
+      "t": 0.970238095238093,
+      "exiting": false,
+      "contacts": {
+        "pelvis / driver seat/trim": 198,
+        "thigh / driver seat/trim": 1011,
+        "thigh / center console": 153,
+        "shin / dashboard": 274,
+        "shoe / dashboard": 970,
+        "thigh / dashboard": 78,
+        "torso / driver seat/trim": 315,
+        "torso / center console": 6,
+        "shin / center console": 49,
+        "head / cabin": 166,
+        "head / driver seat/trim": 150,
+        "forearm / door inner": 178,
+        "upperarm / door inner": 156,
+        "shin / door inner": 9,
+        "thigh / door inner": 11
+      }
+    },
+    {
+      "frame": 163,
+      "t": 0.976190476190474,
+      "exiting": false,
+      "contacts": {
+        "pelvis / driver seat/trim": 197,
+        "thigh / driver seat/trim": 1018,
+        "thigh / center console": 156,
+        "shin / dashboard": 270,
+        "shoe / dashboard": 973,
+        "thigh / dashboard": 79,
+        "torso / driver seat/trim": 316,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 159,
+        "head / driver seat/trim": 148,
+        "forearm / door inner": 132,
+        "upperarm / door inner": 144,
+        "thigh / door inner": 20,
+        "shin / door inner": 16
+      }
+    },
+    {
+      "frame": 164,
+      "t": 0.982142857142855,
+      "exiting": false,
+      "contacts": {
+        "thigh / driver seat/trim": 1025,
+        "thigh / center console": 160,
+        "shin / dashboard": 276,
+        "shoe / dashboard": 973,
+        "thigh / dashboard": 80,
+        "pelvis / driver seat/trim": 195,
+        "torso / driver seat/trim": 319,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 158,
+        "head / driver seat/trim": 147,
+        "upperarm / door inner": 208,
+        "forearm / door inner": 110,
+        "thigh / door inner": 21,
+        "shin / door inner": 19
+      }
+    },
+    {
+      "frame": 165,
+      "t": 0.988095238095236,
+      "exiting": false,
+      "contacts": {
+        "thigh / driver seat/trim": 1033,
+        "pelvis / driver seat/trim": 192,
+        "thigh / center console": 154,
+        "shin / dashboard": 276,
+        "shoe / dashboard": 974,
+        "thigh / dashboard": 78,
+        "torso / driver seat/trim": 319,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 155,
+        "head / driver seat/trim": 148,
+        "upperarm / door inner": 245,
+        "forearm / door inner": 112,
+        "thigh / door inner": 27,
+        "shin / door inner": 19
+      }
+    },
+    {
+      "frame": 166,
+      "t": 0.994047619047617,
+      "exiting": false,
+      "contacts": {
+        "thigh / driver seat/trim": 1032,
+        "pelvis / driver seat/trim": 194,
+        "thigh / center console": 152,
+        "shin / dashboard": 273,
+        "shoe / dashboard": 973,
+        "thigh / dashboard": 79,
+        "torso / driver seat/trim": 318,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 161,
+        "head / driver seat/trim": 144,
+        "upperarm / door inner": 255,
+        "forearm / door inner": 112,
+        "thigh / door inner": 26,
+        "shin / door inner": 22
+      }
+    },
+    {
+      "frame": 167,
+      "t": 0.999999999999998,
+      "exiting": false,
+      "contacts": {
+        "thigh / driver seat/trim": 1033,
+        "pelvis / driver seat/trim": 199,
+        "thigh / center console": 152,
+        "shin / dashboard": 271,
+        "shoe / dashboard": 972,
+        "thigh / dashboard": 78,
+        "torso / driver seat/trim": 317,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 163,
+        "head / driver seat/trim": 145,
+        "upperarm / door inner": 255,
+        "forearm / door inner": 111,
+        "thigh / door inner": 26,
+        "shin / door inner": 22
+      }
+    },
+    {
+      "frame": 168,
+      "t": 1.0,
+      "exiting": false,
+      "contacts": {
+        "thigh / driver seat/trim": 1033,
+        "pelvis / driver seat/trim": 199,
+        "thigh / center console": 152,
+        "shin / dashboard": 271,
+        "shoe / dashboard": 972,
+        "thigh / dashboard": 78,
+        "torso / driver seat/trim": 317,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 163,
+        "head / driver seat/trim": 145,
+        "upperarm / door inner": 255,
+        "forearm / door inner": 111,
+        "thigh / door inner": 26,
+        "shin / door inner": 22
+      }
+    },
+    {
+      "frame": 169,
+      "t": 0.993589743589744,
+      "exiting": true,
+      "contacts": {
+        "thigh / driver seat/trim": 1033,
+        "pelvis / driver seat/trim": 195,
+        "thigh / center console": 152,
+        "shin / dashboard": 273,
+        "shoe / dashboard": 973,
+        "thigh / dashboard": 79,
+        "torso / driver seat/trim": 318,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 160,
+        "head / driver seat/trim": 145,
+        "upperarm / door inner": 257,
+        "forearm / door inner": 111,
+        "thigh / door inner": 26,
+        "shin / door inner": 22
+      }
+    },
+    {
+      "frame": 170,
+      "t": 0.987179487179487,
+      "exiting": true,
+      "contacts": {
+        "thigh / driver seat/trim": 1029,
+        "pelvis / driver seat/trim": 193,
+        "thigh / center console": 153,
+        "shin / dashboard": 276,
+        "shoe / dashboard": 972,
+        "thigh / dashboard": 78,
+        "torso / driver seat/trim": 319,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 155,
+        "head / driver seat/trim": 148,
+        "upperarm / door inner": 244,
+        "forearm / door inner": 113,
+        "thigh / door inner": 27,
+        "shin / door inner": 19
+      }
+    },
+    {
+      "frame": 171,
+      "t": 0.980769230769231,
+      "exiting": true,
+      "contacts": {
+        "thigh / driver seat/trim": 1026,
+        "thigh / center console": 158,
+        "shin / dashboard": 273,
+        "shoe / dashboard": 973,
+        "thigh / dashboard": 80,
+        "pelvis / driver seat/trim": 194,
+        "torso / driver seat/trim": 321,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 163,
+        "head / driver seat/trim": 148,
+        "upperarm / door inner": 194,
+        "forearm / door inner": 111,
+        "thigh / door inner": 21,
+        "shin / door inner": 19
+      }
+    },
+    {
+      "frame": 172,
+      "t": 0.974358974358974,
+      "exiting": true,
+      "contacts": {
+        "pelvis / driver seat/trim": 195,
+        "thigh / driver seat/trim": 1023,
+        "thigh / center console": 156,
+        "shin / dashboard": 272,
+        "shoe / dashboard": 972,
+        "thigh / dashboard": 79,
+        "torso / driver seat/trim": 316,
+        "torso / center console": 6,
+        "shin / center console": 48,
+        "head / cabin": 163,
+        "head / driver seat/trim": 149,
+        "forearm / door inner": 149,
+        "upperarm / door inner": 145,
+        "thigh / door inner": 18,
+        "shin / door inner": 14
+      }
+    },
+    {
+      "frame": 176,
+      "t": 0.948717948717949,
+      "exiting": true,
+      "contacts": {
+        "pelvis / driver seat/trim": 194,
+        "thigh / driver seat/trim": 997,
+        "thigh / center console": 155,
+        "thigh / dashboard": 83,
+        "shin / dashboard": 279,
+        "shoe / dashboard": 972,
+        "torso / driver seat/trim": 296,
+        "torso / center console": 6,
+        "shin / center console": 52,
+        "head / cabin": 162,
+        "head / driver seat/trim": 151
+      }
+    },
+    {
+      "frame": 184,
+      "t": 0.897435897435898,
+      "exiting": true,
+      "contacts": {
+        "thigh / driver seat/trim": 917,
+        "pelvis / driver seat/trim": 166,
+        "thigh / center console": 183,
+        "shin / dashboard": 292,
+        "thigh / dashboard": 110,
+        "shin / center console": 65,
+        "shoe / dashboard": 980,
+        "torso / driver seat/trim": 273,
+        "torso / center console": 7,
+        "head / cabin": 147,
+        "head / driver seat/trim": 155,
+        "head / dashboard": 27
+      }
+    },
+    {
+      "frame": 192,
+      "t": 0.846153846153847,
+      "exiting": true,
+      "contacts": {
+        "shin / dashboard": 445,
+        "thigh / driver seat/trim": 823,
+        "pelvis / driver seat/trim": 142,
+        "thigh / center console": 204,
+        "shin / center console": 96,
+        "shoe / dashboard": 1033,
+        "torso / driver seat/trim": 231,
+        "thigh / dashboard": 60,
+        "torso / center console": 4,
+        "head / driver seat/trim": 148,
+        "head / dashboard": 91,
+        "head / cabin": 49
+      }
+    },
+    {
+      "frame": 200,
+      "t": 0.794871794871796,
+      "exiting": true,
+      "contacts": {
+        "thigh / driver seat/trim": 944,
+        "pelvis / driver seat/trim": 125,
+        "thigh / center console": 135,
+        "shin / center console": 95,
+        "shin / dashboard": 228,
+        "shoe / dashboard": 1016,
+        "thigh / dashboard": 28,
+        "torso / driver seat/trim": 192,
+        "head / driver seat/trim": 126,
+        "head / dashboard": 108
+      }
+    },
+    {
+      "frame": 208,
+      "t": 0.743589743589745,
+      "exiting": true,
+      "contacts": {
+        "pelvis / driver seat/trim": 185,
+        "thigh / driver seat/trim": 905,
+        "torso / driver seat/trim": 160,
+        "shin / dashboard": 40,
+        "shoe / dashboard": 495,
+        "thigh / center console": 55,
+        "shin / center console": 50,
+        "thigh / dashboard": 26,
+        "hand / driver seat/trim": 38,
+        "head / dashboard": 86,
+        "head / driver seat/trim": 6
+      }
+    },
+    {
+      "frame": 216,
+      "t": 0.692307692307693,
+      "exiting": true,
+      "contacts": {
+        "thigh / driver seat/trim": 394,
+        "pelvis / driver seat/trim": 317,
+        "torso / driver seat/trim": 318,
+        "shin / dashboard": 45,
+        "shoe / dashboard": 496,
+        "shoe / door inner": 156
+      }
+    },
+    {
+      "frame": 224,
+      "t": 0.641025641025642,
+      "exiting": true,
+      "contacts": {
+        "torso / driver seat/trim": 350,
+        "pelvis / driver seat/trim": 314,
+        "thigh / driver seat/trim": 350,
+        "shoe / dashboard": 723,
+        "shin / dashboard": 17,
+        "head / center console": 28,
+        "head / dashboard": 347,
+        "shoe / door inner": 155
+      }
+    },
+    {
+      "frame": 232,
+      "t": 0.589743589743591,
+      "exiting": true,
+      "contacts": {
+        "head / dashboard": 1733,
+        "thigh / driver seat/trim": 380,
+        "shoe / dashboard": 80,
+        "torso / driver seat/trim": 123,
+        "pelvis / driver seat/trim": 65
+      }
+    },
+    {
+      "frame": 240,
+      "t": 0.53846153846154,
+      "exiting": true,
+      "contacts": {
+        "head / dashboard": 473,
+        "thigh / dashboard": 34,
+        "shoe / door inner": 151
+      }
+    },
+    {
+      "frame": 248,
+      "t": 0.487179487179489,
+      "exiting": true,
+      "contacts": {
+        "head / dashboard": 297,
+        "shoe / door inner": 82
+      }
+    },
+    {
+      "frame": 256,
+      "t": 0.435897435897438,
+      "exiting": true,
+      "contacts": {}
+    },
+    {
+      "frame": 264,
+      "t": 0.384615384615387,
+      "exiting": true,
+      "contacts": {}
+    },
+    {
+      "frame": 272,
+      "t": 0.333333333333336,
+      "exiting": true,
+      "contacts": {}
+    },
+    {
+      "frame": 280,
+      "t": 0.282051282051285,
+      "exiting": true,
+      "contacts": {}
+    },
+    {
+      "frame": 288,
+      "t": 0.230769230769233,
+      "exiting": true,
+      "contacts": {}
+    }
+  ],
+  "totals": {
+    "head / dashboard": 6317,
+    "shoe / door inner": 1219,
+    "thigh / dashboard": 1590,
+    "shin / dashboard": 6663,
+    "shoe / dashboard": 22900,
+    "torso / driver seat/trim": 7640,
+    "pelvis / driver seat/trim": 5304,
+    "thigh / driver seat/trim": 23293,
+    "torso / dashboard": 7,
+    "head / center console": 31,
+    "thigh / center console": 3263,
+    "shin / center console": 1297,
+    "head / driver seat/trim": 2875,
+    "head / cabin": 2567,
+    "torso / center console": 101,
+    "forearm / door inner": 1377,
+    "upperarm / door inner": 2366,
+    "shin / door inner": 203,
+    "thigh / door inner": 249,
+    "hand / driver seat/trim": 38
+  },
+  "static_triangles": 77256,
+  "door_triangles": 8984,
+  "elapsed": 102.29372835159302,
+  "warning": "triangle crossings/coincident contacts, not penetration depth; pelvis/cushion and soles/carpet contact may be intentional"
+}

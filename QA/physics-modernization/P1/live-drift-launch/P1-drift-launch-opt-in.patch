@@ -1,0 +1,67 @@
+diff --git a/godot/vehicles/unbound/core/VehicleController.gd b/godot/vehicles/unbound/core/VehicleController.gd
+--- a/godot/vehicles/unbound/core/VehicleController.gd
++++ b/godot/vehicles/unbound/core/VehicleController.gd
+@@ -3,6 +3,8 @@
+ signal gear_changed(gear: int)
+ 
+ const Wheel := preload("Wheel.gd")
++const P1Launch := preload("DriftLaunchClutchP1.gd")
++var _p1_launch_clutch := OS.is_debug_build() and OS.get_cmdline_user_args().has("--unbound-p1-drift-launch")
+ const VehicleSpec := preload("VehicleSpec.gd")
+ @export var spec: VehicleSpec
+ @export_flags_3d_physics var road_mask := 1
+@@ -381,7 +383,7 @@
+ 		"acceleration": acceleration, "tcs": traction_control, "esc": absf(stability) > 0.01 or esc_torque_cut > 0.01,
+ 		"slip_angle": atan2(local_v.x, maxf(0.1, absf(local_v.z)))}
+ 
+-func _powertrain(dt: float, speed: float, beta: float) -> float:
++func _powertrain(dt: float, speed: float, beta: float, plane_speed: float = -1.0) -> float:
+ 	esc_torque_cut = 0.0
+ 	# Keep the gearbox settled during the short neutral phase of a transition.
+ 	var sliding := speed > 6.0 and (absf(beta) > 0.14 or (drive_mode == 1 and absf(steering) > 0.065))
+@@ -445,6 +447,13 @@
+ 	if manual and gear > 1:
+ 		# Anti-stall clutch slips below idle. Tall gears cannot launch like first.
+ 		torque *= lerpf(1.0 / gear, 1.0, smoothstep(0,1300,output*ratio))
++	# Experimental automatic launch coupling, not the explicit Start aid.
++	# Restrict to the measured RWD Sport in first, with TCS and Start off.
++	# Do not hide a limiter on deliberate manual shifts or other cars.
++	if _p1_launch_clutch and drive_mode == 2 and gear == 1 and not manual \
++			and not start_enabled and not tcs_enabled and spec.front_drive == 0.0 and not spec.hatch and not spec.offroad:
++		var road_speed := plane_speed if plane_speed >= 0.0 else absf(speed)
++		torque = P1Launch.axle_torque(torque, engine_demand, ratio, spec.final_drive, spec.efficiency, road_speed)
+ 	# Rev limiting must use axle speed even while the tachometer catches up.
+ 	var headroom := (spec.redline - output * ratio) * TAU / (60.0 * ratio * spec.final_drive)
+ 	var last_force := 0.0
+@@ -739,7 +748,7 @@
+ 		service = maxf(brake, throttle) if opposing else brake
+ 		drive = 0.0 if opposing else throttle
+ 		braking = service > 0.02 or handbrake > 0.02
+-	var torque := _powertrain(dt, speed, beta)
++	var torque := _powertrain(dt, speed, beta, Vector2(speed, side_speed).length())
+ 	if opposing:
+ 		torque = 0.0
+ 	brake_system.update(dt, service, handbrake, speed, beta, drive_mode, int(parking_enabled))
+diff --git a/godot/vehicles/unbound/core/DriftLaunchClutchP1.gd b/godot/vehicles/unbound/core/DriftLaunchClutchP1.gd
+new file mode 100644
+--- /dev/null
++++ b/godot/vehicles/unbound/core/DriftLaunchClutchP1.gd
+@@ -0,0 +1,18 @@
++extends RefCounted
++## Hypothesis for an automatic Sport launch clutch in Drift. This is a
++## demand-proportional clutch torque capacity, not a tire-slip controller.
++## No wheel speed, grip, yaw, steering, brake, or surface input is used.
++## Calibration is conservative, not a measured real clutch map.
++const COUPLING_NM := 200.0
++const START_RELEASE_MPS := 4.0
++const FULL_RELEASE_MPS := 10.0
++
++static func axle_torque(raw_nm: float, demand: float, ratio: float, final_drive: float,
++		efficiency: float, plane_speed: float) -> float:
++	if raw_nm <= 0.0 or plane_speed >= FULL_RELEASE_MPS:
++		return raw_nm
++	# Driver can use the entire pedal range. A binary pedal still passes
++	# through the existing demand ramp, rather than a hard dead band or cap.
++	var capacity := COUPLING_NM * clampf(demand, 0.0, 1.0) * absf(ratio * final_drive) * efficiency
++	var coupling := minf(raw_nm, capacity)
++	return lerpf(coupling, raw_nm, smoothstep(START_RELEASE_MPS, FULL_RELEASE_MPS, plane_speed))

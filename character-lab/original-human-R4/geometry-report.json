@@ -1,0 +1,29 @@
+{
+  "source": "original geometry, new topology, UV, bind and weights; input names/parent/rest anchors only",
+  "primitive_draws": 2,
+  "joints": 55,
+  "weighted": 52,
+  "vertices_welded": 22081,
+  "triangles": 44158,
+  "sewn_components": 1,
+  "edge_valence_minmax": [
+    2,
+    2
+  ],
+  "max_weights": 4,
+  "max_weight_error": 1.7881393432617188e-07,
+  "surface_area_m2": 1.8942227684961837,
+  "volume_m3": 0.07647171305400098,
+  "bounds_min_m": [
+    -0.89839,
+    0.004,
+    -0.13174
+  ],
+  "bounds_max_m": [
+    0.89839,
+    1.819,
+    0.191
+  ],
+  "size_bytes": 2071884,
+  "UV_charts": 38
+}

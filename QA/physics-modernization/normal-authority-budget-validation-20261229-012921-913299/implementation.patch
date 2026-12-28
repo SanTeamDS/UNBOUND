@@ -1,0 +1,260 @@
+diff --git a/godot/vehicles/unbound/core/VehicleController.gd b/godot/vehicles/unbound/core/VehicleController.gd
+--- a/godot/vehicles/unbound/core/VehicleController.gd
++++ b/godot/vehicles/unbound/core/VehicleController.gd
+@@ -4,6 +4,8 @@
+ 
+ const Wheel := preload("Wheel.gd")
+ const VehicleSpec := preload("VehicleSpec.gd")
++const DriverAuthority := preload("DriverAuthority.gd")
++const NormalCornerBudget := preload("NormalCornerBudget.gd")
+ @export var spec: VehicleSpec
+ @export_flags_3d_physics var road_mask := 1
+ @export var abs_enabled := true
+@@ -54,6 +56,13 @@
+ ## amount while old integrations can still query *_enabled.
+ var assist_strength := {}
+ var counter_enabled := true
++# Script-level switch for deterministic A/B of the Auto Normal behavior.
++var normal_driver_authority_enabled := true
++# Narrow Normal corner budget; switch retained for reproducible A/B tests.
++var experimental_normal_corner_budget := true
++var _normal_corner_gain := 0.0
++var normal_speed_relief_enabled := true
++var _normal_speed_gain := 0.0
+ var speed_enabled := true
+ @export_range(0.0, 1.0) var ackermann := 1.0
+ var steering_limit := 0.0
+@@ -68,6 +77,8 @@
+ var start_enabled := false
+ var split_enabled := false
+ var correction := 0.0
++# Actual applied contribution (not the pre-envelope slewed state).
++var counter_applied := 0.0
+ const RoadModes := preload("RoadModes.gd")
+ const TrackModes := preload("TrackModes.gd")
+ var mode_profile: Dictionary = RoadModes.profile(0)
+@@ -111,6 +122,8 @@
+ 	}
+ 
+ func _apply_assists() -> void:
++	_normal_corner_gain = 0.0
++	_normal_speed_gain = 0.0
+ 	var defaults := assist_defaults(drive_mode)
+ 	abs_enabled = _aid("abs", defaults.abs)
+ 	tcs_enabled = _aid("tcs", defaults.tcs)
+@@ -133,6 +146,7 @@
+ 		drift_control.reset()
+ 	if not counter_enabled:
+ 		correction = 0.0
++		counter_applied = 0.0
+ 	if not stability_enabled:
+ 		stability = 0.0
+ 		esc_torque_cut = 0.0
+@@ -327,6 +341,8 @@
+ 		gear_changed.emit(gear)
+ 
+ func reset_vehicle(pose: Transform3D) -> void:
++	_normal_corner_gain = 0.0
++	_normal_speed_gain = 0.0
+ 	pending_reset = pose
+ 	drift_control.reset()
+ 	_slide_hold = 0.0
+@@ -349,6 +365,7 @@
+ 	steering_grip.reset()
+ 	steering_rack.reset()
+ 	correction = 0
++	counter_applied = 0.0
+ 	stability = 0
+ 	esc_torque_cut = 0.0
+ 	traction_control = false
+@@ -534,6 +551,36 @@
+ 		total = minf(total,grip/share)
+ 	return total
+ 
++# Only the measured dry Sport/RWD, Normal first-gear Auto case. Keep
++# explicit TCS/ESC choices, other modes and vehicles at their stock behavior.
++func _update_normal_corner_budget(dt: float, speed: float, yaw: float, beta: float,
++		curvature: float, available: float) -> void:
++	if not experimental_normal_corner_budget or drive_mode != 3 or spec.front_drive != 0.0 or spec.hatch or spec.offroad \
++			or not tcs_enabled or not stability_enabled or not start_enabled \
++			or int(assist_choices.get("aid_tcs", 0)) != 0 or int(assist_choices.get("aid_esc", 0)) != 0 \
++			or get_assist_strength("tcs") < 0.99 or get_assist_strength("esc") < 0.99 \
++			or road_wetness > 0.001 or speed <= 0.0 or not engine_running or gear != 1 \
++			or shift_time > 0.0 or drive < 0.4 or service > 0.05 or handbrake >= 0.1:
++		_normal_corner_gain = 0.0
++		return
++	for wheel in wheels:
++		if not wheel.grounded or wheel.load_n <= 0.0 or wheel.limit_n <= 0.0 or wheel.surface != "dry":
++			_normal_corner_gain = 0.0
++			return
++	var yaw_limit := minf(10.0, available / mass) / maxf(1.0, speed)
++	var yaw_error := yaw + clampf(speed * curvature, -yaw_limit, yaw_limit)
++	var rear_alpha := maxf(absf(wheels[2].slip_angle), absf(wheels[3].slip_angle))
++	var target := NormalCornerBudget.gain(speed, drive, steer * steering, beta, yaw_error, rear_alpha)
++	# Yield immediately to the existing current-step ESC proposal. This only
++	# gates the relief; never rescales or suppresses ESC itself.
++	if speed > 4.0:
++		var onset := float(mode_profile.esc_threshold) * 0.24
++		var rear_mean_alpha := absf(wheels[2].slip_angle + wheels[3].slip_angle) * 0.5
++		var moving := maxf(smoothstep(7.0, 11.0, speed), smoothstep(0.13, 0.22, rear_mean_alpha))
++		var esc_proposal := 0.96 * smoothstep(onset, onset + 0.08, absf(beta)) * moving * get_assist_strength("esc")
++		target *= 1.0 - smoothstep(0.10, 0.45, esc_proposal)
++	_normal_corner_gain = NormalCornerBudget.advance(_normal_corner_gain, target, dt)
++
+ func _drive_capacity(wheel: Wheel) -> float:
+ 	var demand := absf(wheel.side_response)
+ 	var side := minf(1.0, demand)
+@@ -544,6 +591,10 @@
+ 	var road := 0.76 if drive_mode == 0 else 0.66
+ 	var target := road - 0.30 * (1.0 - get_assist_strength("tcs"))
+ 	reserve = lerpf(reserve, minf(reserve, target), rolling * (1.0 - smoothstep(1.05, 1.55, demand)))
++	# Trade only the protected lateral reserve. Preserve the actual combined
++	# tire force ceiling and the independent spin regulator below.
++	if _normal_corner_gain > 0.0 and gear == 1 and shift_time <= 0.0:
++		reserve = NormalCornerBudget.lateral_reserve(reserve, demand, _normal_corner_gain)
+ 	var capacity := wheel.limit_n * wheel.rest.y * sqrt(1.0 - reserve * side * side)
+ 	# At launch use slip speed. The low-speed tire regularization allows
+ 	# about 1 m/s of tread deflection speed near peak force.
+@@ -583,9 +634,37 @@
+ 	var transfer := delta * spec.wheel_inertia / (2.0 * dt) + signf((left - right) * torque) * reaction
+ 	return clampf(transfer, -capacity, capacity)
+ 
++# Only a small turn-in allowance in dry Sport Normal. Measure actual
++# previous contact force; don't increase the allowance on a sliding tire.
++func _normal_speed_relief(dt: float, speed: float, beta: float) -> float:
++	if not normal_speed_relief_enabled or drive_mode != 3 or not speed_enabled \
++			or int(assist_choices.get("aid_speed", 0)) != 0 or int(assist_choices.get("aid_tcs", 0)) != 0 or int(assist_choices.get("aid_esc", 0)) != 0 \
++			or int(assist_choices.get("aid_counter", 0)) != 0 or not counter_enabled \
++			or not tcs_enabled or not stability_enabled or spec.front_drive != 0.0 or spec.hatch or spec.offroad \
++			or road_wetness > 0.001 or speed <= 70.0 / 3.6 or speed >= 100.0 / 3.6 or absf(steer) <= 0.2:
++		_normal_speed_gain = 0.0
++		return 0.0
++	for wheel in wheels:
++		if not wheel.grounded or wheel.limit_n <= 0.0 or wheel.surface != "dry":
++			_normal_speed_gain = 0.0
++			return 0.0
++	var left := wheels[0]
++	var right := wheels[1]
++	var use := (left.force.length() + right.force.length()) / maxf(1.0, left.limit_n + right.limit_n)
++	var worst := maxf(left.force.length() / left.limit_n, right.force.length() / right.limit_n)
++	var alpha := maxf(absf(left.slip_angle), absf(right.slip_angle))
++	var window := smoothstep(70.0 / 3.6, 80.0 / 3.6, speed) * (1.0 - smoothstep(90.0 / 3.6, 100.0 / 3.6, speed))
++	var target := window * (1.0 - smoothstep(0.74, 0.87, use)) * (1.0 - smoothstep(0.88, 0.96, worst)) \
++			* (1.0 - smoothstep(0.10, 0.18, alpha)) * (1.0 - smoothstep(0.055, 0.105, absf(beta))) \
++			* smoothstep(0.2, 0.8, absf(steer)) * (1.0 - smoothstep(0.35, 0.70, throttle))
++	# Slow entry, immediate release if actual grip is used.
++	_normal_speed_gain = minf(target, _normal_speed_gain + dt * 4.0)
++	return _normal_speed_gain
++
+ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float) -> void:
+ 	var lock := deg_to_rad(spec.steering_deg)
+ 	var max_angle := lock
++	var speed_relief := _normal_speed_relief(dt, speed, beta)
+ 	# Use last tick's front contacts so the grip estimate precedes this
+ 	# steering command, without probing or applying tire forces twice.
+ 	if speed_enabled:
+@@ -595,6 +674,7 @@
+ 		else:
+ 			# Longer wheelbases need more angle for the same drift entry arc.
+ 			falloff *= minf(1.0, pow(2.68 / spec.wheelbase, 2.0))
++		falloff *= 1.0 - 0.14 * speed_relief
+ 		max_angle = steering_grip.update(dt, speed, steer, beta, lock, falloff, wheels[0], wheels[1])
+ 	# Retain countersteering authority when the tail steps out at speed.
+ 	var slide := smoothstep(0.04, 0.30, absf(beta)) * smoothstep(3, 10, speed)
+@@ -605,7 +685,17 @@
+ 	var assist := 0.0
+ 	if counter_enabled:
+ 		assist = (beta + yaw * 0.16) * slide * maxf(0.58, mode_profile.countersteer) * (1.0 - handbrake * 0.45)
+-	correction = move_toward(correction, clampf(assist, -0.38, 0.38), dt * 2.4)
++	var requested_angle := steer * max_angle
++	# Leave explicit TCS/ESC overrides at their established countersteer behavior.
++	var priority := normal_driver_authority_enabled and drive_mode == 3 and counter_enabled and tcs_enabled and stability_enabled \
++			and int(assist_choices.get("aid_counter", 0)) == 0 and int(assist_choices.get("aid_tcs", 0)) == 0 and int(assist_choices.get("aid_esc", 0)) == 0
++	var correction_target := clampf(assist, -0.38, 0.38)
++	if priority:
++		correction_target = DriverAuthority.protect(correction_target, steer, requested_angle)
++	correction = move_toward(correction, correction_target, dt * 2.4)
++	# After an intentional reversal, the old slewed state can still oppose
++	# the driver. Bound the applied correction too, not the physical rack.
++	counter_applied = DriverAuthority.protect(correction, steer, requested_angle) if priority else correction
+ 	# Caster pulls a released rack toward the direction of travel of the
+ 	# front contact patches. Full steering input always overrides it.
+ 	var align := 0.0
+@@ -614,7 +704,7 @@
+ 		align = drift_control.align(dt, speed, front_speed, beta, steer, slide, spec.front_drive)
+ 	else:
+ 		drift_control.reset()
+-	var target := clampf(steer * max_angle + correction + align, -lock, lock)
++	var target := clampf(requested_angle + counter_applied + align, -lock, lock)
+ 	if speed_enabled:
+ 		target = steering_rack.update(dt, speed, steering, target, steer, slide, wheels[0], wheels[1])
+ 	var rate := 2.8 * steering_rack.return_gain if is_zero_approx(steer) else 1.65 + 0.65 * slide
+@@ -739,6 +829,7 @@
+ 		service = maxf(brake, throttle) if opposing else brake
+ 		drive = 0.0 if opposing else throttle
+ 		braking = service > 0.02 or handbrake > 0.02
++	_update_normal_corner_budget(dt, speed, yaw, beta, curvature, available)
+ 	var torque := _powertrain(dt, speed, beta)
+ 	if opposing:
+ 		torque = 0.0
+diff --git a/godot/lab/telemetry/Telemetry.gd b/godot/lab/telemetry/Telemetry.gd
+--- a/godot/lab/telemetry/Telemetry.gd
++++ b/godot/lab/telemetry/Telemetry.gd
+@@ -172,7 +172,7 @@
+ 	for wheel in car.wheels:
+ 		row += ",%.2f,%.3f,%.4f,%.2f,%.3f" % [wheel.condition.temperature_c, wheel.condition.pressure_bar,
+ 			wheel.condition.wear * 100, wheel.flex.aligning_nm, rad_to_deg(wheel.camber_rad)]
+-	row += ",%.3f,%.3f,%.3f,%.3f" % [rad_to_deg(car.steering_limit), rad_to_deg(car.correction),
++	row += ",%.3f,%.3f,%.3f,%.3f" % [rad_to_deg(car.steering_limit), rad_to_deg(car.counter_applied),
+ 		rad_to_deg(car.wheels[0].angle), rad_to_deg(car.wheels[1].angle)]
+ 	var w = car.wheels
+ 	row += ",%.1f,%.1f,%.3f,%.1f,%.1f,%.1f,%.1f" % [car.mass, car.payload_kg,
+diff --git a/godot/vehicles/unbound/core/DriverAuthority.gd b/godot/vehicles/unbound/core/DriverAuthority.gd
+new file mode 100644
+--- /dev/null
++++ b/godot/vehicles/unbound/core/DriverAuthority.gd
+@@ -0,0 +1,16 @@
++extends RefCounted
++## Normal Auto only: preserve deliberate driver's share without increasing lock.
++## All values are radians. The caller owns the standard rack rate and filter.
++const WEAK_INPUT := 0.20
++const STRONG_INPUT := 0.80
++const OPPOSING_FRACTION := 0.35
++const LEGACY_CAP := 0.38
++
++static func protect(value: float, driver: float, requested_angle: float) -> float:
++	if value * requested_angle >= 0.0:
++		return value
++	# Weak/neutral corrections remain at their original authority. A strong
++	# conflicting command retains at least 65% of its available rack angle.
++	var authority := smoothstep(WEAK_INPUT, STRONG_INPUT, absf(driver))
++	var envelope := lerpf(LEGACY_CAP, absf(requested_angle) * OPPOSING_FRACTION, authority)
++	return clampf(value, -envelope, envelope)
+diff --git a/godot/vehicles/unbound/core/NormalCornerBudget.gd b/godot/vehicles/unbound/core/NormalCornerBudget.gd
+new file mode 100644
+--- /dev/null
++++ b/godot/vehicles/unbound/core/NormalCornerBudget.gd
+@@ -0,0 +1,23 @@
++extends RefCounted
++## QA-only Normal/RWD low-speed corner budget; no friction increase.
++static func gain(speed: float, driver: float, steer_rack: float, beta: float,
++		yaw_error: float, rear_alpha: float) -> float:
++	var beta_start := lerpf(0.16, 0.08, smoothstep(4.0, 9.0, speed))
++	return smoothstep(0.4, 0.9, driver) \
++		* smoothstep(0.04, 0.2, steer_rack) \
++		* smoothstep(0.5, 2.0, speed) \
++		* (1.0 - smoothstep(11.0, 14.0, speed)) \
++		* (1.0 - smoothstep(beta_start, beta_start + 0.09, absf(beta))) \
++		* (1.0 - smoothstep(0.12, 0.42, absf(yaw_error))) \
++		* (1.0 - smoothstep(0.16, 0.29, absf(rear_alpha)))
++
++static func advance(current: float, target: float, dt: float) -> float:
++	# Return the stock safety reserve immediately on loss of the guard.
++	# Adding authority takes at least 1/3 s (no sudden torque step on turn-in).
++	return minf(clampf(target, 0.0, 1.0), clampf(current, 0.0, 1.0) + maxf(dt, 0.0) * 3.0)
++
++static func lateral_reserve(stock: float, demand: float, relief: float) -> float:
++	# Trade at most 10% of protected lateral force amplitude, not mu or Fx.
++	var trade := 0.10 * clampf(relief, 0.0, 1.0) * smoothstep(0.80, 1.20, absf(demand))
++	var keep := 1.0 - trade
++	return stock * keep * keep

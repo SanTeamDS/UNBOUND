@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+4.8-stable (official) hz=60 before=true
+Sport_Paint [P: (-0.61794, 2.550043, -0.156537), S: (1.23588, 0.037242, 2.007763)]
+EPDM [P: (-0.710309, 2.550022, -0.302), S: (1.420619, 0.186478, 2.106927)]
+Alloy [P: (-0.704043, 2.565213, -0.313281), S: (1.408094, 0.150426, 2.061136)]
+RimGrey [P: (-0.678916, 2.629556, -0.3055), S: (1.357832, 0.088888, 1.81046)]
+above Cabin [P: (-0.710309, 2.550022, -0.313281), S: (1.420619, 0.186478, 2.164508)] highest vertex (-0.486, 2.7365, -0.2915)
+parking position=(9.5, 0.000134, 16.20017) collider_top=2.54999995231628 vertex_world_y=2.73663640022278 low=false high=false seat=false
+drive height=2.65 collider_top=2.54999995231628 contact=false cleared=true z=-8.00294876098633 speed_mps=2.49943804740906 vertex_overlap_m=0.08656940460205
+drive height=2.8 collider_top=2.54999995231628 contact=false cleared=true z=-8.00294876098633 speed_mps=2.49943804740906 vertex_overlap_m=-0.06343059539795
+p0_roof PASS

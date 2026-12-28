@@ -1,0 +1,21 @@
+{
+  "id": "20261228-235104-556031",
+  "git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "engine": "Godot_v4.8-stable_win64.exe",
+  "mode": "validate",
+  "population": 3,
+  "exit": 0,
+  "engine_errors": [],
+  "functional": true,
+  "physical_android": false,
+  "poll_ms": 25,
+  "process_cpu_seconds": null,
+  "sampled_wall_s": null,
+  "logical_core_equivalents": null,
+  "validation": {
+    "count": 3,
+    "failures": [],
+    "sleeps": 4,
+    "wakes": 4
+  }
+}

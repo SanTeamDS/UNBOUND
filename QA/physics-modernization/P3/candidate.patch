@@ -1,0 +1,22 @@
+--- a/godot/vehicles/unbound/core/VehicleController.gd
++++ b/godot/vehicles/unbound/core/VehicleController.gd
+@@ -54,6 +54,7 @@
+ ## amount while old integrations can still query *_enabled.
+ var assist_strength := {}
+ var counter_enabled := true
++var p3_counter_strength := OS.get_cmdline_user_args().has("--unbound-p3-counter-strength")
+ var speed_enabled := true
+ @export_range(0.0, 1.0) var ackermann := 1.0
+ var steering_limit := 0.0
+@@ -605,7 +606,10 @@
+ 	var assist := 0.0
+ 	if counter_enabled:
+ 		assist = (beta + yaw * 0.16) * slide * maxf(0.58, mode_profile.countersteer) * (1.0 - handbrake * 0.45)
+-	correction = move_toward(correction, clampf(assist, -0.38, 0.38), dt * 2.4)
++	# Scale AFTER the cap, and scale slew as well: gentle stays proportional
++	# at saturation and during slide reversal. Never scale the driver command.
++	var counter_gain := get_assist_strength("counter") if p3_counter_strength and counter_enabled else 1.0
++	correction = move_toward(correction, clampf(assist, -0.38, 0.38) * counter_gain, dt * 2.4 * counter_gain)
+ 	# Caster pulls a released rack toward the direction of travel of the
+ 	# front contact patches. Full steering input always overrides it.
+ 	var align := 0.0

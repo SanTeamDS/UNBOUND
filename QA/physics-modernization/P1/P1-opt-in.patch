@@ -1,0 +1,95 @@
+diff --git a/godot/vehicles/unbound/core/Wheel.gd b/godot/vehicles/unbound/core/Wheel.gd
+--- a/godot/vehicles/unbound/core/Wheel.gd
++++ b/godot/vehicles/unbound/core/Wheel.gd
+@@ -1,4 +1,7 @@
+ extends RefCounted
++
++const P1Curve := preload("TireCurveP1.gd")
++var _p1_curve: P1Curve
+ 
+ const Suspension := preload("SuspensionV2.gd")
+ const TireModel := preload("TireModel.gd")
+@@ -55,6 +58,8 @@
+ var lateral := 0.0
+ 
+ func _init(target: Node3D, center: Vector3, car: RID, mask: int) -> void:
++	if OS.is_debug_build() and OS.get_cmdline_user_args().has("--unbound-p1-tires"):
++		_p1_curve = P1Curve.new()
+ 	node = target
+ 	rest = center
+ 	ray.exclude = [car]
+@@ -325,6 +330,11 @@
+ 	var recovery := 1.0 - exp(-dt / (substeps * curve.w))
+ 	var target_slip := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (curve.x * curve.x)))
+ 	var min_omega := (absf(longitudinal) - target_slip * denom) / rest.y
++	# Keep stationary adhesion, reversing and the original stiffness cap. The
++	# blend is even in speed to avoid a reverse-only calibration discontinuity.
++	var p1_mix := smoothstep(2.5, 5.0, absf(longitudinal)) if _p1_curve != null else 0.0
++	if p1_mix > 0.0:
++		_p1_curve.configure(tire_kind, load_n, reference_n, cornering_stiffness)
+ 	for j in substeps:
+ 		var ratio := (omega * rest.y - longitudinal) / denom
+ 		var demand := Vector2(ratio * stiffness, side_response)
+@@ -333,6 +343,10 @@
+ 		# Recover only the shared friction ceiling. Small forces and direction
+ 		# changes still respond immediately, even after a locked-wheel slide.
+ 		var ceiling := magnitude * scale if magnitude > curve.x else 1.0
++		if p1_mix > 0.0:
++			var p1 := _p1_curve.factors(demand, magnitude)
++			scale = lerpf(scale, p1.x, p1_mix)
++			ceiling = lerpf(ceiling, p1.y, p1_mix)
+ 		_available_grip = minf(ceiling, lerpf(_available_grip, ceiling, recovery))
+ 		if magnitude * scale > _available_grip:
+ 			scale = _available_grip / magnitude
+diff --git a/godot/vehicles/unbound/core/TireCurveP1.gd b/godot/vehicles/unbound/core/TireCurveP1.gd
+new file mode 100644
+--- /dev/null
++++ b/godot/vehicles/unbound/core/TireCurveP1.gd
+@@ -0,0 +1,47 @@
++extends RefCounted
++## Experimental force envelope, not the Chrono solver. Input = signed UNBOUND
++## elastic demands (dimensionless); force = demand * limit_n * result.x.
++## Each wheel already owns load/heat/water, camber, relaxation and low-speed adhesion.
++## Angles below are radians, not degrees. Values are hypotheses, not rig data.
++
++# Peak longitudinal slip ratio and effective lateral angle at nominal load.
++const PEAKS := [Vector2(0.152, 0.195), Vector2(0.166, 0.209), Vector2(0.185, 0.230)]
++# Slip at the onset of a fully developed slide.
++const SLIDES := [Vector2(0.48, 0.54), Vector2(0.50, 0.57), Vector2(0.57, 0.64)]
++# Friction plateau as a fraction of directional peak, x/y independently.
++const PLATEAUS := [Vector2(0.82, 0.78), Vector2(0.85, 0.82), Vector2(0.86, 0.85)]
++const LATERAL_PEAK := [0.98, 0.99, 0.97]
++
++var peak: Vector2
++var slide: Vector2
++var plateau: Vector2
++var lat_max: float
++
++func configure(kind: int, load_n: float, reference_n: float, corner_stiffness: float) -> void:
++	var idx := clampi(kind, 0, PEAKS.size()-1)
++	var bias := (load_n-reference_n)/(load_n+reference_n) if reference_n > 0.0 and load_n >= 0.0 else 0.0
++	# Shift landmark demands slightly under load; capacity remains owned by VehicleSpec.
++	var multiplier := 1.0 + 0.10*bias
++	var to_demand := Vector2(10.0, corner_stiffness)
++	peak = PEAKS[idx] * to_demand * multiplier
++	slide = SLIDES[idx] * to_demand * multiplier
++	plateau = PLATEAUS[idx]
++	lat_max = LATERAL_PEAK[idx]
++
++func factors(demand: Vector2, mag: float) -> Vector2:
++	if mag < 0.00000001:
++		return Vector2.ONE
++	var wx := clampf(demand.x*demand.x/(mag*mag), 0.0, 1.0)
++	var cap := lerpf(lat_max, 1.0, wx)
++	# C1 Hermite rising branch in our elastic-demand convention. Clamp the
++	# landmark, not the force: slope stays in [0,1] up to the peak (cap peak
++	# on Wheel.tire's low-speed stiffness remains valid).
++	var at_peak := clampf(lerpf(peak.y, peak.x, wx), 1.5*cap, 2.8*cap)
++	if mag <= at_peak:
++		var t := mag/at_peak
++		var scale := (1.0-t)*(1.0-t) + cap/at_peak*t*(3.0-2.0*t)
++		return Vector2(scale, 1.0)
++	var at_slide := maxf(at_peak+0.001, lerpf(slide.y, slide.x, wx))
++	var residual := cap * lerpf(plateau.y, plateau.x, wx)
++	var force_norm := lerpf(cap, residual, smoothstep(at_peak, at_slide, mag))
++	return Vector2(force_norm/mag, force_norm)

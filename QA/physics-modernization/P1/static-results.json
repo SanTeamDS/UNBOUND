@@ -1,0 +1,28 @@
+{
+  "kind": "prescribed_steady_math_grid_not_vehicle_measurements",
+  "pin": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "elapsed_cpu_or_fps": null,
+  "cases": 28350,
+  "shapes_tested": 90,
+  "selected_csv_rows": 405,
+  "chrono_tag": "9.0.1",
+  "chrono_commit": "2617649bf687456328a122b63dc0bb64df91394a",
+  "chrono_source_sha256": "0ccc035752649cb1de3501d42e2f9296b426247f6542ae3d77dc6b95f4e2666c",
+  "chrono_unmodified_scalar_unique_inputs": 1605,
+  "maximum_candidate_vs_chrono_scalar_difference_in_friction_units": 0.11879967986501361,
+  "max_candidate_vs_stock_delta_fraction": 0.18785426581738374,
+  "by_class": {
+    "Sport": {
+      "max_delta_fraction": 0.15592370351798146,
+      "n": 9450
+    },
+    "Hatch": {
+      "max_delta_fraction": 0.14821222143850887,
+      "n": 9450
+    },
+    "Offroad": {
+      "max_delta_fraction": 0.18785426581738374,
+      "n": 9450
+    }
+  }
+}

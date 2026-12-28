@@ -27,6 +27,8 @@ var model_scale: Vector3:
 @export_range(0.0, 0.25) var load_sensitivity := 0.11
 @export var relaxation_length := 0.55 # m
 @export var wheel_inertia := 1.55
+# Effective crank and flywheel inertia in kg m^2. Zero selects free hubs.
+@export_range(0.0, 0.5) var crank_inertia := 0.105
 @export var coast_torque := 42.0 # Nm at redline, before gearing
 @export_range(0.0, 1.0) var coast_grip_share := 0.55
 @export_range(0.04, 0.4) var shift_duration := 0.18 # seconds, including clutch ramps

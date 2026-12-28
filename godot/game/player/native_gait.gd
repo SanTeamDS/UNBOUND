@@ -1,7 +1,7 @@
 extends RefCounted
 ## Kevin Iglesias - Human Basic Motions FREE; native model, authored clip tracks.
-## Pure ready track playback/blending. CMU short and relaxed walks complement the native fast gait.
-## Their source cycles share the same left-foot strike; no procedural joint targets or IK.
+## Distance-driven authored stride, layered with procedural inertia and bounded contact IK.
+## Every new correction is presentation-only; the capsule still owns movement.
 const DIRECTIONS:Array[String]=['forward','forwardright','right','backwardright','backward','backwardleft','left','forwardleft']
 var sk:Skeleton3D
 var bank:AnimationLibrary
@@ -17,10 +17,45 @@ var direction_ready:=false
 var motion_scale:=1.0
 var idle_clip:="idle"
 var walk_activation:=0.0
+const StrideContact = preload("res://game/player/native_stride_contact.gd")
+const RelaxedIdle = preload("res://game/player/native_relaxed_idle.gd")
+var _idle = RelaxedIdle.new()
+var idle_relaxation := 0.0
+var _contact = StrideContact.new()
+var _spine := -1
+var _spine_parent_rest := Quaternion.IDENTITY
+var _last_speed := 0.0
+var _motion_ready := false
+var _lean := Vector3.ZERO
+
+func contact_weights() -> Array[float]:
+ return _contact.contacts()
+
+func reset_support()->void:
+ _contact.reset()
+
+func refine_support(skeleton:Skeleton3D,dt:float,v:Vector3,turn_rate:float,allow:bool,pose:Dictionary={})->void:
+ _contact.apply(skeleton,dt,Vector2(v.x,v.z).length(),turn_rate,allow)
+ if allow and pose.has("rotations") and _contact.initialized:
+  # Carry the actual six solved limb joints into the next state's blend
+  # source. Duplicate the array: never mutate a shared input clip, source
+  # frame, or the previous transition's cached pose.
+  var rotations:Array[Quaternion]=pose.rotations.duplicate()
+  for f in _contact.feet:
+   for id in [f.hip,f.knee,f.ankle]:
+    if id>=0:rotations[id]=skeleton.get_bone_pose_rotation(id)
+  pose.rotations=rotations
+
 
 func configure(skeleton:Skeleton3D,library:AnimationLibrary)->void:
  sk=skeleton;bank=library;motion_scale=sk.motion_scale
  clips.clear();rest_p.clear();rest_q.clear();rest_s.clear()
+ _spine=sk.find_bone("Spine")
+ if _spine>=0 and sk.get_bone_parent(_spine)>=0:
+  _spine_parent_rest=sk.get_bone_global_rest(sk.get_bone_parent(_spine)).basis.orthonormalized().get_rotation_quaternion()
+ _contact.configure(sk)
+ _idle.configure(sk)
+ reset()
  for i in range(sk.get_bone_count()):
   var rest:=sk.get_bone_rest(i)
   rest_p.append(rest.origin);rest_q.append(rest.basis.get_rotation_quaternion());rest_s.append(rest.basis.get_scale())
@@ -41,6 +76,7 @@ func configure(skeleton:Skeleton3D,library:AnimationLibrary)->void:
 
 func reset()->void:
  phase=0.0;idle_time=0.0;turn_phase=0.0;direction_ready=false;walk_activation=0.0
+ _last_speed=0.0;_motion_ready=false;_lean=Vector3.ZERO;idle_relaxation=0.;_contact.reset()
 
 func _add(weights:Dictionary,name:String,weight:float)->void:
  if weight<=.00001:return
@@ -83,13 +119,13 @@ func choose_ground(local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.0,
   # start/stop. Avoid idle/walk pose mixture during steady movement.
   _add(weights,idle_clip,1.0-move_weight)
   var stride:=_walk_stride(weights,angle,move_weight,speed,aiming)
-  rate=speed/stride/maxf(.35,move_weight)
+  rate=speed/stride
  elif speed<4.0:
-  var t:float=(speed-2.0)/2.0
+  var t:float=smoothstep(2.0,4.0,speed)
   _directional(weights,'walk',angle,1.0-t);_directional(weights,'run',angle,t)
   rate=speed/lerpf(1.6,2.4,t)
  else:
-  var t:=clampf((speed-4.0)/2.0,0.0,1.0)
+  var t:=smoothstep(4.0,6.0,speed)
   _directional(weights,'run',angle,1.0-t);_directional(weights,'sprint',angle,t)
   rate=speed/lerpf(2.4,3.2,t)
  return {'weights':weights,'rate':rate,'speed':speed,'angle':angle}
@@ -99,24 +135,42 @@ func _time_for(name:String,a:Animation)->float:
  if name.begins_with('turn'):return turn_phase*a.length
  return phase*a.length
 
-func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.0)->Dictionary:
+func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.0,idle_allowed:bool=false)->Dictionary:
  if sk==null:return {}
  var velocity:=local_velocity
  var speed:=Vector2(velocity.x,velocity.z).length()
- if aiming and speed>.025:
-  var goal:=atan2(velocity.x,-velocity.z)
-  if not direction_ready:dir_angle=goal;direction_ready=true
-  else:dir_angle=lerp_angle(dir_angle,goal,1.0-exp(-dt*12.0))
+ # Phase matching and seat-pose queries sample candidate times with dt=0.
+ # They must not reset direction/turn state or inject artificial acceleration.
+ if dt>0.0:
+  if aiming and speed>.025:
+   var goal:=atan2(velocity.x,-velocity.z)
+   if not direction_ready:dir_angle=goal;direction_ready=true
+   else:dir_angle=lerp_angle(dir_angle,goal,1.0-exp(-dt*12.0))
+  elif not aiming:
+   direction_ready=false;dir_angle=0.0
+  walk_activation=move_toward(walk_activation,smoothstep(.025,.24,speed),dt*8.5)
+  idle_time+=dt
+  if speed<.025:turn_phase=fposmod(turn_phase+dt*absf(turn_rate)/(PI*.5),1.0)
+  else:turn_phase=0.0
+  # The source rig faces +Z (its wrapper faces -Z). Positive local X pitch
+  # leans into forward acceleration, a left turn leans toward native +X.
+  # The acceleration is limited before filtering to reject discrete physics
+  # tick/teleport spikes. Keep aim compensation independent of arm posing.
+  var accel:float=clampf((speed-_last_speed)/dt,-7.0,7.0) if _motion_ready else 0.0
+  var along:=clampf(-velocity.z/maxf(speed,.05),-1.,1.)
+  var pitch:=deg_to_rad(accel*.62*along)
+  var roll:=deg_to_rad(clampf(-turn_rate*speed*1.35,-5.5,5.5))
+  var twist:=deg_to_rad(clampf(turn_rate*1.55,-4.,4.))*smoothstep(.15,1.2,speed)
+  var wanted:=Vector3(pitch,twist,roll)*(.38 if aiming else 1.)
+  _lean=_lean.lerp(wanted,1.-exp(-dt*9.5))
+  _last_speed=speed;_motion_ready=true
+  var relax_target:=1.0 if idle_allowed and not aiming and speed<.035 and absf(turn_rate)<.10 else 0.0
+  idle_relaxation=move_toward(idle_relaxation,relax_target,dt*(3.25 if relax_target>idle_relaxation else 5.5))
+ if aiming and speed>.025 and direction_ready:
   velocity.x=sin(dir_angle)*speed;velocity.z=-cos(dir_angle)*speed
- elif not aiming:
-  direction_ready=false;dir_angle=0.0
- walk_activation=move_toward(walk_activation,smoothstep(.025,.24,speed),dt*8.5)
  var choice:=choose_ground(velocity,aiming,turn_rate,walk_activation)
  var weights:Dictionary=choice.weights
- phase=fposmod(phase+float(choice.rate)*dt,1.0)
- idle_time+=dt
- if speed<.025:turn_phase=fposmod(turn_phase+dt*absf(turn_rate)/(PI*.5),1.0)
- else:turn_phase=0.0
+ if dt>0.:phase=fposmod(phase+float(choice.rate)*dt,1.0)
  var positions:Array[Vector3]=rest_p.duplicate();var rotations:Array[Quaternion]=rest_q.duplicate();var scales:Array[Vector3]=rest_s.duplicate()
  var done:=0.0;var max_weight:=0.0;var dominant:=idle_clip
  for name in weights:
@@ -131,6 +185,13 @@ func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.
    var ss:Vector3=rest_s[i] if s[i]<0 else a.scale_track_interpolate(s[i],time)
    positions[i]=positions[i].lerp(pp,t);rotations[i]=rotations[i].slerp(qq,t).normalized();scales[i]=scales[i].lerp(ss,t)
   done+=w
+ var idle_weight:=float(weights.get(idle_clip,0.0))*idle_relaxation
+ if idle_weight>.00001:_idle.apply(positions,rotations,scales,smoothstep(0.,1.,idle_weight))
+ if _spine>=0 and _lean.length_squared()>.00000001:
+  # Conjugate through the parent rest frame (no Euler assumptions about the
+  # imported pelvis). Skin bind data and leg articulation remain unchanged.
+  var dq:=_spine_parent_rest.inverse()*Quaternion.from_euler(_lean)*_spine_parent_rest
+  rotations[_spine]=(dq*rotations[_spine]).normalized()
  return {'rotations':rotations,'positions':positions,'scales':scales,'clip':dominant,'phase':phase,'weights':weights,'cadence':choice.rate}
 
 func apply(skeleton:Skeleton3D,pose:Dictionary)->void:

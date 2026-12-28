@@ -1,0 +1,7 @@
+REVIEW ONLY. Apply to latest integrated native_humanoid.gd (do not copy an old shared file).
+Inside update_pose, immediately after _jump_selector.adapt_sample(...) and BEFORE the existing if jump_choice.get("contact_blend",false):key+="/contact":
+    if jump_choice.has("flight_epoch"):key+="/"+str(int(jump_choice.flight_epoch))
+Keep the original contact suffix.
+The flight-epoch-selector.gd is a full replacement for jump_clip_state.gd. It includes the natural flight posture; does NOT include experimental roll changes.
+Private review route: copy jump_mesh_route.gd into tests/migration, launch with --fixed-fps 60 --script res://tests/migration/jump_mesh_route.gd -- <jsonl_path> 60. 
+Focused regression: copy procedural_jump_epoch_regression.gd into tests/migration and run via --headless --script res://tests/migration/procedural_jump_epoch_regression.gd.

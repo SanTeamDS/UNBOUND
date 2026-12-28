@@ -1,0 +1,87 @@
+{
+  "record_rows": 15417,
+  "modes": {
+    "Comfort": 821,
+    "Sport": 3152,
+    "Drift": 5647,
+    "Normal": 5797
+  },
+  "map": {
+    "id": 0,
+    "course": false,
+    "range_x_m": [
+      -905.644775390625,
+      8.33642578125
+    ],
+    "range_z_m": [
+      -41.8213005065918,
+      185.32350158691406
+    ]
+  },
+  "marks": [
+    {
+      "tick": 8867,
+      "seconds": 147.81,
+      "mode": "Drift",
+      "x": -637.5205688476562,
+      "z": -33.26987838745117,
+      "speed_kmh": 9.376747984788381e-05
+    },
+    {
+      "tick": 10410,
+      "seconds": 173.541,
+      "mode": "Drift",
+      "x": -371.95037841796875,
+      "z": -17.5394229888916,
+      "speed_kmh": 0.0004294399986974895
+    },
+    {
+      "tick": 12225,
+      "seconds": 203.783,
+      "mode": "Normal",
+      "x": -377.647705078125,
+      "z": 178.42564392089844,
+      "speed_kmh": 0.013589448016136886
+    },
+    {
+      "tick": 13102,
+      "seconds": 218.398,
+      "mode": "Normal",
+      "x": -341.5238952636719,
+      "z": 60.84230422973633,
+      "speed_kmh": 0.0395598940551281
+    }
+  ],
+  "normal_driver_authority": {
+    "rows": 535,
+    "steady_rows": 466,
+    "opposing_target_steady": 333,
+    "opposing_actual_steady": 332,
+    "opposing_correction_gt25pct_steady": 406
+  },
+  "normal_long_turn": {
+    "ticks": [
+      668,
+      1128
+    ],
+    "duration_s": 7.683333333333334,
+    "speed_start_kmh": 21.95552101135254,
+    "speed_end_kmh": 33.98534088134766,
+    "raw_torque_percentiles": [
+      8313.2734375,
+      8875.853515625,
+      8875.853515625
+    ],
+    "after_launch_torque_percentiles": [
+      3964.60107421875,
+      4162.66748046875,
+      4162.66748046875
+    ],
+    "after_tcs_torque_percentiles": [
+      1533.7188720703125,
+      1616.7554931640625,
+      1883.4959716796875
+    ],
+    "tcs_fraction": 1.0
+  }
+}

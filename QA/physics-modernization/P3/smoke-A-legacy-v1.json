@@ -1,0 +1,88 @@
+{
+  "case": [
+    "Sport",
+    "legacy",
+    "dry",
+    "aided",
+    "1"
+  ],
+  "engine": "4.8.stable.official.6b1d9928d",
+  "stamp_utc": "2026-12-28T17:13:32.228684+00:00",
+  "scope": "single fixed-step Jolt scenario, synthetic events to actual input path, no physical-pad/mobile validation or FPS",
+  "sources": {
+    "VehicleController.gd": "82410d2c930025c91e0cc50226191e0fe746c0088761a5165768ff7c822458c6",
+    "Wheel.gd": "662e86d6f45b1b0f623f36aef8d513bc759fee3ead3a1bde64b4f09c041d0aa6",
+    "DriverInput.gd": "4d08725a409490ce1029a01cf25a972eac73015079fa780a68a994e88a13b9e0"
+  },
+  "script_sha256": "2fb28aec97b75bed2ff2f1af085cf4a81f99c5cdbce97a203abf12ad4b1d66b4",
+  "p1": false,
+  "p3": false,
+  "profile_probe": [
+    "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "",
+    "QA_PROFILE_ISOLATED=true",
+    "ENGINE=4.8-stable (official) hz=60 jolt=Jolt Physics scene=res://game/World.tscn"
+  ],
+  "log": [
+    "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+    "",
+    "DRIFT_CONTEXT {\"args\":[\"--drift-case=Sport,legacy,dry,aided,1\"],\"case\":[\"Sport\",\"legacy\",\"dry\",\"aided\",\"1\"],\"controller_sha256\":\"82410d2c930025c91e0cc50226191e0fe746c0088761a5165768ff7c822458c6\",\"engine\":\"4.8-stable (official)\",\"hz\":60,\"input_sha256\":\"4d08725a409490ce1029a01cf25a972eac73015079fa780a68a994e88a13b9e0\",\"physics\":\"Jolt Physics\",\"wheel_sha256\":\"662e86d6f45b1b0f623f36aef8d513bc759fee3ead3a1bde64b4f09c041d0aa6\"}",
+    "DRIFT_RESULT {\"case\":[\"Sport\",\"legacy\",\"dry\",\"aided\",\"1\"],\"end_beta_deg\":-0.000433101934776034,\"end_yaw_rad_s\":-0.0000030108560622466,\"exit_speed_mps\":20.0599575042725,\"failures\":0,\"feedback_driver\":false,\"heading_deg\":79.6248950280436,\"longest_in_band_ticks\":87,\"lost_contact_ticks\":0,\"max_normalized_force_step\":0.868151545524597,\"max_rack_slew_rad_s\":2.67348171560109,\"max_tire_force_over_limit\":0.999223321774263,\"opposite_beta_deg\":0.121526211296333,\"peak_beta_deg\":27.6135343076359,\"rear_abs_slip_integral_s\":1.44680709523868,\"samples\":359,\"shifted_power_ticks\":0,\"stable_tail_ticks\":67,\"total_in_band_ticks\":156,\"unexpected_assist_ticks\":0}"
+  ],
+  "exit": 0,
+  "context": [
+    {
+      "args": [
+        "--drift-case=Sport,legacy,dry,aided,1"
+      ],
+      "case": [
+        "Sport",
+        "legacy",
+        "dry",
+        "aided",
+        "1"
+      ],
+      "controller_sha256": "82410d2c930025c91e0cc50226191e0fe746c0088761a5165768ff7c822458c6",
+      "engine": "4.8-stable (official)",
+      "hz": 60,
+      "input_sha256": "4d08725a409490ce1029a01cf25a972eac73015079fa780a68a994e88a13b9e0",
+      "physics": "Jolt Physics",
+      "wheel_sha256": "662e86d6f45b1b0f623f36aef8d513bc759fee3ead3a1bde64b4f09c041d0aa6"
+    }
+  ],
+  "metrics": [
+    {
+      "case": [
+        "Sport",
+        "legacy",
+        "dry",
+        "aided",
+        "1"
+      ],
+      "end_beta_deg": -0.000433101934776034,
+      "end_yaw_rad_s": -3.0108560622466e-06,
+      "exit_speed_mps": 20.0599575042725,
+      "failures": 0,
+      "feedback_driver": false,
+      "heading_deg": 79.6248950280436,
+      "longest_in_band_ticks": 87,
+      "lost_contact_ticks": 0,
+      "max_normalized_force_step": 0.868151545524597,
+      "max_rack_slew_rad_s": 2.67348171560109,
+      "max_tire_force_over_limit": 0.999223321774263,
+      "opposite_beta_deg": 0.121526211296333,
+      "peak_beta_deg": 27.6135343076359,
+      "rear_abs_slip_integral_s": 1.44680709523868,
+      "samples": 359,
+      "shifted_power_ticks": 0,
+      "stable_tail_ticks": 67,
+      "total_in_band_ticks": 156,
+      "unexpected_assist_ticks": 0
+    }
+  ],
+  "trace_rows": 359,
+  "trace_complete": true,
+  "trace_sha256": "f9621ee71eae33d16c4c21eff86d4edc378f3f112fc26b51e5723375e150e3d2",
+  "source_hashes_unchanged": true,
+  "status": "PASS"
+}

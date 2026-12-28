@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Unbound isolated textile proof"
+config/features=PackedStringArray("4.8", "Forward Plus")
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
+[threading]
+worker_pool/max_threads=2

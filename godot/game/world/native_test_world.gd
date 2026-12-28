@@ -269,10 +269,20 @@ func _init_resources() -> void:
 	var a:=Vector3(-2,0,2); var b:=Vector3(2,0,2)
 	var c:=Vector3(-2,0,-2); var d:=Vector3(2,0,-2)
 	var e:=Vector3(-2,1.2,-2); var f:=Vector3(2,1.2,-2)
-	# Godot clockwise front faces. Generate normals via SurfaceTool.
-	for p in [a,e,f,a,f,b,c,d,f,c,f,e,a,c,e,b,f,d,a,b,d,a,d,c]:
-		st.add_vertex(p)
+	# Godot clockwise front faces. Each projection has a nondegenerate UV basis.
+	st.set_smooth_group(-1)
+	var faces := [a,e,f,a,f,b,c,d,f,c,f,e,a,c,e,b,f,d,a,b,d,a,d,c]
+	for i in range(faces.size()):
+		var point: Vector3 = faces[i]
+		if i >= 6 and i < 12:
+			st.set_uv(Vector2(point.x, -point.y))
+		elif i >= 12 and i < 18:
+			st.set_uv(Vector2(point.z, -point.y))
+		else:
+			st.set_uv(Vector2(point.x, point.z))
+		st.add_vertex(point)
 	st.generate_normals()
+	st.generate_tangents()
 	_wedge_mesh = st.commit()
 	_wedge_mesh.surface_set_material(0,_materials.concrete)
 	_wedge_shape = ConvexPolygonShape3D.new()
@@ -602,7 +612,8 @@ func set_density(v:int)->void:
 func set_detail_level(v:int)->void:
 	world_detail=clampi(v,0,2)
 	for key in _materials:
-		if _materials[key].normal_texture!=null:_materials[key].normal_enabled=world_detail>0
+		if _materials[key].normal_texture != null:
+			PALETTE.set_detail(_materials[key], world_detail)
 	if is_instance_valid(district):district.set_detail_level(v)
 func set_weather_mode(v:int)->void:
 	world_weather=clampi(v,0,2)
@@ -613,8 +624,9 @@ func apply_weather_state(night:bool,wetness:float,rain_ratio:float,local_rain:bo
 	# keeps its actual local fixtures and photo materials; local rain optional.
 	_weather_night=night;_wetness=clampf(wetness,0.0,1.0);_rain_ratio=clampf(rain_ratio,0.0,1.0);_local_rain=local_rain
 	if _initialized:
-		for key in ["road","plaza"]:
-			_materials[key].roughness=lerpf(.92,.32,_wetness)
+		PALETTE.wet_asphalt(_materials.road, _wetness)
+		for key in ["plaza", "walk"]:
+			PALETTE.wet_pavers(_materials[key], _wetness)
 		if is_instance_valid(district):district.apply_weather_state(_weather_night,_wetness,_rain_ratio,_local_rain)
 func set_lamps_enabled(v:bool)->void:
 	if is_instance_valid(district):district.set_lamps_enabled(v)

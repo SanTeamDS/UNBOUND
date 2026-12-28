@@ -1,0 +1,117 @@
+"""Build the small publisher-safe garment patch using the developer's local CC0 probe.
+Stores ONLY signed displacement and final cloth normals, not a second base mesh.
+"""
+import base64, hashlib, struct, zlib
+import numpy as np
+from character_reference_pass import ROOT, component, mesh_data, ss
+
+DST=ROOT/'godot'/'native_assets'/'slice_human'/'courier_fit_data.gd'
+
+
+def deform(points, name):
+    v=np.asarray(points,dtype=np.float64).copy()
+    if name not in ('jacket','shirt'): return v
+    x,y,z=v.T.copy(); ax=abs(x)
+    if name=='jacket':
+        goal=.891-.008*ss(.085,.18,ax)
+        # Strictly increasing along Y even near the hem: no collapsed triangles.
+        lift=.79*.010*np.logaddexp(0.,(goal-y)/.010)
+        lift *= 1-ss(.20,.25,ax)
+        belly=ss(.96,1.10,y)*(1-ss(1.24,1.39,y))
+        # Millimetre-scale tailoring: chest/sternum and shoulder volume left intact.
+        v[:,2]-=.0055*belly*ss(.035,.13,z)*(1-ss(.13,.21,ax))
+        v[:,0]-=.0042*np.sign(x)*ss(.095,.17,ax)*(1-ss(.19,.235,ax))*ss(.89,1.0,y)*(1-ss(1.24,1.36,y))
+    else:
+        goal=.865-.007*ss(.09,.15,ax)
+        lift=.72*.010*np.logaddexp(0.,(goal-y)/.010)
+    v[:,1]+=lift
+    return v
+
+
+def repair_inseam(v, n, t, groups, vf, nf):
+    # This authored garment has two isolated seam spikes; each is a pair of
+    # coincident UV-split vertices. Fit one point per welded position so the
+    # texture seam can never split, including on the supporting neighbour ring.
+    from scipy.optimize import minimize, LinearConstraint
+    jeans=t[groups=="jeans"]; vid=np.unique(jeans)
+    pos,inv=np.unique(v[vid].round(5),axis=0,return_inverse=True)
+    lookup=dict(zip(vid,inv)); gi=np.vectorize(lookup.__getitem__)(jeans)
+    tips=[lookup[3508],lookup[3382]]
+    assert tips==[lookup[3510],lookup[3383]] and np.isclose(pos[tips[0],1],.681,atol=.002)
+    adj=lambda j: np.setdiff1d(np.unique(gi[(gi==j).any(1)]),[j])
+    near=np.unique(np.concatenate([tips,*[adj(j) for j in tips]])); tri=gi[np.isin(gi,near).any(1)]
+    normal=lambda a: np.cross(a[tri][:,1]-a[tri][:,0],a[tri][:,2]-a[tri][:,0])
+    n0=normal(pos);area=(n0*n0).sum(axis=1);ok=area>1e-16
+    tri=tri[ok];n0=n0[ok];area=area[ok]; cols=[]
+    # All displacements are vertical, hence signed projected triangle area is
+    # exactly affine, not a local linearisation. No width/spacing/weight edit.
+    for j in near:
+        a=pos.copy();a[j,1]+=1;cols.append(((normal(a)-n0)*n0).sum(axis=1)/area)
+    M=np.stack(cols,axis=1); ti=[list(near).index(j) for j in tips]
+    target=np.zeros(len(near));target[ti]=[.096,.080]
+    mix=np.zeros((2,len(near)));d0=[]
+    for k,j in enumerate(tips):
+        a=adj(j);mix[k,np.isin(near,a)]=-1/len(a);mix[k,ti[k]]=1
+        d0.append(np.mean(pos[a,1])-pos[j,1])
+    bounds=[(-.015,.015)]*len(near)
+    for k,it in enumerate(ti):bounds[it]=(.065,.106 if k==0 else .098)
+    fit=minimize(lambda x:np.sum((x-target)**2),target.copy(),jac=lambda x:2*(x-target),
+        method="SLSQP",constraints=[LinearConstraint(M,-.925,np.inf),
+        LinearConstraint(mix,np.array(d0)-.017,np.inf)],bounds=bounds,options={"ftol":1.e-12})
+    assert fit.success and np.min(1+M@fit.x)>.0749
+    for j,delta in zip(near,fit.x):
+        if abs(delta)>.000005:vf[vid[inv==j],1]+=delta
+    def fan(x):
+        pts=x[jeans];faces=np.cross(pts[:,1]-pts[:,0],pts[:,2]-pts[:,0])
+        accum=np.zeros_like(v,dtype="f8")
+        for slot in range(3):np.add.at(accum, jeans[:,slot],faces)
+        return accum/np.maximum(np.linalg.norm(accum,axis=1,keepdims=True),1.e-12)
+    a=fan(v);b=fan(vf);co=(a*b).sum(1)
+    ids=np.intersect1d(vid,np.flatnonzero((co<.99999)&(co>-.995)))
+    axis=np.cross(a[ids],b[ids]);orig=n[ids]
+    rot=orig+np.cross(axis,orig)+np.cross(axis,np.cross(axis,orig))/(1+co[ids,None])
+    nf[ids]=rot/np.linalg.norm(rot,axis=1,keepdims=True)
+    return vf,nf
+
+
+def fit_arrays(v,n,t):
+    groups=component(v,t); vf=v.astype('f8').copy(); nf=n.astype('f8').copy()
+    for part in ('shirt','jacket'):
+        idx=np.unique(t[groups==part])
+        p=v[idx].astype('f8')
+        dst=deform(p,part)
+        axes=np.eye(3)*.0001
+        jac=np.stack([(deform(p+d,part)-deform(p-d,part))/.0002 for d in axes],axis=2)
+        assert np.min(np.linalg.det(jac))>.19
+        norm=np.einsum('ijk,ij->ik',np.linalg.inv(jac),n[idx])
+        norm/=np.linalg.norm(norm,axis=1,keepdims=True)
+        changed=(np.linalg.norm(dst-p,axis=1)>.000035)
+        vf[idx[changed]]=dst[changed]; nf[idx[changed]]=norm[changed]
+    return repair_inseam(v,n,t,groups,vf,nf)
+
+
+def build():
+    _,v,n,uv,t=[s for s in mesh_data() if s[0]=='outfit'][0]
+    v2,n2=fit_arrays(v,n,t)
+    ds=np.rint((v2-v)*100000).astype('i2'); idx=np.nonzero(np.any(ds!=0,axis=1) | (np.linalg.norm(n2-n,axis=1)>.00012))[0]
+    normals=np.rint(n2[idx]*32767).astype('<i2')
+    buf=b''.join(struct.pack('<Hhhhhhh',int(i),*ds[i],*nn) for i,nn in zip(idx,normals))
+    data=base64.b64encode(zlib.compress(buf,9)).decode('ascii')
+    text=('# Generated by tools/author_character_fit.py; do not edit by hand.\n'
+          'extends RefCounted\nconst SURFACE := 1\nconst COUNT := '+str(len(idx))+'\n'
+          'const INPUT_SHA := "'+hashlib.sha256(v.tobytes()).hexdigest()+'"\n'
+          'const DATA := "'+data+'"\n')
+    DST.write_text(text, encoding='utf-8',newline='\n')
+    c=component(v,t)
+    print('fit vertices',len(idx),'of',len(v),'data bytes',len(buf),'/ packed',len(data),'max lift mm',ds[:,1].max()/100)
+    for name in ['jacket','shirt']:
+        ids=np.unique(t[c==name])
+        print(name,'floor before/after',round(v[ids,1].min(),4),round(v2[ids,1].min(),4))
+    tri0=v[t];tri1=v2[t]
+    n0=np.cross(tri0[:,1]-tri0[:,0],tri0[:,2]-tri0[:,0]);n1=np.cross(tri1[:,1]-tri1[:,0],tri1[:,2]-tri1[:,0])
+    valid=(np.linalg.norm(n0,axis=1)>1.e-9)
+    assert np.all((n0*n1).sum(axis=1)[valid]>0)
+    print('triangle winding',sum(valid),'/',sum(valid),'preserved')
+
+if __name__=='__main__':build()
+

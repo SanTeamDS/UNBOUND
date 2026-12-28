@@ -1,0 +1,93 @@
+diff --git a/godot/vehicles/unbound/core/Wheel.gd b/godot/vehicles/unbound/core/Wheel.gd
+--- a/godot/vehicles/unbound/core/Wheel.gd
++++ b/godot/vehicles/unbound/core/Wheel.gd
+@@ -6,6 +6,19 @@
+ 	"dry": Vector2(1, 1), "wet": Vector2(0.72, 1.1),
+ 	"gravel": Vector2(0.58, 2.3), "grass": Vector2(0.48, 3), "ice": Vector2(0.15, 0.6)
+ }
++
++# QA instrumented variant only. Counts performed calls/iterations, not estimates.
++var p4_rays := 0
++var p4_ray_us := 0
++var p4_substeps := 0
++var p4_probes := 0
++
++func _p4_cast(space: PhysicsDirectSpaceState3D) -> Dictionary:
++	var began := Time.get_ticks_usec()
++	var result := space.intersect_ray(ray)
++	p4_ray_us += Time.get_ticks_usec() - began
++	p4_rays += 1
++	return result
+ 
+ var node: Node3D
+ var rest: Vector3
+@@ -73,7 +86,7 @@
+ 	var end := zero - up * travel
+ 	ray.from = origin
+ 	ray.to = end
+-	var best := space.intersect_ray(ray)
++	var best := _p4_cast(space)
+ 	var height := -travel
+ 	if not best.is_empty():
+ 		if best.normal.y < 0.35 or up.dot(best.normal) <= 0.55:
+@@ -91,7 +104,7 @@
+ 		var shoulder := zero + shift
+ 		ray.from = origin + shift
+ 		ray.to = end + shift
+-		var hit := space.intersect_ray(ray)
++		var hit := _p4_cast(space)
+ 		var previous := compression
+ 		if not hit.is_empty() and hit.normal.y >= 0.35 and up.dot(hit.normal) > 0.55:
+ 			var rise := up.dot(hit.position - zero)
+@@ -116,7 +129,7 @@
+ 			var delta := along + shift * mid
+ 			ray.from = origin + delta
+ 			ray.to = end + delta
+-			var sample := space.intersect_ray(ray)
++			var sample := _p4_cast(space)
+ 			if not sample.is_empty() and sample.normal.y >= 0.35 and up.dot(sample.normal) > 0.55 and absf(hit.normal.dot(sample.position - hit.position)) < 0.005:
+ 				far = mid
+ 				hit = sample
+@@ -139,7 +152,7 @@
+ 		var far := radius * 0.76
+ 		ray.from = origin + axis * far
+ 		ray.to = end + axis * far
+-		var edge := space.intersect_ray(ray)
++		var edge := _p4_cast(space)
+ 		if edge.is_empty() or edge.normal.y < 0.35 or up.dot(edge.normal) <= 0.55:
+ 			continue
+ 		var rise := up.dot(edge.position - zero)
+@@ -153,7 +166,7 @@
+ 			var mid := (near + far) * 0.5
+ 			ray.from = origin + axis * mid
+ 			ray.to = end + axis * mid
+-			var sample := space.intersect_ray(ray)
++			var sample := _p4_cast(space)
+ 			if not sample.is_empty() and sample.normal.y >= 0.35 and up.dot(sample.normal) > 0.55 and absf(edge.normal.dot(sample.position - edge.position)) < 0.005:
+ 				far = mid
+ 				edge = sample
+@@ -167,7 +180,7 @@
+ 		if tangent > far and tangent < radius * 0.76:
+ 			ray.from = origin + axis * tangent
+ 			ray.to = end + axis * tangent
+-			var patch := space.intersect_ray(ray)
++			var patch := _p4_cast(space)
+ 			if not patch.is_empty() and patch.normal.y >= 0.35 and up.dot(patch.normal) > 0.55 and absf(edge.normal.dot(patch.position - edge.position)) < 0.005:
+ 				edge = patch
+ 				far = tangent
+@@ -180,6 +193,7 @@
+ 
+ func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, freq: float, damping: float,
+ 		bump_scale := 1.0, rebound_scale := 1.0, bump_stop_scale := 1.0) -> void:
++	p4_probes += 1
+ 	var pose := state.transform
+ 	var up := pose.basis.y
+ 	var zero := pose * Vector3(rest.x, 0, rest.z)
+@@ -314,6 +328,7 @@
+ 	# Keep the inertia integrator at 720 Hz. Otherwise changing the chassis
+ 	# tick changes the stiffness cap and hence the steady-state crawl slip.
+ 	var substeps := clampi(roundi(dt * 720.0), 1, 48)
++	p4_substeps += substeps
+ 	var step := dt / (substeps * inertia)
+ 	# Don't reverse slip in one substep when the contact load spikes.
+ 	var stiffness := minf(10.0, denom / (limit_n * rest.y * rest.y * step))

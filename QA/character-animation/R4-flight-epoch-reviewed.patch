@@ -1,0 +1,145 @@
+--- a/godot/game/player/native_humanoid.gd
++++ b/godot/game/player/native_humanoid.gd
+@@ -491,6 +491,7 @@
+ 		if has_native_clip(name):
+ 			desired=_sample_clip(name,float(jump_choice.get("time",0.0)),bool(jump_choice.get("loop",false)));key="jump/"+name
+ 			_jump_selector.adapt_sample(desired,jump_choice,1.0-maxf(_ledge_grip.overhead_request,_ledge_grip.requested),local_velocity)
++			if jump_choice.has("flight_epoch"):key+="/"+str(int(jump_choice.flight_epoch))
+ 			if jump_choice.get("contact_blend",false):key+="/contact"
+ 			target_offset.y=float(jump_choice.get("root_offset_y",0.0))
+ 			landed_visual=grounded and jump_choice.has("recovery_progress")
+--- a/godot/game/player/jump_clip_state.gd
++++ b/godot/game/player/jump_clip_state.gd
+@@ -27,6 +27,7 @@
+ var _axes:=PackedVector3Array()
+ var _feet:=PackedInt32Array()
+ var _lead:=1.0
++var _flight_epoch:=0
+ var _last_air_time:=0.0
+ var _different_contact:=false
+ 
+@@ -35,6 +36,7 @@
+ 	_channels.clear()
+ 	_axes.clear()
+ 	_feet.clear()
++	_segments.clear()
+ 	if rig==null:return
+ 	for channel in AIR_BONES:
+ 		var b:=rig.find_bone(channel)
+@@ -48,6 +50,8 @@
+ 		_axes.append(axis)
+ 	_feet.append(rig.find_bone(&"LeftFoot"))
+ 	_feet.append(rig.find_bone(&"RightFoot"))
++	for side in ["Left","Right"]:
++		for n in ["UpperArm","LowerArm","Hand","UpperLeg","LowerLeg","Foot"]:_segments.append(rig.find_bone(side+n))
+ 
+ func _get_lead()->float:
+ 	if not is_instance_valid(_skeleton) or _feet.size()!=2 or _feet[0]<0 or _feet[1]<0:return 1.
+@@ -67,6 +71,7 @@
+ ## heading, horizontal momentum, capsule and animation root are unchanged.
+ func adapt_sample(pose:Dictionary,choice:Dictionary,wall_free:float=1.,travel_local:Vector3=Vector3.FORWARD)->void:
+ 	if _channels.size()!=AIR_BONES.size() or not pose.has("rotations"):return
++	_natural_flight(pose,choice,wall_free,travel_local)
+ 	var rot:Array=pose.rotations
+ 	var amount:=float(choice.get("stride_air",0.))*clampf(wall_free,0.,1.)
+ 	if amount<=.00001:return
+@@ -89,6 +94,70 @@
+ 	_add_rotation(rot,5,(r-l)*5.5*amount)
+ 	_add_rotation(rot,6,3.*amount)
+ 
++var _segments:=PackedInt32Array()
++func _pose_rotation(q:Array,i:int)->Quaternion:
++	var b:=i
++	var result:=Quaternion.IDENTITY
++	while b>=0:
++		result=q[b]*result
++		b=_skeleton.get_bone_parent(b)
++	return result.normalized()
++
++func _direction(pose:Dictionary,b:int,child:int)->Vector3:
++	var d:Vector3=pose.positions[child]
++	return (_pose_rotation(pose.rotations,b)*d.normalized()).normalized()
++
++func _steer(pose:Dictionary,b:int,child:int,want:Vector3,w:float,cap_deg:float)->void:
++	if b<0 or child<0 or w<=.00001:return
++	var q:Array=pose.rotations
++	var before:=_pose_rotation(q,b)
++	var old:Vector3=before*Vector3(pose.positions[child]).normalized()
++	var goal:=want.normalized()
++	var angle:=old.angle_to(goal)
++	if angle<=.00001:return
++	var limited:=old.slerp(goal,minf(w,deg_to_rad(cap_deg)/angle)).normalized()
++	var p:=_pose_rotation(q,_skeleton.get_bone_parent(b))
++	q[b]=(p.inverse()*Quaternion(old,limited)*before).normalized()
++
++# Correct the sampled local directions (source +Z forward), not root travel
++# or limb length. Never impose the ordinary jump posture on a wall reach.
++func _natural_flight(pose:Dictionary,choice:Dictionary,wall_free:float,travel:Vector3)->void:
++	if not pose.has("positions") or _segments.size()!=12:return
++	var arm_w:=float(choice.get("posture_air",0.))*clampf(wall_free,0.,1.)
++	if arm_w<=.00001:return
++	var run:=float(choice.get("motion_ratio",0.))
++	var planar:=Vector2(travel.x,travel.z).length()
++	if planar>.05:run*=smoothstep(.15,.80,-travel.z/planar)
++	else:run=0.
++	var lead:=float(choice.get("lead_leg",1.))
++	for side in range(2):
++		var sign_side:=1. if side==0 else -1.
++		var arm_sign:=-sign_side*lead
++		var b:=side*6
++		var u:=_segments[b+0];var e:=_segments[b+1];var h:=_segments[b+2]
++		if mini(u,mini(e,h))<0:continue
++		var upper:=Vector3(sign_side*.40,-.56,.74).normalized().slerp(Vector3(sign_side*.25,-.82,arm_sign*.54).normalized(),run)
++		var lower:=Vector3(sign_side*.16,.18,.97).normalized().slerp(Vector3(sign_side*.12,.34,.93).normalized(),run)
++		_steer(pose,u,e,upper,arm_w,76.)
++		_steer(pose,e,h,lower,arm_w,92.)
++		var leg_w:=float(choice.get("leg_posture",0.))*clampf(wall_free,0.,1.)
++		if leg_w<=.001:continue
++		var hip:=_segments[b+3];var knee:=_segments[b+4];var foot:=_segments[b+5]
++		if mini(hip,mini(knee,foot))<0:continue
++		var thigh:=_direction(pose,hip,knee)
++		if thigh.y>-.57:
++			var planar_thigh:=Vector3(thigh.x,0.,thigh.z).normalized()
++			if planar_thigh.length_squared()>.9:
++				_steer(pose,hip,knee,planar_thigh*sqrt(1.-.57*.57)+Vector3.DOWN*.57,leg_w,34.)
++		thigh=_direction(pose,hip,knee)
++		var shin:=_direction(pose,knee,foot)
++		var flex:=shin.angle_to(thigh)
++		if flex>deg_to_rad(92.):
++			# Reduce only excessive flex, keeping the authored knee plane.
++			var extension:=minf(flex-deg_to_rad(92.),deg_to_rad(42.))
++			var goal:=shin.slerp(thigh,extension/flex).normalized()
++			_steer(pose,knee,foot,goal,leg_w,42.)
++
+ func reset() -> void:
+ 	_mode="none"
+ 	_land_elapsed=0.0
+@@ -122,7 +191,7 @@
+ 			# once downward speed exceeds its same-level return speed.
+ 			var impulse:=5.95 if kind=="run" else 5.35
+ 			if p<1.0 or (_mode=="jump_full" and vy>=-impulse-.10):
+-				if _mode!="jump_full":_lead=_get_lead()
++				if _mode!="jump_full":_lead=_get_lead();_flight_epoch+=1
+ 				_mode="jump_full"
+ 				var t:=lerpf(0.0,SOURCE_APEX,p*2.0) if p<=.5 else lerpf(SOURCE_APEX,SOURCE_CONTACT,(p-.5)/.5)
+ 				# Physical root follows the collision body, not the clip's root.
+@@ -137,7 +206,7 @@
+ 				# touchdown. No overlay near sole contact or at the raised ledge.
+ 				var a:=smoothstep(.10,.43,p)*(1.0-smoothstep(.57,.84,p))
+ 				a*=smoothstep(.65,4.4,maxf(0.,takeoff_speed))
+-				return {"clip":"jump_full","time":t,"root_offset_y":offset,"stride_air":a,"lead_leg":_lead}
++				return {"clip":"jump_full","flight_epoch":_flight_epoch,"time":t,"root_offset_y":offset,"stride_air":a,"lead_leg":_lead,"motion_ratio":smoothstep(.65,4.4,maxf(0.,takeoff_speed)),"posture_air":smoothstep(.055,.20,p),"leg_posture":smoothstep(.12,.40,p)*(1.0-smoothstep(.62,.85,p))}
+ 		if _mode!="fall":_fall_elapsed=0.0
+ 		_mode="fall"
+ 		_fall_elapsed+=delta
+@@ -174,7 +243,9 @@
+ 		var t:=lerpf(SOURCE_CONTACT,SOURCE_END,w) if _land_from_full else lerpf(LAND_CONTACT,LAND_END,w)
+ 		var offset:=maxf(0.0,-_sole_at(FULL_SOLE if _land_from_full else LAND_SOLE,t)+.002)
+ 		_last_action=action
+-		return {"clip":clip,"time":t,"root_offset_y":offset,"recovery_progress":w,"contact_blend":_different_contact}
++		var result:Dictionary={"clip":clip,"time":t,"root_offset_y":offset,"recovery_progress":w,"contact_blend":_different_contact,"lead_leg":_lead,"motion_ratio":smoothstep(.65,4.4,maxf(0.,takeoff_speed)),"posture_air":(1.-smoothstep(0.,.26,w)) if _land_from_full else 0.}
++		if _land_from_full:result["flight_epoch"]=_flight_epoch
++		return result
+ 	# Parkour's own authored recovery is not replaced by a jump landing.
+ 	reset()
+ 	return {}

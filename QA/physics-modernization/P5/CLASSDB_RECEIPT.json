@@ -1,0 +1,33 @@
+{
+  "benchmark_run": false,
+  "gameplay_run": false,
+  "joint_factories": [
+    "joint_make_cone_twist",
+    "joint_make_generic_6dof",
+    "joint_make_hinge",
+    "joint_make_pin",
+    "joint_make_slider"
+  ],
+  "positive_controls": true,
+  "possible_bridge_methods": [],
+  "probe_backend_setting": "Jolt Physics",
+  "result": "MANUALLY_INSPECT_NAMES_NOT_PROOF_OF_SUPPORT",
+  "version": {
+    "build": "official",
+    "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+    "hex": 264192,
+    "major": 4,
+    "minor": 8,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.8-stable (official)",
+    "timestamp": 0
+  },
+  "visible_vehicle_or_jolt_classes": [
+    "JoltPhysicsServer3D",
+    "VehicleBody3D",
+    "VehicleWheel3D"
+  ],
+  "exit_code": 0,
+  "tested_project_head": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c"
+}

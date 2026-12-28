@@ -286,53 +286,68 @@ const LINEAR := ContactPatch.LINEAR
 static func traction_scale(demand: float) -> float:
 	return ContactPatch.traction_scale(demand)
 
-# Only the wheel inertia needs substeps. Return the mean force for one
-# application at the contact by Jolt, never a sum of the substep forces.
-func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) -> Vector2:
+# Per-tick constants shared by the independent and coupled hub solvers.
+var _denom := 0.0
+var _stiffness := 0.0
+var _curve := Vector4.ZERO
+var _recovery := 0.0
+var _min_omega := 0.0
+var _regulate := false
+var _dissipation := 0.0
+var _total := Vector2.ZERO
+
+func begin_tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool, count: int) -> void:
 	axle_torque_nm = drive
 	brake_request_nm = brake
+	_total = Vector2.ZERO
+	_dissipation = 0.0
+	_denom = maxf(absf(longitudinal), 2.5)
+	var step := dt / (count * inertia)
+	_stiffness = minf(10.0, _denom / (limit_n * rest.y * rest.y * step))
+	_curve = CURVES[tire_kind]
+	_curve.z *= slide_falloff
+	_recovery = 1.0 - exp(-dt / (count * _curve.w))
+	_regulate = use_abs and brake > 0.0 and absf(longitudinal) > 1.5
+	if _regulate:
+		var target := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (_curve.x * _curve.x)))
+		_min_omega = (absf(longitudinal) - target * _denom) / rest.y
+
+func net_torque() -> float:
+	var ratio := (omega * rest.y - longitudinal) / _denom
+	var patch := contact.solve(ratio, side_response, _stiffness, limit_n, _curve, _recovery,
+			condition.street_compound and ratio * longitudinal > 0.0)
+	_dissipation += maxf(0.0, patch.x * ratio * _denom - patch.y * lateral)
+	_total += patch
+	return axle_torque_nm - patch.x * rest.y
+
+func advance_hub(delta_omega: float, step: float) -> void:
+	omega += delta_omega
+	var reduction := brake_request_nm * step
+	if _regulate and signf(longitudinal) * omega - reduction < _min_omega:
+		reduction = maxf(0.0, signf(longitudinal) * omega - _min_omega)
+		abs_active = true
+	omega = move_toward(omega, 0, reduction)
+
+func end_tire(dt: float, count: int) -> Vector2:
+	slip = (omega * rest.y - longitudinal) / _denom
+	condition.update(dt, _dissipation / count, longitudinal, maxf(road_wetness, hydro))
+	return _total / count
+
+func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) -> Vector2:
 	if limit_n <= 0:
+		axle_torque_nm = drive
+		brake_request_nm = brake
 		contact.available = 1.0
 		condition.update(dt, 0, longitudinal, 0)
-		# Hub friction and windage remain when rolling resistance is gone.
 		var losses := 0.8 + 0.035 * absf(omega)
 		omega = move_toward(omega + drive * dt / inertia, 0, (brake + losses) * dt / inertia)
 		return Vector2.ZERO
-	var denom := maxf(absf(longitudinal), 2.5)
-	var total := Vector2.ZERO
-	var dissipation := 0.0
-	# Keep the inertia integrator at 720 Hz. Otherwise changing the chassis
-	# tick changes the stiffness cap and hence the steady-state crawl slip.
-	var substeps := clampi(roundi(dt * 720.0), 1, 48)
-	var step := dt / (substeps * inertia)
-	# Don't reverse slip in one substep when the contact load spikes.
-	var stiffness := minf(10.0, denom / (limit_n * rest.y * rest.y * step))
-	var regulate := use_abs and brake > 0.0 and absf(longitudinal) > 1.5
-	var direction := signf(longitudinal)
-	# Leave more lateral authority under trail braking. Release only brake
-	# torque, never add angular momentum to a locked or airborne wheel.
-	var curve: Vector4 = CURVES[tire_kind]
-	curve.z *= slide_falloff
-	var recovery := 1.0 - exp(-dt / (substeps * curve.w))
-	var target_slip := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (curve.x * curve.x)))
-	var min_omega := (absf(longitudinal) - target_slip * denom) / rest.y
-	for j in substeps:
-		var ratio := (omega * rest.y - longitudinal) / denom
-		var patch := contact.solve(ratio, side_response, stiffness, limit_n, curve, recovery,
-				condition.street_compound and ratio * longitudinal > 0.0)
-		dissipation += maxf(0.0, patch.x * ratio * denom - patch.y * lateral)
-		omega += (drive - patch.x * rest.y) * step
-		var reduction := brake * step
-		if regulate and direction * omega - reduction < min_omega:
-			reduction = maxf(0.0, direction * omega - min_omega)
-			abs_active = true
-		omega = move_toward(omega, 0, reduction)
-		total += patch
-	slip = (omega * rest.y - longitudinal) / denom
-	var mean := total / substeps
-	var power := dissipation / substeps
-	condition.update(dt, power, longitudinal, maxf(road_wetness, hydro))
-	return mean
+	var count := clampi(roundi(dt * 720.0), 1, 48)
+	var step := dt / (count * inertia)
+	begin_tire(dt, drive, brake, inertia, use_abs, count)
+	for j in count:
+		advance_hub(net_torque() * step, step)
+	return end_tire(dt, count)
 
 func report() -> Dictionary:
 	return {"temperature_c": condition.temperature_c, "pressure_bar": condition.pressure_bar,

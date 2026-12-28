@@ -1,0 +1,37 @@
+{
+  "id": "20261228-235142-270001",
+  "git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "engine": "Godot_v4.8-stable_win64.exe",
+  "mode": "stock",
+  "population": 1,
+  "exit": 0,
+  "engine_errors": [],
+  "functional": true,
+  "physical_android": false,
+  "poll_ms": 25,
+  "process_cpu_seconds": 0.421875,
+  "sampled_wall_s": 3.008142000006046,
+  "logical_core_equivalents": 0.14024437676118748,
+  "summary": {
+    "id": "20261228-235142-270001",
+    "os": "Windows",
+    "engine": "4.8-stable (official)",
+    "count": 1,
+    "mode": "stock",
+    "headless": true,
+    "diagnostic_only": false,
+    "physics_Hz_observed": 59.994100580109624,
+    "asleep_at_end": 0,
+    "app_frame_interval_ms": null,
+    "mean_application_frames_per_s": null,
+    "viewport_gpu_ms": null,
+    "viewport_render_cpu_ms": null,
+    "sampled_engine_physics_ms_NOT_trace": {
+      "n": 180,
+      "p50": 1.442,
+      "p95": 1.581,
+      "p99": 1.581
+    },
+    "wall_over_33_333ms_fraction": null
+  }
+}

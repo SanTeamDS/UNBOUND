@@ -1,0 +1,198 @@
+{
+  "started": "2026-12-28T23:44:54.478530+07:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "starting_godot_status": "",
+  "starting_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
+  "physics_ticks_per_second": 60,
+  "renderer": "dummy (headless)",
+  "main": "res://game/World.tscn",
+  "test_entry": "res://lab/DrivingLab.tscn; main World.tscn",
+  "runner_sha256": "3e3ee412a63011083a5185b3f13e56e4a902a7f68b04f70f4d75bca648052310",
+  "scenarios": {
+    "profile_probe": {
+      "exit": 0,
+      "elapsed_wall_s": 0.208,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "bee3ae05327adcb41bec60aa075445038262b83e24bf4161600da7b2771625ac"
+    },
+    "MAIN": {
+      "exit": 0,
+      "elapsed_wall_s": 2.8024,
+      "engine_runtime_errors": [
+        "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+      ],
+      "error_line_count": 1,
+      "sha256": "ade33e7bb7eb37770f90d33b6e09f33e0802a5021f2ef0fdeaecf3a3ccfaf238"
+    },
+    "migration/WorldIntegrationTest": {
+      "exit": 0,
+      "elapsed_wall_s": 1.9945,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "37282067e86e555e940a5252d7f6500621863ede09dd36f9dae7e8adc2ce0ef6"
+    },
+    "integration/DrivingLabTest": {
+      "exit": 0,
+      "elapsed_wall_s": 1.6882,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "eca9ec61e57185fa55c667ac9812c0b5a46eb6006de3bc9a77801b4f4ec7ccb3"
+    },
+    "integration/RiversideParkingTest": {
+      "exit": 0,
+      "elapsed_wall_s": 1.048,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "11366bdb065df06ca16bf644b90fc4e466114c80b59d859bdfcf93a6dd028214"
+    },
+    "integration/VehicleCityRouteTest": {
+      "exit": 0,
+      "elapsed_wall_s": 1.6864,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "6f421f34f451a5b8309c8fbabab6121056b52b9bfc84c1c2a5ae0da4faf4fbee"
+    },
+    "integration/VehicleAdapterTest": {
+      "exit": 0,
+      "elapsed_wall_s": 0.8541,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "2a56043ef77bd206c772dfe2afb14dd603c6fc79ae72f64aa4e21c4b8c3cae36"
+    },
+    "brakes/BrakeSystemTest": {
+      "exit": 0,
+      "elapsed_wall_s": 0.2078,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "47a3d06713773d8cdf6b912f87b3e8854de19790067938b085866c252fe5798d"
+    },
+    "brakes/StoppingTest": {
+      "exit": 0,
+      "elapsed_wall_s": 1.9706,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "06bcbe48d1b1c3ff99cfd595f99648c167f7e1d5ed0fbf9a0169154ed4e3d80d"
+    },
+    "physics/TireModelTest": {
+      "exit": 0,
+      "elapsed_wall_s": 0.2026,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "f668f3c9aadd0cb63800dfea22bde88921ae88928e343674d8e36c63de5ce150"
+    },
+    "physics/tire_curves": {
+      "exit": 0,
+      "elapsed_wall_s": 0.3036,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "f5d2252aad2c63cf3caf1bf6cb731a7986372a4b51404405fc6afa77dfd53982"
+    },
+    "physics/tread_contact": {
+      "exit": 0,
+      "elapsed_wall_s": 0.3028,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "4aa1ee8e333c3c6ff246b7b8ebc0a5bfdd4731c03b60079f9e9ff5cfb5e690a3"
+    },
+    "physics/axles": {
+      "exit": 0,
+      "elapsed_wall_s": 1.317,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "60d8a34263cf4b17a23dbcc90de6c8fa388c377572a1bc1ee050f6597a5c754d"
+    },
+    "physics/drivetrain": {
+      "exit": 0,
+      "elapsed_wall_s": 0.9525,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "f42b93a260cea4c3bacd0504bffa785b357000bad784e88c92a9fd9e887bd55d"
+    },
+    "physics/transmission_next": {
+      "exit": 0,
+      "elapsed_wall_s": 1.3186,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "f823aee473666d9812638454ddcc4a424c5bd729cf5c7f5a141aa7e9957557aa"
+    },
+    "physics/drift_control": {
+      "exit": 0,
+      "elapsed_wall_s": 0.2125,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "9517a8398b2ae606c26f22bf87b0daa24023c79181e4f7da0bb675c2eca4d066"
+    },
+    "physics/p0_drift": {
+      "exit": 0,
+      "elapsed_wall_s": 0.9501,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "fb1d74ca7472d5298da2ccbbcc3a60d205bce8ac898947aa80e8f6690fd1a916"
+    },
+    "physics/maneuvers": {
+      "exit": 0,
+      "elapsed_wall_s": 2.4335,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "11faf9f1375962ce28d5141c2a6d3a10a3414be630b4531ede9139cbd8e54efa"
+    },
+    "physics/curbs": {
+      "exit": 0,
+      "elapsed_wall_s": 3.9095,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "117f3d3d063bd520b16068588e113f82bcb6d84f7bf12644bd3b4240dda8ba96"
+    },
+    "physics/offroad": {
+      "exit": 0,
+      "elapsed_wall_s": 0.9506,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "595ce32c2abdfbd4b5d219af5a59a6d05d5bb9a4e0c1cb55186ce13d60f6edc4"
+    },
+    "physics/steering_rack": {
+      "exit": 0,
+      "elapsed_wall_s": 0.2996,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "1c2d8a7fd193133168defa1b00f7506b223a445a0fe8f3574946cd22293390f3"
+    },
+    "physics/suspension_differential": {
+      "exit": 0,
+      "elapsed_wall_s": 0.2042,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "dd2fccc6c2f8cd76b6c2403a2e001980dd172ae691fb7ae5b1cd909924b9da4e"
+    },
+    "physics/suspension_v2": {
+      "exit": 0,
+      "elapsed_wall_s": 0.3019,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "6e96a5a475e3147363d8a484b04424540134e6f1c0d92446fd3d01f5e71b07ae"
+    },
+    "physics/water_manual": {
+      "exit": 0,
+      "elapsed_wall_s": 1.32,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "0a47f48758bb35fb3eb4dba82274ca2b42e33de9f5f7b53a639b045553710104"
+    },
+    "integration/Assists": {
+      "exit": 0,
+      "elapsed_wall_s": 0.7668,
+      "engine_runtime_errors": [],
+      "error_line_count": 0,
+      "sha256": "766c74043fd844ddae6c5ea13e1178eb5b04635ede1671271f0bbacd5b0c586f"
+    }
+  },
+  "performance": "No FPS from fixed-fps. Wall seconds include startup/exit. Timed physics callbacks and headless loop are from separate bench script, not process-wide CPU utilization.",
+  "ending_godot_status": "",
+  "ending_git": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "ending_tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,106 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+4.8-stable (official) hz=60 strict=true
+  tick=20 optics=-1/false HUD=-1/true brake=true
+  tick=40 optics=-1/true HUD=-1/false brake=true
+  tick=60 optics=-1/false HUD=-1/true brake=false
+  tick=80 optics=-1/true HUD=-1/false brake=false
+  tick=90 optics=0/false HUD=-1/true brake=false
+Sport mode=-1 frames=111 min_mps=10.31 braking=33 edges=4 mismatch=11 max_frames=3
+ERROR: HUD lag
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=1/false HUD=1/true brake=true
+  tick=40 optics=1/true HUD=1/false brake=true
+  tick=60 optics=1/false HUD=1/true brake=false
+  tick=80 optics=1/true HUD=1/false brake=false
+  tick=89 optics=0/false HUD=1/true brake=false
+Sport mode=1 frames=111 min_mps=13.01 braking=33 edges=4 mismatch=10 max_frames=3
+ERROR: HUD lag
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=2/false HUD=2/true brake=true
+  tick=40 optics=2/true HUD=2/false brake=true
+  tick=60 optics=2/false HUD=2/true brake=false
+  tick=80 optics=2/true HUD=2/false brake=false
+  tick=100 optics=2/false HUD=2/true brake=false
+ERROR: HUD lag
+Sport mode=2 frames=111 min_mps=14.81 braking=33 edges=5 mismatch=13 max_frames=3
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=-1/false HUD=-1/true brake=true
+  tick=40 optics=-1/true HUD=-1/false brake=true
+  tick=60 optics=-1/false HUD=-1/true brake=false
+  tick=80 optics=-1/true HUD=-1/false brake=false
+  tick=93 optics=0/false HUD=-1/true brake=false
+ERROR: HUD lag
+Hatch mode=-1 frames=111 min_mps=6.89 braking=33 edges=4 mismatch=12 max_frames=3
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=1/false HUD=1/true brake=true
+  tick=40 optics=1/true HUD=1/false brake=true
+  tick=60 optics=1/false HUD=1/true brake=false
+  tick=80 optics=1/true HUD=1/false brake=false
+  tick=93 optics=0/false HUD=1/true brake=false
+Hatch mode=1 frames=111 min_mps=7.12 braking=33 edges=4 mismatch=12 max_frames=3
+ERROR: HUD lag
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=2/false HUD=2/true brake=true
+  tick=40 optics=2/true HUD=2/false brake=true
+  tick=60 optics=2/false HUD=2/true brake=false
+  tick=80 optics=2/true HUD=2/false brake=false
+  tick=100 optics=2/false HUD=2/true brake=false
+Hatch mode=2 frames=111 min_mps=7.34 braking=33 edges=5 mismatch=13 max_frames=3
+ERROR: HUD lag
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=-1/false HUD=-1/true brake=true
+  tick=40 optics=-1/true HUD=-1/false brake=true
+  tick=60 optics=-1/false HUD=-1/true brake=false
+  tick=80 optics=-1/true HUD=-1/false brake=false
+  tick=92 optics=0/false HUD=-1/true brake=false
+Offroad mode=-1 frames=111 min_mps=9.78 braking=33 edges=4 mismatch=13 max_frames=3
+ERROR: HUD lag
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=1/false HUD=1/true brake=true
+  tick=40 optics=1/true HUD=1/false brake=true
+  tick=60 optics=1/false HUD=1/true brake=false
+  tick=80 optics=1/true HUD=1/false brake=false
+  tick=92 optics=0/false HUD=1/true brake=false
+ERROR: HUD lag
+Offroad mode=1 frames=111 min_mps=9.36 braking=33 edges=4 mismatch=13 max_frames=3
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] verify (res://tests/integration/P0IndicatorMotion.gd:23)
+       [1] motion (res://tests/integration/P0IndicatorMotion.gd:88)
+       [2] segment (res://tests/integration/P0IndicatorMotion.gd:62)
+  tick=20 optics=2/false HUD=2/true brake=true
+  tick=40 optics=2/true HUD=2/false brake=true
+  tick=60 optics=2/false HUD=2/true brake=false
+  tick=80 optics=2/true HUD=2/false brake=false
+  tick=100 optics=2/false HUD=2/true brake=false
+Offroad mode=2 frames=111 min_mps=8.94 braking=33 edges=5 mismatch=13 max_frames=3
+P0IndicatorMotion errors=9

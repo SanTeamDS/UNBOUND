@@ -1,0 +1,15 @@
+{
+  "source_hash": "FF7F525B2D698EEF972EEBA40D548F22FF792D9CDC1E185CCCD2AA4737905595",
+  "desktop_renderer": "Vulkan Forward+ RTX 4060 Laptop GPU",
+  "note": "GUI active; no Android installation/export yet; no live source writes",
+  "pid": 31108,
+  "smoke2_log_sha256": "2CC904265FC9D58D74A86C30BA66003E4675230609E1689DAA417ABF0B40985A",
+  "tests": "96/96 actual native checks; after guard no runtime errors; Dummy AudioStreamWAV teardown only",
+  "window_title": "UNBOUND Physics QA (DEBUG)",
+  "actual_gui_boot": "QA_AB_STOCK_DEFAULT true",
+  "player_profile": "C:\\Users\\isaev\\AppData\\Local\\Temp\\UNBOUND-Physics-AB-Desktop-20261229-003109-956434\\player-profile",
+  "pin": "78a60f8449ecc5e4d42e028eb3c6cc93936de74c",
+  "desktop_project": "C:\\Users\\isaev\\AppData\\Local\\Temp\\UNBOUND-Physics-AB-Desktop-20261229-003109-956434\\snapshot\\godot",
+  "root": "C:\\Users\\isaev\\AppData\\Local\\Temp\\UNBOUND-Physics-AB-Desktop-20261229-003109-956434",
+  "package": "org.teamds.unbound.physqa.r2b20261229"
+}

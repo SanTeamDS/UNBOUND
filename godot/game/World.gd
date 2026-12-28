@@ -14,6 +14,7 @@ var notice := Label.new()
 var notice_left := 0.0
 
 func _ready() -> void:
+	presentation.bind_atmosphere($World, $Sun)
 	super()
 	city.name = "Riverside"
 	add_child(presentation)
@@ -23,6 +24,7 @@ func _ready() -> void:
 	player.position = _foot_spawn()
 	add_child(player)
 	player.setup(preload("res://game/player/native_humanoid.gd").new())
+	preload("res://game/services/SkinScattering.gd").apply(player.rig.character_mesh)
 	player.set_camera_angles(PI if in_city else -PI/2,0.20)
 	controls.driving_host = self
 	hud.get_parent().add_child(controls)

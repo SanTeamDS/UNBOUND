@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SOURCE skin 1024x1024
+CACHE skin 0 1024x1024
+CACHE skin 1 1024x1024
+SOURCE outfit 1024x1024
+CACHE outfit 0 1024x1024
+CACHE outfit 1 1024x1024
+SOURCE boot 512x512
+CACHE boot 0 512x512
+CACHE boot 1 512x512

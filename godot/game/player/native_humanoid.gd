@@ -1,8 +1,7 @@
 extends Node3D
 ## Native Kevin Iglesias model + original game-ready animation tracks.
-## Ground blends authored samples, actions use authored clips. The capsule owns
-## physical translation, so duplicated source root motion is extracted, never a
-## procedural anatomical pose. Native scene retained for future matching model.
+## Authored source poses plus bounded, procedural wrist, stance and airborne corrections.
+## The collision capsule owns translation; native geometry and animation resources stay intact.
 const NATIVE_BODY=preload("res://native_assets/native_body.scn")
 const GROUND_BANK=preload("res://native_assets/kevin_ground_native.res")
 const GROUND_DRIVER=preload("res://game/player/native_gait.gd")
@@ -25,6 +24,7 @@ var sockets:Dictionary={}
 var equipment_socket:Node3D
 var _equipment_adapter:RefCounted
 var _gait=GROUND_DRIVER.new()
+var _articulation=preload("res://game/player/native_articulation.gd").new()
 var _floor=FLOOR_SUPPORT.new()
 var _ledge_grip=LEDGE_GRIP.new()
 var _air_contact=AIR_CONTACT.new()
@@ -94,6 +94,7 @@ func _ready()->void:
 	body.rotation.y=PI
 	add_child(body)
 	skeleton=body.get_node("GeneralSkeleton")
+	_articulation.configure(skeleton)
 	character_mesh=skeleton.get_node("HumanM_BodyMesh")
 	_root_bone=skeleton.find_bone("Root")
 	_hips_bone=skeleton.find_bone("Hips")
@@ -127,7 +128,9 @@ func _ready()->void:
 	_air_contact.configure(skeleton,character_mesh)
 	for row in [["res://native_assets/landing_motion.res","Quaternius CC0, adapted on Kevin rig"],[JUMP_BANK_PATH,"Kevin native jump"],[PARK_BANK_PATH,"KinemIQ authored parkour (Godot BoneMap)"],[EQUIP_BANK_PATH,"Kevin Iglesias native Soldier/Melee; unarmed UAL1 (Godot BoneMap)"]]:
 		if ResourceLoader.exists(row[0]):_register_bank(load(row[0]),row[1])
-	if ResourceLoader.exists(JUMP_SELECTOR_PATH):_jump_selector=load(JUMP_SELECTOR_PATH).new()
+	if ResourceLoader.exists(JUMP_SELECTOR_PATH):
+		_jump_selector=load(JUMP_SELECTOR_PATH).new()
+		_jump_selector.configure_rig(skeleton)
 	if ResourceLoader.exists(EQUIP_PROPS_PATH):
 		_equipment_adapter=load(EQUIP_PROPS_PATH).new()
 		var setup:Dictionary=_equipment_adapter.build(self,skeleton)
@@ -415,6 +418,26 @@ func _terrain_support(dt:float,allow_air:bool=false,floor_bound:float=0.)->float
 	_terrain_sole_offset=maxf(_terrain_sole_offset,support)
 	return support
 
+# Flat ground can arrest the shoe before a vault-to-gait blend has straightened the leg.
+# Resolve only an observed residual after the normal root support cap; never move the camera/capsule.
+func _recover_exit_shoe_ground()->void:
+	var carrier:=get_parent() as CharacterBody3D
+	if carrier==null or not carrier.is_on_floor():return
+	for side in 2:
+		var low:=Vector3.INF
+		for probe in _terrain_verts[side]:
+			var p:=Vector3.ZERO
+			for binding in probe:p+=(skeleton.get_bone_global_pose(binding[0])*binding[1])*binding[2]
+			var world:=skeleton.to_global(p)
+			if world.y<low.y:low=world
+		if not low.is_finite():continue
+		var support:=PhysicsRayQueryParameters3D.create(low+Vector3.UP*.13,low-Vector3.UP*.11,1,[carrier.get_rid()])
+		var hit:=get_world_3d().direct_space_state.intersect_ray(support)
+		if hit.is_empty() or Vector3(hit.normal).y<.85:continue
+		var overlap:=float(hit.position.y)+.001-low.y
+		if overlap>.0005 and overlap<.12:_raise_authored_foot(side,overlap)
+
+
 func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,weapon_mode:int,attack_phase:float)->void:
 	if skeleton==null:return
 	dt=clampf(dt,0.,.05);_elapsed+=dt
@@ -433,7 +456,7 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		_attack_clip=aimed_name if aiming and has_native_clip(aimed_name) else "prop%d_action"%mode
 	elif _attack_elapsed>=0.0:_attack_elapsed+=dt
 	_prev_attack=attack_phase
-	var ground:Dictionary=_gait.sample(dt,local_velocity,aiming,turn_rate)
+	var ground:Dictionary=_gait.sample(dt,local_velocity,aiming,turn_rate,grounded and action=="idle" and mode==0 and not _park_active)
 	if ground.is_empty():return
 	ground["source"]=_ground_source(ground)
 	ground["time"]=float(ground.get("phase",0.0))
@@ -459,6 +482,7 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		if has_native_clip(name):
 			var start_time:=.32 if _park_airborne and name=="climb" and not _native_anchor_active else 0.0
 			desired=_sample_clip(name,lerpf(start_time,native_clip_length(name),_park_progress));key="parkour/"+name
+			if parent and "_air_hanging" in parent and bool(parent.get("_air_hanging")):key+="/hold"
 			target_offset=_native_anchor_local if _native_anchor_active else _authored_parkour_offset(name,desired)
 		else:current_gap="Missing ready "+name;key="missing/"+name
 	elif not jump_choice.is_empty() or action in ["jump","fall"]:
@@ -466,6 +490,9 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		var name:=String(jump_choice.get("clip",""))
 		if has_native_clip(name):
 			desired=_sample_clip(name,float(jump_choice.get("time",0.0)),bool(jump_choice.get("loop",false)));key="jump/"+name
+			_jump_selector.adapt_sample(desired,jump_choice,1.0-maxf(_ledge_grip.overhead_request,_ledge_grip.requested),local_velocity)
+			if jump_choice.has("flight_epoch"):key+="/"+str(int(jump_choice.flight_epoch))
+			if jump_choice.get("contact_blend",false):key+="/contact"
 			target_offset.y=float(jump_choice.get("root_offset_y",0.0))
 			landed_visual=grounded and jump_choice.has("recovery_progress")
 			if landed_visual:
@@ -531,6 +558,8 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 	_base_offset=_offset_from.lerp(target_offset,blend)
 	body.position=_base_offset
 	gait_apply(_current)
+	# Horizontal stance correction; vertical clearance remains the terrain/floor layers' job.
+	_gait.refine_support(skeleton,dt,local_velocity,turn_rate,grounded and not special and not _park_active and not _leaving_parkour and not _terrain_recent and (key=="ground" or speed>=.85),_current)
 	var grounded_landing:=landed_visual
 	_terrain_grace=.38 if _terrain_recent else maxf(0.0,_terrain_grace-dt)
 	var terrain_air:=not grounded and action in ["jump","fall"] and _terrain_grace>0.0 and (_jump_phase<.40 or _jump_phase>.76)
@@ -544,6 +573,7 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		# Instead compute the true composed sole world height relative to capsule.
 		var actual_sole:=body.position.y+_floor.lowest_sole(skeleton)
 		body.position.y+=clampf(.002-actual_sole,0.0,.115)
+		if actual_sole < -.113:_recover_exit_shoe_ground()
 		_floor.release(dt);terrain_ray_count=0
 	elif grounded and (not special or grounded_landing):
 		# The native landing curve and sole bound are both whole-root shifts.
@@ -587,17 +617,19 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		_equipment_adapter.compose_display(dt,skeleton,view_cam,mode,presented,special,carry)
 	if blend>=1.0:_leaving_parkour=false
 	_phase=float(desired.get("phase",0.0));current_clip=String(desired.get("clip","idle"));current_clip_time=float(desired.get("time",0.0));current_clip_source=String(desired.get("source",""))
+	var shown_mode:int=_equipment_adapter.get_display_mode(mode) if _equipment_adapter!=null else mode
 	for n in range(1,props.size()):
-		if props[n]!=null:props[n].visible=mode==n and not special and current_gap.is_empty()
+		if props[n]!=null:props[n].visible=shown_mode==n and not special and current_gap.is_empty()
 
 func gait_apply(pose:Dictionary)->void:
 	for i in skeleton.get_bone_count():
 		skeleton.set_bone_pose_position(i,pose.positions[i]);skeleton.set_bone_pose_rotation(i,pose.rotations[i]);skeleton.set_bone_pose_scale(i,pose.scales[i])
+	_articulation.apply(skeleton)
 	skeleton.force_update_all_bone_transforms()
 
 func get_motion_phase()->float:return _phase
-# Source package has no authored foot-contact markers; report none rather than invent.
-func get_foot_contacts()->Array[float]:return [0.0,0.0]
+# Estimated contact confidence from measured shoe motion, not source clip markers.
+func get_foot_contacts()->Array[float]:return _gait.contact_weights()
 func get_rig_report()->Dictionary:
 	var triangles:=0
 	for i in character_mesh.mesh.get_surface_count():

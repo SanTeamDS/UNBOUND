@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+4.8-stable (official) hz=60 strict=true
+Sport mode=-1 frames=111 min_mps=10.31 braking=33 edges=4 mismatch=0 max_frames=0
+Sport mode=1 frames=111 min_mps=13.01 braking=33 edges=4 mismatch=0 max_frames=0
+Sport mode=2 frames=111 min_mps=14.81 braking=33 edges=5 mismatch=0 max_frames=0
+Hatch mode=-1 frames=111 min_mps=6.89 braking=33 edges=4 mismatch=0 max_frames=0
+Hatch mode=1 frames=111 min_mps=7.12 braking=33 edges=4 mismatch=0 max_frames=0
+Hatch mode=2 frames=111 min_mps=7.34 braking=33 edges=5 mismatch=0 max_frames=0
+Offroad mode=-1 frames=111 min_mps=9.78 braking=33 edges=4 mismatch=0 max_frames=0
+Offroad mode=1 frames=111 min_mps=9.36 braking=33 edges=4 mismatch=0 max_frames=0
+Offroad mode=2 frames=111 min_mps=8.94 braking=33 edges=5 mismatch=0 max_frames=0
+P0IndicatorMotion errors=0

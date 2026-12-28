@@ -1,0 +1,80 @@
+diff --git a/godot/vehicles/unbound/core/Wheel.gd b/godot/vehicles/unbound/core/Wheel.gd
+--- a/godot/vehicles/unbound/core/Wheel.gd
++++ b/godot/vehicles/unbound/core/Wheel.gd
+@@ -1,4 +1,7 @@
+ extends RefCounted
++
++const P1Curve := preload("TireCurveP1R2B.gd")
++var _p1_curve: P1Curve
+ 
+ const Suspension := preload("SuspensionV2.gd")
+ const TireModel := preload("TireModel.gd")
+@@ -55,6 +58,8 @@
+ var lateral := 0.0
+ 
+ func _init(target: Node3D, center: Vector3, car: RID, mask: int) -> void:
++	if OS.is_debug_build() and OS.get_cmdline_user_args().has("--unbound-p1-tires-r2b"):
++		_p1_curve = P1Curve.new()
+ 	node = target
+ 	rest = center
+ 	ray.exclude = [car]
+@@ -325,6 +330,10 @@
+ 	var recovery := 1.0 - exp(-dt / (substeps * curve.w))
+ 	var target_slip := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (curve.x * curve.x)))
+ 	var min_omega := (absf(longitudinal) - target_slip * denom) / rest.y
++	# Stationary adhesion and the stock inertia cap are unchanged.
++	var p1_mix := smoothstep(2.5, 5.0, absf(longitudinal)) if _p1_curve != null else 0.0
++	if p1_mix > 0.0:
++		_p1_curve.configure(tire_kind, load_n, reference_n, surface, profile.x, curve)
+ 	for j in substeps:
+ 		var ratio := (omega * rest.y - longitudinal) / denom
+ 		var demand := Vector2(ratio * stiffness, side_response)
+@@ -333,6 +342,10 @@
+ 		# Recover only the shared friction ceiling. Small forces and direction
+ 		# changes still respond immediately, even after a locked-wheel slide.
+ 		var ceiling := magnitude * scale if magnitude > curve.x else 1.0
++		if p1_mix > 0.0 and magnitude > curve.x:
++			var p1 := _p1_curve.sliding_fraction(demand, magnitude)
++			ceiling = lerpf(ceiling, p1, p1_mix)
++			scale = ceiling / magnitude
+ 		_available_grip = minf(ceiling, lerpf(_available_grip, ceiling, recovery))
+ 		if magnitude * scale > _available_grip:
+ 			scale = _available_grip / magnitude
+diff --git a/godot/vehicles/unbound/core/TireCurveP1R2B.gd b/godot/vehicles/unbound/core/TireCurveP1R2B.gd
+new file mode 100644
+--- /dev/null
++++ b/godot/vehicles/unbound/core/TireCurveP1R2B.gd
+@@ -0,0 +1,33 @@
++extends RefCounted
++## Conservative combined-slip experiment. Keep the existing elastic/peak
++## branch (including ABS equilibrium), demand direction and friction budget.
++## R2B hypothesis: gradual mixed-slip postpeak shear retention, diminished in rain. No extra peak, yaw moment or driver aid. Parameters are not tire-rig data.
++## Load sensitivity and wet grip capacity remain owned by VehicleSpec.
++
++const MIXED_LOSS := [-0.012, -0.008, -0.006]
++const MIXED_FALLOFF := [-0.12, -0.10, -0.08]
++const WET_LOSS := [0.035, 0.025, 0.018]
++const LOAD_LOSS := [0.012, 0.010, 0.008]
++var bias: float
++var wetness: float
++var idx: int
++var curve: Vector4
++
++func configure(kind: int, load_n: float, reference_n: float, surface_name: String, grip_mu: float, stock_curve: Vector4) -> void:
++	idx = clampi(kind, 0, MIXED_LOSS.size() - 1)
++	bias = (load_n-reference_n)/(load_n+reference_n) if reference_n > 0.0 and load_n > 0.0 else 0.0
++	# Dedicated wet pads use 0.72 even with no rain. Do not treat loose/ice
++	# surfaces as rain or duplicate hydroplaning losses already in limit_n.
++	wetness = clampf((1.0-grip_mu)/0.28, 0.0, 1.0) if surface_name == "wet" else 0.0
++	curve = stock_curve
++
++func sliding_fraction(demand: Vector2, mag: float) -> float:
++	# Called only beyond the original peak. First derivative is zero here
++	# on both branches. All force components share the same sliding scale.
++	var wx := clampf(demand.x*demand.x/(mag*mag), 0.0, 1.0)
++	var mixed := 4.0*wx*(1.0-wx)
++	var residual := clampf(curve.y - MIXED_LOSS[idx]*mixed*(1.0-0.65*wetness) - WET_LOSS[idx]*wetness*(0.6+0.4*(1.0-wx)) - LOAD_LOSS[idx]*bias, 0.70, 0.95)
++	var falloff: float = curve.z * (1.0 + MIXED_FALLOFF[idx]*mixed*(1.0-0.65*wetness) + 0.20*wetness + 0.10*bias)
++	var x := mag - curve.x
++	# Smooth asymptote, no hard shoulder at the onset of a fully developed slide.
++	return residual + (1.0-residual)/(1.0+x*x*falloff)

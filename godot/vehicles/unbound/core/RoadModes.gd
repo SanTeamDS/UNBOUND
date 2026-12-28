@@ -15,3 +15,8 @@ const NORMAL := {
 
 static func profile(mode: int) -> Dictionary:
 	return NORMAL if mode == 3 else COMFORT
+
+# Progressive pedal in Normal for high-torque RWD. Fixed, monotone map
+# independent of steering, wheel speeds, electronics and tire condition.
+static func pedal(travel: float) -> float:
+	return travel - 2.4 * travel * travel * travel * (1.0 - travel) * smoothstep(0.05, 0.60, travel)

@@ -9,7 +9,10 @@ const VEHICLE_NIGHT := preload("res://game/services/VehicleNightPresentation.gd"
 var _vehicle_night := VEHICLE_NIGHT.new()
 const DisplayEffects := preload("res://lab/DisplayEffects.gd")
 const LightingQuality := preload("res://lab/LightingQuality.gd")
-const SKY_SHADER := preload("res://lab/daylight.gdshader")
+const SKY_SHADER := preload("res://game/sky/riverside.gdshader")
+const HEMISPHERE := preload("res://game/sky/kloofendal.exr")
+var _wind := 0.0
+var _stage_bound := false
 const CYCLE_SECONDS := 180.0
 const DRY_SECONDS := 150.0
 const SCENERY := 1 << 15
@@ -72,10 +75,26 @@ var _slow := 0
 var _fast := 0
 var _settle := 1.0
 
+## Bind before Night caches the sky material. Isolate the inherited scene's resources.
+func bind_atmosphere(node: WorldEnvironment, light: DirectionalLight3D) -> void:
+	_stage_bound = true
+	node.environment = node.environment.duplicate()
+	env = node.environment
+	sun = light
+	env.sky = env.sky.duplicate()
+	_install_sky()
+
+func _install_sky() -> void:
+	sky = ShaderMaterial.new()
+	sky.shader = SKY_SHADER
+	sky.set_shader_parameter("hemisphere", HEMISPHERE)
+	env.sky.sky_material = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+
 ## The unified host uses the lab's renderer and weather modules. Reuse those
 ## instances, including the night cycle, instead of creating a second sky/rain.
 func sync_driving_stage(stage: Node) -> void:
-	set_process(false)
 	world = stage.city
 	vehicle = stage.car
 	vehicle_view = stage.view
@@ -83,6 +102,12 @@ func sync_driving_stage(stage: Node) -> void:
 	dark = stage.night_active
 	wetness = stage.road_water
 	rain_rate = stage.RAIN_RATE[stage.menu.state.weather]
+	if _stage_bound and RenderingServer.get_current_rendering_method() == "forward_plus":
+		# Night owns fog density throughout the cycle. Scale scattering separately
+		# from illumination so road exposure stays stable with fog disabled.
+		sun.light_volumetric_fog_energy = lerpf(1.6, 2.8, rain_rate)
+		for beam: SpotLight3D in vehicle_view.beams:
+			beam.light_volumetric_fog_energy = lerpf(1.35, 2.2, rain_rate)
 	if stage.in_city:
 		if world.district.density != stage.menu.state.city_density:
 			world.set_density(stage.menu.state.city_density)
@@ -112,12 +137,8 @@ func setup(world_node: Node, environment_node: WorldEnvironment, sun_node: Direc
 	# Keep one Environment and one Sun, never create a second WorldEnvironment node.
 	env.background_mode = Environment.BG_SKY
 	env.sky = Sky.new()
-	sky = ShaderMaterial.new()
-	sky.shader = SKY_SHADER
-	env.sky.sky_material = sky
+	_install_sky()
 	env.sky.process_mode = Sky.PROCESS_MODE_QUALITY
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.reflected_light_source = 2 # Reflected sky source (same enum as DrivingLab.tscn)
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.12
 	env.tonemap_white = 4.8
@@ -514,6 +535,9 @@ func _adaptive(dt: float) -> void:
 
 func _process(dt: float) -> void:
 	if env == null:return
+	_wind = fposmod(_wind + dt * (0.0015 + rain_rate * 0.002), 1.0)
+	RenderingServer.global_shader_parameter_set(&"riverside_wind", _wind)
+	if _stage_bound: return
 	if state.time==4:
 		var was_dark:=dark
 		_phase=fposmod(_phase+dt/CYCLE_SECONDS,1.0)

@@ -47,6 +47,7 @@ var pending_reset: Variant = null
 var drive := 0.0
 var engine_demand := 0.0
 var _shift_torque := 0.0
+var _clutch_fill := 1.0
 var _front_drive := 0.0
 var _coast_engagement := 0.0
 var service := 0.0
@@ -346,6 +347,7 @@ func shift_manual(step: int) -> bool:
 
 func _shift(next: int) -> void:
 	if next != gear:
+		_clutch_fill = 0.0 if next > gear and gear > 0 else 1.0
 		shift_time = spec.shift_duration if next > 0 and gear > 0 else 0.0
 		_shift_torque = 0.0
 		if shift_time > 0.0:
@@ -358,6 +360,7 @@ func reset_vehicle(pose: Transform3D) -> void:
 	_normal_corner_gain = 0.0
 	_normal_speed_gain = 0.0
 	pending_reset = pose
+	_clutch_fill = 1.0
 	drift_control.reset()
 	_slide_hold = 0.0
 	_slide_split = 0.0
@@ -456,9 +459,18 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		# Include normal driven-wheel slip so the limiter does not cycle
 		# before a shift. A spinning tire alone must not trigger an upshift.
 		var shift_rpm := clampf(output, road_rpm, road_rpm * 1.12) * ratio
-		if shift_rpm > spec.redline - float(mode_profile.up_margin) and gear + 1 < spec.ratios.size():
+		var up_rpm := spec.redline - float(mode_profile.up_margin)
+		var down_rpm := float(mode_profile.down_rpm)
+		if drive_mode == 3 and spec.front_drive == 0.0:
+			# Select the 1-2 shift by pedal load, with hysteresis in second.
+			var load := smoothstep(0.45, 0.65, drive)
+			if gear == 1 and drive > 0.05:
+				up_rpm = lerpf(3800.0, up_rpm, load)
+			elif gear == 2:
+				down_rpm = lerpf(1750.0, down_rpm, load)
+		if shift_rpm > up_rpm and gear + 1 < spec.ratios.size():
 			_shift(gear + 1)
-		elif gear > 1 and road_rpm * ratio < float(mode_profile.down_rpm) and _predicted_rpm(gear - 1) < spec.redline - 300.0:
+		elif gear > 1 and road_rpm * ratio < down_rpm and _predicted_rpm(gear - 1) < spec.redline - 300.0:
 			_shift(gear - 1)
 	# Manual shifts start between ticks, automatic shifts here. Advance
 	# both clutch ramps on the same clock, including the first tick.
@@ -467,6 +479,8 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 	# A press of a digital pedal rolls on torque, especially when
 	# re-engaging the clutch after the handbrake. Brakes cut it immediately.
 	var request := 0.0 if handbrake > 0.2 or service > 0.05 else drive
+	if drive_mode == 3 and spec.front_drive == 0.0 and gear > 0:
+		request = RoadModes.pedal(request)
 	var response := float(mode_profile.throttle_rate)
 	engine_demand = move_toward(engine_demand, request, dt * (response if request > engine_demand else 9.0))
 	if not supported:
@@ -484,7 +498,7 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		if (_front_drive if i < 2 else 1.0-_front_drive) > 0:
 			last_torque += wheels[i].force.x * wheels[i].rest.y * signi(gear)
 	var resistance := maxf(0.0, last_torque)
-	torque = minf(torque, maxf(0.0, resistance + 2.0 * spec.wheel_inertia * headroom / dt))
+	torque = minf(torque, maxf(0.0, resistance + (2.0 * spec.wheel_inertia + _reflected_inertia()) * headroom / dt))
 	if gear < 0:
 		torque *= 1.0 - smoothstep(spec.reverse_kmh - 4.0, spec.reverse_kmh, -speed * 3.6)
 	traction_control = false
@@ -493,6 +507,13 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		return 0.0
 	if service > 0.05:
 		torque = 0.0
+	# After an upshift the pressure plate takes time to carry full torque.
+	# Rate is independent of wheelspin, steer, and electronic interventions.
+	if _clutch_fill < 1.0 and shift_time < spec.shift_ramp:
+		_clutch_fill = minf(1.0, _clutch_fill + dt / (spec.shift_duration + spec.shift_ramp))
+		if drive_mode == 3 and spec.front_drive == 0.0:
+			var full_load := spec.torque(rpm) * power_scale * ratio * spec.final_drive * spec.efficiency
+			torque = minf(torque, full_load * _clutch_fill)
 	torque_trace.x = torque
 	if start_enabled and torque > 0:
 		# A developing slide must not release extra launch torque.
@@ -527,7 +548,11 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		# surface friction here so ordinary roll doesn't cut the throttle.
 		var split := lerpf(absf(wheels[2].profile.x-wheels[3].profile.x),absf(wheels[0].profile.x-wheels[1].profile.x),_front_drive)
 		capacity *= 1.0 - (0.29 if drive_mode == 0 else 0.10) * smoothstep(0.25, 0.85, split)
-		var limited := DrivingAssistStack.tcs_torque(torque, capacity, get_assist_strength("tcs"))
+		# Reduce only the soft profile's excess torque on wet roads.
+		var strength := get_assist_strength("tcs")
+		if drive_mode == 3 and strength > 0.0:
+			strength = lerpf(strength, 1.0, 0.4 * smoothstep(0.1, 0.85, road_wetness))
+		var limited := DrivingAssistStack.tcs_torque(torque, capacity, strength)
 		traction_control = limited < torque
 		torque = limited
 	torque_trace.w = torque
@@ -746,11 +771,11 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	BodyDamping.apply(wheels, state.transform.basis.inverse() * state.angular_velocity, mass)
 	var available := 0.0
 	hydro = 0.0
-	# Dry Normal street tire. Keep the same peak coefficient and sliding
-	# asymptote, with a broader shoulder even at large steering angles.
+	# Normal dry compound has 3% more grip. Fade steering stiffness and
+	# load sensitivity together above 72 km/h, independent of assists.
 	var street := _normal_street_tires()
 	var road_speed := state.linear_velocity.length()
-	var response := 1.0 - smoothstep(15.0, 22.0, road_speed)
+	var response := 1.0 - smoothstep(20.0, 32.0, road_speed)
 	# Preserve high-speed understeer during sudden steering reversals.
 	var front_falloff := lerpf(0.18, 1.0, smoothstep(20.0, 30.0, road_speed))
 	for i in 4:
@@ -773,6 +798,8 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 		wheel.water_contact(state.step, depth, spec.tread_mm * (1.0 - 0.75 * wheel.condition.wear), wheel.condition.pressure_bar * 100.0)
 		hydro = maxf(hydro, wheel.hydro)
 		var grip := wheel.profile.x * (1.0 - 0.92 * wheel.hydro)
+		if dry:
+			grip *= 1.03
 		var tire_limit := spec.tire_limit(wheel.load_n, grip)
 		# Reduce load sensitivity at low speed. An unloaded tire still produces zero force.
 		tire_limit = lerpf(tire_limit, spec.grip * grip * wheel.load_n, 0.75 * gain)
@@ -799,8 +826,9 @@ func _stability_wheel(speed: float, yaw: float, curvature: float, available: flo
 	var axle := 0 if yaw_error * yaw > 0.0 else 2
 	return axle + int(stability > 0.0)
 
-func _apply_contact(state: PhysicsDirectBodyState3D, wheel: Wheel, motor: float, stopping: float, regulate: bool) -> void:
-	var tire := wheel.tire(state.step, motor, stopping, spec.wheel_inertia, regulate)
+func _apply_contact(state: PhysicsDirectBodyState3D, wheel: Wheel) -> void:
+	var tire := wheel.force
+	var stopping := wheel.brake_request_nm
 	# Static friction at a locked contact resists gravity even at zero slip.
 	if stopping > 0 and absf(wheel.longitudinal) < 0.6 and absf(wheel.omega) < 0.5:
 		var share := 0.25 if service > 0 else 0.5
@@ -875,5 +903,31 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 					_drive_capacity(wheel), wheel.slip * signi(gear), get_assist_strength("tcs"))
 			traction_control = traction_control or wheel.tcs_brake_nm > 0.0
 		stopping += wheel.tcs_brake_nm + wheel.esc_brake_nm
-		_apply_contact(state, wheel, motor, stopping, abs_enabled and (i < 2 or handbrake < 0.1))
+		wheel.axle_torque_nm = motor
+		wheel.brake_request_nm = stopping
+	var reflected := _reflected_inertia()
+	if reflected > 0.0:
+		AxleAllocator.integrate_pair(wheels[2], wheels[3], dt, spec.wheel_inertia, reflected, abs_enabled)
+	for i in 4:
+		var wheel := wheels[i]
+		if i < 2 or reflected <= 0.0:
+			wheel.force = wheel.tire(dt, wheel.axle_torque_nm, wheel.brake_request_nm,
+					spec.wheel_inertia, abs_enabled and (i < 2 or handbrake < 0.1))
+		_apply_contact(state, wheel)
 	state.apply_central_force(-v * v.length() * spec.drag)
+
+# Model the engaged forward clutch on the Normal RWD road powertrain.
+# Disengage for wheel braking, launch slip and shifts.
+func _reflected_inertia() -> float:
+	if drive_mode != 3 or spec.front_drive != 0.0 or gear <= 0 or not engine_running:
+		return 0.0
+	if service > 0.0 or handbrake > 0.0:
+		return 0.0
+	for i in [2,3]:
+		if wheels[i].limit_n <= 0.0:
+			return 0.0
+	var ratio := spec.ratios[gear] * spec.final_drive
+	var shaft_rpm := _shaft_speed() * ratio * 60.0 / TAU
+	var coupled := smoothstep(1500.0, 3200.0, shaft_rpm)
+	coupled *= 1.0 - smoothstep(0.0, spec.shift_ramp, shift_time)
+	return spec.crank_inertia * ratio * ratio * coupled

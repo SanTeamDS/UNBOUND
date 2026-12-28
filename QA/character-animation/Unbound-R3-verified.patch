@@ -1,0 +1,80 @@
+--- a/godot/game/player/native_humanoid.gd
++++ b/godot/game/player/native_humanoid.gd
+@@ -418,6 +418,26 @@
+ 	_terrain_sole_offset=maxf(_terrain_sole_offset,support)
+ 	return support
+ 
++# Flat ground can arrest the shoe before a vault-to-gait blend has straightened the leg.
++# Resolve only an observed residual after the normal root support cap; never move the camera/capsule.
++func _recover_exit_shoe_ground()->void:
++	var carrier:=get_parent() as CharacterBody3D
++	if carrier==null or not carrier.is_on_floor():return
++	for side in 2:
++		var low:=Vector3.INF
++		for probe in _terrain_verts[side]:
++			var p:=Vector3.ZERO
++			for binding in probe:p+=(skeleton.get_bone_global_pose(binding[0])*binding[1])*binding[2]
++			var world:=skeleton.to_global(p)
++			if world.y<low.y:low=world
++		if not low.is_finite():continue
++		var support:=PhysicsRayQueryParameters3D.create(low+Vector3.UP*.13,low-Vector3.UP*.11,1,[carrier.get_rid()])
++		var hit:=get_world_3d().direct_space_state.intersect_ray(support)
++		if hit.is_empty() or Vector3(hit.normal).y<.85:continue
++		var overlap:=float(hit.position.y)+.001-low.y
++		if overlap>.0005 and overlap<.12:_raise_authored_foot(side,overlap)
++
++
+ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,weapon_mode:int,attack_phase:float)->void:
+ 	if skeleton==null:return
+ 	dt=clampf(dt,0.,.05);_elapsed+=dt
+@@ -462,6 +482,7 @@
+ 		if has_native_clip(name):
+ 			var start_time:=.32 if _park_airborne and name=="climb" and not _native_anchor_active else 0.0
+ 			desired=_sample_clip(name,lerpf(start_time,native_clip_length(name),_park_progress));key="parkour/"+name
++			if parent and "_air_hanging" in parent and bool(parent.get("_air_hanging")):key+="/hold"
+ 			target_offset=_native_anchor_local if _native_anchor_active else _authored_parkour_offset(name,desired)
+ 		else:current_gap="Missing ready "+name;key="missing/"+name
+ 	elif not jump_choice.is_empty() or action in ["jump","fall"]:
+@@ -551,6 +572,7 @@
+ 		# Instead compute the true composed sole world height relative to capsule.
+ 		var actual_sole:=body.position.y+_floor.lowest_sole(skeleton)
+ 		body.position.y+=clampf(.002-actual_sole,0.0,.115)
++		if actual_sole < -.113:_recover_exit_shoe_ground()
+ 		_floor.release(dt);terrain_ray_count=0
+ 	elif grounded and (not special or grounded_landing):
+ 		# The native landing curve and sole bound are both whole-root shifts.
+--- a/godot/game/player/player_controller.gd
++++ b/godot/game/player/player_controller.gd
+@@ -402,13 +402,19 @@
+ 	# vertical face before the skin enters it; do not brake vertical
+ 	# jump momentum or clip over low obstacles.
+ 	if not _release_face.is_empty():
+-		# A retreating player looks away. Revalidate the actual former lip
+-		# for the brief arms-release blend, not a fictional infinite wall.
++		# Grip retry ends before a normal-height drop finishes. Visual wall
++		# support is independent, and only lives while its real owner is
++		# still at the character; a thin unsupported shelf is not a wall.
+ 		var e:Vector3=_release_face.point
+ 		var forward:Vector3=_release_face.into
++		_release_face.ttl=float(_release_face.get("ttl",.9))-delta
++		var horizontal:=Vector3(e.x,global_position.y,e.z)-global_position
+ 		var q:=e-Vector3.UP*.045
+-		var hit:=_ray(q-forward*.065,q+forward*.07)
+-		if _grip_retry_delay<=0. or hit.is_empty() or hit.collider!=_release_face.owner or hit.normal.dot(forward)>-.7 or global_position.distance_to(Vector3(e.x,global_position.y,e.z))>1.1:
++		if _grip_retry_delay<=0.:
++			q=global_position+forward*horizontal.dot(forward)
++			q.y=minf(e.y-.045,global_position.y+1.05)
++		var hit:=_ray(q-forward*.065,q+forward*.07) if _release_face.ttl>0. and horizontal.length_squared()<1.21 else {}
++		if hit.is_empty() or hit.collider!=_release_face.owner or hit.normal.dot(forward)>-.7 or absf((hit.position-q).dot(forward))>.035:
+ 			_release_face={};_visual_wall_ttl=0.
+ 		else:
+ 			_remember_visual_wall(hit,e.y,true)
+@@ -1505,6 +1511,8 @@
+ 	_last_path_position = global_position
+ 	if collision != null and global_position.distance_to(desired)>0.025:
+ 		if _parkour_airborne and bool(_air_grip.get("caught",false)):_fall_apex=global_position.y;_landing_variant="normal"
++		if _air_grip.get("caught",false) and is_instance_valid(_air_grip.get("face_owner")):
++			_release_face={"point":_air_grip.point,"into":_air_grip.into,"owner":_air_grip.face_owner}
+ 		_air_grip={};_grip_retry_delay=.22
+ 		# Revalidate dynamically if geometry streams in or moves mid-action.
+ 		_parkour_points.clear()
