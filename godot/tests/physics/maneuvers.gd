@@ -216,6 +216,8 @@ func recover() -> void:
 # Fixed button timings through the same filter as keys and touch. No
 # feedback from yaw/slip to the test driver during the powered slide.
 func powered_drift(direction: int) -> void:
+	# Historical fixed-button sequence explicitly opted into the slide aids.
+	car.set_assists({"aid_drift":2, "aid_split":2, "aid_start":2})
 	await start(18.0, 2)
 	var driver = preload("res://vehicles/unbound/core/DriverInput.tscn").instantiate()
 	var held := 0
@@ -241,6 +243,7 @@ func powered_drift(direction: int) -> void:
 			heading -= direction * car.angular_velocity.y / HZ
 			shifts += int(car.shift_time > 0 and (car.spec.front_drive == 0 or angle >= 12))
 	driver.free()
+	car.set_assists({})
 	print("Digital drift %d time in 12..32 deg %.3f s peak %.2f rebound %.2f heading %.2f exit %.2f m/s" % [
 		direction, float(held) / HZ, peak, rebound, rad_to_deg(heading), car.linear_velocity.length()])
 	check(not assisted and shifts == 0, "Power interrupted during drift")

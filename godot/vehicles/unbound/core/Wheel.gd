@@ -305,7 +305,9 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 	if limit_n <= 0:
 		_available_grip = 1.0
 		condition.update(dt, 0, longitudinal, 0)
-		omega = move_toward(omega + drive * dt / inertia, 0, brake * dt / inertia)
+		# Hub friction and windage remain when rolling resistance is gone.
+		var losses := 0.8 + 0.035 * absf(omega)
+		omega = move_toward(omega + drive * dt / inertia, 0, (brake + losses) * dt / inertia)
 		return Vector2.ZERO
 	var denom := maxf(absf(longitudinal), 2.5)
 	var total := Vector2.ZERO

@@ -42,7 +42,16 @@ func run() -> void:
 	cfg.set_value("lab", "version", 1)
 	for key in keys: cfg.set_value("lab", key, menu.state[key])
 	menu._all_assists(0)
-	assert(not car.stability_enabled and not car.tcs_enabled and car.abs_enabled)
+	assert(car.stability_enabled and car.tcs_enabled and car.abs_enabled, "Normal defaults")
+	assert(not menu.modified() and not lab.hud.mode_button.text.contains("*"))
+	for mode in 4:
+		menu._change(mode,"drive")
+		var defaults: Dictionary = car.assist_defaults(mode)
+		for i in keys.size():
+			var enabled: bool = defaults[keys[i].trim_prefix("aid_")]
+			assert(car.get(fields[i]) == enabled)
+			assert(menu.controls[keys[i]].get_item_text(0).ends_with(menu.OFF_ON[int(enabled)]))
+			assert((car.get_assist_strength(keys[i].trim_prefix("aid_")) > 0) == enabled)
 	menu._restore(cfg)
 	menu._apply()
 	assert(car.stability_enabled and not car.counter_enabled)

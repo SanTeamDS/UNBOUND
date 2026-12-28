@@ -13,17 +13,24 @@ func ck(ok:bool,what:String)->void:
 	if not ok:failures+=1
 func ticks(n:int)->void:
 	for i in n:await physics_frame
-func tap(name:String,idx:=11)->bool:
-	var at:Vector2=c.car_rect[name].get_center()
-	var out:bool=c.handle_touch(idx,at,true)
-	c.handle_touch(idx,at,false)
-	return out
-func hold(name:String,idx:=11)->void:
-	c.handle_touch(idx,c.car_rect[name].get_center(),true)
-func release(name:String,idx:=11)->void:
-	c.handle_touch(idx,c.car_rect[name].get_center(),false)
+func tap(name:String)->bool:
+	var btn:Button=h.hud.view_button if name=="CAM" else h.hud.interaction
+	for down in [true,false]:
+		var e:=InputEventMouseButton.new()
+		e.button_index=MOUSE_BUTTON_LEFT
+		e.position=btn.get_global_rect().get_center()
+		e.pressed=down
+		root.push_input(e,true)
+	return not btn.disabled
+func pedal(name:String,down:bool)->void:
+	var e:=InputEventScreenTouch.new()
+	e.position=h.driver.regions[2 if name=="GAS" else 3].get_center()
+	e.index=11
+	e.pressed=down
+	root.push_input(e,true)
 func run()->void:
 	h=HOST.instantiate();root.add_child(h);await ticks(120)
+	h.driver.force_touch=true;h.driver.hide_touch_with_pad=false;h.driver._refresh()
 	s=h.session;p=h.player;c=h.controls;car=h.car
 	ck(s.can_board() and s.car.has_seat(),"real Sport profile and real pose ready")
 	if not s.can_board():quit(1);return
@@ -34,7 +41,7 @@ func run()->void:
 	p.reset_to(target);await ticks(30)
 	print("before enter ",p.global_position," goal ",s.exit_floor()," grounded ",p.grounded," near ",s.near_door()," doorClear ",s.door_clear()," hud ",c.car_buttons())
 	ck(s.near_door() and s.door_clear() and c.vehicle_near,"actual prompt near clear grounded door")
-	ck(tap("ENTER CAR"),"touch enter action")
+	ck(tap("ENTER CAR"),"toolbar enter action")
 	var visited:Dictionary={};var peak:=0.;var camera_max:=0.;var prev:Vector3=p.camera.global_position;var invalid:=0
 	for i in 550:
 		await physics_frame
@@ -49,7 +56,7 @@ func run()->void:
 	ck(invalid==0 and camera_max<1.,"entry camera finite and no major frame teleport")
 	if s.state!="drive":quit(1);return
 	ck(p.collision_layer==0 and not p.is_physics_processing() and s.car.is_occupied(),"seated owner and capsule state")
-	ck(h.get_viewport().get_camera_3d()==p.camera and c.car_buttons().has("GAS") and h._speed_label.visible,"driving camera and actual UI handoff")
+	ck(h.get_viewport().get_camera_3d()==h.camera and h.driver.buttons.visible and not h.hud.walking,"driving camera and actual UI handoff")
 	var gripworld:Vector3=s.pose.world("Hips")
 	var localhip:Vector3=car.to_local(gripworld)
 	var before:Vector3=car.global_position
@@ -57,11 +64,11 @@ func run()->void:
 		tap("CAM")
 		await ticks(22)
 		ck(h.camera_mode==(i+1)%4 and p.camera.global_position.is_finite(),"actual camera cycle %d"%i)
-	ck(p.rig.visible and not h.presentation.cabin_view,"return external view restores model")
+	ck(p.rig.visible and h.camera_mode==0,"return external view restores model")
 	await ticks(8)
-	hold("GAS")
+	pedal("GAS",true)
 	await ticks(90)
-	release("GAS")
+	pedal("GAS",false)
 	var moved:float=car.global_position.distance_to(before)
 	var local_error:float=car.to_local(s.pose.world("Hips")).distance_to(localhip)
 	print("drive moved ",moved," local hip error ",local_error," speed ",s.car.get_speed_mps()," state ",s.state)
@@ -69,7 +76,7 @@ func run()->void:
 	ck(local_error<.04 and s.stream_focus()==car,"seated actor follows moving car")
 	tap("EXIT");await ticks(4)
 	ck(s.state=="drive","exit rejected while rolling")
-	hold("BRAKE");await ticks(140);release("BRAKE");await ticks(5)
+	pedal("BRAKE",true);await ticks(140);pedal("BRAKE",false);await ticks(5)
 	ck(s.car.can_transition(),"actual braking stops enough to exit")
 	print("Exit clear ",s.door_clear()," floor ",s.exit_floor()," vehicle ",car.global_position)
 	ck(s.door_clear() and s.exit_floor().is_finite(),"destination door clearance real geometry")
@@ -83,7 +90,7 @@ func run()->void:
 	ck(saw_exit and s.state=="foot" and peak>.9,"actual animated exit with door")
 	ck(p.collision_layer==2 and p.collision_mask==25 and p.is_physics_processing() and not s.car.is_occupied(),"restored player controls and park")
 	await ticks(25)
-	ck(s.stream_focus()==p and p.grounded and h.camera_mode==0 and p.rig.visible and not h._speed_label.visible,"camera stream and visible character restored")
+	ck(s.stream_focus()==p and p.grounded and h.camera_mode==0 and p.rig.visible and h.hud.walking,"camera stream and visible character restored")
 	print("REAL SEAT AUDIT ",checks," checks ",failures," failures")
 	h.vehicle_audio.bind_vehicle(null)
 	h.queue_free()

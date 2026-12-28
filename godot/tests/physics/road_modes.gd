@@ -27,13 +27,13 @@ func run() -> void:
 			car.spec = load("res://vehicles/unbound/core/%s.tres" % model)
 		root.add_child(car)
 		var comfort := await measure(car, 0)
-		var realism := await measure(car, 3)
-		print(model, " Comfort ", comfort, " Realism ", realism)
-		check(realism.roll > comfort.roll * 1.08, model + " roll response")
-		check(realism.rack < comfort.rack * 0.9, model + " steering response")
-		check(realism.angle > comfort.angle * 1.15, model + " steering at speed")
-		check(realism.demand > comfort.demand * 1.1, model + " throttle response")
-		check(comfort.assist > 0.04 and realism.assist < 0.001, model + " countersteer")
+		var normal := await measure(car, 3)
+		print(model, " Comfort ", comfort, " Normal ", normal)
+		check(absf(normal.roll - comfort.roll) < 0.001, model + " roll response")
+		check(normal.rack > comfort.rack * 1.05, model + " steering response")
+		check(normal.angle > comfort.angle * 1.1, model + " steering at speed")
+		check(normal.demand > comfort.demand * 1.1, model + " throttle response")
+		check(comfort.assist > 0.04 and normal.assist > 0.01 and normal.assist < comfort.assist, model + " countersteer")
 		if car.spec.offroad:
 			for speed in [15.0, 25.0, 35.0]:
 				await reverse_steering(car, speed)
@@ -50,7 +50,7 @@ func measure(car: Controller, mode: int) -> Dictionary:
 	for i in hz:
 		await physics_frame
 	check(car.drive_mode == mode, "mode lost on reset")
-	check(car.abs_enabled and car.tcs_enabled == (mode == 0) and car.stability_enabled == (mode == 0), "road assists")
+	check(car.abs_enabled and car.tcs_enabled and car.stability_enabled, "road assists")
 	# Excite roll independently of steering, speed and tire slip.
 	car.angular_velocity = Vector3.BACK * 0.4
 	var roll := 0.0

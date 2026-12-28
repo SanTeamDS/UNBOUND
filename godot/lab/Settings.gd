@@ -1,6 +1,16 @@
 extends Control
 
 const Hud = preload("res://lab/Hud.gd")
+const Vehicle = preload("res://vehicles/unbound/core/VehicleController.gd")
+const VERSION := 2
+const MODES := ["Комфорт","Спорт","Дрифт","Normal"]
+const MODE_HINTS := [
+	"Плавная тяга, мягкий руль и ранние переключения.",
+	"Быстрый отклик, точный руль и поздние переключения.",
+	"Дозируемая тяга и свободное контрруление в заносе.",
+	"Сбалансированная тяга и стандартные переключения.",
+]
+const AID_NAMES := ["ABS","TCS","ESC","Контрруль","Руль","Занос","Ручник","Передача","Старт","AWD"]
 const LEGACY_PATH := "user://settings.cfg"
 const CUSTOM := 7
 const ULTRA_PLUS := 8
@@ -28,7 +38,7 @@ const ADVANCED := ["gi","ssil","probe","fog","auto_exposure","motion_blur","colo
 const FORWARD_ONLY := ["ao","ssr","soft","filter","sharpness"] + ADVANCED
 const CATEGORIES := {
 	"Экран":["fps","vsync","stats","scale","adaptive","filter","sharpness","aa","fov"],
-	"Графика":["lod","af","surface_detail","finish","coat","dirt","mirrors"],
+	"Графика":["lod","af","city_density","city_detail","surface_detail","finish","coat","dirt","mirrors"],
 	"Освещение":["night","shadow","distance","split","soft","contact","gi","ssil","ao","probe","ssr"],
 	"Эффекты":["weather","wipers","weather_fx","fog","tracks"],
 	"Постобработка":["exposure","auto_exposure","glow","color_grade","motion_blur"],
@@ -88,6 +98,8 @@ const LEVELS := [0,10,20,30,40,50,60,70,80,90,100]
 # saved profiles and existing controller tests.
 const AID := ["По режиму","Выкл.","Полностью","Мягко"]
 const ROWS := {
+	"city_density":["Плотность города",["Обычная","Высокая","Максимальная"]],
+	"city_detail":["Детализация города",["Низкая","Средняя","Высокая"]],
 	"gi":["Глобальное освещение",OFF_ON],
 	"ssil":["Непрямой свет SSIL",OFF_ON],
 	"probe":["Локальные отражения",OFF_ON],
@@ -133,7 +145,7 @@ const ROWS := {
 	"passengers":["Пассажиры · по 75 кг",[0,1,2,3]],
 	"cargo":["Груз в багажнике, кг",[0,30,60,90,120,150,200,250,300]],
 	"vehicle":["Автомобиль при продолжении",["Sport · RWD","Hatch · FWD","Offroad · AWD"]],
-	"drive":["Режим вождения",["Комфорт","Спорт","Дрифт","Реализм"]],
+	"drive":["Режим вождения",MODES],
 	"aid_abs":["ABS · антиблокировка",AID],
 	"aid_tcs":["TCS · контроль тяги",AID],
 	"aid_esc":["ESC · стабилизация",AID],
@@ -161,12 +173,17 @@ var pad_rows: Array[Node] = []
 var picker := ColorRect.new()
 var items := ItemList.new()
 var editing: OptionButton
+var confirmation := ColorRect.new()
+var choices: Array[Button] = []
+var return_focus: Control
+var held := {}
 var pad_direction := Vector2i.ZERO
 var pad_delay := 0.0
 var pad_info := Label.new()
 var lab: Node
 var stats := preload("res://lab/FrameStats.gd").new()
 const DEFAULTS := {
+	"city_density":1,"city_detail":2,
 	"gi":0,"ssil":0,"probe":0,"fog":0,"auto_exposure":0,"motion_blur":0,"color_grade":0,
 	"finish":1,"surface_detail":1,"dirt":0,"af":2,
 	"aid_abs":0,"aid_tcs":0,"aid_esc":0,"aid_counter":0,"aid_speed":0,"aid_drift":0,"aid_parking":0,"aid_shift":0,"aid_start":0,"aid_split":0,
@@ -199,6 +216,8 @@ var compare := Button.new()
 var draft: Dictionary
 var comparing := false
 var active_key := ""
+var assist_heading := Label.new()
+var replaced_realism := false
 
 func setup(scene: Node) -> void:
 	lab = scene
@@ -220,6 +239,8 @@ func setup(scene: Node) -> void:
 		_restore(cfg, source == LEGACY_PATH)
 	_build()
 	_apply()
+	if replaced_realism:
+		_show_migration()
 	if lab.car.has_method("set_payload"):
 		lab.car.set_payload(state.passengers, _value("cargo"))
 	if get_tree().get_meta("resume_csv", false):
@@ -227,8 +248,10 @@ func setup(scene: Node) -> void:
 		lab.telemetry.toggle_recording()
 
 func _restore(cfg: ConfigFile, legacy := false) -> void:
-	if cfg.get_value("lab","version",0)!=1:
+	var version = cfg.get_value("lab","version",0)
+	if version not in [1,VERSION]:
 		return
+	replaced_realism = version == 1 and cfg.get_value("lab","drive",-1) == 3
 	var saved = cfg.get_value("lab","preset",-1)
 	var standard: bool = saved is int and saved >= 0 and saved < PROFILES.size() and saved != CUSTOM
 	var migrate: bool = legacy and standard and (saved < 3) != mobile
@@ -260,6 +283,7 @@ func _profile(index: int) -> void:
 	state.preset = index
 	for key in ADVANCED:
 		state[key] = int(index == ULTRA_PLUS and key != "motion_blur")
+	state.city_detail = [0,1,2,0,1,2,2,0,2][index]
 	state.finish = [0,0,1,0,1,2,2,0,2][index]
 	state.surface_detail = [0,1,1,0,1,2,2,0,2][index]
 	state.af = [1,2,3,2,3,4,4,0,4][index]
@@ -343,34 +367,116 @@ func _build() -> void:
 	_build_actions(stack)
 	add_child(picker)
 	picker.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	picker.color = Color(0,0,0,0.55)
+	picker.color = Color.TRANSPARENT
+	picker.resized.connect(_place_list)
+	scroll.get_v_scroll_bar().value_changed.connect(_place_list.unbind(1), CONNECT_DEFERRED)
 	picker.hide()
 	picker.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			_finish_pick(false))
 	picker.add_child(items)
+	var background := Hud.box(Color("152231"),6)
+	background.set_content_margin_all(6)
+	background.set_border_width_all(2)
+	background.border_color = Color("849db4")
+	items.add_theme_stylebox_override("panel",background)
+	items.add_theme_stylebox_override("focus",StyleBoxEmpty.new())
+	var highlight := Hud.box(Hud.ORANGE,4)
+	for slot in ["selected","selected_focus","hovered_selected","hovered_selected_focus"]:
+		items.add_theme_stylebox_override(slot,highlight)
+	items.add_theme_color_override("font_color",Color.WHITE)
+	items.add_theme_color_override("font_selected_color",Color("101923"))
+	items.add_theme_color_override("font_hovered_selected_color",Color("101923"))
+	items.mouse_force_pass_scroll_events = false
+	items.gui_input.connect(_hover_item)
 	items.add_theme_constant_override("v_separation",16)
 	items.add_theme_font_size_override("font_size",20)
 	items.item_clicked.connect(func(index: int, _pos: Vector2, button: int):
 		if button == MOUSE_BUTTON_LEFT and not items.is_item_disabled(index):
 			items.select(index)
 			_finish_pick(true))
+	for row in pad_rows:
+		if row is OptionButton:
+			row.gui_input.connect(_field_input.bind(row))
+	_build_confirmation()
 	_section(CATEGORIES.size() - 1)
+
+func _field_input(event: InputEvent, option: OptionButton) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		option.accept_event()
+		_begin_pick(option)
+
+func _hover_item(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.relative != Vector2.ZERO:
+		var index := items.get_item_at_position(event.position, true)
+		if index >= 0 and not items.is_item_disabled(index):
+			pad_direction = Vector2i.ZERO
+			items.select(index)
+			if editing == controls.get("drive"): _describe_mode(index)
+
+func _build_confirmation() -> void:
+	add_child(confirmation)
+	confirmation.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	confirmation.color = Color(0,0,0,0.6)
+	confirmation.hide()
+	var center := CenterContainer.new()
+	confirmation.add_child(center)
+	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	var style := Hud.box(Color("101923"),20)
+	style.set_content_margin_all(20)
+	panel.add_theme_stylebox_override("panel",style)
+	center.add_child(panel)
+	var stack := VBoxContainer.new()
+	panel.add_child(stack)
+	stack.add_theme_constant_override("separation",10)
+	var title := Label.new()
+	title.text = "Сохранить изменения?"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size",22)
+	stack.add_child(title)
+	for action in [["Применить и выйти",_save],["Отменить изменения",_cancel],["Продолжить настройку",_continue_editing]]:
+		var button := Button.new()
+		button.text = action[0]
+		button.custom_minimum_size = Vector2(320,50)
+		button.add_theme_stylebox_override("focus",preset.get_theme_stylebox("focus"))
+		button.pressed.connect(action[1])
+		stack.add_child(button)
+		choices.append(button)
+
+func _request_exit() -> void:
+	pad_direction = Vector2i.ZERO
+	if editing:
+		_finish_pick(false)
+	elif confirmation.visible:
+		_continue_editing()
+	elif (draft if comparing else state) == before and csv.button_pressed == lab.telemetry.recording:
+		_cancel()
+	else:
+		return_focus = get_viewport().gui_get_focus_owner()
+		confirmation.show()
+		choices.back().grab_focus()
+
+func _continue_editing() -> void:
+	confirmation.hide()
+	pad_direction = Vector2i.ZERO
+	if return_focus and return_focus.is_visible_in_tree():
+		return_focus.grab_focus()
+	else:
+		preset.grab_focus()
 
 func _build_rows(list: VBoxContainer, order: Array) -> void:
 	for key in order:
 		if not lab.driver and key in ["drive","deadzone","trigger_zone","bumpers"]: continue
 		if key == "aid_abs":
-			var heading := Label.new()
-			heading.text = "Общий режим для всех помощников"
-			heading.custom_minimum_size.y = 42
-			heading.modulate = Hud.ORANGE
-			list.add_child(heading)
+			assist_heading.custom_minimum_size.y = 42
+			assist_heading.modulate = Hud.ORANGE
+			list.add_child(assist_heading)
 			var shortcuts := HBoxContainer.new()
 			list.add_child(shortcuts)
 			for i in 3:
 				var button := Button.new()
-				button.text = ["По режиму","Все выкл.","Все вкл."][i]
+				button.text = ["Сброс помощи","Все выкл.","Все вкл."][i]
 				button.custom_minimum_size.y = 46
 				button.size_flags_horizontal = SIZE_EXPAND_FILL
 				button.pressed.connect(_all_assists.bind(i))
@@ -422,7 +528,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 func _build_actions(stack: VBoxContainer) -> void:
 	var actions := HBoxContainer.new()
 	stack.add_child(actions)
-	for action in [["Сброс",_defaults],["Отмена",_cancel],["Продолжить",_save]]:
+	for action in [["Сброс",_defaults],["Отмена",_request_exit],["Продолжить",_request_exit]]:
 		var button := Button.new()
 		actions.add_child(button)
 		button.text = action[0]
@@ -468,9 +574,17 @@ func _section(index: int) -> void:
 			return
 
 func _describe(key: String) -> void:
+	if editing and editing == controls.get("drive"):
+		return
 	active_key = key
 	if comparing:
 		info.text = "До изменений"
+		return
+	if key == "drive":
+		_describe_mode(state.drive)
+		return
+	if key.begins_with("aid_"):
+		info.text = assist_heading.text + "\n«По режиму» следует профилю. Ручной выбор сохраняется при смене режима."
 		return
 	var hint: String = DETAILS.get(key, CATEGORY_HINTS[category.selected])
 	if key in FORWARD_ONLY and not forward:
@@ -506,6 +620,7 @@ func _compare() -> void:
 
 func _pad_status() -> void:
 	pad_direction = Vector2i.ZERO
+	held.clear()
 	var device: int = lab.driver.pad
 	pad_info.text = "ГЕЙМПАД    /    " + (Input.get_joy_name(device) if device >= 0 else "Не подключён")
 
@@ -520,11 +635,65 @@ func open_assists() -> void:
 		scroll.scroll_vertical = maxi(0, controls.aid_abs.get_parent().position.y - 58)
 
 func _all_assists(index: int) -> void:
-	for key in controls:
-		if key.begins_with("aid_"):
-			state[key] = index
-			controls[key].select(index)
-	lab.car.set_assists(state)
+	for key in CATEGORIES["Помощники"]:
+		state[key] = index
+		controls[key].select(index)
+	_sync_assists()
+
+func modified() -> bool:
+	for key in CATEGORIES["Помощники"]:
+		if state[key] != 0: return true
+	return false
+
+func mode_title(mode: int) -> String:
+	return MODES[mode] + (" *" if modified() else "")
+
+func _assist_summary(mode: int) -> String:
+	var defaults := Vehicle.assist_defaults(mode)
+	var enabled := PackedStringArray()
+	var keys: Array = CATEGORIES["Помощники"]
+	for i in keys.size():
+		var key: String = keys[i]
+		var choice: int = state[key]
+		if (defaults[key.trim_prefix("aid_")] if choice == 0 else choice >= 2):
+			enabled.append(AID_NAMES[i] + ("½" if choice == 3 else ""))
+	return "Включены: " + ", ".join(enabled) if enabled.size() else "Все помощники выключены"
+
+func _describe_mode(mode: int) -> void:
+	info.text = MODE_HINTS[mode] + "\n" + _assist_summary(mode)
+
+func _show_migration() -> void:
+	var notice := Label.new()
+	notice.name = "ModeMigration"
+	notice.text = "«Реализм» заменён на Normal. Ручные настройки сохранены.\n" + _assist_summary(3)
+	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice.mouse_filter = MOUSE_FILTER_IGNORE
+	var style := Hud.box(Hud.INK)
+	style.set_content_margin_all(12)
+	notice.add_theme_stylebox_override("normal",style)
+	lab.hud.add_child(notice)
+	notice.set_anchors_and_offsets_preset(PRESET_CENTER_TOP)
+	notice.offset_left = -330
+	notice.offset_right = 330
+	notice.offset_top = 110
+	notice.offset_bottom = 196
+	get_tree().create_timer(12,false).timeout.connect(notice.queue_free)
+
+func _sync_assists() -> void:
+	if lab.car.has_method("set_assists"):
+		lab.car.set_assists(state)
+	var defaults := Vehicle.assist_defaults(state.drive)
+	for key in CATEGORIES["Помощники"]:
+		var status: String = OFF_ON[int(defaults[key.trim_prefix("aid_")])]
+		controls[key].set_item_text(0,"По режиму · " + status)
+	assist_heading.text = MODES[state.drive] + ("  *  Помощники изменены" if modified() else "  ·  По режиму")
+	if controls.has("drive"):
+		for i in MODES.size():
+			controls.drive.set_item_text(i,mode_title(i))
+	lab.hud.mode_button.text = "     " + mode_title(state.drive)
+	if active_key.begins_with("aid_") or active_key == "drive":
+		_describe(active_key)
 
 func _load_options() -> void:
 	var model: int = state.vehicle
@@ -546,7 +715,12 @@ func _change(index: int,key: String) -> void:
 	state[key] = index
 	if key.begins_with("aid_"):
 		controls[key].select(index)
-		lab.car.set_assists(state)
+		_sync_assists()
+		return
+	if key == "drive":
+		controls.drive.select(index)
+		lab.apply_mode(index)
+		_sync_assists()
 		return
 	if key == "ackermann":
 		controls.ackermann.select(index)
@@ -667,7 +841,7 @@ func _apply() -> void:
 	lab.apply_mode(state.drive)
 	if lab.car.has_method("set_assists"):
 		lab.car.ackermann = _value("ackermann") * 0.01
-		lab.car.set_assists(state)
+	_sync_assists()
 	lab.telemetry.set_level(state.telemetry)
 	lab.apply_weather()
 	lab.apply_quality(scale_3d, _value("fps"))
@@ -693,6 +867,8 @@ func _apply() -> void:
 		driver.call("_refresh")
 
 func open() -> void:
+	if visible: return
+	held.clear()
 	pad_direction = Vector2i.ZERO
 	csv.button_pressed = lab.telemetry.recording
 	if lab.driver:
@@ -709,12 +885,14 @@ func open() -> void:
 	preset.grab_focus()
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]: pad_direction = Vector2i.ZERO
+	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		pad_direction = Vector2i.ZERO
+		held.clear()
 	if what == NOTIFICATION_APPLICATION_PAUSED and visible:
 		csv.button_pressed = false
 
 func _begin_pick(option: OptionButton) -> void:
-	if option.disabled: return
+	if option.disabled or confirmation.visible or editing: return
 	items.clear()
 	for i in option.item_count:
 		items.add_item(option.get_item_text(i))
@@ -727,11 +905,25 @@ func _begin_pick(option: OptionButton) -> void:
 				break
 	if option.is_item_disabled(index): return
 	editing = option
-	items.size = Vector2(420, mini(500, 48 * items.item_count + 20))
-	items.position = (size - items.size) * 0.5
 	picker.show()
+	_place_list()
 	items.grab_focus()
 	items.select(index)
+	items.ensure_current_is_visible()
+	if editing == controls.get("drive"): _describe_mode(index)
+
+func _place_list() -> void:
+	if not editing: return
+	var field := editing.get_global_rect()
+	field.position -= picker.global_position
+	var hint_top := info.global_position.y - picker.global_position.y
+	var below := minf(picker.size.y,hint_top) - field.end.y - 6
+	var above := field.position.y - 6
+	var height := mini(400, 44 * items.item_count + 12)
+	var up := below < height and above > below
+	items.size = Vector2(minf(field.size.x,picker.size.x), minf(height, above if up else below))
+	items.position = Vector2(clampf(field.position.x,0,picker.size.x-items.size.x),
+		field.position.y-items.size.y-3 if up else field.end.y+3)
 	items.ensure_current_is_visible()
 
 func _finish_pick(confirm: bool) -> void:
@@ -746,8 +938,13 @@ func _finish_pick(confirm: bool) -> void:
 	if confirm and index >= 0 and not option.is_item_disabled(index) and index != option.selected:
 		option.select(index)
 		option.item_selected.emit(index)
+	if option == controls.get("drive"): _describe("drive")
 
 func _navigate(dir: Vector2i) -> void:
+	if confirmation.visible:
+		var current := choices.find(get_viewport().gui_get_focus_owner())
+		choices[posmod(current + dir.x + dir.y,choices.size())].grab_focus()
+		return
 	if editing:
 		var selected := items.get_selected_items()
 		var next: int = -1 if selected.is_empty() else selected[0]
@@ -756,6 +953,7 @@ func _navigate(dir: Vector2i) -> void:
 			if not items.is_item_disabled(next):
 				items.select(next)
 				items.ensure_current_is_visible()
+				if editing == controls.get("drive"): _describe_mode(next)
 				break
 		return
 	var focus := get_viewport().gui_get_focus_owner()
@@ -795,15 +993,16 @@ func _input(event: InputEvent) -> void:
 					pad_delay = 0.38
 					_navigate(dir)
 			return
-		if not event.pressed: return
+		if not event.pressed:
+			held.erase(event.button_index)
+			return
+		if held.has(event.button_index): return
+		held[event.button_index] = true
 		pad_direction = Vector2i.ZERO
-		if editing and event.button_index not in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
+		if (editing or confirmation.visible) and event.button_index not in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
 			return
 		match event.button_index:
-			JOY_BUTTON_START: _save()
-			JOY_BUTTON_B:
-				if editing: _finish_pick(false)
-				else: _cancel()
+			JOY_BUTTON_START, JOY_BUTTON_B: _request_exit()
 			JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER:
 				_step_section(-1 if event.button_index == JOY_BUTTON_LEFT_SHOULDER else 1)
 			JOY_BUTTON_Y: _compare()
@@ -811,26 +1010,37 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_DPAD_DOWN: _navigate(Vector2i.DOWN)
 			JOY_BUTTON_DPAD_LEFT: _navigate(Vector2i.LEFT)
 			JOY_BUTTON_DPAD_RIGHT: _navigate(Vector2i.RIGHT)
-			JOY_BUTTON_A:
-				var focus := get_viewport().gui_get_focus_owner()
-				if editing: _finish_pick(true)
-				elif focus is OptionButton: _begin_pick(focus)
-				elif focus is BaseButton and pad_rows.has(focus) and not focus.disabled:
-					if focus.toggle_mode: focus.button_pressed = not focus.button_pressed
-					focus.pressed.emit()
+			JOY_BUTTON_A: _accept()
 		return
-	if visible and editing and event is InputEventKey:
+	if not visible or not event is InputEventKey: return
+	if editing or confirmation.visible or event.keycode in [KEY_ESCAPE,KEY_ENTER,KEY_KP_ENTER,KEY_SPACE,KEY_UP,KEY_DOWN]:
 		get_viewport().set_input_as_handled()
-		if event.is_action_pressed("ui_cancel"): _finish_pick(false)
-		elif event.is_action_pressed("ui_accept"): _finish_pick(true)
-		elif event.is_action_pressed("ui_up",true): _navigate(Vector2i.UP)
-		elif event.is_action_pressed("ui_down",true): _navigate(Vector2i.DOWN)
-		return
-	if visible and event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		_cancel()
+		if not event.pressed: return
+		pad_direction = Vector2i.ZERO
+		match event.keycode:
+			KEY_ESCAPE:
+				if not event.echo: _request_exit()
+			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+				if not event.echo: _accept()
+			KEY_UP: _navigate(Vector2i.UP)
+			KEY_DOWN: _navigate(Vector2i.DOWN)
+			KEY_TAB: _navigate(Vector2i.UP if event.shift_pressed else Vector2i.DOWN)
+
+func _accept() -> void:
+	var focus := get_viewport().gui_get_focus_owner()
+	if editing:
+		_finish_pick(true)
+	elif confirmation.visible:
+		if choices.has(focus): focus.pressed.emit()
+	elif focus is OptionButton:
+		_begin_pick(focus)
+	elif focus is BaseButton and pad_rows.has(focus) and not focus.disabled:
+		if focus.toggle_mode: focus.button_pressed = not focus.button_pressed
+		focus.pressed.emit()
 
 func _cancel() -> void:
+	_finish_pick(false)
+	confirmation.hide()
 	if comparing: _compare()
 	state = before.duplicate()
 	lab.road_water = previous_water
@@ -848,7 +1058,7 @@ func _cancel() -> void:
 
 func _config() -> ConfigFile:
 	var cfg := ConfigFile.new()
-	cfg.set_value("lab","version",1)
+	cfg.set_value("lab","version",VERSION)
 	cfg.set_value("lab","presentation_v2",true)
 	for key in state: cfg.set_value("lab",key,state[key])
 	return cfg
@@ -856,11 +1066,18 @@ func _config() -> ConfigFile:
 func _save() -> void:
 	if comparing: _compare()
 	var saved := _config().save(profile_path) == OK
-	if not saved: push_warning("Не удалось сохранить настройки")
+	if not saved:
+		_continue_editing()
+		info.text = "Не удалось сохранить настройки. Повторите попытку."
+		push_warning(info.text)
+		return
+	confirmation.hide()
 	hide()
 	lab.pause_game(false)
 	var reload: bool = lab.vehicle_id != state.vehicle or before.get("passengers",0) != state.passengers or before.get("cargo",0) != state.cargo
-	if saved and reload:
+	if reload:
+		if lab.has_method("select_map"):
+			get_tree().set_meta("resume_map",lab.map_index)
 		get_tree().set_meta("resume_csv", csv.button_pressed)
 		get_tree().call_deferred("reload_current_scene")
 	elif csv.button_pressed != lab.telemetry.recording:

@@ -67,7 +67,7 @@ func _ready() -> void:
 	if ResourceLoader.exists(CORE+"Sport.tscn"):
 		car = load(CORE+"Sport.tscn").instantiate()
 		var saved := ConfigFile.new()
-		if not hatch and not offroad and saved.load(menu.PATH) == OK and saved.get_value("lab","version",0) == 1:
+		if not hatch and not offroad and saved.load(menu.PATH) == OK and saved.get_value("lab","version",0) in [1,menu.VERSION]:
 			var choice = saved.get_value("lab","vehicle",0)
 			hatch = choice is int and choice == 1
 			offroad = choice is int and choice == 2
@@ -122,6 +122,7 @@ func _ready() -> void:
 		module.call("bind", self)
 		weather_modules.append(module)
 	road_lights = _bind_module(preload("res://lab/lights/RoadLights.gd"))
+	road_lights.indicators_changed.connect(_sync_indicators)
 	mirrors = _bind_module(preload("res://lab/camera/Mirrors.gd"))
 	adaptive = _bind_module(preload("res://lab/AdaptiveQuality.gd"))
 	telemetry.bind(self)
@@ -325,9 +326,7 @@ func shift(step: int) -> void:
 		_read()
 
 func cycle_mode() -> void:
-	menu.state.drive = (drive_mode + 1) % menu.ROWS.drive[1].size()
-	menu.controls.drive.select(menu.state.drive)
-	apply_mode(menu.state.drive)
+	menu._change((drive_mode + 1) % menu.MODES.size(),"drive")
 
 func apply_mode(index: int) -> void:
 	if drive_mode == index:
@@ -335,7 +334,6 @@ func apply_mode(index: int) -> void:
 	drive_mode = index
 	if car.has_method("set_drive_mode"):
 		car.call("set_drive_mode", index)
-	hud.mode_button.text = "     " + menu.ROWS.drive[1][index]
 	hud.mode_button.add_theme_color_override("font_color", [Color.WHITE, hud.ORANGE, Color("71d5ff"), Color("72efac")][index])
 
 func change_view() -> void:
@@ -355,7 +353,13 @@ func toggle_high() -> void:
 func toggle_signal(value: int) -> void:
 	if road_lights:
 		road_lights.toggle_signal(value)
-		_read()
+
+func _sync_indicators(mode: int, lit: bool) -> void:
+	dashboard.signal_mode = mode
+	dashboard.blink = lit
+	hud._signal_mode = mode
+	hud._blink = lit
+	hud.queue_redraw()
 
 func cycle_wipers() -> void:
 	menu._change((menu.state.wipers + 1) % 4, "wipers")
@@ -416,7 +420,7 @@ func _read() -> void:
 		dashboard.signal_mode = road_lights.signal_mode
 	if compact_dashboard:
 		dashboard.tcs = car.traction_control
-		dashboard.esc = absf(car.stability) > 0.01
+		dashboard.esc = absf(car.stability) > 0.01 or car.esc_torque_cut > 0.01
 		dashboard.abs = false
 		for wheel in car.wheels:
 			if wheel.abs_active:
@@ -434,7 +438,7 @@ func _follow(dt: float) -> void:
 	var velocity := car.linear_velocity
 	var heading := atan2(back.x,back.z)
 	var speed := velocity.length()
-	if pad >= 0 and driver.focused:
+	if pad >= 0 and driver.enabled and driver.focused:
 		var stick := Vector2(Input.get_joy_axis(pad,JOY_AXIS_RIGHT_X),Input.get_joy_axis(pad,JOY_AXIS_RIGHT_Y))
 		var zone: float = driver.deadzone
 		if stick.length() > zone:

@@ -31,7 +31,6 @@ func _page(index: int) -> void:
 	var m = lab.menu
 	var state = m.state
 	var light = lab.road_lights
-	var drive = m.ROWS.drive[1]
 	var weather = m.ROWS.weather[1]
 	var capture := "Остановить" if lab.telemetry.recording else "Записать"
 	var box := "МКПП" if state.manual else "АКПП"
@@ -39,10 +38,12 @@ func _page(index: int) -> void:
 	match page:
 		-1:
 			labels = GROUPS
-			details = [drive[lab.drive_mode],VIEWS[lab.camera_mode],yes[int(lab.headlights)],m.ROWS.telemetry[1][state.telemetry],weather[state.weather],box]
+			details = [m.mode_title(lab.drive_mode),VIEWS[lab.camera_mode],yes[int(lab.headlights)],m.ROWS.telemetry[1][state.telemetry],weather[state.weather],box]
 		0:
-			labels = drive + ["Помощники"]
-			details = ["Плавный руль","Быстрый руль","Увеличенный угол","Прямой газ","Настроить"]
+			labels = []
+			for i in m.MODES.size(): labels.append(m.mode_title(i))
+			labels.append("Помощники")
+			details = ["Плавная тяга","Быстрый отклик","Контрруление","Баланс", "Изменены *" if m.modified() else "По режиму"]
 		1:
 			labels = VIEWS
 			details = ["За машиной","Общий план","От капота","От первого лица"]
@@ -58,6 +59,12 @@ func _page(index: int) -> void:
 		5:
 			labels = ["Заглушить" if lab.car.engine_running else "Запустить","АКПП" if state.manual else "МКПП","Площадка" if lab.has_node("TestCourse") else "Трасса","Настройки"]
 			details = ["На стоянке","Сменить КПП","На старт","Игра и графика"]
+			if lab.has_method("select_map"):
+				labels[2] = "Карта"
+				details[2] = lab.MAPS[lab.map_index]
+		6:
+			labels = lab.MAPS
+			details = ["Riverside","Без препятствий","Тестовые трассы"]
 	queue_redraw()
 
 func close() -> void:
@@ -67,6 +74,7 @@ func close() -> void:
 
 func back() -> void:
 	if page < 0: close()
+	elif page == 6: _page(5)
 	else: _page(-1)
 
 func choose(index: int) -> void:
@@ -76,15 +84,17 @@ func choose(index: int) -> void:
 	if page < 0:
 		_page(index)
 		return
+	if page == 5 and index == 2 and lab.has_method("select_map"):
+		_page(6)
+		return
 	close()
 	match page:
+		6: lab.select_map(index)
 		0:
 			if index == 4:
 				lab.menu.open_assists()
 				return
-			lab.menu.state.drive = index
-			lab.menu.controls.drive.select(index)
-			lab.apply_mode(index)
+			lab.menu._change(index,"drive")
 		1:
 			lab.set_view(index)
 		2:
@@ -189,7 +199,7 @@ func _draw() -> void:
 		for j in 33: poly.append(Vector2.from_angle(a+step*(j/32.0-0.5)+0.011-0.022*j/32.0)*310)
 		for j in 33: poly.append(Vector2.from_angle(a+step*(0.5-j/32.0)-0.028+0.056*j/32.0)*111)
 		var focus := selected == i
-		var active: bool = i == [lab.drive_mode,lab.camera_mode,-1,lab.telemetry.level,lab.menu.state.weather,-1,-1][page if page>=0 else 6]
+		var active: bool = i == lab.map_index if page == 6 else i == [lab.drive_mode,lab.camera_mode,-1,lab.telemetry.level,lab.menu.state.weather,-1,-1][page if page>=0 else 6]
 		draw_colored_polygon(poly, ACCENT if focus else Color("132130f5"))
 		draw_arc(Vector2.ZERO,306,a-step/2+0.02,a+step/2-0.02,40,ACCENT if active or focus else Color("445466"),4,true)
 		var p := Vector2.from_angle(a)*211
@@ -208,10 +218,14 @@ func _draw() -> void:
 		_text(p+Vector2(0,y+25),details[i],17,DARK if focus else DIM)
 	draw_circle(Vector2.ZERO,101,DARK,true,-1,true)
 	draw_arc(Vector2.ZERO,100,0,TAU,100,Color("657586"),2,true)
+	if page == 0 and selected >= 0 and selected < lab.menu.MODES.size():
+		_text(Vector2(0,-44),labels[selected],19,ACCENT)
+		draw_multiline_string(ThemeDB.fallback_font,Vector2(-87,-17),lab.menu.MODE_HINTS[selected],HORIZONTAL_ALIGNMENT_CENTER,174,15)
+		_text(Vector2(0,62),"Назад",15,DIM)
+		return
 	_text(Vector2(0,-25),"П А У З А",15,ACCENT)
-	_text(Vector2(0,9),"UNBOUND" if page<0 else GROUPS[page],22,Color.WHITE)
+	_text(Vector2(0,9),"Карта" if page==6 else ("UNBOUND" if page<0 else GROUPS[page]),22,Color.WHITE)
 	_text(Vector2(0,42),"Закрыть" if page<0 else "Назад",17,DIM)
-	_text(Vector2(0,344),"Стик + A   ·   B назад" if lab.pad>=0 else "Выберите сектор",17,Color.WHITE)
 
 func _icon(i: int, p: Vector2, c: Color) -> void:
 	match i:

@@ -20,32 +20,69 @@ func press(button: int) -> void:
 	event.pressed = false
 	root.push_input(event)
 
+func axis(index:JoyAxis, value:float) -> void:
+	var e:=InputEventJoypadMotion.new()
+	e.device=ui.pad_id
+	e.axis=index
+	e.axis_value=value
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+func check_handoff(host:Node) -> void:
+	var original:int=host.pad
+	host.driver.select_pad(9)
+	check(ui.pad_id==9 and ui.pad_blocked,"One gamepad selection on foot and in car")
+	axis(JOY_AXIS_RIGHT_X,0.8)
+	ui.sample_controls()
+	check(ui.pad_blocked and ui.sample_controls().look_delta.is_zero_approx(),"Held camera stick waits for neutral")
+	axis(JOY_AXIS_RIGHT_X,0.0)
+	ui.sample_controls()
+	var zone:float=host.driver.deadzone
+	host.driver.deadzone=0.3
+	axis(JOY_AXIS_LEFT_X,0.25)
+	check(ui.sample_controls().move.is_zero_approx(),"Foot stick uses configured deadzone")
+	axis(JOY_AXIS_LEFT_X,0.9)
+	check(ui.sample_controls().move.x>0.8,"Foot stick moves after release")
+	axis(JOY_AXIS_LEFT_X,0.0)
+	host.driver.deadzone=zone
+	press(JOY_BUTTON_A)
+	host.driver.select_pad(-1)
+	check(ui.pad_id==-1 and not ui.sample_controls().jump_pressed,"Disconnect clears pending foot input")
+	host.driver.select_pad(original)
+
 func run() -> void:
 	var host := preload("res://game/World.tscn").instantiate()
 	root.add_child(host)
 	for i in 60:
 		await physics_frame
 	ui = host.controls
+	check_handoff(host)
 	# Synthetic button events exercise the same viewport routing as a physical pad.
-	ui.pad_id = 9
+	ui.pad_id = host.pad if host.pad>=0 else 9
 	press(JOY_BUTTON_START)
-	check(paused and ui.menu_open and ui.menu_index == 0, "Start pauses")
-	press(JOY_BUTTON_DPAD_DOWN)
-	check(ui.menu_index == 1 and not host.graphics_panel.visible, "Navigation does not select")
-	press(JOY_BUTTON_A)
-	check(host.graphics_panel.visible and paused, "Graphics receives focus")
-	var original: Dictionary = host.presentation.settings_snapshot().duplicate(true)
+	check(paused and host.menu.visible and not ui.menu_open, "Start opens the lab settings directly")
+	var original: Dictionary = host.menu.state.duplicate(true)
 	press(JOY_BUTTON_A)
 	press(JOY_BUTTON_DPAD_DOWN)
-	check(not host.graphics_panel.options.is_empty() and host.presentation.settings_snapshot()==original, "Preset browsing does not apply")
+	check(host.menu.picker.visible and host.menu.state==original, "Preset browsing does not apply")
 	press(JOY_BUTTON_B)
-	check(host.graphics_panel.visible and host.graphics_panel.options.is_empty() and host.presentation.settings_snapshot()==original, "Back cancels preset selection")
+	check(host.menu.visible and not host.menu.picker.visible and host.menu.preset.has_focus() and host.menu.state==original, "Back cancels preset selection and restores focus")
+	press(JOY_BUTTON_LEFT_SHOULDER)
+	press(JOY_BUTTON_A)
+	press(JOY_BUTTON_DPAD_DOWN)
+	press(JOY_BUTTON_A)
 	press(JOY_BUTTON_B)
-	check(not host.graphics_panel.visible and ui.menu_open and paused, "Back closes only graphics")
+	check(paused and host.menu.confirmation.visible and host.menu.choices[2].has_focus(), "City asks before losing sound changes")
 	press(JOY_BUTTON_B)
-	check(not ui.menu_open and not paused, "Back resumes")
-	if paused:
-		ui.release_all()
+	check(paused and host.menu.controls.engine_volume.has_focus() and host.menu.state!=original, "Back keeps city draft")
+	press(JOY_BUTTON_B)
+	press(JOY_BUTTON_DPAD_UP)
+	press(JOY_BUTTON_A)
+	check(not paused and host.menu.state==original, "City discards only on explicit choice")
+	press(JOY_BUTTON_START)
+	press(JOY_BUTTON_B)
+	check(not host.menu.visible and not paused, "Back resumes")
+	if paused:host.menu._cancel()
 	var session: Node = host.session
 	var feet: Vector3 = session.floor_feet_at(session.car.to_global(Vector3(-2.2,0,1.1)),false)
 	host.player.reset_to(feet)

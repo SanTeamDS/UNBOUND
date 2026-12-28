@@ -1,10 +1,41 @@
 extends RefCounted
 
 const Wheel = preload("Wheel.gd")
+const OFFROAD_TIRE := 2
 var _reserve := 1.0
+var _scrub := 0.0
+var _transfer := 0.0
 
 func reset() -> void:
 	_reserve = 1.0
+	_scrub = 0.0
+	_transfer = 0.0
+
+# Preserve initial turn-in. Once both fronts are sliding, progressively
+# withdraw the low-speed lock boost rather than winding on more steering
+# as the vehicle slows. Never trim countersteer.
+func road_boost(dt: float, speed: float, steer: float, beta: float, left: Wheel, right: Wheel) -> float:
+	var target := 0.0
+	if left.grounded and right.grounded and steer * beta <= 0.0:
+		var slip := minf(absf(left.slip_angle), absf(right.slip_angle))
+		target = smoothstep(0.10, 0.22, slip) * smoothstep(4, 9, absf(speed))
+	_scrub = lerpf(_scrub, target, 1.0 - exp(-dt / 0.32))
+	var boost := 0.45 * (1.0 - smoothstep(11.0, 20.0, absf(speed)))
+	var falloff := 1.0 - boost * (1.0 if steer * beta > 0 else 1.0 - _scrub)
+	if left.tire_kind != OFFROAD_TIRE or right.tire_kind != OFFROAD_TIRE:
+		return falloff
+	# The tall AWD chassis unloads the inside rear on lift. Filter the
+	# signed front load transfer under engine braking only. Summing both
+	# half-shafts cancels differential preload and left/right transfer.
+	var transfer := 0.0
+	if left.grounded and right.grounded:
+		var total := maxf(left.load_n + right.load_n, 1.0)
+		var overrun := smoothstep(0.0, 150.0, -left.axle_torque_nm - right.axle_torque_nm)
+		transfer = overrun * (left.load_n - right.load_n) / total
+	_transfer = lerpf(_transfer, transfer, 1.0 - exp(-dt / 0.10))
+	var outside := smoothstep(0.25, 0.65, _transfer * steer)
+	var trim := outside * smoothstep(5.0, 10.0, absf(speed))
+	return falloff + 0.34 * trim * (1.0 - smoothstep(0.0, 0.04, steer * beta))
 
 func _lateral_budget(wheel: Wheel) -> float:
 	if not wheel.grounded or wheel.limit_n <= 0.0:

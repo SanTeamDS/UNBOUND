@@ -3,8 +3,9 @@ extends Control
 const HZ := 15
 const LIMIT := HZ * 300
 const HISTORY := HZ * 4
-const PANEL := Vector2(414, 246)
-const MODES := ["Комфорт", "Спорт", "Дрифт", "Реализм"]
+const PANEL := Vector2(414, 304)
+const Settings := preload("res://lab/Settings.gd")
+const MODES := Settings.MODES
 const CHANNELS := ["Газ", "Тормоз", "Ручник", "Руль", "Продольное", "Боковое", "Крен"]
 const UNITS := ["%", "%", "%", "%", " g", " g", "°"]
 const RANGES := [100, 100, 100, 100, 1.5, 1.5, 12]
@@ -227,7 +228,8 @@ func _draw() -> void:
 		_label(15, 25, "Телеметрия недоступна", MUTED)
 	else:
 		var title := ["Телеметрия", "Динамика", "Колёса"][level] as String
-		_label(15, 25, title + "   /   " + MODES[_lab.car.drive_mode], AMBER)
+		var changed: bool = _lab.car.assist_choices.values().any(func(v): return v != 0)
+		_label(15, 25, title + "   /   " + MODES[_lab.car.drive_mode] + (" *" if changed else ""), AMBER)
 		if recording:
 			var seconds := floori(sample_count / float(HZ))
 			_label(250, 25, "● CSV  %02d:%02d" % [floori(seconds / 60.0), seconds % 60], RED, 148)
@@ -238,6 +240,17 @@ func _draw() -> void:
 			_draw_dynamics()
 		else:
 			_draw_wheels()
+		_draw_assists()
+
+func _draw_assists() -> void:
+	draw_line(Vector2(15,244),Vector2(399,244),LINE)
+	var keys: Array = Settings.CATEGORIES["Помощники"]
+	for i in keys.size():
+		var key: String = keys[i].trim_prefix("aid_")
+		var amount: float = _lab.car.get_assist_strength(key)
+		var marker := "−" if amount <= 0 else ("½" if amount < 1 else "+")
+		var color := MUTED if amount <= 0 else (AMBER if amount < 1 else MINT)
+		_label(10 + (i % 5) * 80, 265 + int(i >= 5) * 23, marker + Settings.AID_NAMES[i], color, -1, 13)
 
 func _draw_dynamics() -> void:
 	for i in CHANNELS.size():

@@ -18,6 +18,7 @@ var _lamp_state := -1
 var steering_wheel: Node3D
 var chassis: RigidBody3D
 var _finishes: Array[ShaderMaterial] = []
+var _amber_pass: ShaderMaterial
 var _glass: StandardMaterial3D
 var _detail := 1
 var _dirt := 0.0
@@ -108,6 +109,7 @@ func attach(car: RigidBody3D) -> void:
 	_finishes.append(paint)
 	paint.set_shader_parameter("hatch",hatch)
 	paint.set_shader_parameter("offroad",offroad)
+	var amber_surfaces: Array[int] = []
 	var shared := {}
 	for i in shell.mesh.get_surface_count():
 		var source := shell.mesh.surface_get_material(i)
@@ -116,6 +118,9 @@ func attach(car: RigidBody3D) -> void:
 			key = {"HD_M_Paint":"Sport_Paint","HD_M_Red_optical_polycarbonate":"Sport_Signal",
 				"HD_M_Clear_rear_optical_polycarbonate":"Sport_Reverse","HD_M_Precision_pressed_optical_glass":"Sport_Daylight",
 				"HD_M_Clear_automotive_glass":"Sport_Automotive_Glass"}.get(key,key)
+		if key in ["HD_M_Amber_optical_polycarbonate", "AmberTrim"]:
+			amber_surfaces.append(i)
+			continue
 		if key == "Sport_Paint":
 			shell.set_surface_override_material(i, paint)
 			continue
@@ -185,6 +190,8 @@ func attach(car: RigidBody3D) -> void:
 					if shared_override != null:
 						door_shell.set_surface_override_material(i, shared_override)
 					break
+	if not amber_surfaces.is_empty():
+		body.child_entered_tree.connect(_bind_indicator_group.bind(shell, amber_surfaces))
 	if not hatch and not offroad:
 		cockpit = Cockpit.new()
 		body.add_child(cockpit)
@@ -259,6 +266,33 @@ func attach(car: RigidBody3D) -> void:
 	apply_finish(_detail, _dirt)
 	update_lamps({},false)
 	_physics_process(0)
+
+# RoadLights adds its groups after attach(). Retain its blink timing, HUD and
+# cancellation logic. Parked cars without those groups keep the source material.
+func _bind_indicator_group(group: Node, shell: MeshInstance3D, surfaces: Array[int]) -> void:
+	if group.name not in [&"SignalLeft", &"SignalRight"]:
+		return
+	if not _amber_pass:
+		_amber_pass = ShaderMaterial.new()
+		_amber_pass.shader = preload("res://vehicles/unbound/view/amber_lens.gdshader")
+		_amber_pass.render_priority = 1
+		var lens := shell.get_active_material(surfaces[0]).duplicate() as StandardMaterial3D
+		# Keep the amber lens distinguishable from its lit state in direct sun.
+		lens.albedo_color = lens.albedo_color.darkened(0.35)
+		lens.next_pass = _amber_pass
+		for surface in surfaces:
+			shell.set_surface_override_material(surface, lens)
+	var parameter := &"left_on" if group.name == &"SignalLeft" else &"right_on"
+	group.visibility_changed.connect(_sync_indicator.bind(group, parameter))
+	_sync_indicator(group, parameter)
+	# Suppress the generic floating strips on models with authored lenses.
+	group.child_entered_tree.connect(func(child: Node):
+		if child is MeshInstance3D:
+			child.hide()
+	)
+
+func _sync_indicator(group: Node3D, parameter: StringName) -> void:
+	_amber_pass.set_shader_parameter(parameter, group.visible)
 
 func _arch_liner() -> ArrayMesh:
 	# Inboard shield and curved liner, fixed to the chassis above the tire.

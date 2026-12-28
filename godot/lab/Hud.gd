@@ -87,6 +87,11 @@ func _button(title: String, width: int, hint: String, action: Callable) -> Butto
 	_toolbar.append(btn)
 	return btn
 
+var interaction: Button
+var map_button: Button
+var view_button: Button
+var walking := false
+
 func _build_toolbar() -> void:
 	if lab.has_method("ignition") and lab.car.has_method("toggle_engine"):
 		for step in [-1,1]:
@@ -101,7 +106,10 @@ func _build_toolbar() -> void:
 		for i in 6:
 			mode_button.draw_arc(p,10,i*TAU/6+0.12,(i+1)*TAU/6-0.12,8,ORANGE,4,true)
 		mode_button.draw_circle(p,3,ORANGE,true,-1,true))
-	_button("Вид",74,"Сменить камеру  •  C",func(): lab.call("change_view"))
+	if lab.has_method("select_map"):
+		map_button = _button("Карта",138,"Выбор карты",func(): lab.call("open_maps"))
+		interaction = _button("Сесть",134,"",func(): lab.call("interact"))
+	view_button = _button("Вид",74,"Сменить камеру",func(): lab.call("change_view"))
 	reset_button = _button("Сброс",88,"Удерживайте для сброса  •  R",Callable())
 	_button("Ⅱ",60,"Пауза и настройки",func(): lab.menu.open())
 	reset_button.add_child(progress)
@@ -173,7 +181,7 @@ func _place_dash() -> void:
 
 func display(data: Dictionary, warning: bool) -> void:
 	if _shifts:
-		var manual: bool = data.get("manual",false)
+		var manual: bool = not walking and data.get("manual",false)
 		if _shifts[0].visible != manual:
 			for btn in _shifts: btn.visible = manual
 			_layout()
@@ -216,7 +224,7 @@ func display(data: Dictionary, warning: bool) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if _dash.size.x <= 0:
+	if walking or _dash.size.x <= 0:
 		return
 	draw_set_transform(_dash.position,0,_dash.size/_base)
 	draw_style_box(speed_box,Rect2(Vector2.ZERO,_base))

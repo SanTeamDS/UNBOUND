@@ -16,6 +16,35 @@ func check(ok: bool, label: String) -> void:
 func angle(dt: float, steer := 1.0, beta := 0.0) -> float:
 	return grip.update(dt, 20.0, steer, beta, 0.6, 0.002, left, right)
 
+func check_offroad_lift() -> void:
+	# A positive command loads the left wheel. Larger falloff means less lock.
+	left.grounded = true
+	right.grounded = true
+	left.load_n = 11000
+	right.load_n = 1500
+	left.axle_torque_nm = -245
+	right.axle_torque_nm = -35
+	grip.reset()
+	var base := grip.road_boost(1, 16, 1, -0.10, left, right)
+	for kind in [1, 2]:
+		left.tire_kind = kind
+		right.tire_kind = kind
+		check(is_equal_approx(grip.road_boost(1.0/60, 16, 1, -0.10, left, right), base), "Preserve initial response")
+		if kind == 1:
+			check(is_equal_approx(grip.road_boost(1, 16, 1, -0.10, left, right), base), "Hatch unchanged")
+	var limited := grip.road_boost(0.3, 16, 1, -0.10, left, right)
+	check(limited > base and limited < base + 0.4, "Progressive Offroad lift trim")
+	check(is_equal_approx(grip.road_boost(0, 16, -1, -0.10, left, right), base), "Immediate reversal")
+	check(is_equal_approx(grip.road_boost(0, 16, 1, 0.10, left, right), base), "Countersteer authority")
+	check(is_equal_approx(grip.road_boost(0, 4, 1, -0.10, left, right), 0.55), "No parking trim")
+	grip.reset()
+	check(is_equal_approx(grip.road_boost(0, 16, 1, -0.10, left, right), base), "Clear transfer history")
+	check(is_equal_approx(grip.road_boost(1, 16, -1, 0.10, right, left), limited), "Mirror lift")
+	right.axle_torque_nm = 245
+	check(is_equal_approx(grip.road_boost(1, 16, -1, 0.10, right, left), base), "Ignore differential preload")
+	right.axle_torque_nm = 400
+	check(is_equal_approx(grip.road_boost(1, 16, -1, 0.10, right, left), base), "No trim under power")
+
 func _init() -> void:
 	for wheel in [left, right]:
 		wheel.grounded = true
@@ -56,6 +85,7 @@ func _init() -> void:
 	check(braking < recovery and recovery < BASE, "Smooth release")
 	right.hydro = 1
 	check(angle(3) < ice, "Hydroplaning")
+	check_offroad_lift()
 	left.node.free()
 	right.node.free()
 	print("Steering grip failures ", failures)

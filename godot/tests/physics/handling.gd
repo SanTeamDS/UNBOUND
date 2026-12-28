@@ -33,8 +33,8 @@ func run() -> void:
 	car = preload("res://vehicles/unbound/core/Sport.tscn").instantiate()
 	root.add_child(car)
 	check(car.drive_mode == 0, "default mode")
-	var last_peak := 0.0
-	for mode in 3:
+	var peaks := []
+	for mode in 4:
 		car.set_drive_mode(mode)
 		await straight()
 		var normal := await turn(0.0)
@@ -42,8 +42,9 @@ func run() -> void:
 		var peak := await turn(1.0 / 3.0)
 		print("mode ", mode, " peak slip degrees (normal, 250 ms, 333 ms) ", Vector3(normal, short_pull, peak))
 		check(normal < 6 and short_pull > normal + 4 and peak > short_pull + 2, "progressive slide")
-		check(peak > last_peak + 2, "mode separation")
-		last_peak = peak
+		peaks.append(peak)
+		check(car.stability_enabled == (mode != 2), "ESC profile")
+	check(peaks[1] > peaks[0] + 2, "Sport permits more slip than Comfort")
 	print("Handling failures ", failures)
 	quit(1 if failures else 0)
 

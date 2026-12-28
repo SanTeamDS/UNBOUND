@@ -19,12 +19,14 @@ class Contact:
 	var distance := 0.0
 	var next_puff := 0.0
 	var slip := 0.0
+	var lateral_work := 0.0
 
 	func stop() -> void:
 		surface = -1
 		strength = 0.0
 		distance = 0.0
 		slip = 0.0
+		lateral_work = 0.0
 		next_puff = 0.0
 
 class Batch extends MultiMeshInstance3D:
@@ -216,9 +218,14 @@ func _sample(wheel: RefCounted, c: Contact, dt: float) -> void:
 	c.slip = maxf(slip, c.slip - dt * 7.5)
 	var intensity := c.slip * load_factor
 	var loose := surface >= 2
+	# Rubber marks start before visible smoke. Integrate lateral friction
+	# work per unit load over a short cooling window, independent of FPS.
+	var scrub: float = maxf(0.0, -wheel.force.y * wheel.lateral) / wheel.load_n
+	c.lateral_work = lerpf(c.lateral_work, scrub, 1.0 - exp(-dt / 0.18))
 	var rolling := smoothstep(1.0, 16.0, speed) * load_factor if loose else 0.0
 	if _level == FULL and not _wet and surface != 1 and _time >= c.next_puff and wheel.road_wetness <= 0.0:
-		var density := smoothstep(0.18, 0.94, intensity)
+		var smoke := maxf(spin, smoothstep(2.8, 5.0, c.lateral_work))
+		var density := smoothstep(0.18, 0.94, intensity * (1.0 if loose else smoke))
 		if loose:
 			density = maxf(density, rolling * (0.72 if surface == 2 else 0.38))
 		if density > 0.025:

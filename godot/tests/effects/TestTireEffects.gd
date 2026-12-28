@@ -17,6 +17,7 @@ class Wheel:
 	var slip_angle := 0.01
 	var longitudinal := 15.0
 	var lateral := 0.0
+	var force := Vector2.ZERO
 
 class Vehicle extends RigidBody3D:
 	var wheels := [Wheel.new(),Wheel.new(),Wheel.new(),Wheel.new()]
@@ -42,6 +43,20 @@ func run() -> void:
 	advance(60)
 	assert(not fx._trails and not fx._plumes)
 	var w: Wheel = car.wheels[2]
+	w.lateral = 3.1
+	w.slip_angle = 0.25
+	w.force.y = -3000
+	advance(180)
+	assert(fx._trails and not fx._plumes)
+	w.lateral = 6.0
+	w.slip_angle = 0.4
+	advance(24)
+	assert(fx._plumes and fx._plumes.visible)
+	fx.set_quality(0)
+	fx.set_quality(2)
+	w.lateral = 0.0
+	w.slip_angle = 0.01
+	w.force = Vector2.ZERO
 	w.slip = 0.62
 	w.grounded = false
 	advance(5)

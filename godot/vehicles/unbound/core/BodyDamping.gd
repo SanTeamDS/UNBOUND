@@ -1,10 +1,9 @@
 extends RefCounted
 
 # Additional low-speed damping per unit corner mass (1/s).
-# Comfort, Sport, Drift, Realism.
-const RATES := [0.85, 1.10, 0.45, 0.60]
+const RATE := 0.85
 
-static func apply(wheels: Array, omega: Vector3, mass_kg: float, mode: int) -> void:
+static func apply(wheels: Array, omega: Vector3, mass_kg: float) -> void:
 	if mass_kg <= 0.0 or (omega.x == 0.0 and omega.z == 0.0):
 		return
 	var normal: Vector3 = wheels[0].normal
@@ -39,7 +38,7 @@ static func apply(wheels: Array, omega: Vector3, mass_kg: float, mode: int) -> v
 	# Reject positive work at the actual patches on tilted or moving ground.
 	if delta.dot(speeds) > 0.0:
 		return
-	var scale: float = mass_kg * 0.25 * RATES[mode] * gain
+	var scale: float = mass_kg * 0.25 * RATE * gain
 	for i in 4:
 		if delta[i] != 0.0:
 			scale = minf(scale, 0.08 * wheels[i].load_n / absf(delta[i]))

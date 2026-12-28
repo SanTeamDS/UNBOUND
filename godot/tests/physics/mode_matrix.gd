@@ -33,16 +33,16 @@ func run() -> void:
 			car.set_command(0.55, 0.6, 0, 0)
 			for tick in 45:
 				await physics_frame
-				if mode >= 2:
+				if mode == 2:
 					check(not car.traction_control and car.stability == 0 and car.correction == 0, model + " wet assists")
 			car.set_command(0, 0, 1, 0)
 			await ticks(90)
 			check(car.linear_velocity.length() < 15 and car.global_basis.y.y > 0.9, model + " wet braking")
 			car.brake_system.update(0.016, 0, 1, 16, 0.4, mode)
-			check((car.brake_system.parking == 1) == (mode >= 2), model + " handbrake assist")
+			check((car.brake_system.parking == 1) == (mode == 2), model + " handbrake assist")
 		car.set_drive_mode(0)
 		car.correction = 0.3
-		car.set_drive_mode(3)
+		car.set_drive_mode(2)
 		check(car.correction == 0.0, model + " assist release on mode switch")
 		if model != "VehicleSpec":
 			await powered_drift(1)

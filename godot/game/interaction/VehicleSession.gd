@@ -50,17 +50,23 @@ func setup(h: Node3D, actor: CharacterBody3D, hud: Control, world: Node3D, profi
 	player_home = actor.get_parent()
 	ui = hud
 	spawn = world.get_vehicle_spawn() if world.has_method("get_vehicle_spawn") else Transform3D(Basis(Vector3.UP, PI), Vector3(-3.15, 0.12, 2.4))
-	body = vehicle_scene.instantiate() as RigidBody3D
+	# A unified driving host already owns the chassis, its audio and its view.
+	var shared := host.has_method("select_map")
+	body = host.car if shared else vehicle_scene.instantiate() as RigidBody3D
 	assert(body != null and body.has_method("set_command"))
 	ADAPTER.configure_body(body)
-	body.name = "PlayerVehicle"
-	add_child(body)
+	if not shared:
+		body.name = "PlayerVehicle"
+		add_child(body)
 	body.global_transform = spawn
 	body.reset_vehicle(spawn)
-	view = VIEW.new()
-	view.name = "VehicleView"
-	body.add_child(view)
-	view.attach(body)
+	if shared:
+		view = host.view
+	else:
+		view = VIEW.new()
+		view.name = "VehicleView"
+		body.add_child(view)
+		view.attach(body)
 	car = ADAPTER.new()
 	car.name = "VehicleAdapter"
 	body.add_child(car)

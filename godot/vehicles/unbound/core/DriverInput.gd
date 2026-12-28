@@ -1,5 +1,7 @@
 extends Node
 
+signal pad_changed(device: int)
+
 @export var deadzone := 0.14
 @export_range(0.0, 0.3) var trigger_zone := 0.05
 @export var bumper_pedals := false
@@ -14,6 +16,7 @@ extends Node
 
 var vehicle: RigidBody3D
 var enabled := true
+var command_sink: Callable
 var focused := true
 var touches: Dictionary[int, int] = {}
 var held_mask := 0
@@ -63,14 +66,16 @@ func _clear() -> void:
 	touches.clear()
 	held_mask = 0
 	steer = 0
-	if is_instance_valid(vehicle):
+	if command_sink.is_valid():
+		command_sink.call(0.0,0.0,0.0,0.0)
+	elif is_instance_valid(vehicle):
 		vehicle.call("set_command", 0, 0, 0, 0)
 	if is_node_ready():
 		buttons.queue_redraw()
 
 func _refresh() -> void:
 	if is_node_ready():
-		buttons.visible = enabled and focused and is_instance_valid(vehicle) and (force_touch or DisplayServer.is_touchscreen_available())
+		buttons.visible = enabled and focused and is_instance_valid(vehicle) and (force_touch or OS.has_feature("mobile"))
 		if hide_touch_with_pad and pad >= 0:
 			buttons.visible = false
 
@@ -192,6 +197,7 @@ func select_pad(device: int) -> void:
 	_clear()
 	released = pad < 0
 	_refresh()
+	pad_changed.emit(pad)
 
 func _pedal(axis: JoyAxis) -> float:
 	return clampf((Input.get_joy_axis(pad, axis) - trigger_zone) / (1.0 - trigger_zone), 0.0, 1.0)
@@ -259,4 +265,7 @@ func _physics_process(dt: float) -> void:
 		steer = target * (1.0 - 0.35 * blend * margin * margin)
 	else:
 		steer = _digital_steer(target, dt, blend)
-	vehicle.call(&"set_command", steer, gas, stop, park)
+	if command_sink.is_valid():
+		command_sink.call(steer,gas,stop,park)
+	else:
+		vehicle.call(&"set_command", steer, gas, stop, park)

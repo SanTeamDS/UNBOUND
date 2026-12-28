@@ -72,6 +72,28 @@ var _slow := 0
 var _fast := 0
 var _settle := 1.0
 
+## The unified host uses the lab's renderer and weather modules. Reuse those
+## instances, including the night cycle, instead of creating a second sky/rain.
+func sync_driving_stage(stage: Node) -> void:
+	set_process(false)
+	world = stage.city
+	vehicle = stage.car
+	vehicle_view = stage.view
+	camera = stage.get_viewport().get_camera_3d()
+	dark = stage.night_active
+	wetness = stage.road_water
+	rain_rate = stage.RAIN_RATE[stage.menu.state.weather]
+	if stage.in_city:
+		if world.district.density != stage.menu.state.city_density:
+			world.set_density(stage.menu.state.city_density)
+		if world.district.detail != stage.menu.state.city_detail:
+			world.set_detail_level(stage.menu.state.city_detail)
+		world.set_weather_state(dark,rain_rate,wetness,stage.menu.state.weather_fx)
+		vehicle.water_map = world.district.water_map
+	else:
+		vehicle.water_map = stage.get_node("WetRoad").basins
+	weather_changed.emit(dark,rain_rate,wetness)
+
 func setup(world_node: Node, environment_node: WorldEnvironment, sun_node: DirectionalLight3D, current_camera: Camera3D) -> void:
 	world = world_node
 	world_environment = environment_node

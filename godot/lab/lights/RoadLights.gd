@@ -1,5 +1,7 @@
 extends Node3D
 
+signal indicators_changed(mode: int, lit: bool)
+
 const HAZARD := 2
 const HALF_PERIOD := 1.0 / 3.0
 # Lens contours in VisualBody space, mirrored for the driver's left.
@@ -131,6 +133,7 @@ func _show_signals(on: bool) -> void:
 	blink = on
 	_left.visible = on and (signal_mode == -1 or signal_mode == HAZARD)
 	_right.visible = on and (signal_mode == 1 or signal_mode == HAZARD)
+	indicators_changed.emit(signal_mode, blink)
 
 func _process(dt: float) -> void:
 	if signal_mode == 0:

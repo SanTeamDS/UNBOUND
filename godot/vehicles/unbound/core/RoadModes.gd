@@ -1,24 +1,17 @@
 extends RefCounted
 
-# Preserve the original Comfort calibration. Spring frequency, damping
-# ratio and anti-roll stiffness scale each model's own suspension.
+# Driver commands and electronics only. Gear thresholds are in engine rpm.
 const COMFORT := {
-	"falloff": 0.014, "rear_stiffness": 9.6, "countersteer": 0.8,
+	"falloff": 0.014, "countersteer": 0.8, "rack_rate": 1.0,
 	"throttle_rate": 6.0, "esc_threshold": 0.18, "tcs_onset": 0.12,
-	"spring": 1.0, "damping": 1.0, "bar": 1.0,
-	"rack_rate": 1.0, "lock": 1.0,
-	"tcs": true, "esc": true, "abs": true,
+	"up_margin": 550.0, "down_rpm": 2350.0,
 }
 
-# Realism leaves traction and yaw to the driver. Keep the mechanical
-# lock at parking speeds, with a slower rack and more authority at speed.
-const REALISM := {
-	"falloff": 0.0095, "rear_stiffness": 8.4, "countersteer": 0.0,
-	"throttle_rate": 8.5, "esc_threshold": 0.36, "tcs_onset": 0.16,
-	"spring": 0.90, "damping": 0.82, "bar": 0.75,
-	"rack_rate": 0.76, "lock": 1.0,
-	"tcs": false, "esc": false, "abs": true,
+const NORMAL := {
+	"falloff": 0.0123, "countersteer": 0.65, "rack_rate": 1.08,
+	"throttle_rate": 7.0, "esc_threshold": 0.23, "tcs_onset": 0.14,
+	"up_margin": 300.0, "down_rpm": 2650.0,
 }
 
 static func profile(mode: int) -> Dictionary:
-	return REALISM if mode == 3 else COMFORT
+	return NORMAL if mode == 3 else COMFORT

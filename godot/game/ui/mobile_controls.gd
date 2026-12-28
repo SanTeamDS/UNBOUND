@@ -26,12 +26,14 @@ const ACCENT:=Color(0.46,0.89,0.78,1.0)
 var vehicle_state:="foot"
 var vehicle_near:=false
 var vehicle_edge:=false
+var driving_host: Node
 var car_rect:Dictionary={}
 func vehicle_context(state:String,near:bool)->void:
 	if vehicle_state==state and vehicle_near==near:return
 	if state!=vehicle_state and (state not in ["foot","approach"] or vehicle_state not in ["foot","approach"]):_clear_gameplay()
 	vehicle_state=state;vehicle_near=near;queue_redraw()
 func car_buttons()->Array:
+	if driving_host:return []
 	if vehicle_state=="drive":return ["LEFT","RIGHT","BRAKE","GAS","HANDBRAKE","EXIT","CAM","LIGHT","MODE"]
 	return ["ENTER CAR"] if vehicle_state=="foot" and vehicle_near else []
 var graphics_overlay:Control
@@ -81,9 +83,11 @@ func _ready()->void:
 	_active_style=_style(Color(0.10,0.42,0.37,0.88),10,Color(0.46,0.89,0.78,0.68))
 	_gear_style=_style(INK,22,Color(0.86,0.94,0.95,0.34))
 	resized.connect(_layout)
-	Input.joy_connection_changed.connect(_pad_connection)
-	for id in Input.get_connected_joypads():
-		_pad_connection(id,true)
+	# In World the driving input router owns device selection on every map.
+	if not driving_host:
+		Input.joy_connection_changed.connect(_pad_connection)
+		for id in Input.get_connected_joypads():
+			_pad_connection(id,true)
 	_layout()
 
 func _pad_connection(id:int,connected:bool)->void:
@@ -147,7 +151,7 @@ func _visible_action(n:String)->bool:
 	return n in ["jump","weapon","menu"]
 
 func _pick_button(p:Vector2)->String:
-	if hit_rects.get("menu",Rect2()).has_point(p):return "menu"
+	if not driving_host and hit_rects.get("menu",Rect2()).has_point(p):return "menu"
 	for n in car_buttons():
 		if car_rect[n].has_point(p):return n
 	if vehicle_state not in ["foot","approach"]:return ""
@@ -334,6 +338,17 @@ func _pad_event(event:InputEvent)->void:
 		jump_edge=true
 
 func _input(event:InputEvent)->void:
+	if driving_host:
+		if driving_host.modal:return
+		if not visible:
+			if event is InputEventScreenTouch or event is InputEventScreenDrag:return
+			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:return
+		if event is InputEventKey:
+			var code:int=event.physical_keycode if event.physical_keycode else event.keycode
+			if code in [KEY_ESCAPE,KEY_TAB,KEY_T,KEY_C,KEY_BACKSPACE]:return
+		if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_Y,JOY_BUTTON_START,JOY_BUTTON_BACK]:return
+		if event is InputEventScreenTouch or event is InputEventMouseButton:
+			if event.pressed and driving_host.over_toolbar(event.position):return
 	if is_instance_valid(graphics_overlay) and graphics_overlay.visible:return
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		_pad_event(event)
@@ -350,7 +365,7 @@ func _input(event:InputEvent)->void:
 			mouse_look=event.pressed and not is_modal_open();get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion:
 		if mouse_look and not is_modal_open():look_sum+=event.relative;get_viewport().set_input_as_handled()
-		elif handle_drag(-100,event.position,event.relative):get_viewport().set_input_as_handled()
+		elif visible and handle_drag(-100,event.position,event.relative):get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var key:int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
 		if key==KEY_ESCAPE:
@@ -378,7 +393,8 @@ func _input(event:InputEvent)->void:
 
 func _stick(x:int,y:int)->Vector2:
 	var raw:=Vector2(Input.get_joy_axis(pad_id,x),Input.get_joy_axis(pad_id,y))
-	return raw.normalized()*clampf((raw.length()-0.15)/0.85,0,1)
+	var zone:float=driving_host.driver.deadzone if driving_host else 0.15
+	return raw.normalized()*clampf((raw.length()-zone)/(1.0-zone),0,1)
 
 func sample_controls()->Dictionary:
 	# Desktop shift accelerates keyboard only. Touch speed comes from magnitude,
@@ -405,11 +421,12 @@ func sample_controls()->Dictionary:
 	if pad_id>=0:
 		var left:=_stick(JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y)
 		var right:=_stick(JOY_AXIS_RIGHT_X,JOY_AXIS_RIGHT_Y)
-		var gas:=clampf((Input.get_joy_axis(pad_id,JOY_AXIS_TRIGGER_RIGHT)-0.05)/0.95,0,1)
-		var brake:=clampf((Input.get_joy_axis(pad_id,JOY_AXIS_TRIGGER_LEFT)-0.05)/0.95,0,1)
+		var zone:float=driving_host.driver.trigger_zone if driving_host else 0.05
+		var gas:=clampf((Input.get_joy_axis(pad_id,JOY_AXIS_TRIGGER_RIGHT)-zone)/(1.0-zone),0,1)
+		var brake:=clampf((Input.get_joy_axis(pad_id,JOY_AXIS_TRIGGER_LEFT)-zone)/(1.0-zone),0,1)
 		var a:=Input.is_joy_button_pressed(pad_id,JOY_BUTTON_A)
 		if pad_blocked:
-			pad_blocked=not (left.is_zero_approx() and gas==0 and brake==0 and not a)
+			pad_blocked=not (left.is_zero_approx() and right.is_zero_approx() and gas==0 and brake==0 and not a)
 		else:
 			data.look_delta+=right*minf(get_process_delta_time(),0.05)*640.0
 			if vehicle_state=="drive":
@@ -476,6 +493,7 @@ func _action(n:String,c:Vector2,radius:float)->void:
 		_center_text("AIM",c+Vector2(0,radius+14),12,ACCENT if selected else LIGHT)
 
 func _menu_icon()->void:
+	if driving_host:return
 	var r:=Rect2(buttons.menu-Vector2(23,21),Vector2(46,42))
 	draw_style_box(_gear_style,r)
 	var c:Vector2=buttons.menu
