@@ -147,14 +147,15 @@ func _ready() -> void:
 	spec.final_drive *= spec.rear_radius / 0.34
 	spec.brake_torque *= spec.rear_radius / 0.4317
 	if spec.offroad:
+		var dimensions := spec.model_scale
 		var lower := BoxShape3D.new()
-		lower.size = Vector3(2.16,1.01,4.56)
+		lower.size = Vector3(2.16,1.01,4.56) * dimensions
 		$Chassis.shape = lower
-		$Chassis.position = Vector3(0,1.12,-0.09)
+		$Chassis.position = Vector3(0,1.12,-0.09) * dimensions
 		var upper := BoxShape3D.new()
-		upper.size = Vector3(1.97,0.92,3.04)
+		upper.size = Vector3(1.97,0.92,3.04) * dimensions
 		$Cabin.shape = upper
-		$Cabin.position = Vector3(0,2.09,0.55)
+		$Cabin.position = Vector3(0,2.09,0.55) * dimensions
 		# The roof fittings are two rails with a narrow front crossbar.
 		# Keep the middle open above the painted roof.
 		_add_roof_box("Roof", Vector3(1.236, 0.038, 2.008), Vector3(0, 2.569, 0.847))
@@ -163,11 +164,11 @@ func _ready() -> void:
 		_add_roof_box("RackFront", Vector3(1.15, 0.101, 0.178), Vector3(0, 2.6865, -0.225))
 		var spare := CollisionShape3D.new()
 		var tire_shape := CylinderShape3D.new()
-		tire_shape.radius = 0.54
-		tire_shape.height = 0.38
+		tire_shape.radius = 0.54 * dimensions.y
+		tire_shape.height = 0.38 * dimensions.z
 		spare.shape = tire_shape
 		spare.rotation.x = PI/2
-		spare.position = Vector3(0.106,1.35,2.43)
+		spare.position = Vector3(0.106,1.35,2.43) * dimensions
 		add_child(spare)
 	elif spec.hatch:
 		var chassis := BoxShape3D.new()
@@ -185,10 +186,10 @@ func _ready() -> void:
 func _add_roof_box(label: String, size: Vector3, center: Vector3) -> void:
 	var collider := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = size
+	box.size = size * spec.model_scale
 	collider.name = label
 	collider.shape = box
-	collider.position = center
+	collider.position = center * spec.model_scale
 	add_child(collider)
 
 # Body coordinates remain fixed. The original springs settle under

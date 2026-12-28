@@ -232,7 +232,7 @@ func _bind_cabin(lab: Node) -> void:
 	cabin.light_volumetric_fog_energy = 0.0
 	cabin.omni_range = 1.12
 	cabin.omni_attenuation = 0.75
-	cabin.position = lab.rig.eye + Vector3(0.22, -0.07, -0.29)
+	cabin.position = lab.rig.eye / body.scale + Vector3(0.22, -0.07, -0.29)
 	body.add_child(cabin)
 
 func _bind_fill(shell: MeshInstance3D) -> void:

@@ -13,7 +13,7 @@ func run() -> void:
 	root.add_child(car)
 	await start(0)
 	check(car.wheels.all(func(w): return w.grounded and absf(w.compression)<0.02), "Settled on four tires")
-	check(absf(car.wheels[0].rest.z+1.50)<0.001 and car.spec.front_drive==0.45,"Offroad dimensions")
+	check(absf(car.wheels[0].rest.z+1.365)<0.001 and car.spec.front_drive==0.45,"Offroad dimensions")
 	car.set_command(0,1,0,0)
 	var elapsed := 0
 	var powered := 0

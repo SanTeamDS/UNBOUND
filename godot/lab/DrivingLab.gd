@@ -74,7 +74,8 @@ func _ready() -> void:
 		if offroad:
 			car.name = "Offroad"
 			car.spec = load(CORE+"Offroad.tres")
-			rig.eye = Vector3(-0.393,2.13,0.059)
+			rig.model_scale = car.spec.model_scale
+			rig.eye = Vector3(-0.393,2.13,0.059) * rig.model_scale
 			rig.tall = true
 		elif hatch:
 			hatch = true
@@ -88,7 +89,7 @@ func _ready() -> void:
 	compact_dashboard = car.has_method("write_dashboard")
 	add_child(view)
 	view.attach(car)
-	contact.scale = Vector3(1.19,1,1.12) if offroad else (Vector3(0.94,1,0.87) if hatch else Vector3.ONE)
+	contact.scale = Vector3(1.19,1,1.12) * car.spec.model_scale if offroad else (Vector3(0.94,1,0.87) if hatch else Vector3.ONE)
 	if car.has_method("write_dashboard"):
 		var mat: ShaderMaterial = contact.mesh.material
 		mat.set_shader_parameter("track",Vector2(car.spec.front_track,car.spec.rear_track)*0.5/contact.scale.x)

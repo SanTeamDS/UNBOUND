@@ -100,6 +100,8 @@ func attach(car: RigidBody3D) -> void:
 	for part in model.get_children():
 		part.owner = null
 	var body := car.get_node("VisualBody")
+	if offroad:
+		body.scale = car.spec.model_scale
 	var shell: MeshInstance3D = model.get_node("Shell")
 	# Keep the curved panels intact at chase distance. Distant cars still use mesh LODs.
 	var mobile := RenderingServer.get_current_rendering_method() != "forward_plus"
@@ -232,6 +234,10 @@ func attach(car: RigidBody3D) -> void:
 		basis.x *= 1.51 if is_front else 1.0
 		liners.set_instance_transform(hubs.size(),Transform3D(basis,center))
 		_finish_wheel(rim,wheel_materials)
+		if offroad:
+			var wheel_scale := Vector3.ONE * float(car.spec.model_scale.y)
+			rim.scale = wheel_scale
+			brake.scale = wheel_scale
 		rim.reparent(hub,false)
 		brake.reparent(car,false)
 		hubs.append(hub)

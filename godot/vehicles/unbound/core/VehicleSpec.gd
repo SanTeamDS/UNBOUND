@@ -4,6 +4,12 @@ extends Resource
 @export var hatch := false
 @export var offroad := false
 
+# Source-space positions share this conversion across the shell, lamps,
+# collision shapes and axles. Rolling parts stay circular.
+var model_scale: Vector3:
+	get:
+		return Vector3(0.81, 0.81, 0.91) if offroad else Vector3.ONE
+
 @export var mass_kg := 1450.0
 @export var front_share := 0.51
 @export var com_height := 0.50
@@ -67,11 +73,11 @@ func torque(rpm: float) -> float:
 func read_geometry() -> void:
 	if offroad:
 		# Measured in the assembled cabin-v02 source, including its wheel transforms.
-		wheelbase = 3.0
-		front_track = 2.02
-		rear_track = 2.02
-		front_radius = 0.56
-		rear_radius = 0.56
+		wheelbase = 3.0 * model_scale.z
+		front_track = 2.02 * model_scale.x
+		rear_track = 2.02 * model_scale.x
+		front_radius = 0.56 * model_scale.y
+		rear_radius = 0.56 * model_scale.y
 		return
 	if hatch:
 		wheelbase = 2.505

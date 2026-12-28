@@ -1,5 +1,7 @@
 extends "res://tests/physics/maneuvers.gd"
 
+const OFFROAD_SCALE := Vector3(0.81, 0.81, 0.91)
+
 func box(size: Vector3, pose: Transform3D) -> void:
 	var shape := CollisionShape3D.new()
 	shape.shape = BoxShape3D.new()
@@ -10,8 +12,8 @@ func box(size: Vector3, pose: Transform3D) -> void:
 func check_roof_box(label: String, size: Vector3, center: Vector3) -> void:
 	var node := car.get_node_or_null(label) as CollisionShape3D
 	var shape := node.shape as BoxShape3D if node else null
-	check(shape != null and not node.disabled and shape.size.is_equal_approx(size)
-			and node.transform.is_equal_approx(Transform3D(Basis.IDENTITY, center)), "Offroad " + label)
+	check(shape != null and not node.disabled and shape.size.is_equal_approx(size * OFFROAD_SCALE)
+			and node.transform.is_equal_approx(Transform3D(Basis.IDENTITY, center * OFFROAD_SCALE)), "Offroad " + label)
 
 func run() -> void:
 	check(Engine.physics_ticks_per_second == HZ, "Expected 60 Hz")
@@ -21,7 +23,7 @@ func run() -> void:
 	root.add_child(road)
 	for model in ["Sport","Hatch","Offroad"]:
 		print(model)
-		var slopes := [17, 18, 19] if model == "Offroad" else [17, 12]
+		var slopes := [16, 17, 18] if model == "Offroad" else [17, 12]
 		for slope in slopes:
 			var tilt := Basis(Vector3.RIGHT, deg_to_rad(slope))
 			box(Vector3(1,0.3,5), Transform3D(tilt, Vector3(1,0,-80) + tilt * Vector3(0,-0.15,-2.5)))
@@ -32,7 +34,12 @@ func run() -> void:
 			car.road_mask = 32
 			car.position.y = 0.15
 			root.add_child(car)
+			var expected_scale := OFFROAD_SCALE if model == "Offroad" else Vector3.ONE
+			check(car.spec.model_scale.is_equal_approx(expected_scale), model + " model scale")
 			if model == "Offroad":
+				for i in 4:
+					var hub := Vector3(-0.8181 if i % 2 == 0 else 0.8181, 0.4536, -1.365 if i < 2 else 1.365)
+					check(car.wheels[i].rest.is_equal_approx(hub), "Offroad hub %d" % i)
 				check(not car.has_node("RoofRack"), "Legacy solid roof rack")
 				check_roof_box("Roof", Vector3(1.236, 0.038, 2.008), Vector3(0, 2.569, 0.847))
 				check_roof_box("RackLeft", Vector3(0.19, 0.107, 1.94), Vector3(-0.61, 2.6415, 0.82))
@@ -117,11 +124,14 @@ func drive(model: String, slope: int) -> void:
 	print("shaft %.3f -> %.3f rpm %.1f -> %.1f unsupported %d down %d residual %d rises %d" % [
 		shaft_start, shaft_end, rpm_start, rpm_end, unsupported, down, residual, rises])
 	check(speed > 20 and peak_roll > 2.0 and ramp_hit and worst < -0.85, label + " no inversion")
-	var expect_return := slope == (19 if model == "Offroad" else 17)
+	var expect_return := slope == (18 if model == "Offroad" else 17)
 	if expect_return:
 		check(landed > loss and car.global_basis.y.y > 0.95, label + " no recovery")
 	else:
-		check(landed < 0 and car.global_basis.y.y < -0.8, label + " not inverted at end")
+		if model == "Offroad" and slope == 17:
+			check(absf(car.global_basis.y.y) < 0.1, label + " not on side at end")
+		else:
+			check(landed < 0 and car.global_basis.y.y < -0.8, label + " not inverted at end")
 	check(not car.manual and gear >= 2 and span >= HZ, label + " insufficient free rotation")
 	check(down == 0 and residual == 0 and rises == 0, label + " unsupported driveline")
 	check(shaft_start > shaft_end and rpm_start > rpm_end, label + " no decay")

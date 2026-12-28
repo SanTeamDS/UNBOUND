@@ -1,6 +1,6 @@
 extends SceneTree
 # Diagnostic fixture. Run headless for dimensions, with a renderer for plates.
-const OUT = "res://../docs/qa-integration/p0-models/after/"
+const OUT = "res://../docs/qa-integration/p0-models/resized/"
 const Parking = preload("res://game/interaction/RiversideParking.gd")
 const Lights = preload("res://lab/lights/RoadLights.gd")
 const Player = preload("res://game/player/player_controller.gd")
@@ -82,7 +82,7 @@ func audit(h, parked):
 	var path = "res://vehicles/unbound/view/"+("hatch" if h.hatch else ("offroad" if h.offroad else "sport97"))+".glb"
 	var raw = source(path)
 	var model = load(path).instantiate()
-	var total = shell.transform * shell.mesh.get_aabb()
+	var total = shell.get_parent().transform * shell.transform * shell.mesh.get_aabb()
 	var colliders = car.get_node("Chassis").transform * car.get_node("Chassis").shape.get_debug_mesh().get_aabb()
 	for n in car.get_children():
 		if n is CollisionShape3D:
@@ -93,7 +93,12 @@ func audit(h, parked):
 		var imported = original.transform * original.mesh.get_aabb()
 		var runtime = shell if key == "Shell" else car.get_node("Wheel"+key.right(2)+"/"+key)
 		var local = runtime.transform * runtime.mesh.get_aabb()
-		for box in [imported,local]:
+		var factor := Vector3.ONE
+		if h.offroad:
+			factor = Vector3(0.81,0.81,0.91) if key == "Shell" else Vector3.ONE * 0.81
+		if key == "Shell": local = runtime.get_parent().transform * local
+		var unscaled = Transform3D(Basis.from_scale(factor.inverse()), Vector3.ZERO) * local
+		for box in [imported,unscaled]:
 			max_error = maxf(max_error,max((box.position-raw[key].position).length(),(box.end-raw[key].end).length()))
 		if not parked: record("%s GLB %s / imported %s / attached %s" % [key,raw[key],imported,local])
 		if key != "Shell": total = total.merge(runtime.get_parent().transform * local)
@@ -104,6 +109,10 @@ func audit(h, parked):
 	for hub in h.view.hubs: record("%s %s" % [hub.name, hub.position])
 	for w in car.wheels: check(w.grounded)
 	check(max_error < 0.001)
+	if h.offroad:
+		check(total.size.distance_to(Vector3(2.191,2.217,4.661)) < 0.003)
+		check(absf(total.position.y) < 0.003)
+		check(absf(total.end.y - colliders.end.y) < 0.001)
 	if parked: return
 	for i in shell.mesh.get_surface_count():
 		var mat = shell.get_active_material(i)
@@ -141,6 +150,7 @@ func audit(h, parked):
 		h.lamps.toggle_signal(0)
 
 func run():
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	var road := StaticBody3D.new()
 	road.collision_layer = 33
 	var shape := CollisionShape3D.new()
