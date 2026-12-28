@@ -16,7 +16,7 @@ func ticks(count: int) -> void:
 		await physics_frame
 
 func run() -> void:
-	var scene := load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene
+	var scene := load("res://lab/DrivingLab.tscn") as PackedScene
 	if scene == null:
 		quit(1)
 		return

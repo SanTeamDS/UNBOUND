@@ -1,0 +1,55 @@
+UNBOUND 0.1.8 — third-party animation credits
+
+Human Basic Motions FREE by Kevin Iglesias.
+https://www.keviniglesias.com/assets/basicMotionsFREE.html
+https://kevdev.itch.io/basic-motions-free
+Original free animated humanoid model and authored game locomotion/jump clips.
+Imported through Godot's standard humanoid profile; animation keys retained,
+source root movement and timing aligned to the game controller. Used inside
+Unbound in accordance with creator's stated royalty-free game-use terms;
+original source archive is not redistributed as a standalone asset pack.
+
+Universal Animation Library / Universal Animation Library 2 by Quaternius.
+https://quaternius.com/packs/universalanimationlibrary.html
+https://quaternius.com/packs/universalanimationlibrary2.html
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Selected prepared clips are sourced through KinemIQ's public animation library;
+https://kinemiq.app/sources/ — prepared retarget and resampling to 30 FPS.
+Standard Godot humanoid retarget to the selected mannequin where necessary.
+
+Exact current runtime asset and clip mapping (incl. any further source packs)
+is listed in QA reports. Original engine integration and world by TeamDS.
+Previous Unbound 0.1.4 source licensing is kept in its separate archive.
+
+Human Soldier Animations FREE and Human Melee Animations FREE by Kevin Iglesias:
+https://kevdev.itch.io/human-soldier-animations-free
+https://kevdev.itch.io/human-melee-animatons-free
+Original authored game actions/poses on the same compatible native skeleton.
+Author's full licensing statements: https://keviniglesias.com/#license
+
+CMU Motion Capture Database, motions 37_01 and 120_19:
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+BVH conversion Bruce Hahne (2010), https://github.com/Shriinivas/cmubvh
+Original data free for commercial use. Retargeted and phase-aligned clips
+incorporated into the game runtime only.
+
+Additional landing animations: Quaternius Universal Animation Library (CC0 1.0).
+https://quaternius.com/packs/universalanimationlibrary.html
+KinemIQ cleaned exports: https://huggingface.co/datasets/Kinemiq/free-game-animations
+Jump_landing / Dodge_roll, retargeted and baked to the native rig. Exact recipe in QA/motion018/SOURCES.md.
+# The Dockside Courier · Unbound vertical slice
+Original compilation, fitted 55-joint skin, in-game material grading, mobile texture packing and touch-surface regeneration for Unbound. The human is not a scan of a named person.
+* The base body (hm08), macro shape `caucasian-male-young` and source default skin weights are from [MakeHuman](https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data). These are CC0 assets, not the application source. [Official license distinction](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md). Copyright holders in the original notices include Data Collection AB, Joel Palmius and Jonas Hauquier.
+* The official [system assets CC0 pack](https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip) supplies male_casualsuit05, shoes01, short02 hair, eyebrow001, low-poly eyes, brown iris and the young male skin. Individual asset and material headers explicitly declare CC0; keep original URLs rather than redistributing the system archive.
+* The Kevin Iglesias skeleton and authored game animations follow the original Unbound in-game credits. Skeleton, attachments and clip libraries were not reauthored. The artist's source package is not included.
+
+## Fitting and mobile cost
+The morph uses 84% of the original young adult macro shape. Jackets, boots and eyebrow/hair helpers are evaluated on that body from their authored barycentric clothing maps; hidden body triangles use the author's clothing masks. Skin, shoes and sleeve joints are bound to the existing skeleton, with at most four normalized influences per vertex. A second fit pass follows the front/back torso profile rather than assuming an unmodified coat fits the game's ribcage; hand, head and wrist positions are excluded. The hips, shoulder bones and authored animation keys are unchanged. The boots preserve the capsule's sole and toe ranges. Three original cosmetic field-shell items are attached to the existing item sockets, one colored PBR mesh per item; they have no functional parts.
+
+The closest view is 28,840 triangles across six surfaces; eight skin index LODs and two through five levels on the other surfaces were generated offline by Godot. This single hero has no mutable fragment shader. Skin/outfit albedos are 1024², hair/footwear 512², eyes and brows 256². Two cutout materials use alpha scissor, not blended transparency. Pore/skin texture, stubble/brows and baked AO are in albedo; jacket, footwear and hair additionally use normal maps. Real-device frame cost was not inferred from desktop timings.
+# Riverside Works / Environment
+Brick Wall 02, Concrete, Concrete Pavement, Aerial Asphalt 01 are photographic CC0 assets by their contributors to Poly Haven.
+Official sources: https://polyhaven.com/a/brick_wall_02 · https://polyhaven.com/a/concrete · https://polyhaven.com/a/concrete_pavement · https://polyhaven.com/a/aerial_asphalt_01 · https://polyhaven.com/license
+Albedo, OpenGL normals and roughness resized and encoded locally (maximum 768px / 512px). Source contributor names, URLs and integrity digests: QA/district/sources.json.
+All architecture, streetscape, sign designs and foliage artwork original. Sign text rasterized with OFL fonts Barlow Condensed, Playfair Display, DM Mono; no fonts embedded.

@@ -1,0 +1,542 @@
+extends Node3D
+## Single owner for the city atmosphere, settings and active camera/vehicle presentation.
+## DrivingLab and its original modules remain unchanged in the repository.
+
+signal settings_changed(state: Dictionary)
+signal weather_changed(night: bool, rain: float, wet: float)
+const RAIN := preload("res://game/services/CityRain.gd")
+const VEHICLE_NIGHT := preload("res://game/services/VehicleNightPresentation.gd")
+var _vehicle_night := VEHICLE_NIGHT.new()
+const SKY_SHADER := preload("res://lab/daylight.gdshader")
+const CYCLE_SECONDS := 180.0
+const DRY_SECONDS := 150.0
+const SCENERY := 1 << 15
+const FORWARD_ONLY := ["gi","ssil","ssao","ssr","fog","auto_exposure","motion_blur","color_grade"]
+const RAIN_RATE := [0.0,0.0,0.48,1.0]
+const ROAD_WATER := [0.0,0.85,0.65,1.0]
+const DEFAULTS := {
+	"fps":60,"vsync":true,"scale":1.0,"aa":"fxaa","filter":"bilinear","sharpness":0.5,
+	"shadow":2048,"distance":55.0,"cascades":2,"af":2,
+	"density":1,"detail":2,"time":0,"weather":0,"quality":1,"lamps":true,"effects":true,
+	"probe":false,"gi":false,"ssil":false,"ssao":false,"ssr":false,"fog":false,"glow":false,
+	"auto_exposure":false,"motion_blur":false,"color_grade":false,"adaptive":false,
+	"road_volume":0.7,"wipers":0,"finish":1,"dirt":0.0,"coat":true
+}
+const SAVE_PATH := "user://world_graphics.cfg"
+
+var world: Node
+var world_environment: WorldEnvironment
+var sun: DirectionalLight3D
+var camera: Camera3D
+var vehicle: RigidBody3D
+var vehicle_view: Node
+var vehicle_windshield := true
+var cabin_view := false
+var road_volume := 0.7
+var state := DEFAULTS.duplicate()
+var renderer := ""
+var mobile := false
+var forward := false
+var env: Environment
+var sky: ShaderMaterial
+var rain_module: Node
+var wetness := 0.0
+var rain_rate := 0.0
+var dark := false
+var _phase := 0.0
+var _light_tick := 0.0
+var _dry_tick := 0.0
+var _day_rotation := Vector3(deg_to_rad(-43),deg_to_rad(-47),0)
+var _day_color := Color(1,0.977,0.94)
+var _day_energy := 1.74
+var _ambient := Color(0.73,0.77,0.85)
+var _ambient_energy := 0.72
+var _sky_mix := 0.52
+var _probe: ReflectionProbe
+var _probe_dirty := true
+var _probe_elapsed := 0.0
+var _probe_pos := Vector3(INF,INF,INF)
+var _probe_phase := -1.0
+var _probe_bits: Dictionary = {}
+var _grade: GradientTexture1D
+var _exposure := CameraAttributesPractical.new()
+var _compositor: Compositor
+var _scale_actual := 1.0
+var _last_us := 0
+var _sample_ms := 0.0
+var _gpu_ms := 0.0
+var _frames := 0
+var _slow := 0
+var _fast := 0
+var _settle := 1.0
+
+func setup(world_node: Node, environment_node: WorldEnvironment, sun_node: DirectionalLight3D, current_camera: Camera3D) -> void:
+	world = world_node
+	world_environment = environment_node
+	sun = sun_node
+	camera = current_camera
+	renderer = RenderingServer.get_current_rendering_method()
+	# Headless boot retains the chosen renderer configuration even when no RD exists.
+	if renderer.is_empty() or renderer == "dummy":
+		renderer = str(ProjectSettings.get_setting("rendering/renderer/rendering_method","mobile"))
+	mobile = OS.has_feature("mobile") or renderer == "mobile"
+	forward = renderer == "forward_plus" and not mobile
+	env = world_environment.environment
+	if env == null:
+		env = Environment.new()
+		world_environment.environment = env
+	# Keep one Environment and one Sun, never create a second WorldEnvironment node.
+	env.background_mode = Environment.BG_SKY
+	env.sky = Sky.new()
+	sky = ShaderMaterial.new()
+	sky.shader = SKY_SHADER
+	env.sky.sky_material = sky
+	env.sky.process_mode = Sky.PROCESS_MODE_QUALITY
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.reflected_light_source = 2 # Reflected sky source (same enum as DrivingLab.tscn)
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.12
+	env.tonemap_white = 4.8
+	sun.rotation = _day_rotation
+	sun.light_energy = _day_energy
+	sun.light_color = _day_color
+	sun.shadow_bias = 0.06
+	sun.shadow_normal_bias = 0.65
+	sun.shadow_blur = 1.35
+	rain_module = RAIN.new()
+	rain_module.name = "CityRain"
+	add_child(rain_module)
+	rain_module.bind(self)
+	if not get_tree().node_added.is_connected(_node_added):
+		get_tree().node_added.connect(_node_added)
+	if not get_tree().node_removed.is_connected(_node_removed):
+		get_tree().node_removed.connect(_node_removed)
+	apply_settings(state)
+	set_process(true)
+
+func supported(key: String) -> bool:
+	if not DEFAULTS.has(key): return false
+	if key in FORWARD_ONLY: return forward
+	if key == "filter" or key == "sharpness": return forward
+	if key == "probe": return renderer in ["mobile","forward_plus"]
+	return true
+
+func available(key: String) -> bool:
+	if not supported(key): return false
+	if key in ["finish","dirt","coat"]: return is_instance_valid(vehicle_view)
+	if key == "wipers": return is_instance_valid(vehicle) and vehicle_windshield
+	return true
+
+func allowed_values(key: String) -> Array:
+	match key:
+		"aa": return ["off","fxaa","msaa2","msaa4","taa"] if forward else ["off","fxaa","msaa2","msaa4"]
+		"filter": return ["bilinear","fsr1","fsr2"] if forward else ["bilinear"]
+		"fps": return [30,45,60,90,120,0]
+		"shadow": return [0,1024,2048,4096]
+		"cascades": return [1,2,4]
+		"time": return [0,1,2,3,4]
+		"weather": return [0,1,2,3]
+		"density","detail","quality","finish": return [0,1,2]
+		"af": return [0,1,2,3,4]
+		"wipers": return [0,1,2,3]
+	return []
+
+func settings_snapshot() -> Dictionary:
+	return state.duplicate(true)
+
+func effective_scale() -> float:
+	return _scale_actual
+
+func apply_settings(request: Dictionary) -> Dictionary:
+	var rejected := {}
+	var old_weather: int = state.weather
+	var old_time: int = state.time
+	var old_adaptive: bool = state.adaptive
+	var old_scale: float = state.scale
+	var old_fps: int = state.fps
+	var old_vsync: bool = state.vsync
+	for key in request:
+		if not DEFAULTS.has(key):
+			rejected[key] = "unknown"
+			continue
+		var value: Variant = request[key]
+		if not supported(key):
+			# Unsupported rendering features remain explicitly off. Bilinear is the
+			# mobile scaler even when desktop options were in a saved profile.
+			state[key] = ("bilinear" if key == "filter" else (0.5 if key == "sharpness" else false))
+			if value != state[key]: rejected[key] = "renderer_unsupported"
+			continue
+		var allowed := allowed_values(key)
+		if not allowed.is_empty():
+			if value in allowed: state[key] = value
+			elif value is float and int(value) == value and int(value) in allowed: state[key] = int(value)
+			else: rejected[key] = "invalid_value"
+		elif key in ["scale","distance","sharpness","road_volume","dirt"]:
+			if not (value is int or value is float) or not is_finite(float(value)):
+				rejected[key] = "invalid_number"
+				continue
+			match key:
+				"scale": state.scale = clampf(float(value),0.5,1.0 if mobile else 1.5)
+				"distance": state.distance = clampf(float(value),20,150)
+				"sharpness": state.sharpness = clampf(float(value),0,2)
+				_: state[key] = clampf(float(value),0,1)
+		elif DEFAULTS[key] is bool:
+			if value is bool: state[key] = value
+			elif value in [0,1]: state[key] = bool(value)
+			else: rejected[key] = "invalid_bool"
+	if not is_instance_valid(world_environment): return rejected
+	if old_weather != state.weather or rain_module == null:
+		_dry_tick = 0.0
+		wetness = ROAD_WATER[state.weather]
+		rain_rate = RAIN_RATE[state.weather]
+	if old_time != state.time:
+		_phase = 0.0
+		_light_tick = 0.0
+		_probe_dirty = true
+	env.sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL if state.time == 4 else Sky.PROCESS_MODE_QUALITY
+	Engine.max_fps = int(state.fps)
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if state.vsync else DisplayServer.VSYNC_DISABLED)
+	if old_adaptive != state.adaptive or old_scale != state.scale or old_fps != state.fps or old_vsync != state.vsync:
+		_reset_sampler()
+		if DisplayServer.get_name() != "headless":
+			RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(),state.adaptive)
+		_apply_scale(state.scale)
+	elif not state.adaptive:
+		_apply_scale(state.scale)
+	else:
+		_apply_scale(_scale_actual)
+	get_viewport().anisotropic_filtering_level = int(state.af)
+	get_viewport().mesh_lod_threshold = [4.0,2.0,1.0][state.detail]
+	sun.shadow_enabled = state.shadow > 0
+	if sun.shadow_enabled:
+		RenderingServer.directional_shadow_atlas_set_size(int(state.shadow),true)
+	sun.directional_shadow_max_distance = state.distance
+	sun.directional_shadow_mode = [1,2,4].find(int(state.cascades))
+	sun.directional_shadow_split_1 = 0.18 if state.cascades == 4 else 0.32
+	sun.directional_shadow_split_2 = 0.36
+	sun.directional_shadow_split_3 = 0.64
+	sun.directional_shadow_blend_splits = state.cascades > 1
+	env.glow_enabled = bool(state.glow)
+	env.glow_intensity = 0.36
+	env.ssao_enabled = forward and bool(state.ssao)
+	env.ssao_intensity = 1.4
+	env.ssr_enabled = forward and bool(state.ssr)
+	env.ssr_max_steps = 80 if state.detail == 2 else 48
+	env.ssr_depth_tolerance = 0.16
+	env.ssr_fade_in = 0.12
+	env.ssr_fade_out = 1.6
+	env.sdfgi_enabled = forward and bool(state.gi)
+	env.sdfgi_cascades = 4
+	env.sdfgi_min_cell_size = 0.35
+	env.sdfgi_energy = 0.72
+	env.sdfgi_read_sky_light = true
+	env.ssil_enabled = forward and bool(state.ssil)
+	env.ssil_radius = 1.8
+	env.ssil_intensity = 0.42 if env.sdfgi_enabled else 0.70
+	env.volumetric_fog_enabled = forward and bool(state.fog)
+	env.volumetric_fog_length = 72.0
+	env.volumetric_fog_sky_affect = 0.22
+	env.volumetric_fog_anisotropy = 0.38
+	env.volumetric_fog_temporal_reprojection_amount = 0.72
+	_apply_camera()
+	road_volume = state.road_volume
+	if is_instance_valid(world):
+		if world.has_method("set_density"): world.set_density(state.density)
+		if world.has_method("set_detail_level"): world.set_detail_level(state.detail)
+		if world.has_method("set_lamps_enabled"): world.set_lamps_enabled(state.lamps)
+		if world.has_method("set_effects_enabled"): world.set_effects_enabled(state.effects)
+	_apply_vehicle_finish()
+	_update_weather()
+	_configure_probe()
+	settings_changed.emit(settings_snapshot())
+	return rejected
+
+func set_quality(option: String, value: Variant) -> Dictionary:
+	return apply_settings({option:value})
+
+func set_time_mode(mode: int) -> void:
+	set_quality("time",mode)
+
+func set_weather_mode(mode: int) -> void:
+	set_quality("weather",mode)
+
+func set_camera(next: Camera3D) -> void:
+	if is_instance_valid(camera) and camera != next:
+		if camera.attributes == _exposure: camera.attributes = null
+		if camera.compositor == _compositor: camera.compositor = null
+	camera = next
+	_apply_camera()
+
+func set_cabin_view(active: bool) -> void:
+	cabin_view = active
+
+func set_vehicle(body: RigidBody3D, view: Node = null, sport_windshield: bool = true) -> void:
+	vehicle = body
+	vehicle_view = view
+	vehicle_windshield = sport_windshield
+	_vehicle_night.bind(body,view)
+	if rain_module: rain_module.set_vehicle(vehicle)
+	_apply_vehicle_finish()
+	_update_weather()
+
+func _apply_scale(value: float) -> void:
+	_scale_actual = clampf(value,.5,1.0 if mobile else 1.5)
+	var vp := get_viewport()
+	var temporal: bool = forward and state.filter == "fsr2" and _scale_actual <= 1.0
+	var spatial: bool = forward and state.filter == "fsr1" and _scale_actual < 1.0
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	vp.use_taa = not temporal and state.aa == "taa" and forward
+	vp.msaa_3d = 0 if temporal else (1 if state.aa == "msaa2" else (2 if state.aa == "msaa4" else 0))
+	vp.screen_space_aa = 1 if not temporal and state.aa == "fxaa" else 0
+	vp.scaling_3d_scale = _scale_actual
+	if temporal or spatial:
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if temporal else Viewport.SCALING_3D_MODE_FSR
+		vp.fsr_sharpness = state.sharpness
+
+func _apply_camera() -> void:
+	if env == null: return
+	var grading := forward and bool(state.color_grade)
+	if grading and not _grade:
+		_grade = GradientTexture1D.new()
+		_grade.width = 256
+		_grade.use_hdr = true
+		var curve := Gradient.new()
+		curve.offsets = PackedFloat32Array([0.0,0.12,0.45,0.78,1.0])
+		curve.colors = PackedColorArray([Color(0,0.002,0.005),Color(0.108,0.116,0.125),Color(0.46,0.455,0.448),Color(0.802,0.79,0.776),Color.WHITE])
+		_grade.gradient = curve
+	env.adjustment_enabled = grading
+	env.adjustment_color_correction = _grade if grading else null
+	if not is_instance_valid(camera): return
+	if forward and bool(state.auto_exposure):
+		_exposure.auto_exposure_min_sensitivity = 60.0
+		_exposure.auto_exposure_max_sensitivity = 260.0
+		_exposure.auto_exposure_speed = 1.4
+		_exposure.auto_exposure_scale = 0.42
+		_exposure.auto_exposure_enabled = true
+		camera.attributes = _exposure
+	elif camera.attributes == _exposure:
+		camera.attributes = null
+	var blur := forward and bool(state.motion_blur)
+	if blur and not _compositor:
+		_compositor = Compositor.new()
+		_compositor.compositor_effects = [preload("res://lab/VelocityBlur.gd").new()]
+	if blur: camera.compositor = _compositor
+	elif camera.compositor == _compositor: camera.compositor = null
+
+func _apply_vehicle_finish() -> void:
+	if not is_instance_valid(vehicle_view): return
+	if vehicle_view.has_method("apply_finish"): vehicle_view.apply_finish(state.finish,state.dirt)
+	if "paint" in vehicle_view and vehicle_view.paint is ShaderMaterial:
+		vehicle_view.paint.set_shader_parameter("detailed",forward and state.detail == 2)
+		vehicle_view.paint.set_shader_parameter("coat",0.85 if state.coat else 0.0)
+		vehicle_view.paint.set_shader_parameter("beads",state.effects and state.quality > 0)
+
+func _update_weather() -> void:
+	if env == null: return
+	dark = state.time == 1 or state.time in [2,3] or (state.time == 4 and _phase >= .20 and _phase < .80)
+	_update_light()
+	if is_instance_valid(world):
+		if world.has_method("set_weather_state"):
+			world.set_weather_state(dark,rain_rate,wetness,state.quality)
+		elif world.has_method("set_weather_mode"):
+			world.set_weather_mode(1 if dark else (2 if wetness>0.0 else 0))
+	if is_instance_valid(vehicle) and vehicle.has_method("set_road_wetness"):
+		vehicle.set_road_wetness(wetness)
+	if is_instance_valid(vehicle_view) and "paint" in vehicle_view and vehicle_view.paint is ShaderMaterial:
+		vehicle_view.paint.set_shader_parameter("wetness",wetness)
+	if rain_module:
+		rain_module.set_wiper_mode(state.wipers)
+		rain_module.apply_weather(dark,rain_rate if state.effects else 0.0,wetness if state.effects else 0.0,state.quality)
+	_probe_dirty = true
+	weather_changed.emit(dark,rain_rate,wetness)
+
+func _update_light() -> void:
+	# Same procedural sky, calibrated atmosphere and time curve as original Night.
+	var morning: bool = state.time == 2 or (state.time == 4 and _phase > .5)
+	var t := minf(_phase,1.0-_phase)
+	if state.time != 4:
+		t = .25 if state.time in [2,3] else (.5 if dark else 0.0)
+	var evening := smoothstep(.02,.25,t)
+	var moon := smoothstep(.25,.40,t)
+	var lamps := smoothstep(.20,.28,t)
+	var low_sun := Vector3(deg_to_rad(-5.0),deg_to_rad(-161 if morning else -199),0)
+	var moon_rot := Vector3(deg_to_rad(-24),deg_to_rad(-152),0)
+	sun.rotation = _day_rotation.lerp(low_sun,evening).lerp(moon_rot,moon)
+	var warm := Color("ffbe91") if morning else Color("ff8545")
+	var twilight := Color("9096c3") if morning else Color("aa7d9e")
+	var direct := _day_color.lerp(warm,evening).lerp(Color("d4e4ff"),rain_rate)
+	sun.light_color = direct.lerp(Color("99bcff"),moon)
+	sun.light_energy = lerpf(lerpf(_day_energy,1.10,evening),0.23,moon)*(1.0-0.84*rain_rate)
+	var diffuse := _ambient.lerp(twilight,evening).lerp(Color("b2c2d4"),rain_rate*(1.0-0.5*evening))
+	env.ambient_light_color = diffuse.lerp(Color("68789b"),moon)
+	env.ambient_light_energy = lerpf(lerpf(_ambient_energy,.44,evening)+rain_rate*.11,.29,moon)
+	env.ambient_light_sky_contribution = lerpf(lerpf(_sky_mix,.40,evening),.32,moon)
+	_vehicle_night.apply(diffuse,lamps,rain_rate,dark)
+	if env.volumetric_fog_enabled:
+		env.volumetric_fog_density = 0.00065+0.00055*evening+0.0032*rain_rate
+		env.volumetric_fog_albedo = Color("e4edff").lerp(twilight,.24*evening)
+	sky.set_shader_parameter("night",dark)
+	sky.set_shader_parameter("cloud_cover",rain_rate)
+	sky.set_shader_parameter("detail",state.quality)
+	sky.set_shader_parameter("morning",morning)
+	sky.set_shader_parameter("twilight",evening*(1.0-moon))
+	sky.set_shader_parameter("moon_weight",moon)
+	if is_instance_valid(vehicle_view) and "beams" in vehicle_view:
+		for beam: SpotLight3D in vehicle_view.beams:
+			beam.light_color = Color("fff3dc")
+			beam.rotation_degrees = Vector3(-5.0,signf(beam.position.x)*1.8,0)
+			beam.spot_angle = 23.0
+			beam.spot_angle_attenuation = 1.65
+			beam.spot_range = [28.0,32.0,34.0][state.quality]
+			beam.spot_attenuation = 0.56
+			beam.light_energy = lerpf(5.0,11.0,lamps)*(1.0+0.16*wetness)
+
+func _configure_probe() -> void:
+	if not state.probe or not supported("probe"):
+		if is_instance_valid(_probe): _probe.queue_free();_probe=null
+		_clear_probe_bits()
+		return
+	if is_instance_valid(_probe): return
+	_probe = ReflectionProbe.new()
+	_probe.name = "CityLocalReflection"
+	_probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	_probe.cull_mask = SCENERY
+	_probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+	_probe.enable_shadows = false
+	_probe.box_projection = false
+	_probe.size = Vector3(44,12,44)
+	_probe.max_distance = 56.0 if mobile else 88.0
+	_probe.mesh_lod_threshold = 5.0 if mobile else 2.5
+	_probe.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(_probe)
+	if is_instance_valid(world):
+		for n in world.find_children("*","GeometryInstance3D",true,false): _mark_probe_geometry(n)
+	_probe_dirty = true
+	_probe_elapsed = 1.0
+	_update_probe(0.0)
+
+func _mark_probe_geometry(node: Node) -> void:
+	if node is GeometryInstance3D and not node is GPUParticles3D and node.get_meta("rank",0) == 0:
+		var id := node.get_instance_id()
+		if not _probe_bits.has(id):
+			_probe_bits[id] = node.layers
+			node.layers |= SCENERY
+
+func _node_added(node: Node) -> void:
+	if is_instance_valid(_probe) and is_instance_valid(world) and world.is_ancestor_of(node):
+		_mark_probe_geometry(node)
+
+func _node_removed(node: Node) -> void:
+	var id:=node.get_instance_id()
+	if _probe_bits.has(id):
+		if node is GeometryInstance3D:
+			node.layers=(node.layers & ~SCENERY) | (_probe_bits[id] & SCENERY)
+		_probe_bits.erase(id)
+
+func _clear_probe_bits() -> void:
+	for id in _probe_bits:
+		var node := instance_from_id(id)
+		if is_instance_valid(node): node.layers = (node.layers & ~SCENERY) | (_probe_bits[id] & SCENERY)
+	_probe_bits.clear()
+
+func _update_probe(dt: float) -> void:
+	if not is_instance_valid(_probe) or not is_instance_valid(camera): return
+	_probe_elapsed += dt
+	var at := vehicle.global_position + Vector3.UP*2 if cabin_view and is_instance_valid(vehicle) else camera.global_position
+	if _probe_elapsed < 1.0: return
+	if not _probe_dirty and at.distance_to(_probe_pos) < 10.0 and absf(_phase-_probe_phase) < .02: return
+	_probe_elapsed=0.0
+	_probe_dirty=false
+	_probe_pos=at
+	_probe_phase=_phase
+	# Jitter re-triggers the one-shot probe when stationary weather changes.
+	_probe.global_position = at + Vector3.UP*(.002 if _probe.global_position.is_equal_approx(at) else 0.0)
+
+func _reset_sampler() -> void:
+	_last_us=0
+	_sample_ms=0.0
+	_gpu_ms=0.0
+	_frames=0
+	_slow=0
+	_fast=0
+	_settle=1.0
+
+func _adaptive(dt: float) -> void:
+	if not state.adaptive or DisplayServer.get_name()=="headless": return
+	var now := Time.get_ticks_usec()
+	var prev := _last_us
+	_last_us=now
+	if prev==0: return
+	var ms := (now-prev)*.001
+	if ms>250.0: _reset_sampler(); return
+	if _settle>0.0: _settle-=dt;return
+	var target := float(state.fps) if state.fps>0 else 60.0
+	if state.vsync:
+		var hz := DisplayServer.screen_get_refresh_rate(get_window().current_screen)
+		if hz>0: target=minf(target,hz)
+	var budget:=1000.0/target
+	var gpu:=RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
+	_sample_ms+=ms
+	_gpu_ms+=clampf(gpu,0.0,budget*2)
+	_frames+=1
+	if _sample_ms<750:return
+	var wall:=_sample_ms/_frames
+	var gpu_avg:=_gpu_ms/_frames
+	_sample_ms=0;_gpu_ms=0;_frames=0
+	_slow=_slow+1 if wall>budget*1.06 and gpu_avg>budget*.96 else 0
+	_fast=_fast+1 if wall<budget*1.05 and gpu_avg>0 and gpu_avg<budget*.72 else 0
+	var floor_scale:=minf(.8,float(state.scale))
+	if _slow>=2 and _scale_actual>floor_scale:
+		_apply_scale(maxf(floor_scale,_scale_actual-.05));_reset_sampler()
+	elif _fast>=5 and _scale_actual<float(state.scale):
+		_apply_scale(minf(state.scale,_scale_actual+.05));_reset_sampler()
+
+func _process(dt: float) -> void:
+	if env == null:return
+	if state.time==4:
+		var was_dark:=dark
+		_phase=fposmod(_phase+dt/CYCLE_SECONDS,1.0)
+		dark=_phase>=.20 and _phase<.80
+		if dark!=was_dark: _update_weather()
+		_light_tick+=dt
+		if _light_tick>=1.0/15.0:
+			_light_tick=fmod(_light_tick,1.0/15.0)
+			_update_light()
+	if state.weather==1 and wetness>0:
+		_dry_tick+=dt
+		# Sub-percent wetness change: throttle presentation and material changes
+		# to avoid updating all city batches on every render frame.
+		if _dry_tick>=1.0:
+			wetness=maxf(0.0,wetness-_dry_tick*ROAD_WATER[1]/DRY_SECONDS)
+			_dry_tick=0.0
+			if is_instance_valid(world) and world.has_method("set_weather_state"):
+				world.set_weather_state(dark,rain_rate,wetness,state.quality)
+			if is_instance_valid(vehicle) and vehicle.has_method("set_road_wetness"):vehicle.set_road_wetness(wetness)
+			if is_instance_valid(vehicle_view) and "paint" in vehicle_view:vehicle_view.paint.set_shader_parameter("wetness",wetness)
+			if rain_module: rain_module.set_wetness(wetness if state.effects else 0.0)
+	_update_probe(dt)
+	_adaptive(dt)
+
+func save_settings() -> Error:
+	var cfg:=ConfigFile.new()
+	cfg.set_value("city","version",1)
+	for key in state: cfg.set_value("city",key,state[key])
+	return cfg.save(SAVE_PATH)
+
+func load_settings() -> Error:
+	var cfg:=ConfigFile.new()
+	var result:=cfg.load(SAVE_PATH)
+	if result!=OK:return result
+	if cfg.get_value("city","version",0)!=1:return ERR_FILE_UNRECOGNIZED
+	var values:={}
+	for key in DEFAULTS:
+		values[key]=cfg.get_value("city",key,DEFAULTS[key])
+	apply_settings(values)
+	return OK
+
+func _exit_tree() -> void:
+	_vehicle_night.clear()
+	_clear_probe_bits()
+	if state.adaptive and DisplayServer.get_name()!="headless":
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(),false)
