@@ -114,9 +114,13 @@ func _sample(frame_ms: float, gpu_ms: float) -> void:
 		_change_profile(1 if _fast >= 12 else -1, gpu)
 
 func _change_profile(direction: int, gpu: float) -> void:
-	var current := _preset if _preset < 7 else int(_lab.menu.default_profile)
-	var phone := current < 3 or OS.has_feature("mobile")
-	var next := clampi(current + direction, 0 if phone else 3, 2 if phone else 6)
+	var current := int(_lab.menu.default_profile) if _preset == 7 else _preset
+	var phone: bool = current < 3 or _lab.menu.mobile
+	var ladder := [0,1,2] if phone else [3,4,5,6]
+	if not phone and _lab.menu.forward:
+		ladder.append(8)
+	var rank := ladder.find(current)
+	var next: int = ladder[clampi(rank + direction, 0, ladder.size() - 1)]
 	if next == _preset or _choosing:
 		return
 	if direction > 0:
@@ -130,11 +134,4 @@ func _change_profile(direction: int, gpu: float) -> void:
 
 func _apply_scale(percent: int) -> void:
 	_scale = percent
-	var vp := get_viewport()
-	var fsr: bool = percent < 100 and _lab.menu.forward and _lab.menu.state.filter == 1
-	if not fsr:
-		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	vp.scaling_3d_scale = percent * 0.01
-	if fsr:
-		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
-		vp.fsr_sharpness = [2.0, 1.0, 0.5, 0.0][_lab.menu.state.sharpness]
+	_lab.menu.apply_scale(percent * 0.01)

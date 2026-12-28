@@ -20,6 +20,8 @@ func bind(lab: Node) -> void:
 	grid.material_override = _grid
 	_course.shader = ROAD
 	_course.set_shader_parameter("course", true)
+	for mat: ShaderMaterial in [_grid,_course]:
+		mat.set_shader_parameter("vehicle_id",lab.vehicle_id if "vehicle_id" in lab else 0)
 	lab.child_entered_tree.connect(_on_child)
 	var track := lab.get_node_or_null("TestCourse")
 	if track:

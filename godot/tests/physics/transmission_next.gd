@@ -16,6 +16,14 @@ func run() -> void:
 		await split_axles(axle, false)
 		await split_axles(axle, true)
 	await protect_downshift()
+	car.queue_free()
+	await physics_frame
+	car = preload("res://vehicles/unbound/core/Sport.tscn").instantiate()
+	car.spec = preload("res://vehicles/unbound/core/Offroad.tres")
+	root.add_child(car)
+	for axle in [0,1]:
+		await split_axles(axle,false)
+		await split_axles(axle,true)
 	print("Transmission failures ", failures)
 	quit(1 if failures else 0)
 

@@ -1,0 +1,47 @@
+extends RefCounted
+
+var exposure := CameraAttributesPractical.new()
+var compositor: Compositor
+var grade: GradientTexture1D
+
+func _curve() -> GradientTexture1D:
+	var lut := GradientTexture1D.new()
+	lut.width = 256
+	lut.use_hdr = true
+	var curve := Gradient.new()
+	curve.offsets = PackedFloat32Array([0.0,0.12,0.45,0.78,1.0])
+	curve.colors = PackedColorArray([
+		Color(0.0,0.002,0.005),Color(0.108,0.116,0.125),Color(0.46,0.455,0.448),
+		Color(0.802,0.79,0.776),Color.WHITE])
+	lut.gradient = curve
+	return lut
+
+func apply(lab: Node, state: Dictionary) -> void:
+	var camera: Camera3D = lab.camera
+	var forward := RenderingServer.get_current_rendering_method() == "forward_plus"
+	lab.get_viewport().anisotropic_filtering_level = clampi(state.get("af",2),0,4)
+	var env: Environment = lab.get_node("World").environment
+	var grading := forward and bool(state.get("color_grade",0))
+	if grading and not grade: grade = _curve()
+	env.adjustment_enabled = grading
+	env.adjustment_color_correction = grade if grading else null
+	var adapt := forward and bool(state.get("auto_exposure",0))
+	if adapt:
+		exposure.auto_exposure_min_sensitivity = 60.0
+		exposure.auto_exposure_max_sensitivity = 260.0
+		exposure.auto_exposure_speed = 1.4
+		exposure.auto_exposure_scale = 0.42
+		exposure.auto_exposure_enabled = true
+		camera.attributes = exposure
+	elif camera.attributes == exposure:
+		camera.attributes = null
+	var blur := forward and bool(state.get("motion_blur",0))
+	if blur and not compositor:
+		compositor = Compositor.new()
+		compositor.compositor_effects = [preload("res://lab/VelocityBlur.gd").new()]
+	if blur: camera.compositor = compositor
+	elif camera.compositor == compositor: camera.compositor = null
+	var grid: ShaderMaterial = lab.get_node("Floor/Grid").mesh.material
+	grid.set_shader_parameter("surface_detail",state.get("surface_detail",1))
+	lab.view.apply_finish(state.get("finish",1),state.get("dirt",0)/3.0)
+

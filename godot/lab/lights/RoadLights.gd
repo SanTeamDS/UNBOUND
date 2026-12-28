@@ -48,12 +48,17 @@ func bind(lab: Node) -> void:
 	amber.shader = preload("res://lab/lights/Indicator.gdshader")
 	var front := _strip(FRONT, amber)
 	var rear := _strip(REAR, amber)
+	var tall: bool = "offroad" in lab and lab.offroad
+	if tall:
+		front = _strip([Vector3(0.955,1.38,-2.284),Vector3(1.04,1.38,-2.27)],amber)
+		rear = _strip([Vector3(0.78,1.635,2.153),Vector3(0.99,1.635,2.153)],amber)
 	if "hatch" in lab and lab.hatch:
 		front = _strip([Vector3(0.83,0.83,-1.884),Vector3(0.94,0.83,-1.827)],amber)
 		rear = _strip([Vector3(0.70,1.015,1.852),Vector3(0.873,1.015,1.824)],amber)
 	for side in [-1, 1]:
 		var beam := SpotLight3D.new()
 		beam.position = Vector3(side * 0.62, 0.67, -2.14)
+		if tall: beam.position = Vector3(side*0.76,1.39,-2.36)
 		beam.rotation_degrees = Vector3(-1.3, -side * 0.75, 0)
 		beam.light_color = Color("f5f8ff")
 		beam.light_energy = 18.0

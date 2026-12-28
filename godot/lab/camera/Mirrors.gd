@@ -59,7 +59,7 @@ func _build() -> void:
 				continue
 			if material.resource_name.ends_with(" | Silver"):
 				_add_mirror(part, part.mesh.surface_get_arrays(surface), 0)
-			elif material.resource_name == "HD_M_Silver_backed_mirrors":
+			elif material.resource_name in ["HD_M_Silver_backed_mirrors","TrailSilver"]:
 				for side in [-1,0,1]:
 					_add_mirror(part,part.mesh.surface_get_arrays(surface),side,true)
 			elif material.resource_name == "Sport_Steel":

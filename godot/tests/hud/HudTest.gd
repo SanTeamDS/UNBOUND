@@ -19,6 +19,7 @@ class LabStub extends Node:
 	var calls: Array[String] = []
 	func _init() -> void:
 		add_child(driver)
+	func open_radial() -> void: calls.append("radial")
 	func cycle_mode() -> void: calls.append("mode")
 	func toggle_course() -> void: calls.append("course")
 	func lights() -> void: calls.append("lights")
@@ -56,12 +57,9 @@ func run() -> void:
 	check(hud._signal_mode == -1 and hud._high and hud._wipers == 2, "lamp telemetry")
 	for button in hud.find_children("*", "Button", true, false):
 		check(hud.get_global_rect().encloses(button.get_global_rect()), "offscreen button " + button.text)
-	hud._toggle.pressed.emit()
-	await process_frame
-	check(hud._open and hud._panel.all(func(button): return button.visible), "signal panel opens")
 	check(host.calls.is_empty(), "no lab call during initialization")
-	hud._panel[0].pressed.emit()
-	check(host.calls == ["signal:-1"], "signal button calls lab API")
+	hud.mode_button.pressed.emit()
+	check(host.calls == ["radial"] and hud._toolbar.size() == 4, "compact toolbar")
 	host.camera_mode = 3
 	root.size = Vector2i(1280,720)
 	hud._layout()

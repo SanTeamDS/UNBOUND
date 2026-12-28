@@ -17,11 +17,84 @@ var cockpit: Cockpit
 var _lamp_state := -1
 var steering_wheel: Node3D
 var chassis: RigidBody3D
+var _finishes: Array[ShaderMaterial] = []
+var _glass: StandardMaterial3D
+var _detail := 1
+var _dirt := 0.0
+var _water := -1.0
+
+func apply_finish(detail: int, dirt: float) -> void:
+	_detail = clampi(detail, 0, 2)
+	_dirt = clampf(dirt, 0.0, 1.0)
+	if not paint.shader:
+		return
+	for mat in _finishes:
+		mat.set_shader_parameter("surface_detail", _detail)
+		mat.set_shader_parameter("dirt", _dirt)
+	if cockpit:
+		for overrides in cockpit.finishes.values():
+			for mat in overrides.values():
+				mat.set_shader_parameter("surface_detail", _detail)
+	_water = -1.0
+	_sync_water()
+
+func _sync_water() -> void:
+	# DrivingLab already animates this parameter while the pavement dries.
+	var value = paint.get_shader_parameter("wetness")
+	var water := float(value) if value != null else 0.0
+	if water == _water:
+		return
+	_water = water
+	for mat in _finishes:
+		if mat != paint:
+			mat.set_shader_parameter("wetness", water)
+	# DriveCamera owns the window alpha, including transitions into the cabin.
+	if _glass:
+		_glass.roughness = 0.075 + _dirt * 0.13 - water * 0.035
+		_glass.clearcoat_enabled = _detail > 0
+		_glass.clearcoat = 0.55 + water * 0.29 - _dirt * 0.23
+		_glass.clearcoat_roughness = 0.08 + _dirt * 0.09 - water * 0.04
+		_glass.metallic_specular = 0.68 + water * 0.09 - _dirt * 0.08
+
+func _hardware(source: StandardMaterial3D, cabin := false, coated := false) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://vehicles/unbound/view/hardware.gdshader")
+	mat.set_shader_parameter("finish",source.albedo_color)
+	mat.set_shader_parameter("metal",source.metallic)
+	mat.set_shader_parameter("rough",source.roughness)
+	mat.set_shader_parameter("reflectance",source.metallic_specular)
+	mat.set_shader_parameter("coated",coated)
+	mat.set_shader_parameter("cabin",cabin)
+	mat.set_shader_parameter("leather",source.resource_name in ["Sport_Upholstery","Sport_Saffron",
+		"HD_M_Cabin_charcoal_vinyl","HD_M_Graphite_woven_upholstery","Cabin | grained charcoal","Cabin | anthracite"])
+	_finishes.append(mat)
+	return mat
+
+func _interior(part: MeshInstance3D, i: int, shared: Dictionary) -> void:
+	var source := part.mesh.surface_get_material(i) as StandardMaterial3D
+	if not source:
+		return
+	var key := source.resource_name
+	if source.albedo_texture:
+		if not shared.has(key):
+			var printed := source.duplicate() as StandardMaterial3D
+			printed.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			shared[key] = printed
+	elif not source.emission_enabled and (key.begins_with("Cabin |") or key in [
+			"Sport_Upholstery","Sport_Saffron","HD_M_Cabin_charcoal_vinyl","HD_M_Interior_satin_metal",
+			"HD_M_Graphite_woven_upholstery","HD_M_Seat_centre_tweed","HD_M_Interior_rubber"]):
+		if not shared.has(key):
+			shared[key] = _hardware(source,true)
+	else:
+		return
+	part.set_surface_override_material(i,shared[key])
 
 func attach(car: RigidBody3D) -> void:
 	var windows: StandardMaterial3D
 	var hatch: bool = "spec" in car and car.spec.hatch
+	var offroad: bool = "spec" in car and car.spec.offroad
 	var scene: PackedScene = load("res://vehicles/unbound/view/hatch.glb") if hatch else MODEL
+	if offroad: scene = load("res://vehicles/unbound/view/offroad.glb")
 	var model := scene.instantiate()
 	for part in model.get_children():
 		part.owner = null
@@ -32,7 +105,9 @@ func attach(car: RigidBody3D) -> void:
 	shell.lod_bias = 0.32 if mobile else 3.0
 	shell.reparent(body, false)
 	paint.shader = preload("res://vehicles/unbound/view/paint.gdshader")
+	_finishes.append(paint)
 	paint.set_shader_parameter("hatch",hatch)
+	paint.set_shader_parameter("offroad",offroad)
 	var shared := {}
 	for i in shell.mesh.get_surface_count():
 		var source := shell.mesh.surface_get_material(i)
@@ -44,7 +119,19 @@ func attach(car: RigidBody3D) -> void:
 		if key == "Sport_Paint":
 			shell.set_surface_override_material(i, paint)
 			continue
+		if key in ["Sport_Satin_Polymer","HD_M_Exterior_satin_polymer","HD_M_Bumper_graphite_polypropylene","Basalt","Sport_Steel","TrailSilver","HD_M_Lock_stainless_steel","EPDM","HD_M_Window_EPDM_rubber"]:
+			if not shared.has(key):
+				var trim := source.duplicate() as StandardMaterial3D
+				var polished := key in ["Sport_Steel","TrailSilver","HD_M_Lock_stainless_steel"]
+				var seal := key in ["EPDM","HD_M_Window_EPDM_rubber"]
+				trim.metallic = 0.92 if polished else 0.0
+				trim.roughness = 0.23 if polished else (0.78 if seal else 0.42)
+				trim.metallic_specular = 0.51 if polished else (0.24 if seal else 0.36)
+				shared[key] = _hardware(trim)
+			shell.set_surface_override_material(i,shared[key])
+			continue
 		if key not in ["Sport_Signal","Sport_Reverse","Sport_Daylight","Sport_Automotive_Glass","Sport_Prism"]:
+			_interior(shell,i,shared)
 			continue
 		if shared.has(key):
 			shell.set_surface_override_material(i,shared[key])
@@ -63,8 +150,9 @@ func attach(car: RigidBody3D) -> void:
 				mat.albedo_color = Color("bddef5")
 			"Sport_Automotive_Glass":
 				windows = mat
+				_glass = mat
 				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-				mat.albedo_color = Color(0.053,0.093,0.125,0.68)
+				mat.albedo_color = Color(0.075,0.123,0.153,0.54)
 				mat.roughness = 0.075
 				mat.metallic_specular = 0.68
 				mat.clearcoat_enabled = true
@@ -84,7 +172,7 @@ func attach(car: RigidBody3D) -> void:
 		mat.clearcoat_roughness = 0.09
 		mat.emission_enabled = true
 		shell.set_surface_override_material(i, mat)
-	if not hatch:
+	if not hatch and not offroad:
 		cockpit = Cockpit.new()
 		body.add_child(cockpit)
 		cockpit.setup(car,windows,shell)
@@ -92,6 +180,11 @@ func attach(car: RigidBody3D) -> void:
 		chassis = car
 		steering_wheel = model.get_node("Steering")
 		steering_wheel.reparent(body,false)
+		if offroad: model.get_node("Displays").reparent(body,false)
+		for part in body.find_children("*","MeshInstance3D",true,false):
+			if part != shell and part.mesh:
+				for i in part.mesh.get_surface_count():
+					_interior(part,i,shared)
 	rear.emission = Color(1,0.045,0.008)
 	reverse.emission = Color(0.9,0.96,1)
 	front.emission = Color(0.79,0.91,1)
@@ -104,7 +197,7 @@ func attach(car: RigidBody3D) -> void:
 	arches.name = "Liners"
 	arches.multimesh = liners
 	body.add_child(arches)
-	arches.visible = not hatch
+	arches.visible = not hatch and not offroad
 	for id in ["FL","FR","RL","RR"]:
 		var hub := car.get_node("Wheel"+id) as Node3D
 		var brake := model.get_node("Brake"+id) as Node3D
@@ -129,6 +222,7 @@ func attach(car: RigidBody3D) -> void:
 		body.add_child(beam)
 		beam.position = Vector3(side*0.613,0.622,-2.14)
 		if hatch: beam.position = Vector3(side*0.6,0.84,-1.96)
+		if offroad: beam.position = Vector3(side*0.76,1.39,-2.36)
 		beam.rotation_degrees.x = -7
 		beam.spot_range = 28
 		beam.spot_angle = 29
@@ -139,6 +233,7 @@ func attach(car: RigidBody3D) -> void:
 		backup.name = "ReverseLeft" if side < 0 else "ReverseRight"
 		backup.position = Vector3(side * 0.53, 0.86, 2.08)
 		if hatch: backup.position = Vector3(side*0.79,0.75,1.88)
+		if offroad: backup.position = Vector3(side*0.88,1.38,2.17)
 		backup.rotation_degrees = Vector3(-19, 180 + side * 9, 0)
 		backup.light_color = Color("edf5ff")
 		backup.light_energy = 2.5
@@ -148,6 +243,7 @@ func attach(car: RigidBody3D) -> void:
 		backup.spot_attenuation = 0.65
 		body.add_child(backup)
 		reverse_beams.append(backup)
+	apply_finish(_detail, _dirt)
 	update_lamps({},false)
 	_physics_process(0)
 
@@ -200,20 +296,19 @@ func _finish_wheel(rim: MeshInstance3D, materials: Dictionary) -> void:
 		var key := source.resource_name
 		if not materials.has(key):
 			match key:
-				"Sport_Tire_Rubber":
+				"Sport_Tire_Rubber","TrailRubber","HD_M_Tire_rubber":
 					var tire := ShaderMaterial.new()
 					tire.shader = preload("res://vehicles/unbound/view/rubber.gdshader")
+					tire.set_shader_parameter("radius",chassis.spec.front_radius if chassis and "spec" in chassis else 0.4317)
 					materials[key] = tire
-				"Sport_Graphite","Sport_Steel":
+					_finishes.append(tire)
+				"Sport_Graphite","Sport_Steel","HD_M_Machined_wheel_alloy","RimGrey","Alloy":
 					var metal := source.duplicate() as StandardMaterial3D
-					var alloy := key == "Sport_Graphite"
-					metal.albedo_color = Color("68727f") if alloy else Color("c2bbaf")
+					var alloy := key != "Sport_Steel"
+					if key.begins_with("Sport_"): metal.albedo_color = Color("68727f") if alloy else Color("c2bbaf")
 					metal.metallic = 0.88
 					metal.roughness = 0.31 if alloy else 0.39
-					metal.clearcoat_enabled = alloy
-					metal.clearcoat = 0.48
-					metal.clearcoat_roughness = 0.17
-					materials[key] = metal
+					materials[key] = _hardware(metal,false,alloy)
 				_: continue
 		rim.set_surface_override_material(i,materials[key])
 
@@ -236,6 +331,8 @@ func update_lamps(data: Dictionary, headlights: bool) -> void:
 	_lamp_state = state
 
 func _physics_process(_delta: float) -> void:
+	if paint.shader:
+		_sync_water()
 	if steering_wheel:
 		steering_wheel.basis = Basis(Vector3(0,0.36,0.933).normalized(),-chassis.steering*5.0)
 	# Hub X survives wheel spin, so the caliper follows steering alone.

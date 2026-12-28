@@ -1,0 +1,74 @@
+extends "res://tests/physics/maneuvers.gd"
+
+func run() -> void:
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	shape.shape.size = Vector3(1000, 2, 1000)
+	shape.position.y = -1
+	road.set_meta("surface", "dry")
+	road.add_child(shape)
+	root.add_child(road)
+	for model in ["VehicleSpec", "Hatch", "Offroad"]:
+		car = preload("res://vehicles/unbound/core/Sport.tscn").instantiate()
+		car.spec = load("res://vehicles/unbound/core/%s.tres" % model)
+		root.add_child(car)
+		for mode in 4:
+			await start(50.0, mode)
+			car.gear = 4
+			var peak := 0.0
+			for i in 150:
+				var turn := 0.65 if i < 21 else (-0.65 if i < 42 else 0.0)
+				car.set_command(turn, 0.18, 0, 0)
+				await physics_frame
+				peak = maxf(peak, absf(beta()))
+			print(model, " ", mode, " 180 km/h peak %.2f residual %.2f x %.2f" % [peak,beta(),car.position.x])
+			check(peak < 9 and absf(beta()) < 1 and absf(car.angular_velocity.y) < 0.05, model + " lane recovery")
+			check(car.position.x > 0.25 and absf(car.steering) < 0.001, model + " response and release")
+		await check_setup(model)
+		await check_release(model)
+		car.free()
+	print("Steering failures ", failures)
+	quit(1 if failures else 0)
+
+func check_setup(model: String) -> void:
+	await start(0.0, 1)
+	car.set_command(1,0,0,0)
+	await ticks(42)
+	var lock := deg_to_rad(car.spec.steering_deg)
+	check(absf(car.steering - lock) < 0.001, model + " parking")
+	check(car.wheels[1].angle > car.steering and car.wheels[0].angle < car.steering, model + " inner wheel")
+	car.ackermann = 0
+	await ticks(2)
+	check(is_equal_approx(car.wheels[0].angle, car.wheels[1].angle), model + " parallel")
+	car.ackermann = 1
+	var limits := []
+	for wet in [0.0, 1.0]:
+		await start(25.0, 1, wet)
+		car.set_command(0.12,0,0,0)
+		await ticks(36)
+		var base := lock / (1 + float(car.mode_profile.falloff) * pow(car.linear_velocity.length(), 2))
+		limits.append(car.steering_limit / base)
+	print(model, " relative dry / wet ", limits)
+	check(limits[1] < limits[0] - 0.05, model + " wet front grip")
+	car.set_assists({"aid_speed":1, "aid_counter":1, "aid_drift":1})
+	await ticks(2)
+	check(is_equal_approx(car.steering_limit,lock), model + " direct steering")
+	car.set_assists({})
+	await ticks(3)
+	check(car.steering_limit < lock * 0.4, model + " restore adaptive")
+
+func check_release(model: String) -> void:
+	for direction in [-1,1]:
+		await start(30.0, 1)
+		car.gear = 3
+		car.set_command(0.65 * direction, 0.1, 0, 0)
+		await ticks(24)
+		car.set_command(0,0.1,0,0)
+		var gain := 1.0
+		for i in 30:
+			await physics_frame
+			gain = maxf(gain, car.steering_rack.return_gain)
+			check(direction * car.steering >= -0.0001, model + " no snap through neutral")
+		print(model, " ", direction, " release gain %.4f" % gain)
+		check(gain > 1.01 and gain <= 1.25, model + " actual restoring moment")
+		check(absf(car.steering) < 0.001, model + " centered")

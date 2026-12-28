@@ -2,6 +2,9 @@ extends Node3D
 
 const CORE := "res://vehicles/unbound/core/"
 var hatch := false
+var offroad := false
+var vehicle_id: int:
+	get: return 2 if offroad else (1 if hatch else 0)
 const SPAWN := Transform3D(Basis.IDENTITY, Vector3(0,0.15,0))
 var car: RigidBody3D
 var driver: Node
@@ -9,7 +12,11 @@ var tire_effects: Node3D
 var vehicle_audio := preload("res://vehicles/unbound/audio/VehicleAudio.gd").new()
 var drive_mode := -1
 var view := preload("res://vehicles/unbound/view/VehicleView.gd").new()
+var radial := preload("res://lab/Radial.gd").new()
+var telemetry := preload("res://lab/telemetry/Telemetry.gd").new()
 var hud := preload("res://lab/Hud.gd").new()
+var lighting_quality := preload("res://lab/LightingQuality.gd").new()
+var display_effects := preload("res://lab/DisplayEffects.gd").new()
 var menu := preload("res://lab/Settings.gd").new()
 var headlights := false
 var night_active := false
@@ -48,7 +55,16 @@ func _ready() -> void:
 	if ResourceLoader.exists(CORE+"Sport.tscn"):
 		car = load(CORE+"Sport.tscn").instantiate()
 		var saved := ConfigFile.new()
-		if hatch or (saved.load(menu.PATH) == OK and saved.get_value("lab","vehicle",0) == 1):
+		if not hatch and not offroad and saved.load(menu.PATH) == OK and saved.get_value("lab","version",0) == 1:
+			var choice = saved.get_value("lab","vehicle",0)
+			hatch = choice is int and choice == 1
+			offroad = choice is int and choice == 2
+		if offroad:
+			car.name = "Offroad"
+			car.spec = load(CORE+"Offroad.tres")
+			rig.eye = Vector3(-0.393,2.13,0.059)
+			rig.tall = true
+		elif hatch:
 			hatch = true
 			car.name = "Hatch"
 			car.spec = load(CORE+"Hatch.tres")
@@ -60,6 +76,11 @@ func _ready() -> void:
 	compact_dashboard = car.has_method("write_dashboard")
 	add_child(view)
 	view.attach(car)
+	contact.scale = Vector3(1.19,1,1.12) if offroad else (Vector3(0.94,1,0.87) if hatch else Vector3.ONE)
+	if car.has_method("write_dashboard"):
+		var mat: ShaderMaterial = contact.mesh.material
+		mat.set_shader_parameter("track",Vector2(car.spec.front_track,car.spec.rear_track)*0.5/contact.scale.x)
+		mat.set_shader_parameter("axle",car.spec.wheelbase*0.5/contact.scale.z)
 	vehicle_audio.name = "VehicleAudio"
 	add_child(vehicle_audio)
 	if car.has_method("set_command"):
@@ -77,8 +98,11 @@ func _ready() -> void:
 	var ui := CanvasLayer.new()
 	ui.layer = 20
 	add_child(ui)
+	ui.add_child(telemetry)
 	ui.add_child(hud)
 	ui.add_child(menu)
+	ui.add_child(radial)
+	radial.lab = self
 	for script in [preload("res://lab/weather/Night.gd"), preload("res://lab/weather/WetRoad.gd"), preload("res://lab/weather/Rain.gd")]:
 		var module: Node = script.new()
 		module.name = script.resource_path.get_file().get_basename()
@@ -88,6 +112,7 @@ func _ready() -> void:
 	road_lights = _bind_module(preload("res://lab/lights/RoadLights.gd"))
 	mirrors = _bind_module(preload("res://lab/camera/Mirrors.gd"))
 	adaptive = _bind_module(preload("res://lab/AdaptiveQuality.gd"))
+	telemetry.bind(self)
 	menu.setup(self)
 	camera.keep_aspect = Camera3D.KEEP_HEIGHT
 	_follow(0.0)
@@ -101,6 +126,8 @@ func _bind_module(script: Script) -> Node:
 	return module
 
 func apply_quality(ceiling: float, fps: int) -> void:
+	lighting_quality.apply(self,menu.state)
+	display_effects.apply(self,menu.state)
 	if mirrors:
 		mirrors.set_quality(menu.state.mirrors)
 	if adaptive:
@@ -136,7 +163,6 @@ func toggle_course() -> void:
 		course.queue_free()
 	else:
 		add_child(preload("res://lab/course/TestCourse.tscn").instantiate())
-	hud.course_button.text = "Трасса" if course else "Площадка"
 	apply_weather()
 	reset()
 
@@ -196,6 +222,10 @@ func _reset_camera() -> void:
 	snap = true
 	_follow(0.0)
 
+func open_radial() -> void:
+	if not menu.visible and not radial.visible:
+		radial.open()
+
 func pause_game(active: bool) -> void:
 	finger = -1
 	hold = 0
@@ -223,7 +253,7 @@ func _input(event: InputEvent) -> void:
 				JOY_BUTTON_A, JOY_BUTTON_B: pass
 				JOY_BUTTON_X: cycle_mode()
 				JOY_BUTTON_Y: change_view()
-				JOY_BUTTON_BACK: ignition()
+				JOY_BUTTON_BACK: open_radial()
 				JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
 					var direction := -1 if event.button_index == JOY_BUTTON_DPAD_LEFT else 1
 					if car.manual and driver.bumper_pedals: shift(direction)
@@ -247,6 +277,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
+			KEY_TAB: open_radial()
 			KEY_R: reset()
 			KEY_I: ignition()
 			KEY_K: gearbox()
@@ -256,6 +287,8 @@ func _input(event: InputEvent) -> void:
 			KEY_L: lights()
 			KEY_T: toggle_course()
 			KEY_M: cycle_mode()
+			KEY_F3: menu._change((menu.state.telemetry + 1) % 3, "telemetry")
+			KEY_F4: telemetry.toggle_recording()
 			KEY_N: menu._change((menu.state.night + 1) % 5, "night")
 			KEY_F: toggle_high()
 			KEY_Q: toggle_signal(-1)
@@ -280,7 +313,7 @@ func shift(step: int) -> void:
 		_read()
 
 func cycle_mode() -> void:
-	menu.state.drive = (drive_mode + 1) % 3
+	menu.state.drive = (drive_mode + 1) % menu.ROWS.drive[1].size()
 	menu.controls.drive.select(menu.state.drive)
 	apply_mode(menu.state.drive)
 
@@ -290,11 +323,14 @@ func apply_mode(index: int) -> void:
 	drive_mode = index
 	if car.has_method("set_drive_mode"):
 		car.call("set_drive_mode", index)
-	hud.mode_button.text = menu.ROWS.drive[1][index]
-	hud.mode_button.add_theme_color_override("font_color", [Color.WHITE, hud.ORANGE, Color("71d5ff")][index])
+	hud.mode_button.text = "     " + menu.ROWS.drive[1][index]
+	hud.mode_button.add_theme_color_override("font_color", [Color.WHITE, hud.ORANGE, Color("71d5ff"), Color("72efac")][index])
 
 func change_view() -> void:
-	camera_mode = (camera_mode + 1) % 4
+	set_view((camera_mode + 1) % 4)
+
+func set_view(index: int) -> void:
+	camera_mode = index
 	rig.set_cabin(camera_mode == rig.CABIN)
 	vehicle_audio.set_cabin(camera_mode == rig.CABIN)
 	_reset_camera()
@@ -360,6 +396,7 @@ func _read() -> void:
 	elif car.has_method("get_telemetry"):
 		dashboard = car.call(&"get_telemetry")
 	dashboard.headlights = headlights
+	if offroad: dashboard.redline = car.spec.redline
 	dashboard.wipers = menu.state.wipers
 	if road_lights:
 		dashboard.high = road_lights.high
@@ -399,8 +436,18 @@ func _follow(dt: float) -> void:
 		orbit, base_fov, clampf(camera_motion, 0.0, 1.0), dt, snap)
 	contact.position = Vector3(pose.origin.x,0.009,pose.origin.z)
 	contact.rotation.y = heading
-	contact.scale = Vector3.ONE*clampf(1.0-pose.origin.y,0.01,1.0)
+	if contact.visible:
+		_update_contact(pose)
 	snap = false
 
-
-
+func _update_contact(pose: Transform3D) -> void:
+	# The decal lives on the test floor. Sample the same interpolated wheel
+	# transforms as the renderer, not the previous physics tick's contacts.
+	var mat: ShaderMaterial = contact.mesh.material
+	var shade := Vector4.ZERO
+	for i in view.hubs.size():
+		var hub := view.hubs[i].get_global_transform_interpolated().origin
+		var radius: float = car.wheels[i].rest.y if compact_dashboard else view.hubs[i].position.y
+		shade[i] = 1.0 - smoothstep(0.005,0.115,hub.y - radius)
+	mat.set_shader_parameter("tire_weight",shade)
+	mat.set_shader_parameter("body_weight", (1.0 - smoothstep(0.025,0.54,pose.origin.y)) * smoothstep(0.2,0.9,pose.basis.y.y))

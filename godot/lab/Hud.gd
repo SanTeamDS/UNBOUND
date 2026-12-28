@@ -16,7 +16,6 @@ const CABIN_COMPACT_SIZE := Vector2(224,68)
 
 var lab: Node
 var reset_button: Button
-var course_button: Button
 var mode_button: Button
 var progress := ProgressBar.new()
 var speed := 0
@@ -31,13 +30,7 @@ var gear_box := box(ORANGE,10)
 
 var _toolbar: Array[Button] = []
 var _shifts: Array[Button] = []
-var _motor: Button
-var _box_mode: Button
 var _hydro := false
-var _panel: Array[Button] = []
-var _lights: Button
-var _toggle: Button
-var _open := false
 var _area := Rect2()
 var _dash := Rect2()
 var _base := DASH_SIZE
@@ -76,15 +69,14 @@ func _ready() -> void:
 	speed_box.shadow_size = 5
 	speed_box.shadow_offset = Vector2(0,3)
 	_build_toolbar()
-	_build_panel()
 	resized.connect(_layout)
 	_layout()
 
-func _button(title: String, width: int, hint: String, action: Callable, panel := false) -> Button:
+func _button(title: String, width: int, hint: String, action: Callable) -> Button:
 	var btn := Button.new()
 	btn.text = title
 	btn.tooltip_text = hint
-	btn.custom_minimum_size = Vector2(width,60 if panel else 56)
+	btn.custom_minimum_size = Vector2(width,58)
 	btn.focus_mode = FOCUS_NONE
 	btn.add_theme_stylebox_override("normal",box(INK))
 	btn.add_theme_stylebox_override("hover",box(Color("2d4054")))
@@ -92,28 +84,23 @@ func _button(title: String, width: int, hint: String, action: Callable, panel :=
 	add_child(btn)
 	if action.is_valid():
 		btn.pressed.connect(action)
-	if panel:
-		_panel.append(btn)
-		btn.draw.connect(_draw_switch.bind(btn, _panel.size()-1))
-		btn.hide()
-	else:
-		_toolbar.append(btn)
+	_toolbar.append(btn)
 	return btn
 
 func _build_toolbar() -> void:
 	if lab.has_method("ignition") and lab.car.has_method("toggle_engine"):
-		_motor = _button("Заглушить",118,"Пуск и остановка на стоянке  •  I",lab.ignition)
-		_box_mode = _button("АКПП",82,"Сменить коробку  •  K",lab.gearbox)
 		for step in [-1,1]:
 			var btn := _button("−" if step < 0 else "+",86,"Передача вниз / вверх  •  Z / X",lab.shift.bind(step))
 			_toolbar.erase(btn)
 			btn.add_theme_font_size_override("font_size",28)
 			btn.hide()
 			_shifts.append(btn)
-	mode_button = _button("Комфорт",114,"Сменить режим вождения  •  M",func(): lab.call("cycle_mode"))
-	course_button = _button("Трасса",110,"Сменить трассу и вернуться на старт  •  T",func(): lab.call("toggle_course"))
-	_lights = _button("Фары",82,"Включить или выключить фары  •  L",func(): lab.call("lights"))
-	_toggle = _button("Сигналы  ⌄",126,"Поворотники, аварийка, дальний свет и дворники",_toggle_panel)
+	mode_button = _button("Меню",180,"Круговое меню  •  Tab / Back",func(): lab.call("open_radial"))
+	mode_button.draw.connect(func():
+		var p := Vector2(26,29)
+		for i in 6:
+			mode_button.draw_arc(p,10,i*TAU/6+0.12,(i+1)*TAU/6-0.12,8,ORANGE,4,true)
+		mode_button.draw_circle(p,3,ORANGE,true,-1,true))
 	_button("Вид",74,"Сменить камеру  •  C",func(): lab.call("change_view"))
 	reset_button = _button("Сброс",88,"Удерживайте для сброса  •  R",Callable())
 	_button("Ⅱ",60,"Пауза и настройки",func(): lab.menu.open())
@@ -127,40 +114,6 @@ func _build_toolbar() -> void:
 	progress.add_theme_stylebox_override("background",StyleBoxEmpty.new())
 	progress.add_theme_stylebox_override("fill",box(ORANGE,2))
 
-func _build_panel() -> void:
-	_button("",68,"Левый поворотник  •  Q",func(): lab.call("toggle_signal",-1),true)
-	_button("",68,"Аварийная сигнализация  •  H",func(): lab.call("toggle_signal",2),true)
-	_button("",68,"Правый поворотник  •  E",func(): lab.call("toggle_signal",1),true)
-	_button("",98,"Дальний свет  •  F",func(): lab.call("toggle_high"),true)
-	_button("",105,"Дворники  •  Авто, выкл., медленно, быстро  •  V",func(): lab.call("cycle_wipers"),true)
-
-func _toggle_panel() -> void:
-	_open = not _open
-	_toggle.text = "Сигналы  ⌃" if _open else "Сигналы  ⌄"
-	_toggle.add_theme_color_override("font_color",ORANGE if _open else Color.WHITE)
-	for btn in _panel:
-		btn.visible = _open
-	_layout()
-
-func _draw_switch(btn: Button, index: int) -> void:
-	var center := btn.size * 0.5
-	match index:
-		0, 2:
-			var side := index - 1
-			Symbols.arrow(btn,center,side,GREEN if _signal_mode in [side,2] else Color.WHITE,1.3)
-		1:
-			Symbols.hazard(btn,center,RED if _signal_mode == 2 else Color("ff9c91"))
-		3, 4:
-			var color := Color.WHITE
-			if index == 3:
-				if _high: color = BLUE
-				Symbols.lamp(btn,center - Vector2(0,10),true,color)
-			else:
-				if _wipers >= 2: color = BLUE
-				Symbols.wiper(btn,center - Vector2(0,10),color)
-			btn.draw_string(ThemeDB.fallback_font,Vector2(0,51),"Дальний" if index == 3 else WIPERS[_wipers],
-				HORIZONTAL_ALIGNMENT_CENTER,btn.size.x,15,color)
-
 func _layout() -> void:
 	_area = Rect2(Vector2.ZERO,size)
 	if OS.has_feature("mobile"):
@@ -170,14 +123,7 @@ func _layout() -> void:
 	var margin := 24 if _area.size.x >= 780 else 10
 	var right := _area.end.x - margin
 	var top := _area.position.y + (22 if _area.size.y >= 600 else 10)
-	# Keep room for the optional FPS counter on the left.
-	if _area.size.x < 1010:
-		top = _place_row(_toolbar.slice(0,2),right,top,margin)
-		top = _place_row(_toolbar.slice(2),right,top,margin)
-	else:
-		top = _place_row(_toolbar,right,top,margin)
-	if _open:
-		top = _place_row(_panel,right,top,margin)
+	top = _place_row(_toolbar,right,top,margin)
 	if _shifts and _shifts[0].visible:
 		top = _place_row(_shifts,right,top,margin)
 	_warning_y = top
@@ -226,17 +172,9 @@ func _place_dash() -> void:
 		queue_redraw()
 
 func display(data: Dictionary, warning: bool) -> void:
-	if _motor:
-		var running: bool = data.get("engine_running",true)
-		var starting: bool = data.get("starter",0.0) > 0
-		var caption := "Пуск…" if starting else ("Заглушить" if running else "Запустить")
-		if _motor.text != caption:
-			_motor.text = caption
-			_motor.add_theme_color_override("font_color",Color.WHITE if running else GREEN)
+	if _shifts:
 		var manual: bool = data.get("manual",false)
 		if _shifts[0].visible != manual:
-			_box_mode.text = "МКПП" if manual else "АКПП"
-			_box_mode.add_theme_color_override("font_color",ORANGE if manual else Color.WHITE)
 			for btn in _shifts: btn.visible = manual
 			_layout()
 	var water: bool = data.get("hydro",0.0) > 0.28
@@ -246,22 +184,19 @@ func display(data: Dictionary, warning: bool) -> void:
 	_place_dash()
 	var next_speed := roundi(absf(data.get("speed_kmh",0)))
 	var n: int = data.get("gear",1)
-	rpm = clampf(data.get("rpm",0)/REDLINE,0,1)
-	var revs := roundi(rpm * REDLINE / 10) * 10
+	var limit: float = data.get("redline",REDLINE)
+	rpm = clampf(data.get("rpm",0)/limit,0,1)
+	var revs := roundi(rpm * limit / 10) * 10
 	var assists := int(data.get("abs",false)) | (int(data.get("tcs",false)) << 1) | (int(data.get("esc",false)) << 2)
 	var lights: bool = data.get("headlights",false)
 	var high: bool = data.get("high",false)
 	var blink: bool = data.get("blink",false)
 	var direction: int = data.get("signal_mode",0)
 	var wiper := clampi(data.get("wipers",0),0,3)
-	if lights != _headlights:
-		_lights.add_theme_color_override("font_color",GREEN if lights else Color.WHITE)
 	if direction != _signal_mode or high != _high or wiper != _wipers:
 		_signal_mode = direction
 		_high = high
 		_wipers = wiper
-		for btn in _panel:
-			btn.queue_redraw()
 		queue_redraw()
 	if next_speed == speed and n == gear_number and revs == _rpm_value and edge == warning \
 			and assists == _assists and blink == _blink and lights == _headlights:

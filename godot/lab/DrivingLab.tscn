@@ -72,6 +72,7 @@ mesh = SubResource("plane")
 cast_shadow = 0
 
 [node name="Contact" type="MeshInstance3D" parent="."]
+physics_interpolation_mode = 2
 mesh = SubResource("patch")
 cast_shadow = 0
 

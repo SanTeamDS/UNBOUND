@@ -10,7 +10,7 @@ func reset() -> void:
 	parking = 0.0
 	_reverse = 0.0
 
-func update(dt: float, service: float, handbrake: float, speed: float, beta: float, drive_mode: int) -> void:
+func update(dt: float, service: float, handbrake: float, speed: float, beta: float, drive_mode: int, assist := -1) -> void:
 	# Reach full pressure in three ticks at 60 Hz. Release immediately so a
 	# direction change or throttle command never works against residual brakes.
 	var target := clampf(service, 0.0, 1.0)
@@ -19,7 +19,8 @@ func update(dt: float, service: float, handbrake: float, speed: float, beta: flo
 
 	# A short pull must reach the rear wheels on the very first tick.
 	parking = clampf(handbrake, 0.0, 1.0)
-	if drive_mode != 2 and speed > 3.0:
+	var soften := drive_mode in [0, 1] if assist == -1 else assist == 1
+	if soften and speed > 3.0:
 		var onset := 0.09 if drive_mode == 0 else 0.115
 		var slide := smoothstep(onset, onset + 0.15, absf(beta)) * smoothstep(3.0, 7.0, speed)
 		parking *= 1.0 - 0.7 * slide

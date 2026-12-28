@@ -65,12 +65,13 @@ func run() -> void:
 			lab.road_lights._process(1.0 / 3.0)
 		check(lab.road_lights.signal_mode == 2 and lab.road_lights.blink == phase, "Hazard phase")
 		check(view.reverse.emission_energy_multiplier > 0 and view.reverse_beams[1].visible and view.rear.emission_energy_multiplier > tail, "Red and white stay on")
-	for i in 100: await physics_frame
 	car.set_command(0, 0, 0, 0)
 	await process_frame
 	await process_frame
 	check(car.gear == -1 and view.rear.emission_energy_multiplier == 0 and view.reverse_beams[1].visible, "Release brake while still in R")
 	car.set_command(0, 1, 0, 0)
+	for i in 100: await physics_frame
+	check(car.linear_velocity.z < 0 and not car.braking, "Holding forward clears brake and reverses direction")
 	await process_frame
 	await process_frame
 	check(car.gear == 1 and view.reverse.emission_energy_multiplier == 0 and not view.reverse_beams[0].visible, "Leaving R extinguishes white lamps and beams")

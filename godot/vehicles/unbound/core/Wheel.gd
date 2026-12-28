@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Suspension := preload("SuspensionV2.gd")
 const SURFACES := {
 	"dry": Vector2(1, 1), "wet": Vector2(0.72, 1.1),
 	"gravel": Vector2(0.58, 2.3), "grass": Vector2(0.48, 3), "ice": Vector2(0.15, 0.6)
@@ -8,9 +9,19 @@ const SURFACES := {
 var node: Node3D
 var rest: Vector3
 var ray := PhysicsRayQueryParameters3D.new()
+# Sample just inside the rounded shoulders of the 245 mm tire.
+const TREAD_HALF_M := 0.108
 var offset := Vector3.ZERO
 var contact_point: Vector3 = Vector3.ZERO
 var cornering_stiffness := 8.0
+var tire_kind := 0
+var flex := preload("TireFlex.gd").new()
+var condition := preload("TireCondition.gd").new()
+var reference_n := 0.0
+var camber_rad := 0.0
+var link_camber := 0.0
+var hub := preload("Unsprung.gd").new()
+var _available_grip := 1.0
 var side_response := 0.0
 var tread_offset_m := 0.0
 const TREAD_TRAVEL_M := 0.045
@@ -51,10 +62,10 @@ func _init(target: Node3D, center: Vector3, car: RID, mask: int) -> void:
 func animate(dt: float) -> void:
 	spin = wrapf(spin - omega * dt, -PI, PI)
 	node.position = rest + Vector3.UP * compression
-	node.basis = Basis(Vector3.UP, -angle) * Basis(Vector3.RIGHT, spin)
+	node.basis = Basis(Vector3.UP, -angle) * Basis(Vector3.BACK, -link_camber) * Basis(Vector3.RIGHT, spin)
 
-# Sample both ends of the rolling arc. Only refine at a discontinuity,
-# so a flat road needs three rays per wheel and no shape allocations.
+# Three longitudinal strips share the same ray query. A plane takes nine
+# rays, with refinement only for a raised edge or a missing center.
 func _support(space: PhysicsDirectSpaceState3D, zero: Vector3, up: Vector3, travel: float) -> Dictionary:
 	var origin := zero + up * (rest.y + travel)
 	var end := zero - up * travel
@@ -69,6 +80,57 @@ func _support(space: PhysicsDirectSpaceState3D, zero: Vector3, up: Vector3, trav
 			height = up.dot(best.position - zero)
 	var center_height := height
 	var center_normal: Vector3 = up if best.is_empty() else best.normal
+	compression = height
+	best = _arc(space, zero, up, travel, center_height, center_normal, best)
+	var center_support := compression
+	var across := forward.cross(up) * TREAD_HALF_M
+	for side in 2:
+		var shift := across if side == 0 else -across
+		var shoulder := zero + shift
+		ray.from = origin + shift
+		ray.to = end + shift
+		var hit := space.intersect_ray(ray)
+		var previous := compression
+		if not hit.is_empty() and hit.normal.y >= 0.35 and up.dot(hit.normal) > 0.55:
+			var rise := up.dot(hit.position - zero)
+			if rise > compression and rise <= travel + 0.18 and center_normal.dot(hit.position - zero - up * center_height) >= 0.006:
+				compression = rise
+			else:
+				hit.clear()
+		elif not hit.is_empty():
+			hit.clear()
+		# Compare to the original center plane even on a bank.
+		var plane := center_height - center_normal.dot(shift) / up.dot(center_normal)
+		hit = _arc(space, shoulder, up, travel, plane, center_normal, hit)
+		if compression <= previous:
+			continue
+		# Find the inner edge of the raised patch. Blend its contribution
+		# by overlap, keeping the actual collider, surface and contact point.
+		var near := 0.0
+		var far := 1.0
+		var along := forward * forward.dot(hit.position - shoulder)
+		for i in 4:
+			var mid := (near + far) * 0.5
+			var delta := along + shift * mid
+			ray.from = origin + delta
+			ray.to = end + delta
+			var sample := space.intersect_ray(ray)
+			if not sample.is_empty() and sample.normal.y >= 0.35 and up.dot(sample.normal) > 0.55 and absf(hit.normal.dot(sample.position - hit.position)) < 0.005:
+				far = mid
+				hit = sample
+			else:
+				near = mid
+		var blended := lerpf(center_support, compression, 1.0 - smoothstep(0.0, 1.0, near))
+		compression = maxf(previous, blended)
+		if blended > previous:
+			best = hit
+	return best
+
+func _arc(space: PhysicsDirectSpaceState3D, zero: Vector3, up: Vector3, travel: float,
+		center_height: float, center_normal: Vector3, best: Dictionary) -> Dictionary:
+	var origin := zero + up * (rest.y + travel)
+	var end := zero - up * travel
+	var height := compression
 	var radius := rest.y
 	for side in 2:
 		var axis := forward if side == 0 else -forward
@@ -81,6 +143,8 @@ func _support(space: PhysicsDirectSpaceState3D, zero: Vector3, up: Vector3, trav
 		var rise := up.dot(edge.position - zero)
 		# Ignore continuous slopes, seams and tall obstacles above the axle.
 		if center_normal.dot(edge.position - zero - up * center_height) < 0.006 or rise > travel + 0.18:
+			continue
+		if rise <= height and absf(axis.dot(edge.normal)) < 0.0001:
 			continue
 		var near := 0.0
 		for i in 4:
@@ -122,6 +186,7 @@ func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, f
 	load_n = 0
 	surface = "air"
 	if not grounded:
+		hub.reset()
 		contact_point = Vector3.ZERO
 		velocity = Vector3.ZERO
 		normal = up
@@ -148,22 +213,10 @@ func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, f
 		velocity -= body.linear_velocity + body.angular_velocity.cross(hit.position - body.to_global(body.center_of_mass))
 	elif body is StaticBody3D:
 		velocity -= body.constant_linear_velocity + body.constant_angular_velocity.cross(hit.position - body.global_position)
-	var stroke := compression
-	compression = minf(stroke, travel)
 	var rate := -velocity.dot(normal) / up.dot(normal)
-	var w := TAU * freq
-	# Softer low-speed compression allows load transfer, firmer rebound
-	# dissipates the stored spring energy. Open the high-speed circuit
-	# on landing, limiting the force per corner even on deep impacts.
-	var impact := smoothstep(0.9, 3.8, rate)
-	var deep := smoothstep(0.35, 1.0, stroke / travel)
-	var valving := lerpf(0.76, 1.42, impact) if rate > 0 else 0.94 + deep * 0.18
-	var damper := 2.0 * damping * w * rate * valving
-	# Scale the bump stop with available stroke. Limit the extra load
-	# over sharp steps, while retaining bottom-out support on landings.
-	var bump := clampf(stroke / travel - 0.7, 0.0, 0.5)
-	var support := 9.81 + w*w*compression + damper + lerpf(19.0, 40.0, impact)*bump*bump
-	load_n = weight_mass * clampf(support, 0.0, 65.0 + 55.0 * impact)
+	var stroke := hub.update(state.step, compression, rate, tire_kind)
+	compression = clampf(stroke, -travel, travel)
+	load_n = weight_mass * Suspension.support(stroke, travel, rate, freq, damping, tire_kind, rest.z < 0)
 
 func water_contact(dt: float, depth: float, tread: float, pressure: float) -> void:
 	depth_mm = depth if grounded and load_n > 0 else 0.0
@@ -184,13 +237,15 @@ func water_contact(dt: float, depth: float, tread: float, pressure: float) -> vo
 # Compute lateral deformation before torque allocation. The time bound also
 # lets a stopped/reversing tire relax. An unloaded patch has no memory.
 func prepare_contact(dt: float, capacity: float, relaxation_length: float) -> void:
-	limit_n = capacity
+	limit_n = capacity * condition.grip_factor
 	forward = forward.slide(normal).normalized()
 	right = forward.cross(normal)
 	longitudinal = forward.dot(velocity)
 	lateral = right.dot(velocity)
 	abs_active = false
 	if limit_n <= 0.0:
+		_available_grip = 1.0
+		flex.reset()
 		force = Vector2.ZERO
 		slip_angle = 0.0
 		side_response = 0.0
@@ -199,8 +254,8 @@ func prepare_contact(dt: float, capacity: float, relaxation_length: float) -> vo
 		return
 	var denom := maxf(absf(longitudinal), 2.5)
 	slip_angle = atan2(lateral, denom)
-	var rate := maxf(18.0, denom / maxf(relaxation_length, 0.01))
-	var rolling := lerpf(side_response, -slip_angle * cornering_stiffness, 1.0 - exp(-dt * rate))
+	var rolling := flex.update(dt, slip_angle, longitudinal, cornering_stiffness, relaxation_length,
+			load_n if reference_n > 0 else capacity, reference_n, camber_rad)
 	# At rest a displaced tread can support a cross slope even at zero
 	# velocity. Rolling or wheelspin replaces the rubber in the patch.
 	var sweep := maxf(absf(longitudinal), absf(omega * rest.y))
@@ -218,15 +273,25 @@ func prepare_contact(dt: float, capacity: float, relaxation_length: float) -> vo
 # a gradual fall to sliding friction. Both components use the same scale.
 const PEAK := 1.38
 const LINEAR := 2.0 - PEAK
+# Peak demand, sliding fraction, falloff, recovery time (s).
+const CURVES := [
+	Vector4(PEAK, 0.82, 0.42, 0.055), # Sport
+	Vector4(1.46, 0.85, 0.35, 0.070), # Hatch
+	Vector4(1.41, 0.86, 0.40, 0.090), # Offroad
+]
 
 static func traction_scale(demand: float) -> float:
-	if demand <= LINEAR:
+	return _curve_scale(demand, CURVES[0])
+
+static func _curve_scale(demand: float, curve: Vector4) -> float:
+	var linear := 2.0 - curve.x
+	if demand <= linear:
 		return 1.0
-	if demand < PEAK:
-		var extension := demand - LINEAR
-		return 1.0 - extension * extension / (2.0 * (PEAK - LINEAR) * demand)
-	var excess := demand - PEAK
-	return (0.82 + 0.18 / (1.0 + excess * excess * 0.42)) / demand
+	if demand < curve.x:
+		var extension := demand - linear
+		return 1.0 - extension * extension / (2.0 * (curve.x - linear) * demand)
+	var excess := demand - curve.x
+	return (curve.y + (1.0 - curve.y) / (1.0 + excess * excess * curve.z)) / demand
 
 # Only the wheel inertia needs substeps. Return the mean force for one
 # application at the contact by Jolt, never a sum of the substep forces.
@@ -234,24 +299,38 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 	axle_torque_nm = drive
 	brake_request_nm = brake
 	if limit_n <= 0:
+		_available_grip = 1.0
+		condition.update(dt, 0, longitudinal, 0)
 		omega = move_toward(omega + drive * dt / inertia, 0, brake * dt / inertia)
 		return Vector2.ZERO
 	var denom := maxf(absf(longitudinal), 2.5)
 	var total := Vector2.ZERO
-	const STEPS := 12
-	var step := dt / (STEPS * inertia)
+	# Keep the inertia integrator at 720 Hz. Otherwise changing the chassis
+	# tick changes the stiffness cap and hence the steady-state crawl slip.
+	var substeps := clampi(roundi(dt * 720.0), 1, 48)
+	var step := dt / (substeps * inertia)
 	# Don't reverse slip in one substep when the contact load spikes.
 	var stiffness := minf(10.0, denom / (limit_n * rest.y * rest.y * step))
 	var regulate := use_abs and brake > 0.0 and absf(longitudinal) > 1.5
 	var direction := signf(longitudinal)
 	# Leave more lateral authority under trail braking. Release only brake
 	# torque, never add angular momentum to a locked or airborne wheel.
-	var target_slip := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (PEAK * PEAK)))
+	var curve: Vector4 = CURVES[tire_kind]
+	var recovery := 1.0 - exp(-dt / (substeps * curve.w))
+	var target_slip := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (curve.x * curve.x)))
 	var min_omega := (absf(longitudinal) - target_slip * denom) / rest.y
-	for j in STEPS:
+	for j in substeps:
 		var ratio := (omega * rest.y - longitudinal) / denom
 		var demand := Vector2(ratio * stiffness, side_response)
-		var patch := demand * (limit_n * traction_scale(demand.length()))
+		var magnitude := demand.length()
+		var scale := _curve_scale(magnitude, curve)
+		# Recover only the shared friction ceiling. Small forces and direction
+		# changes still respond immediately, even after a locked-wheel slide.
+		var ceiling := magnitude * scale if magnitude > curve.x else 1.0
+		_available_grip = minf(ceiling, lerpf(_available_grip, ceiling, recovery))
+		if magnitude * scale > _available_grip:
+			scale = _available_grip / magnitude
+		var patch := demand * (limit_n * scale)
 		omega += (drive - patch.x * rest.y) * step
 		var reduction := brake * step
 		if regulate and direction * omega - reduction < min_omega:
@@ -260,10 +339,15 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 		omega = move_toward(omega, 0, reduction)
 		total += patch
 	slip = (omega * rest.y - longitudinal) / denom
-	return total / STEPS
+	var mean := total / substeps
+	var power := maxf(0, mean.x * (omega * rest.y - longitudinal) - mean.y * lateral)
+	condition.update(dt, power, longitudinal, maxf(road_wetness, hydro))
+	return mean
 
 func report() -> Dictionary:
-	return {"contact": grounded, "contact_point": contact_point, "load_n": load_n, "compression": compression, "omega": omega,
+	return {"temperature_c": condition.temperature_c, "pressure_bar": condition.pressure_bar,
+		"wear": condition.wear, "aligning_nm": flex.aligning_nm, "camber_rad": camber_rad,
+		"contact": grounded, "contact_point": contact_point, "load_n": load_n, "compression": compression, "omega": omega,
 		"slip_angle": slip_angle, "slip": slip, "surface": surface, "unknown_surface": grounded and not SURFACES.has(surface),
 		"limit_n": limit_n, "longitudinal_n": force.x, "lateral_n": force.y,
 		"axle_torque_nm": axle_torque_nm, "brake_request_nm": brake_request_nm,

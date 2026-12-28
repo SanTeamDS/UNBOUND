@@ -108,7 +108,30 @@ func run() -> void:
 	await ticks(120)
 	check(car.global_position.distance_to(start.origin) < 0.1 and car.get_telemetry().gear == 1, "Reset failed")
 	check(not lab.has_node("TestCourse"), "Course must start hidden")
-	lab.hud.course_button.pressed.emit()
+	lab.hud.mode_button.pressed.emit()
+	check(lab.radial.visible and paused, "Radial pause")
+	var center: Vector2 = lab.radial.size / 2
+	var scale: float = lab.radial._scale_factor()
+	for point in [center, center + Vector2(335, 0)*scale]:
+		var finger_event := InputEventScreenTouch.new()
+		finger_event.position = point
+		finger_event.pressed = point == center
+		root.push_input(finger_event, true)
+	check(not paused and not lab.has_node("TestCourse"), "Drag out to cancel")
+	lab.open_radial()
+	for down in [true,false]:
+		var mouse := InputEventMouseButton.new()
+		mouse.button_index = MOUSE_BUTTON_LEFT
+		mouse.pressed = down
+		mouse.position = center + Vector2(-180,-105)*scale
+		root.push_input(mouse, true)
+	check(lab.radial.page == 5, "Mouse chooses vehicle")
+	for down in [true,false]:
+		var finger_event := InputEventScreenTouch.new()
+		finger_event.position = center + Vector2(0,210)*scale
+		finger_event.pressed = down
+		root.push_input(finger_event, true)
+	check(not paused and not lab.radial.visible, "Radial resume")
 	await ticks(3)
 	check(lab.has_node("TestCourse"), "Course missing")
 	driver.set_enabled(false)
@@ -124,6 +147,18 @@ func run() -> void:
 	check(not lab.has_node("TestCourse") and car.position.distance_to(start.origin) < 0.1, "Course teardown failed")
 	for button in lab.hud.find_children("*", "Button", true, false):
 		check(lab.hud.get_global_rect().encloses(button.get_global_rect()), "Offscreen HUD button " + button.text)
+	lab.contact.visible = true
+	var mat: ShaderMaterial = lab.contact.mesh.material
+	var hub: Node3D = lab.view.hubs[0]
+	hub.position.y += 0.3
+	hub.reset_physics_interpolation()
+	lab._update_contact(car.global_transform)
+	var weights: Vector4 = mat.get_shader_parameter("tire_weight")
+	check(weights.x == 0 and weights.y > 0.9 and weights.z > 0.9 and weights.w > 0.9, "Only the lifted wheel loses its contact shadow")
+	car.position.y += 1.0
+	car.reset_physics_interpolation()
+	lab._update_contact(car.global_transform)
+	check(mat.get_shader_parameter("tire_weight") == Vector4.ZERO and mat.get_shader_parameter("body_weight") == 0.0, "Airborne decals disappear")
 	print("DrivingLab integration failures: ", failures)
 	lab.vehicle_audio.bind_vehicle(null)
 	lab.queue_free()

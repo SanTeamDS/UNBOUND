@@ -201,7 +201,13 @@ func _axis_value(axis: float, zone: float) -> float:
 	# Half gain near centre for small corrections, full lock at the edge.
 	return signf(axis) * value * (0.5 + 0.5 * value * value)
 
-func _digital_steer(target: float, dt: float) -> float:
+func _speed_blend() -> float:
+	if not (&"speed_enabled" in vehicle) or not vehicle.speed_enabled:
+		return 0.0
+	var velocity := vehicle.linear_velocity
+	return smoothstep(8.0, 32.0, Vector2(velocity.x, velocity.z).length())
+
+func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 	# Consume only the time needed to cross neutral at the faster return rate.
 	var center_rate := return_rate * 1.35
 	if is_zero_approx(target):
@@ -214,7 +220,9 @@ func _digital_steer(target: float, dt: float) -> float:
 			return move_toward(current, 0.0, dt * reversal)
 		dt -= crossing
 		current = 0.0
-	return move_toward(current, target, dt * steer_rate * 1.25)
+	# Soften taps near centre, then restore the normal rate on a sustained press.
+	var gain := 1.0 - 0.5 * blend * (1.0 - smoothstep(0.0, 0.45, absf(current)))
+	return move_toward(current, target, dt * steer_rate * 1.25 * gain)
 
 func _physics_process(dt: float) -> void:
 	if not enabled or not focused or not is_instance_valid(vehicle):
@@ -244,6 +252,11 @@ func _physics_process(dt: float) -> void:
 	if not released:
 		released = maxf(gas, maxf(stop, park)) < 0.08 and is_zero_approx(target)
 		return
-	# VehicleController already limits the physical steering angle per tick.
-	steer = target if precise else _digital_steer(target, dt)
+	var blend := _speed_blend()
+	if precise:
+		# Static curve for both axes. Preserve full lock and immediate release.
+		var margin := 1.0 - absf(target)
+		steer = target * (1.0 - 0.35 * blend * margin * margin)
+	else:
+		steer = _digital_steer(target, dt, blend)
 	vehicle.call(&"set_command", steer, gas, stop, park)

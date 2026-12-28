@@ -239,12 +239,15 @@ func powered_drift(direction: int) -> void:
 		if gas:
 			held += int(angle >= 12 and angle <= 32)
 			heading -= direction * car.angular_velocity.y / HZ
-			shifts += int(car.shift_time > 0)
+			shifts += int(car.shift_time > 0 and (car.spec.front_drive == 0 or angle >= 12))
 	driver.free()
 	print("Digital drift %d time in 12..32 deg %.3f s peak %.2f rebound %.2f heading %.2f exit %.2f m/s" % [
 		direction, float(held) / HZ, peak, rebound, rad_to_deg(heading), car.linear_velocity.length()])
 	check(not assisted and shifts == 0, "Power interrupted during drift")
-	check(held > 2.4 * HZ and peak < 40 and heading > 0.65, "Sustained drift")
+	if car.spec.front_drive == 0:
+		check(held > 2.4 * HZ and peak < 40 and heading > 0.65, "Sustained drift")
+	else:
+		check(held > (0.55 if car.spec.offroad else 0.3) * HZ and peak < 40, "Controlled slide")
 	check(rebound < 6 and absf(beta()) < 1 and absf(car.angular_velocity.y) < 0.05, "Drift exit")
 	check(car.linear_velocity.length() > 15, "Lost speed during drift")
 

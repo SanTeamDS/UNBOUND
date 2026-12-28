@@ -1,5 +1,7 @@
 extends Node3D
 
+signal weather_applied
+
 enum { DAY, NIGHT, DAWN, SUNSET, CYCLE }
 const CYCLE_SECONDS := 180.0
 const StreetLights := preload("res://lab/weather/night/StreetLights.gd")
@@ -18,6 +20,7 @@ var sky_process: int
 var markers: MultiMeshInstance3D
 var marker_quality := -1
 var fill := Node3D.new()
+var cabin := OmniLight3D.new()
 var rear_emission: Color
 var street_lights: StreetLights
 var _mode := DAY
@@ -42,6 +45,7 @@ func bind(lab: Node) -> void:
 	sky_mix = env.ambient_light_sky_contribution
 	sky_process = env.sky.process_mode
 	_bind_fill(lab.car.get_node("VisualBody/Shell"))
+	_bind_cabin(lab)
 	rear_emission = host.view.rear.emission
 	set_process(false)
 
@@ -104,6 +108,7 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	fill.visible = _dark
 	_update_course(_dark, _level)
 	_update_light()
+	weather_applied.emit()
 
 func _update_light() -> void:
 	# Noon, sunset, midnight and sunrise lie at successive quarter turns.
@@ -126,6 +131,11 @@ func _update_light() -> void:
 	env.ambient_light_color = diffuse.lerp(Color("68789b"), moon)
 	env.ambient_light_energy = lerpf(lerpf(ambient_energy, 0.44, evening) + _clouds * 0.11, 0.29, moon)
 	env.ambient_light_sky_contribution = lerpf(lerpf(sky_mix, 0.40, evening), 0.32, moon)
+	cabin.light_color = diffuse.lerp(Color("ffd6ac"), lamps)
+	cabin.light_energy = lerpf(0.38 + 0.10 * _clouds, 0.16, lamps)
+	if env.volumetric_fog_enabled:
+		env.volumetric_fog_density = 0.00065 + 0.00055 * evening + 0.0032 * _clouds
+		env.volumetric_fog_albedo = Color("e4edff").lerp(twilight, 0.24 * evening)
 	sky.set_shader_parameter("twilight", evening * (1.0 - moon))
 	sky.set_shader_parameter("morning", morning)
 	sky.set_shader_parameter("moon_weight", moon)
@@ -208,6 +218,23 @@ func _update_course(night: bool, level: int) -> void:
 
 
 
+func _bind_cabin(lab: Node) -> void:
+	const INTERIOR := 1 << 16
+	var body: Node3D = lab.car.get_node("VisualBody")
+	# Hatch and Offroad share the interior and exterior in a single mesh.
+	# Keep the diffuse light short enough to reach the dash and wheel.
+	for part in body.find_children("*", "GeometryInstance3D", true, false):
+		part.layers |= INTERIOR
+	cabin.name = "CabinBounce"
+	cabin.light_cull_mask = INTERIOR
+	cabin.light_specular = 0.0
+	cabin.light_indirect_energy = 0.0
+	cabin.light_volumetric_fog_energy = 0.0
+	cabin.omni_range = 1.12
+	cabin.omni_attenuation = 0.75
+	cabin.position = lab.rig.eye + Vector3(0.22, -0.07, -0.29)
+	body.add_child(cabin)
+
 func _bind_fill(shell: MeshInstance3D) -> void:
 	const BODY_LAYER := 1 << 17
 	shell.layers |= BODY_LAYER
@@ -220,6 +247,7 @@ func _bind_fill(shell: MeshInstance3D) -> void:
 	light.light_color = Color("e2edff")
 	light.light_energy = 0.72
 	light.light_specular = 0.18
+	light.light_volumetric_fog_energy = 0.0
 	light.omni_range = 9.0
 	light.omni_attenuation = 0.32
 	fill.add_child(light)
@@ -235,6 +263,7 @@ func _bind_fill(shell: MeshInstance3D) -> void:
 		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		halo.position = Vector3(0.59*side,0.888,1.99)
 		if "hatch" in host and host.hatch: halo.position = Vector3(0.79*side,0.88,1.853)
+		if "offroad" in host and host.offroad: halo.position = Vector3(0.88*side,1.51,2.16)
 		halo.rotation = Vector3(-0.25,0.34*side,0.035*side)
 		fill.add_child(halo)
 

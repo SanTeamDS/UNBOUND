@@ -75,7 +75,7 @@ func straight() -> void:
 	check(car.gear == -1 and reverse > 30 and reverse <= car.spec.reverse_kmh + 1, "reverse limit")
 	car.set_command(0, 1, 0, 0)
 	await wait_seconds(2)
-	check(car.gear == -1 and car.linear_velocity.length() < 0.15, "reverse braking")
+	check(car.gear == 1 and car.linear_velocity.z < 0, "brake through reverse into forward")
 	car.set_command(0, 0, 0, 0)
 	car.set_command(0, 1, 0, 0)
 	await wait_seconds(1)

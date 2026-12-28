@@ -43,6 +43,7 @@ func setup(vehicle: RigidBody3D, windows: StandardMaterial3D, shell: MeshInstanc
 			mat.set_shader_parameter("finish",source.albedo_color)
 			mat.set_shader_parameter("metal",source.metallic)
 			mat.set_shader_parameter("rough",source.roughness)
+			mat.set_shader_parameter("leather",source.resource_name in ["C8 | Graphite hide","C8 | Saffron","C8 | Microfibre"])
 			overrides[i] = mat
 		finishes[part] = overrides
 	add_child(instruments)

@@ -1,0 +1,239 @@
+extends Control
+
+const Symbols := preload("res://lab/hud/Symbols.gd")
+const GROUPS := ["Вождение","Камера","Свет","Телеметрия","Погода","Машина"]
+const VIEWS := ["Ближняя","Дальняя","Капот","Салон"]
+const ACCENT := Color("ff9c43")
+const DIM := Color("b0c1d4")
+const DARK := Color("101923")
+var lab: Node
+var page := -1
+var selected := -1
+var labels: Array
+var details: Array
+var pointer := -2
+var stick := Vector2.ZERO
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	hide()
+
+func open() -> void:
+	lab.pause_game(true)
+	show()
+	_page(-1)
+
+func _page(index: int) -> void:
+	page = index
+	selected = -1
+	stick = Vector2.ZERO
+	var m = lab.menu
+	var state = m.state
+	var light = lab.road_lights
+	var drive = m.ROWS.drive[1]
+	var weather = m.ROWS.weather[1]
+	var capture := "Остановить" if lab.telemetry.recording else "Записать"
+	var box := "МКПП" if state.manual else "АКПП"
+	var yes := ["Выкл.", "Вкл."]
+	match page:
+		-1:
+			labels = GROUPS
+			details = [drive[lab.drive_mode],VIEWS[lab.camera_mode],yes[int(lab.headlights)],m.ROWS.telemetry[1][state.telemetry],weather[state.weather],box]
+		0:
+			labels = drive + ["Помощники"]
+			details = ["Плавный руль","Быстрый руль","Увеличенный угол","Прямой газ","Настроить"]
+		1:
+			labels = VIEWS
+			details = ["За машиной","Общий план","От капота","От первого лица"]
+		2:
+			labels = ["Фары","Дальний","Правый","Аварийка","Левый","Дворники"]
+			details = [yes[int(lab.headlights)],yes[int(light.high)],yes[int(light.signal_mode==1)],yes[int(light.signal_mode==2)],yes[int(light.signal_mode==-1)],m.ROWS.wipers[1][state.wipers]]
+		3:
+			labels = ["Скрыть","Динамика","Колёса",capture]
+			details = ["Без панели","Графики","По колёсам","CSV"]
+		4:
+			labels = weather + ["Время суток"]
+			details = ["","Влажно","Умеренный","Сильный",m.ROWS.night[1][state.night]]
+		5:
+			labels = ["Заглушить" if lab.car.engine_running else "Запустить","АКПП" if state.manual else "МКПП","Площадка" if lab.has_node("TestCourse") else "Трасса","Настройки"]
+			details = ["На стоянке","Сменить КПП","На старт","Игра и графика"]
+	queue_redraw()
+
+func close() -> void:
+	hide()
+	pointer = -2
+	lab.pause_game(false)
+
+func back() -> void:
+	if page < 0: close()
+	else: _page(-1)
+
+func choose(index: int) -> void:
+	if index < 0:
+		back()
+		return
+	if page < 0:
+		_page(index)
+		return
+	close()
+	match page:
+		0:
+			if index == 4:
+				lab.menu.open_assists()
+				return
+			lab.menu.state.drive = index
+			lab.menu.controls.drive.select(index)
+			lab.apply_mode(index)
+		1:
+			lab.set_view(index)
+		2:
+			match index:
+				0: lab.lights()
+				1: lab.toggle_high()
+				2: lab.toggle_signal(1)
+				3: lab.toggle_signal(2)
+				4: lab.toggle_signal(-1)
+				5: lab.cycle_wipers()
+		3:
+			if index == 3: lab.telemetry.toggle_recording()
+			else: lab.menu._change(index,"telemetry")
+		4:
+			if index == 4: lab.menu._change((lab.menu.state.night+1)%5,"night")
+			else: lab.menu._change(index,"weather")
+		5:
+			match index:
+				0: lab.ignition()
+				1: lab.gearbox()
+				2: lab.toggle_course()
+				3: lab.menu.open()
+
+func _scale_factor() -> float:
+	return minf(size.x / 680, size.y / 712)
+
+func _sector(v: Vector2) -> int:
+	return posmod(roundi((v.angle() + PI/2) * labels.size() / TAU),labels.size())
+
+func _hover(at: Vector2) -> void:
+	var v := (at - size/2) / _scale_factor()
+	selected = _sector(v) if v.length() >= 103 and v.length() <= 319 else -1
+	queue_redraw()
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		pointer = -2
+		selected = -1
+		queue_redraw()
+
+func _input(e: InputEvent) -> void:
+	if not visible: return
+	get_viewport().set_input_as_handled()
+	if e is InputEventScreenTouch or e is InputEventMouseButton:
+		if e.device == InputEvent.DEVICE_ID_EMULATION: return
+		if e is InputEventMouseButton:
+			if e.button_index == MOUSE_BUTTON_RIGHT and e.pressed:
+				back()
+				return
+			if e.button_index != MOUSE_BUTTON_LEFT: return
+		var id: int = e.index if e is InputEventScreenTouch else -1
+		if e.pressed and pointer == -2:
+			pointer = id
+			_hover(e.position)
+		elif not e.pressed and pointer == id:
+			pointer = -2
+			_hover(e.position)
+			if e.canceled: close()
+			elif (e.position-size/2).length() > 319 * _scale_factor(): close()
+			else: choose(selected)
+	elif (e is InputEventMouseMotion and pointer < 0) or (e is InputEventScreenDrag and e.index == pointer):
+		_hover(e.position)
+	elif e is InputEventJoypadMotion:
+		if lab.pad >= 0 and lab.pad != e.device: return
+		if e.axis not in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]: return
+		if e.axis == JOY_AXIS_LEFT_X: stick.x = e.axis_value
+		if e.axis == JOY_AXIS_LEFT_Y: stick.y = e.axis_value
+		if stick.length() > 0.55:
+			selected = _sector(stick)
+			queue_redraw()
+	elif e is InputEventJoypadButton and e.pressed:
+		if lab.pad >= 0 and lab.pad != e.device: return
+		match e.button_index:
+			JOY_BUTTON_A:
+				if selected >= 0: choose(selected)
+			JOY_BUTTON_B: back()
+			JOY_BUTTON_BACK, JOY_BUTTON_START: close()
+			JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN: _step(1)
+			JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_UP: _step(-1)
+	elif e is InputEventKey and e.pressed and not e.echo:
+		match e.keycode:
+			KEY_TAB: close()
+			KEY_ESCAPE: back()
+			KEY_RIGHT, KEY_DOWN: _step(1)
+			KEY_LEFT, KEY_UP: _step(-1)
+			KEY_ENTER, KEY_SPACE: choose(selected)
+
+func _step(direction: int) -> void:
+	selected = posmod(selected+direction,labels.size()) if selected >= 0 else (0 if direction > 0 else labels.size()-1)
+	queue_redraw()
+
+func _text(at: Vector2, value: String, px: int, color: Color) -> void:
+	draw_string(ThemeDB.fallback_font,at-Vector2(105,0),value,HORIZONTAL_ALIGNMENT_CENTER,210,px,color)
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO,size),Color("07111d97"))
+	draw_set_transform(size/2,0,Vector2.ONE*_scale_factor())
+	var step := TAU/labels.size()
+	for i in labels.size():
+		var a := i*step-PI/2
+		var poly := PackedVector2Array()
+		for j in 33: poly.append(Vector2.from_angle(a+step*(j/32.0-0.5)+0.011-0.022*j/32.0)*310)
+		for j in 33: poly.append(Vector2.from_angle(a+step*(0.5-j/32.0)-0.028+0.056*j/32.0)*111)
+		var focus := selected == i
+		var active: bool = i == [lab.drive_mode,lab.camera_mode,-1,lab.telemetry.level,lab.menu.state.weather,-1,-1][page if page>=0 else 6]
+		draw_colored_polygon(poly, ACCENT if focus else Color("132130f5"))
+		draw_arc(Vector2.ZERO,306,a-step/2+0.02,a+step/2-0.02,40,ACCENT if active or focus else Color("445466"),4,true)
+		var p := Vector2.from_angle(a)*211
+		var color := DARK if focus else Color.WHITE
+		if page == -1: _icon(i,p-Vector2(0,32),DARK if focus else ACCENT)
+		elif page == 2:
+			var at := p-Vector2(0,26)
+			match i:
+				0,1: Symbols.lamp(self,at,i==1,color)
+				2,4: Symbols.arrow(self,at,1 if i==2 else -1,color)
+				3: Symbols.hazard(self,at,color)
+				5: Symbols.wiper(self,at,color)
+		elif active: draw_circle(p-Vector2(0,35),5,ACCENT if not focus else DARK,true,-1,true)
+		var y := 13 if page in [-1,2] else 0
+		_text(p+Vector2(0,y),labels[i],23,color)
+		_text(p+Vector2(0,y+25),details[i],17,DARK if focus else DIM)
+	draw_circle(Vector2.ZERO,101,DARK,true,-1,true)
+	draw_arc(Vector2.ZERO,100,0,TAU,100,Color("657586"),2,true)
+	_text(Vector2(0,-25),"П А У З А",15,ACCENT)
+	_text(Vector2(0,9),"UNBOUND" if page<0 else GROUPS[page],22,Color.WHITE)
+	_text(Vector2(0,42),"Закрыть" if page<0 else "Назад",17,DIM)
+	_text(Vector2(0,344),"Стик + A   ·   B назад" if lab.pad>=0 else "Выберите сектор",17,Color.WHITE)
+
+func _icon(i: int, p: Vector2, c: Color) -> void:
+	match i:
+		0:
+			draw_arc(p,16,0,TAU,38,c,3,true)
+			for angle in [0,PI,PI/2]: draw_line(p,p+Vector2.from_angle(angle)*15,c,3,true)
+			draw_circle(p,5,c)
+		1:
+			draw_rect(Rect2(p-Vector2(18,11),Vector2(36,24)),c,false,3)
+			draw_circle(p,7,c,false,3,true)
+			draw_line(p-Vector2(8,15),p+Vector2(8,-15),c,3)
+		2: Symbols.lamp(self,p,false,c)
+		3:
+			draw_polyline(PackedVector2Array([p+Vector2(-20,2),p+Vector2(-10,2),p+Vector2(-4,-15),p+Vector2(3,14),p+Vector2(9,-3),p+Vector2(19,-3)]),c,3,true)
+		4:
+			draw_circle(p,9,c,false,3,true)
+			for n in 8:
+				var v := Vector2.from_angle(n*TAU/8)
+				draw_line(p+v*13,p+v*18,c,3,true)
+		5:
+			draw_rect(Rect2(p-Vector2(18,3),Vector2(36,13)),c,false,3)
+			draw_polyline(PackedVector2Array([p+Vector2(-15,-3),p+Vector2(-10,-13),p+Vector2(10,-13),p+Vector2(15,-3)]),c,3,true)
+			for x in [-12,12]:
+				draw_circle(p+Vector2(x,3),3,c)
+				draw_line(p+Vector2(x,10),p+Vector2(x,15),c,5)

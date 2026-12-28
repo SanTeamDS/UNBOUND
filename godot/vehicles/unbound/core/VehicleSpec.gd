@@ -24,7 +24,7 @@ extends Resource
 @export var coast_torque := 42.0 # Nm at redline, before gearing
 @export_range(0.0, 1.0) var coast_grip_share := 0.55
 @export_range(0.04, 0.4) var shift_duration := 0.18 # seconds, including clutch ramps
-@export_range(0.01, 0.1) var shift_ramp := 0.06
+@export_range(0.01, 0.1) var shift_ramp := 0.085
 @export_range(0.01, 0.2) var coast_engagement := 0.10 # seconds to engage on lift
 @export var diff_preload := 50.0 # Nm
 @export_range(0.0, 0.45) var diff_power_lock := 0.26 # fraction of axle torque

@@ -49,6 +49,11 @@ void sky() {
 
 	// Broad opposite highlight and reflected ground for the clear coat.
 	if (AT_CUBEMAP_PASS) {
+		// Soft sky panels provide long contour highlights on polished surfaces.
+		vec2 strips = abs(vec2(v.y + 0.13*v.z-0.42,v.y-0.18*v.x-0.21));
+		vec2 lobes = 1.0-smoothstep(vec2(0.022,0.013),vec2(0.068,0.046),strips);
+		float banks = lobes.x*smoothstep(0.38,0.9,abs(v.x)) + lobes.y*smoothstep(0.5,0.93,abs(v.z));
+		daylight += vec3(2.1,2.25,2.5)*banks*(1.0-twilight)*(1.0-cloud_cover);
 		float rim = max(dot(v, normalize(vec3(-sun.x, 0.26, -sun.z))), 0.0);
 		daylight += vec3(2.4, 2.85, 3.25) * (1.0 - 0.7 * twilight) * pow(rim, 7.0) * exp(-180.0 * (h - 0.3) * (h - 0.3));
 		vec3 ground = mix(vec3(0.065, 0.08, 0.105), vec3(0.72, 0.74, 0.77), smoothstep(0.0, 0.6, -v.y));

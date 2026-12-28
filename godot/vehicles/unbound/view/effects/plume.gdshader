@@ -3,6 +3,8 @@ render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, shad
 
 uniform float clock;
 uniform bool economy;
+uniform bool tall;
+uniform bool compact;
 uniform sampler3D turbulence : repeat_enable, filter_linear;
 uniform sampler2D scene_depth : hint_depth_texture, repeat_disable, filter_nearest;
 uniform mat4 world_to_car;
@@ -35,14 +37,16 @@ void vertex() {
 
 	// Displace clouds around the nearest flank or bumper in the moving body frame.
 	vec3 local = (world_to_car*vec4(center,1.0)).xyz;
-	vec2 clearance = abs(local.xz)-vec2(1.08,2.24);
+	vec2 half_size = tall ? vec2(1.08,2.18) : (compact ? vec2(0.88,1.81) : vec2(0.95,2.09));
+	vec2 clearance = abs(local.xz)-half_size;
 	vec2 outward = sign(local.xz)*smoothstep(vec2(-0.15),vec2(0.15),clearance-clearance.yx);
 	float speed = length(car_flow.xz);
 	float wake = smoothstep(0.0,17.0,speed);
 	float reach = 1.0-smoothstep(0.0,1.35,max(clearance.x,clearance.y));
 	vec2 flow = car_flow.xz + yaw_rate*vec2(local.z,-local.x);
 	float pressure = clamp(dot(flow,outward)*0.036,0.0,0.68);
-	vec2 push = outward*reach*(max(0.0,-max(clearance.x,clearance.y))+0.17+pressure);
+	float coupled = smoothstep(0.018,0.22,t);
+	vec2 push = outward*reach*coupled*(min(0.28,max(0.0,-max(clearance.x,clearance.y)))+pressure*0.44);
 	// A counter-rotating pair rolls up behind the rear wheels.
 	float roll = t*(7.0+abs(yaw_rate))+seed*4.0;
 	float swirl = wake*smoothstep(0.0,0.25,t)*(dust ? 0.12 : 0.34);
@@ -50,10 +54,10 @@ void vertex() {
 	push += flow*reach*t*0.095;
 	vec3 offset = vec3(push.x,swirl*(1.0-cos(roll))*0.55,push.y)*mat3(world_to_car);
 	center += offset;
-	float fade = smoothstep(0.0,0.028,t)*(1.0-smoothstep(0.19,1.0,t));
+	float fade = smoothstep(0.0,0.009,t)*(1.0-smoothstep(0.19,1.0,t));
 	float range = distance(center,INV_VIEW_MATRIX[3].xyz);
 	fade *= smoothstep(0.18,1.1,range)*(1.0-smoothstep(24.0,45.0,range));
-	cloud = vec4(radius,0.085+rise+dot(offset,road_up),INSTANCE_CUSTOM.z*fade*(dust ? 1.1 : 1.92),t);
+	cloud = vec4(radius,0.052+rise+dot(offset,road_up),INSTANCE_CUSTOM.z*fade*(dust ? 1.1 : 1.92),t);
 	pigment = vec4(grass ? vec3(0.38,0.31,0.08) : (dust ? vec3(0.65,0.36,0.16) : vec3(0.49,0.53,0.58)),seed*7.0);
 
 	// Conservative view-space projection of a sphere. The quad only bounds rays.
@@ -64,11 +68,14 @@ void vertex() {
 	if (t >= 1.0 || eye.z > radius || cloud.z <= 0.001) VERTEX = vec3(0.0,0.0,1.0);
 }
 
-// Conservative lower shell and cabin in vehicle coordinates.
+// Opaque panels and wheel arches are clipped by scene_depth. Only exclude
+// the passenger space behind transparent windows, tapering towards the roof.
 float outside_body(vec3 p) {
-	vec3 d = abs(p-vec3(0.0,0.49,0.0))-vec3(1.08,0.51,2.24);
-	vec3 roof = abs(p-vec3(0.0,1.09,0.08))-vec3(0.92,0.40,1.49);
-	return smoothstep(0.0,0.16,min(max(max(d.x,d.z),d.y),max(max(roof.x,roof.z),roof.y)));
+	vec3 seat = tall ? vec3(0.0,1.69,0.49) : (compact ? vec3(0.0,1.11,0.36) : vec3(0.0,0.95,0.35));
+	vec3 extent = tall ? vec3(0.95,0.75,1.49) : (compact ? vec3(0.71,0.49,1.08) : vec3(0.72,0.46,0.99));
+	vec3 d = abs(p-seat)-extent;
+	d.xz += smoothstep(0.0,extent.y,p.y-seat.y)*vec2(0.12,0.23);
+	return smoothstep(-0.09,0.01,max(max(d.x,d.z),d.y));
 }
 
 void fragment() {
@@ -98,7 +105,7 @@ void fragment() {
 		vec3 delta = closest+ray*along;
 		vec3 pos = local_start+local_ray*along;
 		float y = cloud.y+dot(delta,road_up);
-		float mask = outside_body(pos)*smoothstep(0.0,0.15,y);
+		float mask = outside_body(pos)*smoothstep(0.0,0.056,y);
 		vec3 p = delta/cloud.x;
 		vec3 uvw = p*0.30+vec3(pigment.a,cloud.w*0.34,pigment.a*0.57);
 		float n = textureLod(turbulence,uvw,0.0).r;
@@ -106,6 +113,7 @@ void fragment() {
 		float density = mask*smoothstep(0.0,0.52,1.0-dot(p,p))*smoothstep(0.24,0.78,n);
 		float sun = clamp(0.52+0.40*dot(p,sun_dir)-0.25*n,0.08,1.0);
 		vec3 lamp = vec3(abs(pos.x)-0.59,pos.y-0.88,pos.z-2.08);
+		if (tall) lamp = vec3(abs(pos.x)-0.88,pos.y-1.51,pos.z-2.16);
 		vec3 glow = rear_light*0.39/(0.32+dot(lamp,lamp));
 		light += density*(sky_rgb*0.70+sun_rgb*sun*(0.43+phase*0.42)+glow);
 		total += density;

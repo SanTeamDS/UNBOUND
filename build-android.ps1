@@ -8,6 +8,7 @@ param(
     [string]$DebugKey = "$HOME\.android\debug.keystore"
 )
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $tools = Get-ChildItem "$Sdk/build-tools" -Directory |
     Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } |
@@ -119,6 +120,7 @@ try {
         'assets/vehicles/unbound/core/Sport.tscn*','assets/vehicles/unbound/core/DriverInput.tscn*',
         'assets/vehicles/unbound/view/geometry.json*','assets/.godot/imported/sport97.glb-*.scn',
         'assets/.godot/imported/hatch.glb-*.scn','assets/vehicles/unbound/core/Hatch.tres*',
+        'assets/.godot/imported/offroad.glb-*.scn','assets/vehicles/unbound/core/Offroad.tres*',
         'lib/arm64-v8a/libgodot_android.so','lib/x86_64/libgodot_android.so')) {
         if (!($entries -like $item)) { throw "Missing APK resource: $item" }
     }

@@ -127,6 +127,8 @@ func _prepare_volume() -> void:
 		_noise.create(Image.FORMAT_L8, 32, 32, 32, false, slices)
 	_plumes.material.set_shader_parameter("turbulence", _noise)
 	_plumes.material.set_shader_parameter("economy", _mobile)
+	_plumes.material.set_shader_parameter("tall", "offroad" in get_parent() and get_parent().offroad)
+	_plumes.material.set_shader_parameter("compact", "hatch" in get_parent() and get_parent().hatch)
 	_plumes.material.render_priority = 2
 
 func _process(_dt: float) -> void:
@@ -270,7 +272,7 @@ func _emit(c: Contact, point: Vector3, normal: Vector3, velocity: Vector3,
 	var side := normal.cross(back)
 	var drift := patch.limit_length(12.0) * 0.075 + back * minf(speed * 0.028, 0.75)
 	drift += side * _random.randf_range(-0.4, 0.4)
-	var origin := point + normal * 0.085 + back * 0.08
+	var origin := point + normal * 0.052 + back * 0.02
 	var size := _random.randf_range(0.82, 1.25)
 	var stretch := back * minf(speed * interval, 2.8)
 	_plumes.push(Transform3D(Basis(drift, normal, stretch), origin),

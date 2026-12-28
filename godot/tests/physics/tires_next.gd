@@ -14,6 +14,8 @@ func run() -> void:
 		car = preload("res://vehicles/unbound/core/Sport.tscn").instantiate()
 		if fraction == 1.0:
 			car.spec = preload("res://vehicles/unbound/core/Hatch.tres")
+		elif fraction == 0.45:
+			car.spec = preload("res://vehicles/unbound/core/Offroad.tres")
 		root.add_child(car)
 		car.spec.front_drive = fraction
 		check_rack()

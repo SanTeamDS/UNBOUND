@@ -13,6 +13,11 @@ def material(name,color,metal=0,rough=.45):
   m.diffuse_color=(*color,1)
   m.metallic=metal
   m.roughness=rough
+  m.use_nodes=True
+  shader=m.node_tree.nodes.get('Principled BSDF')
+  shader.inputs['Base Color'].default_value=(*color,1)
+  shader.inputs['Metallic'].default_value=metal
+  shader.inputs['Roughness'].default_value=rough
   mats[name]=m
  return mats[name]
 def surface(o,m):
@@ -43,6 +48,8 @@ bpy.ops.object.select_all(action='DESELECT')
 for o in objects:
  if o.hide_render or o.type not in ('MESH','CURVE','FONT'):continue
  k=group(o)
+ if any(t and t.name in ('Cabin | Instruments','Cabin | Trail computer') for t in o.data.materials):
+  k='Displays'
  e=o.evaluated_get(dg)
  m=bpy.data.meshes.new_from_object(e,depsgraph=dg)
  if not m or not m.polygons:continue
@@ -55,9 +62,9 @@ for o in objects:
  ob=bpy.data.objects.new('part',m)
  parts[k].append(ob)
  n=len(m.loop_triangles)
- if n>420 and k!='Steering':
+ if n>420 and k not in ('Steering','Displays'):
   dec=ob.modifiers.new('Game','DECIMATE')
-  dec.ratio=.14 if n>95000 else (.27 if n>4000 else .45)
+  dec.ratio=.10 if n>95000 else (.19 if n>4000 else .34)
   if o.name in ('SM_Greenhouse','SM_Tub_Hood') or 'door skin' in o.name:dec.ratio=.58
   if o.name.startswith('Glass_'): dec.ratio=.47
   dec.use_collapse_triangulate=True
