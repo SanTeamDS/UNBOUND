@@ -15,6 +15,7 @@ const TREAD_HALF_M := 0.108
 var offset := Vector3.ZERO
 var contact_point: Vector3 = Vector3.ZERO
 var cornering_stiffness := 8.0
+var slide_falloff := 1.0
 var tire_kind := 0
 var flex := preload("TireFlex.gd").new()
 var condition := preload("TireCondition.gd").new()
@@ -22,7 +23,8 @@ var reference_n := 0.0
 var camber_rad := 0.0
 var link_camber := 0.0
 var hub := preload("Unsprung.gd").new()
-var _available_grip := 1.0
+const ContactPatch := preload("ContactPatch.gd")
+var contact := ContactPatch.new()
 var side_response := 0.0
 var tread_offset_m := 0.0
 const TREAD_TRAVEL_M := 0.045
@@ -35,6 +37,10 @@ var load_n := 0.0
 var limit_n := 0.0
 var force := Vector2.ZERO # contact patch, longitudinal and lateral (N)
 var axle_torque_nm := 0.0
+var diff_nm := 0.0
+var driver_brake_nm := 0.0
+var tcs_brake_nm := 0.0
+var esc_brake_nm := 0.0
 var brake_request_nm := 0.0
 var surface := "air"
 var profile := Vector2.ONE
@@ -248,7 +254,7 @@ func prepare_contact(dt: float, capacity: float, relaxation_length: float) -> vo
 	lateral = right.dot(velocity)
 	abs_active = false
 	if limit_n <= 0.0:
-		_available_grip = 1.0
+		contact.available = 1.0
 		flex.reset()
 		force = Vector2.ZERO
 		slip_angle = 0.0
@@ -273,29 +279,12 @@ func prepare_contact(dt: float, capacity: float, relaxation_length: float) -> vo
 		tread_offset_m = 0.0
 		side_response = rolling
 
-# Linear elastic region, quadratic shoulder with zero slope at peak, then
-# a gradual fall to sliding friction. Both components use the same scale.
-const PEAK := 1.38
-const LINEAR := 2.0 - PEAK
-# Peak demand, sliding fraction, falloff, recovery time (s).
-const CURVES := [
-	Vector4(PEAK, 0.82, 0.42, 0.055), # Sport
-	Vector4(1.46, 0.85, 0.35, 0.070), # Hatch
-	Vector4(1.41, 0.86, 0.40, 0.090), # Offroad
-]
+const CURVES := ContactPatch.CURVES
+const PEAK := ContactPatch.PEAK
+const LINEAR := ContactPatch.LINEAR
 
 static func traction_scale(demand: float) -> float:
-	return _curve_scale(demand, CURVES[0])
-
-static func _curve_scale(demand: float, curve: Vector4) -> float:
-	var linear := 2.0 - curve.x
-	if demand <= linear:
-		return 1.0
-	if demand < curve.x:
-		var extension := demand - linear
-		return 1.0 - extension * extension / (2.0 * (curve.x - linear) * demand)
-	var excess := demand - curve.x
-	return (curve.y + (1.0 - curve.y) / (1.0 + excess * excess * curve.z)) / demand
+	return ContactPatch.traction_scale(demand)
 
 # Only the wheel inertia needs substeps. Return the mean force for one
 # application at the contact by Jolt, never a sum of the substep forces.
@@ -303,7 +292,7 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 	axle_torque_nm = drive
 	brake_request_nm = brake
 	if limit_n <= 0:
-		_available_grip = 1.0
+		contact.available = 1.0
 		condition.update(dt, 0, longitudinal, 0)
 		# Hub friction and windage remain when rolling resistance is gone.
 		var losses := 0.8 + 0.035 * absf(omega)
@@ -311,6 +300,7 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 		return Vector2.ZERO
 	var denom := maxf(absf(longitudinal), 2.5)
 	var total := Vector2.ZERO
+	var dissipation := 0.0
 	# Keep the inertia integrator at 720 Hz. Otherwise changing the chassis
 	# tick changes the stiffness cap and hence the steady-state crawl slip.
 	var substeps := clampi(roundi(dt * 720.0), 1, 48)
@@ -322,21 +312,15 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 	# Leave more lateral authority under trail braking. Release only brake
 	# torque, never add angular momentum to a locked or airborne wheel.
 	var curve: Vector4 = CURVES[tire_kind]
+	curve.z *= slide_falloff
 	var recovery := 1.0 - exp(-dt / (substeps * curve.w))
 	var target_slip := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (curve.x * curve.x)))
 	var min_omega := (absf(longitudinal) - target_slip * denom) / rest.y
 	for j in substeps:
 		var ratio := (omega * rest.y - longitudinal) / denom
-		var demand := Vector2(ratio * stiffness, side_response)
-		var magnitude := demand.length()
-		var scale := _curve_scale(magnitude, curve)
-		# Recover only the shared friction ceiling. Small forces and direction
-		# changes still respond immediately, even after a locked-wheel slide.
-		var ceiling := magnitude * scale if magnitude > curve.x else 1.0
-		_available_grip = minf(ceiling, lerpf(_available_grip, ceiling, recovery))
-		if magnitude * scale > _available_grip:
-			scale = _available_grip / magnitude
-		var patch := demand * (limit_n * scale)
+		var patch := contact.solve(ratio, side_response, stiffness, limit_n, curve, recovery,
+				condition.street_compound and ratio * longitudinal > 0.0)
+		dissipation += maxf(0.0, patch.x * ratio * denom - patch.y * lateral)
 		omega += (drive - patch.x * rest.y) * step
 		var reduction := brake * step
 		if regulate and direction * omega - reduction < min_omega:
@@ -346,7 +330,7 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 		total += patch
 	slip = (omega * rest.y - longitudinal) / denom
 	var mean := total / substeps
-	var power := maxf(0, mean.x * (omega * rest.y - longitudinal) - mean.y * lateral)
+	var power := dissipation / substeps
 	condition.update(dt, power, longitudinal, maxf(road_wetness, hydro))
 	return mean
 

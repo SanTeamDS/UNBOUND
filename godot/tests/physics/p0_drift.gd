@@ -15,13 +15,21 @@ func run() -> void:
 	root.add_child(car)
 	for side in [1,-1]:
 		await drift(side)
+	for side in [1,-1]:
+		await drift(side, true)
 	print("Drift failures ", failures)
 	quit(1 if failures else 0)
 
 # Only the rolling start sets body and wheel speeds. From here on the driver
 # sees the previous sample and controls the car solely through set_command.
-func drift(side: int) -> void:
-	await start(18.0, 2)
+func drift(side: int, direct := false) -> void:
+	if direct:
+		var off := {}
+		for key in car.assist_defaults(3):
+			off["aid_" + key] = 1
+		car.set_assists(off)
+		car.set_manual(true)
+	await start(18.0, 3 if direct else 2)
 	var held := 0
 	var longest := 0
 	var peak := 0.0
@@ -49,6 +57,15 @@ func drift(side: int) -> void:
 			steer = clampf(-0.49 - 0.041 * error - 0.47 * (yaw - 0.55), -1, 1)
 			if i >= 12:
 				gas = clampf(0.9 - 0.02 * error, 0, 1)
+		if direct:
+			# Test driver controls a target road-wheel angle through the
+			# progressive rack. No changes to the production steering state.
+			var degrees := 6.0
+			if i >= EXIT:
+				degrees = -angle - 6.0 * yaw
+			elif i >= 5:
+				degrees = -angle + 9.0 - 10.0 * (yaw - 0.55) - 0.35 * (angle - 20.0)
+			steer = signf(degrees) * pow(minf(1.0, absf(degrees) / car.spec.steering_deg), 0.38)
 		car.set_command(steer * side, gas, 0, float(pull))
 		await physics_frame
 		angle = -beta() * side
@@ -62,7 +79,7 @@ func drift(side: int) -> void:
 			assisted = assisted or (not pull and wheel.brake_request_nm > 0.001)
 		bad_surface += int(not dry)
 		interventions += int(assisted)
-		invalid_profile += int(car.drive_mode != 2 or not car.abs_enabled or car.tcs_enabled \
+		invalid_profile += int(car.drive_mode != (3 if direct else 2) or car.abs_enabled == direct or car.speed_enabled == direct or car.tcs_enabled \
 				or car.stability_enabled or car.start_enabled or car.counter_enabled \
 				or car.drift_enabled or car.parking_enabled or car.split_enabled)
 		if gas > 0:
@@ -76,6 +93,7 @@ func drift(side: int) -> void:
 			settled = settled + 1 if stable else 0
 
 	var label := "right" if side > 0 else "left"
+	if direct: label += " Normal OFF"
 	var speed := -car.linear_velocity.dot(car.global_basis.z)
 	print("%s held %d (%.3f s) peak %.3f rebound %.3f heading %.2f counter %d" % [
 		label, longest, float(longest) / HZ, peak, rebound, rad_to_deg(heading), counter_ticks])

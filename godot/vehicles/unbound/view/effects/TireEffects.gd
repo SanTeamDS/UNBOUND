@@ -19,15 +19,30 @@ class Contact:
 	var distance := 0.0
 	var next_puff := 0.0
 	var slip := 0.0
-	var lateral_work := 0.0
+	var smoke_heat := 0.0
+	# Actual dry smoke submitted this physics tick, zero between puffs.
+	var smoke_emitted := 0.0
 
 	func stop() -> void:
 		surface = -1
 		strength = 0.0
 		distance = 0.0
 		slip = 0.0
-		lateral_work = 0.0
+		smoke_heat = 0.0
+		smoke_emitted = 0.0
 		next_puff = 0.0
+
+	func dry_density(dt: float, spin_speed: float, scrub: float, intensity: float) -> float:
+		# Marks react immediately. Dense smoke needs sustained sliding under load.
+		# Bound the heating rate so one extreme wheel-speed spike cannot saturate it.
+		var spin_work := smoothstep(3.0, 8.0, spin_speed)
+		var lateral_work := smoothstep(3.2, 6.5, scrub)
+		var demand := maxf(spin_work, lateral_work) * intensity
+		var rate := 1.25 if demand > smoke_heat else 3.5
+		smoke_heat = move_toward(smoke_heat, demand, dt * rate)
+		# A hard lock or burnout can give a faint initial wisp.
+		var wisp := 0.035 * spin_work * smoothstep(0.0, 0.06, smoke_heat)
+		return demand * (wisp + (1.0 - wisp) * smoothstep(0.16, 1.0, smoke_heat))
 
 class Batch extends MultiMeshInstance3D:
 	var next := 0
@@ -187,6 +202,7 @@ func _physics_process(dt: float) -> void:
 		set_process(_plumes.visible)
 
 func _sample(wheel: RefCounted, c: Contact, dt: float) -> void:
+	c.smoke_emitted = 0.0
 	var surface: int = SURFACES.get(wheel.surface, -1)
 	if not wheel.grounded or wheel.load_n <= 100.0 or surface < 0:
 		c.stop()
@@ -218,19 +234,22 @@ func _sample(wheel: RefCounted, c: Contact, dt: float) -> void:
 	c.slip = maxf(slip, c.slip - dt * 7.5)
 	var intensity := c.slip * load_factor
 	var loose := surface >= 2
-	# Rubber marks start before visible smoke. Integrate lateral friction
-	# work per unit load over a short cooling window, independent of FPS.
-	var scrub: float = maxf(0.0, -wheel.force.y * wheel.lateral) / wheel.load_n
-	c.lateral_work = lerpf(c.lateral_work, scrub, 1.0 - exp(-dt / 0.18))
 	var rolling := smoothstep(1.0, 16.0, speed) * load_factor if loose else 0.0
-	if _level == FULL and not _wet and surface != 1 and _time >= c.next_puff and wheel.road_wetness <= 0.0:
-		var smoke := maxf(spin, smoothstep(2.8, 5.0, c.lateral_work))
-		var density := smoothstep(0.18, 0.94, intensity * (1.0 if loose else smoke))
+	if _level == FULL and not _wet and surface != 1 and wheel.road_wetness <= 0.0:
+		var density: float
 		if loose:
+			density = smoothstep(0.18, 0.94, intensity)
 			density = maxf(density, rolling * (0.72 if surface == 2 else 0.38))
-		if density > 0.025:
+		else:
+			var scrub: float = maxf(0.0, -wheel.force.y * wheel.lateral) / wheel.load_n
+			density = c.dry_density(dt, absf(slip_speed), scrub, intensity)
+		if density > 0.025 and _time >= c.next_puff:
+			if not loose:
+				c.smoke_emitted = density
 			var patch: Vector3 = wheel.right * wheel.lateral - wheel.forward * slip_speed
 			_emit(c, point, normal, velocity, patch, surface, density)
+	else:
+		c.smoke_heat = 0.0
 
 	var strength: float = maxf(intensity, rolling * 0.42) * TRACK_OPACITY[surface]
 	if strength < 0.01 or speed < 0.18:

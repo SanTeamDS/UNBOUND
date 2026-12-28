@@ -31,6 +31,9 @@ func _run() -> void:
 	lab.car.acceleration = Vector3(4.905, 0, -9.81)
 	lab.car.wheels[0].compression = 0.022
 	lab.car.wheels[3].slip = -0.75
+	lab.car.wheels[0].surface = "dry"
+	lab.car.wheels[0].force = Vector2(123, -456)
+	lab.car.wheels[3].brake_request_nm = 65.0
 	panel.toggle_recording()
 	assert(panel.recording, "Godot needs write access to user://telemetry")
 	for tick in 300:
@@ -54,7 +57,10 @@ func _run() -> void:
 	var file := FileAccess.open(panel.last_path, FileAccess.READ)
 	var header := file.get_csv_line()
 	var row := file.get_csv_line()
-	assert(header.size() == 66 and row.size() == header.size())
+	assert(header.size() == 127 and row.size() == header.size())
+	assert(row[header.find("tcs_enabled")] == "1" and row[header.find("esc_cut_pct")].to_float() == 0)
+	assert(row[header.find("fl_surface")] == "dry" and row[header.find("fl_fy_n")].to_float() == -456)
+	assert(row[header.find("rr_brake_nm")].to_float() == 65)
 	assert(row[header.find("steering_deg")].to_float() == 15)
 	assert(row[header.find("fl_temp_c")].to_float() >= 20)
 	assert(row[2] == "3" and row[6].to_float() == 40)

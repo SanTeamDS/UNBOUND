@@ -27,3 +27,7 @@ func update(dt: float, speed: float, current: float, target: float, steer: float
 	var strength := smoothstep(3.0, 75.0, restoring_nm) * smoothstep(1.0, 8.0, absf(speed))
 	return_gain = lerpf(return_gain, 1.0 + 0.25 * contact * strength, 1.0 - exp(-maxf(dt, 0.0) / 0.045))
 	return target
+
+# Fixed progressive ratio. No speed, surface, yaw or slip feedback.
+func direct(command: float, lock: float) -> float:
+	return lock * command * (0.11 + 0.89 * command * command)

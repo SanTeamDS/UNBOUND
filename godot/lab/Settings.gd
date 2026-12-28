@@ -319,7 +319,16 @@ func _build() -> void:
 	var title := Label.new()
 	title.text = "Настройки  ·  " + ("Телефон" if mobile else "ПК") + ("  /  Forward+" if forward else "  /  Mobile")
 	title.add_theme_font_size_override("font_size",22)
-	stack.add_child(title)
+	var heading := HBoxContainer.new()
+	stack.add_child(heading)
+	title.size_flags_horizontal = SIZE_EXPAND_FILL
+	heading.add_child(title)
+	if lab.has_method("open_tuning") and lab.car.has_method("set_command"):
+		var tuning := Button.new()
+		tuning.text = "Физика" if OS.has_feature("mobile") else "Физика   F6"
+		tuning.custom_minimum_size.x = 130
+		tuning.pressed.connect(lab.open_tuning)
+		heading.add_child(tuning)
 	var tabs := HBoxContainer.new()
 	stack.add_child(tabs)
 	for name_key in CATEGORIES:

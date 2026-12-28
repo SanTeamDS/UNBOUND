@@ -211,7 +211,8 @@ func _speed_blend() -> float:
 	if not (&"speed_enabled" in vehicle) or not vehicle.speed_enabled:
 		return 0.0
 	var velocity := vehicle.linear_velocity
-	return smoothstep(8.0, 32.0, Vector2(velocity.x, velocity.z).length())
+	var strength := float(vehicle.call("get_assist_strength", "speed")) if vehicle.has_method("get_assist_strength") else 1.0
+	return strength * smoothstep(8.0, 32.0, Vector2(velocity.x, velocity.z).length())
 
 func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 	# Consume only the time needed to cross neutral at the faster return rate.

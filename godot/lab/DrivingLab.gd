@@ -17,6 +17,7 @@ var telemetry := preload("res://lab/telemetry/Telemetry.gd").new()
 var hud := preload("res://lab/Hud.gd").new()
 var lighting_quality := preload("res://lab/LightingQuality.gd").new()
 var display_effects := preload("res://lab/DisplayEffects.gd").new()
+var tuning := preload("res://lab/VehicleTuning.gd").new()
 var menu := preload("res://lab/Settings.gd").new()
 var headlights := false
 var night_active := false
@@ -128,6 +129,9 @@ func _ready() -> void:
 	adaptive = _bind_module(preload("res://lab/AdaptiveQuality.gd"))
 	telemetry.bind(self)
 	menu.setup(self)
+	if car.has_method("set_command"):
+		ui.add_child(tuning)
+		tuning.setup(self)
 	camera.keep_aspect = Camera3D.KEEP_HEIGHT
 	_follow(0.0)
 	_read()
@@ -235,6 +239,10 @@ func _reset_camera() -> void:
 	idle = 0.0
 	snap = true
 	_follow(0.0)
+
+func open_tuning() -> void:
+	if tuning.is_inside_tree():
+		tuning.open()
 
 func open_radial() -> void:
 	if not menu.visible and not radial.visible:

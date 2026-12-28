@@ -100,6 +100,16 @@ func toggle_recording() -> void:
 			header += "," + corner + "_" + metric
 	header += ",steer_limit_deg,countersteer_deg,fl_steering_deg,fr_steering_deg"
 	header += ",mass_kg,payload_kg,pitch_deg,front_load_n,rear_load_n,left_load_n,right_load_n"
+	header += ",beta_deg,tcs_active,esc_cut_pct,rear_drive_nm,tcs_enabled,esc_enabled,counter_enabled,speed_enabled,corner_gain,speed_gain"
+	header += ",world_x_m,world_z_m,road_wetness"
+	for corner in ["fl", "fr", "rl", "rr"]:
+		for metric in ["surface", "fx_n", "fy_n", "limit_n", "motor_nm", "brake_nm"]:
+			header += "," + corner + "_" + metric
+	header += ",engine_axle_nm,launch_axle_nm,esc_axle_nm,tcs_axle_nm"
+	for corner in ["fl","fr","rl","rr"]:
+		for metric in ["diff_nm","driver_brake_nm","tcs_brake_nm","esc_brake_nm","available"]:
+			header += "," + corner + "_" + metric
+	if "tuning" in _lab: header += _lab.tuning.csv_header()
 	if not _file.store_line(header):
 		_finish(true)
 		return
@@ -172,16 +182,32 @@ func _record(car: RigidBody3D) -> void:
 	for wheel in car.wheels:
 		row += ",%.2f,%.3f,%.4f,%.2f,%.3f" % [wheel.condition.temperature_c, wheel.condition.pressure_bar,
 			wheel.condition.wear * 100, wheel.flex.aligning_nm, rad_to_deg(wheel.camber_rad)]
-	row += ",%.3f,%.3f,%.3f,%.3f" % [rad_to_deg(car.steering_limit), rad_to_deg(car.correction),
+	row += ",%.3f,%.3f,%.3f,%.3f" % [rad_to_deg(car.steering_limit), rad_to_deg(car.counter_applied),
 		rad_to_deg(car.wheels[0].angle), rad_to_deg(car.wheels[1].angle)]
 	var w = car.wheels
 	row += ",%.1f,%.1f,%.3f,%.1f,%.1f,%.1f,%.1f" % [car.mass, car.payload_kg,
 		rad_to_deg(asin(clampf(-car.global_basis.z.y, -1, 1))), w[0].load_n + w[1].load_n,
 		w[2].load_n + w[3].load_n, w[0].load_n + w[2].load_n, w[1].load_n + w[3].load_n]
+	row += ",%.3f,%d,%.2f,%.2f,%d,%d,%d,%d,%.3f,%.3f" % [
+		rad_to_deg(atan2(local.x, -local.z)), int(car.traction_control), car.esc_torque_cut * 100.0,
+		w[2].axle_torque_nm + w[3].axle_torque_nm, int(car.tcs_enabled), int(car.stability_enabled),
+		int(car.counter_enabled), int(car.speed_enabled), car._normal_corner_gain, car._normal_speed_gain]
+	row += ",%.3f,%.3f,%.3f" % [car.global_position.x, car.global_position.z, car.road_wetness]
+	for wheel in car.wheels:
+		row += ",%s,%.1f,%.1f,%.1f,%.1f,%.1f" % [wheel.surface.validate_filename().replace(",", "_"),
+			wheel.force.x, wheel.force.y, wheel.limit_n, wheel.axle_torque_nm, wheel.brake_request_nm]
+	var trace: Vector4 = car.torque_trace
+	row += ",%.2f,%.2f,%.2f,%.2f" % [trace.x, trace.y, trace.z, trace.w]
+	for wheel in car.wheels:
+		row += ",%.2f,%.2f,%.2f,%.2f,%.4f" % [wheel.diff_nm, wheel.driver_brake_nm,
+				wheel.tcs_brake_nm, wheel.esc_brake_nm, wheel.contact.available]
+	if "tuning" in _lab: row += _lab.tuning.csv_values()
 	if not _file.store_line(row):
 		_finish(true)
 		return
 	sample_count += 1
+	if sample_count % HZ == 0:
+		_file.flush()
 	if sample_count >= LIMIT:
 		_finish()
 

@@ -4,7 +4,16 @@ signal gear_changed(gear: int)
 
 const Wheel := preload("Wheel.gd")
 const VehicleSpec := preload("VehicleSpec.gd")
+const DriverAuthority := preload("DriverAuthority.gd")
+const NormalCornerBudget := preload("NormalCornerBudget.gd")
+const AxleAllocator := preload("AxleAllocator.gd")
+const DrivingAssistStack := preload("DrivingAssistStack.gd")
 @export var spec: VehicleSpec
+# Per-instance setup. Wheel rebuilds must retain the selected cold pressures.
+var axle_grip := Vector2.ONE
+var cold_pressure := PackedFloat64Array()
+var power_scale := 1.0
+var rack_scale := 1.0
 @export_flags_3d_physics var road_mask := 1
 @export var abs_enabled := true
 @export var tcs_enabled := true
@@ -30,6 +39,8 @@ var braking := false
 var traction_control := false
 var stability := 0.0
 var esc_torque_cut := 0.0
+# Axle torque after each limiter, before clutch/drag and wheel brakes.
+var torque_trace := Vector4.ZERO
 var acceleration := Vector3.ZERO
 var previous_velocity := Vector3.ZERO
 var pending_reset: Variant = null
@@ -54,6 +65,17 @@ var assist_choices := {}
 ## amount while old integrations can still query *_enabled.
 var assist_strength := {}
 var counter_enabled := true
+# Script-level switch for deterministic A/B of the Auto Normal behavior.
+var normal_driver_authority_enabled := true
+# Narrow Normal corner budget; switch retained for reproducible A/B tests.
+var experimental_normal_corner_budget := true
+var _normal_corner_gain := 0.0
+var normal_speed_relief_enabled := true
+# Paired QA runs can select the previous Normal calibration per vehicle.
+var normal_corner_revision := true
+var normal_axle_revision := true
+var normal_overrun_revision := true
+var _normal_speed_gain := 0.0
 var speed_enabled := true
 @export_range(0.0, 1.0) var ackermann := 1.0
 var steering_limit := 0.0
@@ -68,6 +90,8 @@ var _slide_split := 0.0
 var start_enabled := false
 var split_enabled := false
 var correction := 0.0
+# Actual applied contribution (not the pre-envelope slewed state).
+var counter_applied := 0.0
 const RoadModes := preload("RoadModes.gd")
 const TrackModes := preload("TrackModes.gd")
 var mode_profile: Dictionary = RoadModes.profile(0)
@@ -111,6 +135,8 @@ static func assist_defaults(mode: int) -> Dictionary:
 	}
 
 func _apply_assists() -> void:
+	_normal_corner_gain = 0.0
+	_normal_speed_gain = 0.0
 	var defaults := assist_defaults(drive_mode)
 	abs_enabled = _aid("abs", defaults.abs)
 	tcs_enabled = _aid("tcs", defaults.tcs)
@@ -133,6 +159,7 @@ func _apply_assists() -> void:
 		drift_control.reset()
 	if not counter_enabled:
 		correction = 0.0
+		counter_applied = 0.0
 	if not stability_enabled:
 		stability = 0.0
 		esc_torque_cut = 0.0
@@ -181,6 +208,7 @@ func _ready() -> void:
 		$Cabin.position = Vector3(0,1.245,0.4)
 	_apply_assists()
 	set_payload(0, 0)
+	cold_pressure = PackedFloat64Array([spec.pressure_kpa / 100.0, spec.pressure_kpa / 100.0])
 	_build_wheels()
 
 func _add_roof_box(label: String, size: Vector3, center: Vector3) -> void:
@@ -214,7 +242,7 @@ func _build_wheels() -> void:
 		wheels[i].road_wetness = road_wetness
 		wheels[i].tire_kind = 2 if spec.offroad else (1 if spec.front_drive == 1 else 0)
 		wheels[i].reference_n = spec.mass_kg * 9.81 * (spec.front_share if i < 2 else 1.0 - spec.front_share) * 0.5
-		wheels[i].condition.cold_bar = spec.pressure_kpa / 100.0
+		wheels[i].condition.cold_bar = cold_pressure[0 if i < 2 else 1]
 		wheels[i].condition.reset()
 
 func set_command(p_steer: float, p_throttle: float, p_brake: float, p_handbrake: float, allow_direction_change := true) -> void:
@@ -327,6 +355,8 @@ func _shift(next: int) -> void:
 		gear_changed.emit(gear)
 
 func reset_vehicle(pose: Transform3D) -> void:
+	_normal_corner_gain = 0.0
+	_normal_speed_gain = 0.0
 	pending_reset = pose
 	drift_control.reset()
 	_slide_hold = 0.0
@@ -349,6 +379,7 @@ func reset_vehicle(pose: Transform3D) -> void:
 	steering_grip.reset()
 	steering_rack.reset()
 	correction = 0
+	counter_applied = 0.0
 	stability = 0
 	esc_torque_cut = 0.0
 	traction_control = false
@@ -383,6 +414,7 @@ func get_telemetry() -> Dictionary:
 
 func _powertrain(dt: float, speed: float, beta: float) -> float:
 	esc_torque_cut = 0.0
+	torque_trace = Vector4.ZERO
 	# Keep the gearbox settled during the short neutral phase of a transition.
 	var sliding := speed > 6.0 and (absf(beta) > 0.14 or (drive_mode == 1 and absf(steering) > 0.065))
 	_slide_hold = 0.18 if sliding and shift_enabled else maxf(0.0, _slide_hold - dt)
@@ -441,17 +473,17 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		engine_demand = minf(engine_demand, request)
 	var clutch := 900 + 2200 * engine_demand if gear <= 1 else 900.0
 	rpm = move_toward(rpm, minf(spec.redline, maxf(clutch, output * ratio)), dt * 22000)
-	var torque := spec.torque(rpm) * engine_demand * ratio * spec.final_drive * spec.efficiency
+	var torque := spec.torque(rpm) * power_scale * engine_demand * ratio * spec.final_drive * spec.efficiency
 	if manual and gear > 1:
 		# Anti-stall clutch slips below idle. Tall gears cannot launch like first.
 		torque *= lerpf(1.0 / gear, 1.0, smoothstep(0,1300,output*ratio))
 	# Rev limiting must use axle speed even while the tachometer catches up.
 	var headroom := (spec.redline - output * ratio) * TAU / (60.0 * ratio * spec.final_drive)
-	var last_force := 0.0
+	var last_torque := 0.0
 	for i in 4:
 		if (_front_drive if i < 2 else 1.0-_front_drive) > 0:
-			last_force += wheels[i].force.x * signi(gear)
-	var resistance := maxf(0.0, last_force * spec.rear_radius)
+			last_torque += wheels[i].force.x * wheels[i].rest.y * signi(gear)
+	var resistance := maxf(0.0, last_torque)
 	torque = minf(torque, maxf(0.0, resistance + 2.0 * spec.wheel_inertia * headroom / dt))
 	if gear < 0:
 		torque *= 1.0 - smoothstep(spec.reverse_kmh - 4.0, spec.reverse_kmh, -speed * 3.6)
@@ -461,6 +493,7 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		return 0.0
 	if service > 0.05:
 		torque = 0.0
+	torque_trace.x = torque
 	if start_enabled and torque > 0:
 		# A developing slide must not release extra launch torque.
 		var engagement := smoothstep(15, 24, absf(speed))
@@ -477,25 +510,27 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 			var corner := smoothstep(4.0, 9.0, lateral)
 			launch_limit *= (1.0 - 0.27 * turn) * (1.0 - 0.30 * road_wetness) * (1.0 - 0.44 * corner)
 		torque = lerpf(minf(torque, launch_limit), torque, engagement)
+	torque_trace.y = torque
 	# ESC can unload the driven axle during a developing sideslip even with
 	# traction control off. Wheelspin alone never requests this correction.
 	if stability_enabled and speed > 4.0 and handbrake < 0.1 and supported and torque > 0:
 		# The centre of mass travels sideways even in a tight, rolling turn.
 		# At low speed require rear slip to distinguish a spin from parking.
 		var rear_slip := absf(wheels[2].slip_angle + wheels[3].slip_angle) * 0.5
-		var moving := maxf(smoothstep(7.0, 11.0, speed), smoothstep(0.13, 0.22, rear_slip))
-		var onset := float(mode_profile.esc_threshold) * 0.24
-		var slide := smoothstep(onset, onset + 0.08, absf(beta))
-		esc_torque_cut = 0.96 * slide * moving * get_assist_strength("esc")
+		esc_torque_cut = DrivingAssistStack.esc_cut(beta, rear_slip, speed,
+				mode_profile.esc_threshold, get_assist_strength("esc"))
 		torque *= 1.0 - esc_torque_cut
+	torque_trace.z = torque
 	if tcs_enabled and torque > 0:
 		var capacity := _axle_capacity()
 		# On split surfaces, trade some acceleration for less yaw. Use
 		# surface friction here so ordinary roll doesn't cut the throttle.
 		var split := lerpf(absf(wheels[2].profile.x-wheels[3].profile.x),absf(wheels[0].profile.x-wheels[1].profile.x),_front_drive)
 		capacity *= 1.0 - (0.29 if drive_mode == 0 else 0.10) * smoothstep(0.25, 0.85, split)
-		traction_control = torque > capacity
-		torque = minf(torque, capacity)
+		var limited := DrivingAssistStack.tcs_torque(torque, capacity, get_assist_strength("tcs"))
+		traction_control = limited < torque
+		torque = limited
+	torque_trace.w = torque
 	var drag := _engine_braking(dt, axle, ratio, supported)
 	var output_torque := (torque - drag) * signi(gear)
 	if shift_time <= 0.0:
@@ -523,89 +558,141 @@ func _engine_braking(dt: float, axle: float, ratio: float, supported: bool) -> f
 	# ABS can only release hydraulic pressure. On low grip the clutch
 	# must also limit overrun torque to keep the rear wheels rolling.
 	var grip := _axle_capacity(true)
-	return minf(drag, grip * spec.coast_grip_share)
+	var coast_limit := grip * spec.coast_grip_share
+	# On overrun, limit clutch torque by the remaining combined-slip budget.
+	# Leave straight-line engine braking and unsupported wheel drag intact.
+	if normal_overrun_revision and gear == 1 and _normal_street_tires() and grip > 0.0:
+		var reserve := 0.0
+		for i in [2, 3]:
+			var wheel := wheels[i]
+			if not wheel.grounded or wheel.surface != "dry":
+				return minf(drag, coast_limit)
+			var usage := absf(wheel.force.y) / maxf(wheel.limit_n, 1.0)
+			reserve += wheel.limit_n * wheel.rest.y * sqrt(maxf(0.0, 1.0 - usage * usage))
+		var loaded := 1.0 - smoothstep(0.55, 0.95, reserve / grip)
+		coast_limit = lerpf(coast_limit, minf(coast_limit, reserve * 0.25), loaded)
+	return minf(drag, coast_limit)
 
 func _axle_capacity(coasting := false) -> float:
 	var total := INF
 	for i in [0,2]:
 		var share := _front_drive if i == 0 else 1.0-_front_drive
 		if share <= 0.0: continue
-		var grip := (wheels[i].limit_n + wheels[i+1].limit_n) * wheels[i].rest.y if coasting else _drive_capacity(wheels[i])+_drive_capacity(wheels[i+1])
+		var grip := (wheels[i].limit_n + wheels[i+1].limit_n) * wheels[i].rest.y if coasting else _drive_capacity(wheels[i]) + _drive_capacity(wheels[i+1])
 		total = minf(total,grip/share)
 	return total
 
+# Only the measured dry Sport/RWD, Normal first-gear Auto case. Keep
+# explicit TCS/ESC choices, other modes and vehicles at their stock behavior.
+func _update_normal_corner_budget(dt: float, speed: float, yaw: float, beta: float,
+		curvature: float, available: float) -> void:
+	if not experimental_normal_corner_budget or drive_mode != 3 or spec.front_drive != 0.0 or spec.hatch or spec.offroad \
+			or not tcs_enabled or not stability_enabled or not start_enabled \
+			or int(assist_choices.get("aid_tcs", 0)) != 0 or int(assist_choices.get("aid_esc", 0)) != 0 \
+			or get_assist_strength("tcs") < 0.99 or get_assist_strength("esc") < 0.99 \
+			or road_wetness > 0.001 or speed <= 0.0 or not engine_running or gear != 1 \
+			or shift_time > 0.0 or drive < 0.4 or service > 0.05 or handbrake >= 0.1:
+		_normal_corner_gain = 0.0
+		return
+	for wheel in wheels:
+		if not wheel.grounded or wheel.load_n <= 0.0 or wheel.limit_n <= 0.0 or wheel.surface != "dry":
+			_normal_corner_gain = 0.0
+			return
+	var yaw_limit := minf(10.0, available / mass) / maxf(1.0, speed)
+	var yaw_error := yaw + clampf(speed * curvature, -yaw_limit, yaw_limit)
+	var rear_alpha := maxf(absf(wheels[2].slip_angle), absf(wheels[3].slip_angle))
+	var target := NormalCornerBudget.gain(speed, drive, steer * steering, beta, yaw_error, rear_alpha)
+	# Yield immediately to the existing current-step ESC proposal. This only
+	# gates the relief; never rescales or suppresses ESC itself.
+	if speed > 4.0:
+		var onset := float(mode_profile.esc_threshold) * 0.24
+		var rear_mean_alpha := absf(wheels[2].slip_angle + wheels[3].slip_angle) * 0.5
+		var moving := maxf(smoothstep(7.0, 11.0, speed), smoothstep(0.13, 0.22, rear_mean_alpha))
+		var esc_proposal := 0.96 * smoothstep(onset, onset + 0.08, absf(beta)) * moving * get_assist_strength("esc")
+		target *= 1.0 - smoothstep(0.10, 0.45, esc_proposal)
+	_normal_corner_gain = NormalCornerBudget.advance(_normal_corner_gain, target, dt)
+
 func _drive_capacity(wheel: Wheel) -> float:
-	var demand := absf(wheel.side_response)
-	var side := minf(1.0, demand)
-	var reserve := 0.96 if drive_mode == 0 else lerpf(0.72, 0.98, smoothstep(0.72, 1.4, demand))
-	# Trade some lateral reserve for drive once rolling. Retain the launch
-	# calibration and restore the reserve on a saturated contact.
-	var rolling := smoothstep(5.0, 11.0, absf(wheel.longitudinal))
-	var road := 0.76 if drive_mode == 0 else 0.66
-	var target := road - 0.30 * (1.0 - get_assist_strength("tcs"))
-	reserve = lerpf(reserve, minf(reserve, target), rolling * (1.0 - smoothstep(1.05, 1.55, demand)))
-	var capacity := wheel.limit_n * wheel.rest.y * sqrt(1.0 - reserve * side * side)
-	# At launch use slip speed. The low-speed tire regularization allows
-	# about 1 m/s of tread deflection speed near peak force.
-	var spin := (wheel.omega * wheel.rest.y - wheel.longitudinal) * signi(gear) / maxf(9.0, absf(wheel.longitudinal))
-	var onset := float(mode_profile.tcs_onset)
-	return capacity * (1.0 - 0.8 * smoothstep(onset, onset + 0.15, spin))
+	var gain := _normal_corner_gain if gear == 1 and shift_time <= 0.0 else 0.0
+	return DrivingAssistStack.wheel_budget(wheel, gear, drive_mode == 0, mode_profile.tcs_onset, gain)
 
-# A clutch LSD transfers torque from the faster half-shaft to the slower.
-# Predict unequal ground reactions when the open split exceeds one
-# contact's capacity. This lets a nearly locked axle transmit torque
-# before the low-grip wheel has spun up for an entire chassis tick.
-func _differential(torque: float, dt: float, first := 2) -> float:
-	var lock := spec.diff_power_lock if torque * signi(gear) > 0 else spec.diff_coast_lock
-	# VehicleSpec selects the axle differential character. Open allows
-	# natural wheel speed difference, LSD limits it with preload and lock,
-	# while locked couples both shafts for off-road and launch use.
-	match spec.differential_type:
-		0:
-			lock = 0.0
-		2:
-			lock = 1.0
-			# A locked axle should not create an infinite impulse on a split
-			# surface. Keep its transfer bounded by the requested torque.
-
-	var preload_torque := spec.diff_preload * spec.diff_preload_response
-	var capacity := spec.diff_preload + absf(torque) * lock
-	capacity = preload_torque + absf(torque) * lock
-	var delta := wheels[first+1].omega - wheels[first].omega
-	var half := absf(torque) * 0.5
-	var left := wheels[first].limit_n * wheels[first].rest.y
-	var right := wheels[first+1].limit_n * wheels[first+1].rest.y
-	# Only use static locking for a pronounced split in capacity. Small
-	# load differences in a normal corner should allow wheel differentiation.
-	var reaction := minf(maxf(0.0, half - minf(left, right)), absf(left - right) * 0.5)
-	reaction *= smoothstep(0.35, 0.70, absf(left - right) / maxf(1.0, left + right))
-	reaction *= 1.0 - smoothstep(0.0, 3.0, absf(delta))
-	var transfer := delta * spec.wheel_inertia / (2.0 * dt) + signf((left - right) * torque) * reaction
-	return clampf(transfer, -capacity, capacity)
+# Only a small turn-in allowance in dry Sport Normal. Measure actual
+# previous contact force; don't increase the allowance on a sliding tire.
+func _normal_speed_relief(dt: float, speed: float, beta: float) -> float:
+	if not normal_speed_relief_enabled or drive_mode != 3 or not speed_enabled \
+			or int(assist_choices.get("aid_speed", 0)) != 0 or int(assist_choices.get("aid_tcs", 0)) != 0 or int(assist_choices.get("aid_esc", 0)) != 0 \
+			or int(assist_choices.get("aid_counter", 0)) != 0 or not counter_enabled \
+			or not tcs_enabled or not stability_enabled or spec.front_drive != 0.0 or spec.hatch or spec.offroad \
+			or road_wetness > 0.001 or speed <= 70.0 / 3.6 or speed >= (175.0 if normal_corner_revision else 100.0) / 3.6 or absf(steer) <= 0.2:
+		_normal_speed_gain = 0.0
+		return 0.0
+	for wheel in wheels:
+		if not wheel.grounded or wheel.limit_n <= 0.0 or wheel.surface != "dry":
+			_normal_speed_gain = 0.0
+			return 0.0
+	var left := wheels[0]
+	var right := wheels[1]
+	var use := (left.force.length() + right.force.length()) / maxf(1.0, left.limit_n + right.limit_n)
+	var worst := maxf(left.force.length() / left.limit_n, right.force.length() / right.limit_n)
+	var alpha := maxf(absf(left.slip_angle), absf(right.slip_angle))
+	var fade := smoothstep(90.0 / 3.6, 100.0 / 3.6, speed)
+	var throttle_cut := smoothstep(0.35, 0.70, throttle)
+	if normal_corner_revision:
+		fade = smoothstep(150.0 / 3.6, 175.0 / 3.6, speed)
+		throttle_cut *= 1.0 - 0.65 * smoothstep(95.0 / 3.6, 125.0 / 3.6, speed)
+	var window := smoothstep(70.0 / 3.6, 80.0 / 3.6, speed) * (1.0 - fade)
+	var target := window * (1.0 - smoothstep(0.74, 0.87, use)) * (1.0 - smoothstep(0.88, 0.96, worst)) \
+			* (1.0 - smoothstep(0.10, 0.18, alpha)) * (1.0 - smoothstep(0.055, 0.105, absf(beta))) \
+			* smoothstep(0.2, 0.8, absf(steer)) * (1.0 - throttle_cut)
+	# Slow entry, immediate release if actual grip is used.
+	_normal_speed_gain = minf(target, _normal_speed_gain + dt * 4.0)
+	return _normal_speed_gain
 
 func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float) -> void:
 	var lock := deg_to_rad(spec.steering_deg)
 	var max_angle := lock
+	var speed_relief := _normal_speed_relief(dt, speed, beta)
 	# Use last tick's front contacts so the grip estimate precedes this
 	# steering command, without probing or applying tire forces twice.
 	if speed_enabled:
 		var falloff: float = mode_profile.falloff
+		# Soften the speed curve, not the physical lock. Blending straight
+		# to full lock would introduce large steering angles at motorway speed.
+		var relief := (1.0 - get_assist_strength("speed")) * (1.0 - smoothstep(19.0, 30.0, absf(speed)))
+		falloff *= 1.0 - 0.4 * relief * (1.0 - smoothstep(0.55, 1.0, absf(steer)))
 		if drive_mode != 2:
 			falloff *= steering_grip.road_boost(dt, speed, steer, beta, wheels[0], wheels[1])
 		else:
 			# Longer wheelbases need more angle for the same drift entry arc.
 			falloff *= minf(1.0, pow(2.68 / spec.wheelbase, 2.0))
+		falloff *= 1.0 - 0.14 * speed_relief
+		# Reduce scrub only after both front contacts build slip in a powered
+		# turn. Preserve turn-in, countersteering and deliberate lift-off.
+		if normal_corner_revision and _normal_corner_gain > 0.0 and drive > 0.4 and steer * steering > 0.0 and steer * beta <= 0.0:
+			var front_slip := minf(absf(wheels[0].slip_angle), absf(wheels[1].slip_angle))
+			falloff *= 1.0 + 0.15 * _normal_corner_gain * smoothstep(0.08, 0.16, front_slip)
 		max_angle = steering_grip.update(dt, speed, steer, beta, lock, falloff, wheels[0], wheels[1])
 	# Retain countersteering authority when the tail steps out at speed.
 	var slide := smoothstep(0.04, 0.30, absf(beta)) * smoothstep(3, 10, speed)
-	if beta * steer > 0:
+	if speed_enabled and beta * steer > 0:
 		var counter_lock := minf(lock, absf(beta) + 0.10)
 		max_angle = lerpf(max_angle, maxf(max_angle, counter_lock), slide)
 	steering_limit = max_angle
 	var assist := 0.0
 	if counter_enabled:
-		assist = (beta + yaw * 0.16) * slide * maxf(0.58, mode_profile.countersteer) * (1.0 - handbrake * 0.45)
-	correction = move_toward(correction, clampf(assist, -0.38, 0.38), dt * 2.4)
+		assist = DrivingAssistStack.countersteer(beta, yaw, slide,
+				mode_profile.countersteer, get_assist_strength("counter"), handbrake)
+	var requested_angle := steer * max_angle if speed_enabled else steering_rack.direct(steer, lock)
+	# Leave explicit TCS/ESC overrides at their established countersteer behavior.
+	var priority := normal_driver_authority_enabled and drive_mode == 3 and counter_enabled and tcs_enabled and stability_enabled \
+			and int(assist_choices.get("aid_counter", 0)) == 0 and int(assist_choices.get("aid_tcs", 0)) == 0 and int(assist_choices.get("aid_esc", 0)) == 0
+	var correction_target := assist
+	if priority:
+		correction_target = DriverAuthority.protect(correction_target, steer, requested_angle)
+	correction = move_toward(correction, correction_target, dt * 2.4)
+	# After an intentional reversal, the old slewed state can still oppose
+	# the driver. Bound the applied correction too, not the physical rack.
+	counter_applied = DriverAuthority.protect(correction, steer, requested_angle) if priority else correction
 	# Caster pulls a released rack toward the direction of travel of the
 	# front contact patches. Full steering input always overrides it.
 	var align := 0.0
@@ -614,16 +701,22 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 		align = drift_control.align(dt, speed, front_speed, beta, steer, slide, spec.front_drive)
 	else:
 		drift_control.reset()
-	var target := clampf(steer * max_angle + correction + align, -lock, lock)
+	var target := clampf(requested_angle + counter_applied + align, -lock, lock)
 	if speed_enabled:
 		target = steering_rack.update(dt, speed, steering, target, steer, slide, wheels[0], wheels[1])
-	var rate := 2.8 * steering_rack.return_gain if is_zero_approx(steer) else 1.65 + 0.65 * slide
+	var return_gain := lerpf(1.0, steering_rack.return_gain, get_assist_strength("speed"))
+	var rate := 2.8 * return_gain if is_zero_approx(steer) else 1.65 + (0.65 * slide if speed_enabled else 0.0)
 	# Slow small rack motions at speed but allow fast countersteering.
 	var fast := smoothstep(18.0, 40.0, absf(speed))
 	var response := lerpf(0.020, 0.085, fast) * smoothstep(12.0, 18.0, absf(speed)) * (1.0 - slide)
 	if speed_enabled and response > 0.0 and drive_mode != 2:
-		target = lerpf(steering,target,1.0-exp(-dt * steering_rack.return_gain / response))
-	steering = move_toward(steering, target, dt * rate * float(mode_profile.rack_rate))
+		var filtered := lerpf(steering,target,1.0-exp(-dt * return_gain / response))
+		target = lerpf(filtered, target, 1.0 - get_assist_strength("speed"))
+	steering = move_toward(steering, target, dt * rate * float(mode_profile.rack_rate) * rack_scale)
+
+func _normal_street_tires() -> bool:
+	return normal_axle_revision and drive_mode == 3 and spec.front_drive == 0.0 \
+			and not spec.offroad and not spec.hatch and road_wetness <= 0.001
 
 func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	# Jolt resolves pitch and roll from the contact forces. The bar only
@@ -653,10 +746,22 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	BodyDamping.apply(wheels, state.transform.basis.inverse() * state.angular_velocity, mass)
 	var available := 0.0
 	hydro = 0.0
+	# Dry Normal street tire. Keep the same peak coefficient and sliding
+	# asymptote, with a broader shoulder even at large steering angles.
+	var street := _normal_street_tires()
+	var road_speed := state.linear_velocity.length()
+	var response := 1.0 - smoothstep(15.0, 22.0, road_speed)
+	# Preserve high-speed understeer during sudden steering reversals.
+	var front_falloff := lerpf(0.18, 1.0, smoothstep(20.0, 30.0, road_speed))
 	for i in 4:
 		var wheel := wheels[i]
-		if i >= 2:
-			wheel.cornering_stiffness = 9.6
+		var dry := street and wheel.surface == "dry"
+		var gain := response if dry else 0.0
+		wheel.slide_falloff = (front_falloff if i < 2 else 0.18) if dry else 1.0
+		wheel.cornering_stiffness = lerpf(9.6, 12.2, gain) if i >= 2 else lerpf(8.0, 10.6, gain)
+		# Cold pressure changes sidewall response independently of heat buildup.
+		var nominal_bar := spec.pressure_kpa / 100.0
+		wheel.cornering_stiffness *= 1.0 + 0.35 * (wheel.condition.cold_bar - nominal_bar) / nominal_bar
 		var depth := 0.0
 		if road_wetness > 0 and water_map and wheel.grounded and wheel.paved:
 			depth = water_map.depth_mm(wheel.contact_point, road_wetness) * smoothstep(0.94,0.999,wheel.normal.y)
@@ -668,7 +773,12 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 		wheel.water_contact(state.step, depth, spec.tread_mm * (1.0 - 0.75 * wheel.condition.wear), wheel.condition.pressure_bar * 100.0)
 		hydro = maxf(hydro, wheel.hydro)
 		var grip := wheel.profile.x * (1.0 - 0.92 * wheel.hydro)
-		wheel.prepare_contact(state.step, spec.tire_limit(wheel.load_n, grip), spec.relaxation_length)
+		var tire_limit := spec.tire_limit(wheel.load_n, grip)
+		# Reduce load sensitivity at low speed. An unloaded tire still produces zero force.
+		tire_limit = lerpf(tire_limit, spec.grip * grip * wheel.load_n, 0.75 * gain)
+		# Normal street compound tolerates sustained heat. Keep tread wear intact.
+		wheel.condition.street_compound = dry and normal_overrun_revision
+		wheel.prepare_contact(state.step, tire_limit * axle_grip[0 if i < 2 else 1], spec.relaxation_length)
 		available += wheel.limit_n
 	return available
 
@@ -681,7 +791,7 @@ func _stability_wheel(speed: float, yaw: float, curvature: float, available: flo
 	var yaw_limit := minf(10.0, available / mass) / absf(speed)
 	var yaw_error := yaw + clampf(speed * curvature, -yaw_limit, yaw_limit)
 	var threshold := float(mode_profile.esc_threshold)
-	stability = signf(yaw_error * speed) * clampf((absf(yaw_error) - threshold) * 1.1, 0, 1)
+	stability = DrivingAssistStack.yaw_brake(yaw_error, speed, threshold, get_assist_strength("esc"))
 	if is_zero_approx(stability):
 		return -1
 	# Outside front for oversteer. Inside rear for understeer, preserving
@@ -739,6 +849,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		service = maxf(brake, throttle) if opposing else brake
 		drive = 0.0 if opposing else throttle
 		braking = service > 0.02 or handbrake > 0.02
+	_update_normal_corner_budget(dt, speed, yaw, beta, curvature, available)
 	var torque := _powertrain(dt, speed, beta)
 	if opposing:
 		torque = 0.0
@@ -746,8 +857,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var bias := brake_system.bias(spec.front_bias)
 	var front := torque * _front_drive
 	var rear := torque - front
-	var front_diff := _differential(front,dt,0) if spec.front_drive > 0 else 0.0
-	var rear_diff := _differential(rear,dt) if spec.front_drive < 1 else 0.0
+	var front_diff := AxleAllocator.transfer(spec, wheels, gear, front, dt, 0) if spec.front_drive > 0 else 0.0
+	var rear_diff := AxleAllocator.transfer(spec, wheels, gear, rear, dt, 2) if spec.front_drive < 1 else 0.0
 	for i in 4:
 		var wheel := wheels[i]
 		var diff := front_diff if i < 2 else rear_diff
@@ -755,14 +866,14 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var stopping := brake_system.pressure * spec.brake_torque * (bias if i < 2 else 1.0 - bias)
 		if i >= 2:
 			stopping += brake_system.parking * spec.handbrake_torque
-		if (front if i < 2 else rear) != 0.0:
-			# Selective braking lets the loaded wheel keep driving on split grip.
-			if tcs_enabled and torque * signi(gear) > 0.0:
-				var surplus := motor * signi(gear) - _drive_capacity(wheel)
-				if surplus > 0.0 and wheel.slip * signi(gear) > 0.04:
-					stopping += surplus * smoothstep(0.04, 0.12, wheel.slip * signi(gear))
-					traction_control = true
-		if i == esc_wheel:
-			stopping += absf(stability) * 1150
+		wheel.diff_nm = diff if i % 2 == 0 else -diff
+		wheel.driver_brake_nm = stopping
+		wheel.tcs_brake_nm = 0.0
+		wheel.esc_brake_nm = absf(stability) * 1150 if i == esc_wheel else 0.0
+		if tcs_enabled and motor * signi(gear) > 0.0 and torque * signi(gear) > 0.0:
+			wheel.tcs_brake_nm = DrivingAssistStack.spin_brake(motor * signi(gear),
+					_drive_capacity(wheel), wheel.slip * signi(gear), get_assist_strength("tcs"))
+			traction_control = traction_control or wheel.tcs_brake_nm > 0.0
+		stopping += wheel.tcs_brake_nm + wheel.esc_brake_nm
 		_apply_contact(state, wheel, motor, stopping, abs_enabled and (i < 2 or handbrake < 0.1))
 	state.apply_central_force(-v * v.length() * spec.drag)

@@ -38,6 +38,24 @@ func run() -> void:
 	assert(car.correction > 0)
 	menu._change(1, "aid_counter")
 	assert(car.correction == 0 and car.stability_enabled)
+	menu._change(2, "aid_counter")
+	car._steer(0.5, 18, 5, 0, 0.3)
+	var full_counter: float = car.counter_applied
+	menu._change(3, "aid_counter")
+	car._steer(0.5, 18, 5, 0, 0.3)
+	assert(full_counter > 0 and is_equal_approx(car.counter_applied, full_counter * 0.5))
+	menu._change(1, "aid_counter")
+	car.steer = 0.5
+	car._steer(0.016, 14, 0, 0, 0)
+	var full_limit: float = car.steering_limit
+	menu._change(3, "aid_speed")
+	car._steer(0.016, 14, 0, 0, 0)
+	var soft_limit: float = car.steering_limit
+	menu._change(1, "aid_speed")
+	car._steer(0.016, 14, 0, 0, 0)
+	assert(full_limit < soft_limit and soft_limit < car.steering_limit)
+	menu._change(2, "aid_speed")
+	car.steer = 0.0
 	var cfg := ConfigFile.new()
 	cfg.set_value("lab", "version", 1)
 	for key in keys: cfg.set_value("lab", key, menu.state[key])

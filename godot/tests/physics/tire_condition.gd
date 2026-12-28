@@ -36,5 +36,18 @@ func _initialize() -> void:
 	tire.reset()
 	check(tire.temperature_c == 20.0 and tire.pressure_bar == 2.2
 		and tire.wear == 0.0 and tire.grip_factor == 1.0, "Reset")
+	var hot := TireCondition.new()
+	hot.street_compound = true
+	var last := hot.grip_factor
+	for temp in range(20,201):
+		hot.temperature_c = temp
+		hot.update(0.00001, 0, 0, 0)
+		check(hot.grip_factor <= last and hot.grip_factor > 0.96, "Progressive street heat penalty")
+		last = hot.grip_factor
+	hot.wear = 1.0
+	hot.update(0.00001, 0, 0, 0)
+	check(absf(last - hot.grip_factor - 0.10) < 0.00001, "Heat curve preserves tread loss")
+	hot.street_compound = false
+	check(hot.grip_factor < 0.8, "Stock calibration restored")
 	print("Tire condition failures ", failures)
 	quit(1 if failures else 0)

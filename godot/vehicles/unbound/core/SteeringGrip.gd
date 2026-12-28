@@ -35,7 +35,12 @@ func road_boost(dt: float, speed: float, steer: float, beta: float, left: Wheel,
 	_transfer = lerpf(_transfer, transfer, 1.0 - exp(-dt / 0.10))
 	var outside := smoothstep(0.25, 0.65, _transfer * steer)
 	var trim := outside * smoothstep(5.0, 10.0, absf(speed))
-	return falloff + 0.34 * trim * (1.0 - smoothstep(0.0, 0.04, steer * beta))
+	# Tall chassis: use less of the low-speed boost under sustained
+	# large lock as lateral acceleration builds.
+	var roll := smoothstep(11.0, 16.0, absf(speed)) * smoothstep(0.55, 1.0, absf(steer))
+	var slip_demand := -0.5 * (left.slip_angle + right.slip_angle) * steer
+	roll *= smoothstep(0.01, 0.05, slip_demand) * (1.0 - smoothstep(0.0, 0.04, steer * beta))
+	return falloff + 0.8 * boost * roll + 0.34 * trim * (1.0 - smoothstep(0.0, 0.04, steer * beta))
 
 func _lateral_budget(wheel: Wheel) -> float:
 	if not wheel.grounded or wheel.limit_n <= 0.0:

@@ -3,6 +3,10 @@ extends SceneTree
 class Car extends RigidBody3D:
 	var speed_enabled := true
 	var turn := 0.0
+	var strength := 1.0
+
+	func get_assist_strength(_key: String) -> float:
+		return strength
 
 	func set_command(value: float, _gas: float, _brake: float, _park: float) -> void:
 		turn = value
@@ -72,6 +76,9 @@ func run() -> void:
 	car.speed_enabled = true
 	var shaped := tick()
 	check(shaped > 0 and shaped < raw, "Stick precision")
+	car.strength = 0.5
+	check(is_equal_approx(tick(), (raw + shaped) * 0.5), "Soft aid halves stick shaping")
+	car.strength = 1.0
 	check(stick(-1) == -1 and stick(0) == 0, "Immediate stick reversal and neutral")
 	driver.set_steering_mode(1)
 	driver.steering_finger = 1
