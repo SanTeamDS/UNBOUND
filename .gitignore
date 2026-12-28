@@ -36,3 +36,6 @@ keystores/
 /tools/**/.godot/
 /tools/**/.local/
 /tools/**/__pycache__/
+
+# Local-only joke build
+/UNBOUND-Box/
