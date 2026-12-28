@@ -14,6 +14,7 @@ var road_wetness := 0.0
 var water_map: RefCounted
 var steer := 0.0
 var throttle := 0.0
+var _direction_change_allowed := true
 var brake := 0.0
 var handbrake := 0.0
 var gear := 1
@@ -184,13 +185,14 @@ func _build_wheels() -> void:
 		wheels[i].condition.cold_bar = spec.pressure_kpa / 100.0
 		wheels[i].condition.reset()
 
-func set_command(p_steer: float, p_throttle: float, p_brake: float, p_handbrake: float) -> void:
+func set_command(p_steer: float, p_throttle: float, p_brake: float, p_handbrake: float, allow_direction_change := true) -> void:
+	_direction_change_allowed = allow_direction_change
 	steer = clampf(p_steer, -1, 1)
 	var gas := clampf(p_throttle, 0, 1)
 	var pedal := clampf(p_brake, 0, 1)
 	handbrake = clampf(p_handbrake, 0, 1)
 	# A held brake must never turn a stop into reverse.
-	if not manual and engine_running and linear_velocity.slide(global_basis.y).length() < 0.25 and handbrake < 0.1:
+	if allow_direction_change and not manual and engine_running and linear_velocity.slide(global_basis.y).length() < 0.25 and handbrake < 0.1:
 		if gear > 0 and pedal > 0.08 and brake <= 0.08 and gas <= 0.08:
 			_shift(-1)
 		elif gear < 0 and gas > 0.08 and pedal <= 0.08:
@@ -646,7 +648,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var esc_wheel := _stability_wheel(speed, yaw, curvature, available)
 	# Request forward while reversing. Brake on the way out, then take up
 	# the clutch at walking speed, without requiring another pedal press.
-	if not manual and engine_running and gear < 0 and throttle > 0.08 and brake <= 0.08 and handbrake < 0.1 and speed >= -1.5:
+	if _direction_change_allowed and not manual and engine_running and gear < 0 and throttle > 0.08 and brake <= 0.08 and handbrake < 0.1 and speed >= -1.5:
 		_shift(1)
 		service = brake
 		drive = throttle

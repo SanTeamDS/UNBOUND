@@ -11,6 +11,7 @@ var static_world:=StaticBody3D.new()
 var curb_support:=StaticBody3D.new()
 var night_active:=false
 var wetness:=0.0
+var water_map := preload("RiversideWater.gd").new()
 var rainfall:=0.0
 var local_rain:=true
 var detail:=2;var density:=1;var weather:=0;var enable_lamps:=true;var enable_effects:=true
@@ -400,6 +401,7 @@ func _rain_setup()->void:
 func _process(_dt:float)->void:
 	if is_instance_valid(rain) and rain.emitting and is_instance_valid(watcher):rain.global_position=watcher.global_position+Vector3.UP*7.7
 func apply_modes()->void:
+	water_map.apply_weather(mat.asphalt, wetness, rainfall if enable_effects and detail > 0 else 0.0)
 	for n in detail_nodes:n.visible=int(n.get_meta("rank"))<=density
 	for key in ["brick","bricklit","cast","whitewash","setts","asphalt"]:
 		mat[key].normal_enabled=detail>0

@@ -354,7 +354,8 @@ func release_all()->void:
 
 func _notification(what:int)->void:
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT:
-		release_all()
+		_clear_gameplay()
+		queue_redraw()
 
 func _center_text(value:String,p:Vector2,font_size:int,color:Color)->void:
 	var tw:=font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x

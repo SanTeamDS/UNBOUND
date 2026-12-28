@@ -9,6 +9,7 @@ var player: CharacterBody3D
 var world: Node3D
 var controls: Control
 var session: Node3D
+var parking: Node3D
 var presentation: Node3D
 var graphics_panel: Control
 var resetting := false
@@ -86,6 +87,10 @@ func _setup_vehicle() -> void:
     var profile:RefCounted=preload("res://game/interaction/SportSeatProfile.gd").new()
     profile.allow_unvalidated=true
     session.setup(self,player,controls,world,profile)
+    parking = preload("res://game/interaction/RiversideParking.gd").new()
+    parking.name = "RiversideParking"
+    add_child(parking)
+    parking.setup()
     car=session.body
     view=session.view
     camera=player.get_camera()
@@ -131,7 +136,9 @@ func _sync_vehicle_audio(state:Dictionary)->void:
     if is_instance_valid(tire_effects):
         tire_effects.set_quality(2 if bool(state.effects) else 0)
 
-func _on_weather_changed(night:bool,_rain:float,_wet:float)->void:
+func _on_weather_changed(night:bool,_rain:float,wet:float)->void:
+    if is_instance_valid(parking):
+        parking.set_wetness(wet)
     if night!=_weather_dark_prev:
         headlights=night
         _weather_dark_prev=night
@@ -311,6 +318,7 @@ func reset_player() -> void:
     controls.release_all()
     if is_instance_valid(session):
         session.reset_session()
+        parking.reset_cars()
         if is_instance_valid(tire_effects):tire_effects.clear_tracks()
         if is_instance_valid(vehicle_audio):vehicle_audio.reset_audio()
     player.clear_controls()
@@ -347,6 +355,9 @@ func _process(delta: float) -> void:
     _ui_elapsed+=delta
     if _ui_elapsed>=0.1:
         _ui_elapsed=0
+        # Drying between weather events is gradual.
+        if is_instance_valid(parking) and is_instance_valid(presentation):
+            parking.set_wetness(presentation.wetness)
         _fps_label.text="%d FPS  ·  %s"%[Engine.get_frames_per_second(),RenderingServer.get_current_rendering_method().to_upper()]
         if is_instance_valid(session) and session.state=="drive":
             _speed_label.text="%03d km/h   %s"%[roundi(absf(session.car.get_speed_mps()*3.6)),str(car.gear) if car.gear>0 else ("R" if car.gear<0 else "N")]
@@ -364,8 +375,7 @@ func _process(delta: float) -> void:
 
 func _notification(what: int) -> void:
     if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-        if is_instance_valid(controls):
-            controls.release_all()
+        # Mobile controls clear held inputs themselves, retaining any open modal.
         if is_instance_valid(player):
             player.clear_controls()
         if is_instance_valid(session):

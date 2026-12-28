@@ -68,7 +68,17 @@ func run() -> void:
 	check(absf(adapter.get_speed_mps())<0.25 and int(vehicle.gear)>0,"held brake stops without reversing")
 	check(adapter.submit_drive_command(owner,0,0,0,0),"release brake")
 	await ticks(2)
-	check(adapter.submit_drive_command(owner,0,0,1,0) and int(vehicle.gear)<0,"new brake press selects native reverse")
+	for direction in [1,-1]:
+		if direction < 0:
+			check(adapter.submit_drive_command(owner,0,0,1,0) and int(vehicle.gear)<0,"new brake press selects native reverse")
+		var stable := true
+		for i in 12:
+			adapter.submit_drive_command(owner,0,1,1,0)
+			await ticks(1)
+			stable = stable and signi(vehicle.gear) == direction and vehicle.service == 1 and vehicle.drive == 0
+		check(stable,"conflicting pedals hold brake and preserve direction %s" % direction)
+		adapter.submit_drive_command(owner,0,0,0,0)
+	adapter.submit_drive_command(owner,0,0,1,0)
 	await ticks(100)
 	check(adapter.get_speed_mps()<-1.0,"native reverse moves backwards")
 	check(adapter.submit_drive_command(owner,0,1,0,0),"forward request brakes in reverse")

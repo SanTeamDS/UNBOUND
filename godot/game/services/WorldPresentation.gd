@@ -272,6 +272,12 @@ func set_cabin_view(active: bool) -> void:
 	cabin_view = active
 
 func set_vehicle(body: RigidBody3D, view: Node = null, sport_windshield: bool = true) -> void:
+	if is_instance_valid(world) and "district" in world and is_instance_valid(world.district) and "water_map" in world.district:
+		var basins: RefCounted = world.district.water_map
+		if is_instance_valid(vehicle) and "water_map" in vehicle and vehicle.water_map == basins:
+			vehicle.water_map = null
+		if is_instance_valid(body) and "water_map" in body:
+			body.water_map = basins
 	vehicle = body
 	vehicle_view = view
 	vehicle_windshield = sport_windshield

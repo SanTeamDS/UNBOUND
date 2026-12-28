@@ -42,6 +42,7 @@ var swing := BoxShape3D.new()
 var view_return := 0.0
 var saved_cam := Transform3D.IDENTITY
 var block_hint := 0.0
+var blocked_seconds := 0.0
 
 func setup(h: Node3D, actor: CharacterBody3D, hud: Control, world: Node3D, profile: RefCounted = null, pose_driver: RefCounted = null, vehicle_scene: PackedScene = SPORT, auto_profile := true) -> void:
 	host = h
@@ -100,6 +101,7 @@ func near_door() -> bool:
 	return d.is_finite() and absf(d.y) < 0.8 and Vector2(d.x,d.z).length() <= 3.9
 
 func change(value: String) -> void:
+	blocked_seconds = 0.0
 	var previous := state
 	state = value
 	if value == "drive" and p.get_parent() != car:
@@ -362,11 +364,18 @@ func _physics_process(dt: float) -> void:
 		# or a door obstruction enters the swept path after initial validation.
 		# Never force the avatar through a solid collider to finish a timer.
 		if not car.can_transition() or not door_clear() or not exit_floor().is_finite():
+			pose.apply(phase,state=="exit")
+			blocked_seconds += dt
+			if blocked_seconds >= 8.0 and host.has_method("reset_player"):
+				hint("Door blocked. Returning to spawn")
+				host.call_deferred("reset_player")
+				return
 			block_hint-=dt
 			if block_hint<=0.0:
 				hint("Waiting for clear driver door");block_hint=1.0
 			camera_follow(dt)
 			return
+		blocked_seconds = 0.0
 		phase=minf(1.0,phase+dt/2.8) if state=="enter" else maxf(0.0,phase-dt/2.6)
 	car.set_door_ratio(pose.door(phase))
 	pose.apply(phase,state=="exit")

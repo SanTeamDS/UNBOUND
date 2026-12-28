@@ -51,6 +51,18 @@ var lamp_state := -1
 @onready var arm: Node3D = $Arm
 @onready var camera: Camera3D = $Arm/Camera
 
+var _previous_mouse_emulation := false
+
+func _enter_tree() -> void:
+	_previous_mouse_emulation = Input.emulate_mouse_from_touch
+	Input.emulate_mouse_from_touch = true
+
+func _exit_tree() -> void:
+	Input.emulate_mouse_from_touch = _previous_mouse_emulation
+
+func _vehicle_spawn() -> Transform3D:
+	return SPAWN
+
 func _ready() -> void:
 	if ResourceLoader.exists(CORE+"Sport.tscn"):
 		car = load(CORE+"Sport.tscn").instantiate()
@@ -71,7 +83,7 @@ func _ready() -> void:
 			rig.eye = Vector3(-0.38,1.416,0.28)
 	else:
 		car = _preview()
-	car.position = SPAWN.origin if not car.freeze else Vector3.ZERO
+	car.transform = _vehicle_spawn() if not car.freeze else Transform3D.IDENTITY
 	add_child(car)
 	compact_dashboard = car.has_method("write_dashboard")
 	add_child(view)
@@ -210,7 +222,7 @@ func reset() -> void:
 	if tire_effects:
 		tire_effects.call("clear_tracks")
 	if car.has_method("reset_vehicle"):
-		car.call("reset_vehicle",SPAWN)
+		car.call("reset_vehicle",_vehicle_spawn())
 	vehicle_audio.reset_audio()
 	hold = 0
 	_reset_camera()

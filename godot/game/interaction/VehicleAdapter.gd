@@ -163,12 +163,13 @@ func submit_drive_command(owner: Node, steer: float, throttle: float, brake: flo
 	# reverse, a hold does not. No alternative direction logic is added.
 	# In contradictory auto-forward/reverse pedal commands choose service brake;
 	# manual always prioritizes brake rather than applying motor torque.
-	if g > RELEASE_ZONE and b > RELEASE_ZONE:
+	var conflict := g > RELEASE_ZONE and b > RELEASE_ZONE
+	if conflict:
 		if not bool(body.get("manual")) and int(body.get("gear")) < 0:
 			b = 0.0
 		else:
 			g = 0.0
-	body.set_command(s,g,b,h)
+	body.set_command(s,g,b,h,not conflict)
 	_set_parking(false)
 	return true
 
