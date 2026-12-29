@@ -89,7 +89,20 @@ function Invoke-M1Godot([string]$step, [string[]]$options) {
     $log = "$logs/$step.log"
     Write-Host "Running $step"
     & $runner --headless --path $stage @options *> $log
-    if ($LASTEXITCODE -or (Select-String -LiteralPath $log -Pattern 'ERROR:' -Quiet)) {
+    $result = $LASTEXITCODE
+    $errors = Select-String -LiteralPath $log -Pattern 'ERROR:'
+    if ($step -in $tests.ForEach({ $_.Split('/')[-1] })) {
+        # Godot 4.8 headless can report dummy renderer resources on shutdown.
+        # Keep those diagnostics visible and reject all runtime/script errors.
+        $errors = $errors | Where-Object {
+            if ($_.Line -match '^ERROR: (\d+ RID allocations of type .+ were leaked at exit\.|\d+ resources still in use at exit .*)$') {
+                Write-Warning $_.Line
+                return $false
+            }
+            return $true
+        }
+    }
+    if ($result -or $errors) {
         Get-Content $log -Tail 25
         throw "Godot $step failed. See $log"
     }
