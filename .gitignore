@@ -30,6 +30,7 @@ keystores/
 !/tools/**/
 !/tools/**/*.py
 !/tools/**/*.ps1
+!/tools/bake_surface_detail.gd
 !/tools/**/*.md
 /tools/**/Godot/
 /tools/**/baseline/

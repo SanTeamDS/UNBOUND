@@ -51,6 +51,8 @@ func check_launch_slip() -> void:
 			wheel.prepare_contact(dt, 4000, 0.55)
 			wheel.tire(dt, 800, 0, 1.55, false)
 		print("Crawl at %d Hz slip %.5f" % [hz, wheel.slip])
+		# 800 Nm / 0.4 m uses half of 4000 N, inside the linear branch.
+		check(absf(wheel.slip - 0.05) < 0.001, "Crawl lost longitudinal stiffness")
 		if hz == 60:
 			reference = wheel.slip
 		check(wheel.slip > 0.0 and absf(wheel.slip - reference) < 0.001, "Crawl slip depends on physics Hz")

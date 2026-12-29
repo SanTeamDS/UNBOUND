@@ -3,6 +3,8 @@ extends Node3D
 ## Unit-scale solids & actual contact shapes share exactly the same transforms.
 const Palette=preload("res://game/world/slice_district/palette.gd")
 const PROP=preload("res://game/world/slice_district/loose_prop.gd")
+# Main cameras include layer 15. Rear-view cameras only see layer 1.
+const FINE_DETAIL := 1 << 14
 var mat:Dictionary={};var geometry:Dictionary={};var batch:Dictionary={};var shape_cache:Dictionary={}
 var palette_lookup:Dictionary={}
 var vertex_tints:Dictionary={}
@@ -17,10 +19,13 @@ var local_rain:=true
 var detail:=2;var density:=1;var weather:=0;var enable_lamps:=true;var enable_effects:=true
 var detail_nodes:Array[MultiMeshInstance3D]=[]
 var plant_nodes:Array[MultiMeshInstance3D]=[]
+var foliage := ShaderMaterial.new()
+var surface_batches: Dictionary[MultiMeshInstance3D, String] = {}
+var close_materials: Dictionary[String, ShaderMaterial] = {}
 var lanterns:Array[OmniLight3D]=[]
 var rain:GPUParticles3D
 var watcher:Node3D
-var decals:Array[StandardMaterial3D]=[]
+var road_paint: ShaderMaterial
 var batches:=0;var pieces:=0;var touches:=0;var props:=0
 var rng:=RandomNumberGenerator.new()
 func _flat(key:String,color:String,rough:float=.75,metal:float=.0)->StandardMaterial3D:
@@ -51,7 +56,7 @@ func _palette()->void:
 	var shop_tex:Texture2D=load(Palette.TEX+"shop_interiors.jpg")
 	for i in range(8):
 		var g:=StandardMaterial3D.new();g.resource_name="shop%d"%i;g.albedo_texture=shop_tex;g.metallic=.12;g.roughness=.29;g.uv1_scale=Vector3(.247,.493,1);g.uv1_offset=Vector3(float(i%4)*.25+.0015,float(i/4)*.5+.0035,0);mat["shop%d"%i]=g
-	var horizon:=_flat("horizon","#c8d0d0");horizon.albedo_texture=load(Palette.TEX+"harbor_horizon.png");horizon.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR;horizon.alpha_scissor_threshold=.43
+	var horizon:=_flat("horizon","#c8d0d0");horizon.albedo_texture=load(Palette.TEX+"harbor_horizon.png");horizon.texture_repeat=false;horizon.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR;horizon.alpha_scissor_threshold=.43
 	# Four shared PBR finishes for small opaque solids. Actual instance colour is
 	# carried by the MultiMesh to avoid one submission per swatch and sector.
 	for a in [["painted_matte",.85,.02],["painted_satin",.58,.22],["metalwork",.47,.54],["glazing",.27,.39]]:
@@ -62,6 +67,36 @@ func _palette()->void:
 	var bm:=BoxMesh.new();bm.size=Vector3.ONE;geometry.box=bm
 	var cm:=CylinderMesh.new();cm.top_radius=.5;cm.bottom_radius=.5;cm.height=1;cm.radial_segments=12;cm.rings=0;geometry.tube=cm
 	var qm:=QuadMesh.new();qm.size=Vector2.ONE;geometry.quad=qm
+	# ash_spray alpha bounds are (40,55)..(221,246) in 256². Keep padding
+	# for filtered mips and the original pivot, including the bottom edge.
+	var spray := QuadMesh.new()
+	spray.size = Vector2(208,224) / 256.0
+	spray.center_offset = Vector3(0,-16,0) / 256.0
+	leaf.uv1_scale = Vector3(spray.size.x,spray.size.y,1)
+	leaf.uv1_offset = Vector3(24,32,0) / 256.0
+	geometry.spray = spray
+	foliage.shader = preload("foliage.gdshader")
+	foliage.set_shader_parameter("spray",leaf.albedo_texture)
+	foliage.set_shader_parameter("crop",Vector4(leaf.uv1_scale.x,leaf.uv1_scale.y,leaf.uv1_offset.x,leaf.uv1_offset.y))
+	# Separate bark from other matte cylinders so railings never sway.
+	palette_lookup.erase("bark")
+	var branch := ShaderMaterial.new()
+	branch.shader = preload("branch.gdshader")
+	branch.set_shader_parameter("bark",mat.bark.albedo_color)
+	mat.bark = branch
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		# A single batch per sector, with no solid sides or shadow casters.
+		var decal := PlaneMesh.new()
+		decal.size = Vector2.ONE
+		geometry.marking = decal
+		road_paint = ShaderMaterial.new()
+		road_paint.shader = preload("marking.gdshader")
+		road_paint.set_shader_parameter("cloud_map",preload("res://game/sky/kloofendal.exr"))
+		road_paint.set_shader_parameter("wear", mat.cast.albedo_texture)
+		road_paint.set_shader_parameter("grit", mat.asphalt.normal_texture)
+		mat.marking = road_paint
+		palette_lookup.paint = "marking"
+		palette_lookup.stripe = "marking"
 func _local(x:float,z:float,yaw:float=0)->void:
 	base_transform=Transform3D(Basis(Vector3.UP,yaw),Vector3(x,0,z))
 func _geom(kind:String,m:String,pos:Vector3,size:Vector3,angle:Basis,rank:int=0)->Transform3D:
@@ -72,7 +107,9 @@ func _geom(kind:String,m:String,pos:Vector3,size:Vector3,angle:Basis,rank:int=0)
 	var k:="%s/%s/%d/%d/%d"%[sm,kind,gx,gz,rank]
 	if sm!=m:
 		if not vertex_tints.has(k):vertex_tints[k]=[]
-		vertex_tints[k].append(mat[m].albedo_color)
+		var tint: Color = mat[m].albedo_color
+		# Standard materials decode vertex_color_is_srgb. Custom paint uses linear COLOR.
+		vertex_tints[k].append(tint.srgb_to_linear() if kind == "marking" else tint)
 	if not batch.has(k):batch[k]=[]
 	batch[k].append(t);pieces+=1;return w
 func _shape(kind:String,w:Transform3D,size:Vector3,support:bool=false)->void:
@@ -84,6 +121,9 @@ func _shape(kind:String,w:Transform3D,size:Vector3,support:bool=false)->void:
 			var b:=BoxShape3D.new();b.size=size;shape_cache[key]=b
 	var cs:=CollisionShape3D.new();cs.shape=shape_cache[key];cs.transform=w;(curb_support if support else static_world).add_child(cs);touches+=1
 func box(m:String,p:Vector3,s:Vector3,solid:bool=false,rot:Vector3=Vector3.ZERO,rank:int=0)->void:
+	if road_paint and not solid and m in ["paint","stripe"]:
+		_geom("marking",m,p,Vector3(s.x,1.0,s.z),Basis.from_euler(rot),rank)
+		return
 	var w:=_geom("box",m,p,s,Basis.from_euler(rot),rank)
 	if solid:_shape("box",w,s,m=="setts")
 func tube(m:String,p:Vector3,d:float,h:float,solid:bool=false,rank:int=0)->void:
@@ -230,7 +270,7 @@ func lamp(x:float,z:float,dir:float,real_light:bool)->void:
 	box("iron",Vector3(dir*.94,4.78,0),Vector3(.59,.15,.29),true)
 	box("light",Vector3(dir*.94,4.692,0),Vector3(.48,.036,.214))
 	if real_light:
-		var l:=OmniLight3D.new();l.position=Vector3(x+dir,4.4,z);l.light_color=Color("#ffd3a0");l.omni_range=7;l.light_energy=1.25;l.shadow_enabled=false;l.distance_fade_enabled=true;l.distance_fade_begin=22;l.distance_fade_length=8;add_child(l);lanterns.append(l)
+		var l:=OmniLight3D.new();l.position=Vector3(x+dir,4.4,z);l.light_color=Color("#ffd3a0");l.omni_range=9;l.light_energy=1.65;l.shadow_enabled=false;l.distance_fade_enabled=true;l.distance_fade_begin=22;l.distance_fade_length=8;add_child(l);lanterns.append(l)
 func rail(x:float,z:float,w:float,yaw:float)->void:
 	_local(x,z,yaw);var n:=maxi(1,ceili(w/2.1))
 	for i in range(n+1):tube("iron",Vector3(-w/2+w*i/n,.54,0),.088,1.08,true)
@@ -382,7 +422,7 @@ func setup(actor:Node3D)->void:
 	_palette();_city()
 	for k:String in batch:
 		var p:=k.split("/");var kind:String=p[1];var material:String=p[0];var rank:=int(p[4])
-		var transforms:Array=batch[k];var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=geometry[kind];mm.use_colors=vertex_tints.has(k);mm.instance_count=transforms.size()
+		var transforms:Array=batch[k];var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=geometry.spray if material=="leaf" else geometry[kind];mm.use_colors=vertex_tints.has(k);mm.instance_count=transforms.size()
 		for i in range(transforms.size()):
 			mm.set_instance_transform(i,transforms[i])
 			if mm.use_colors:mm.set_instance_color(i,vertex_tints[k][i])
@@ -390,9 +430,45 @@ func setup(actor:Node3D)->void:
 		if "--capture-layout" in OS.get_cmdline_user_args():node.set_meta("qa_cpu_layout",transforms)
 		if "--capture-layout" in OS.get_cmdline_user_args() and mm.use_colors:node.set_meta("qa_cpu_color",vertex_tints[k])
 		if rank>0:node.visibility_range_end=44. if rank==1 else 26.;node.visibility_range_end_margin=3.0
-		if kind=="quad" or rank>0:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if rank>0:node.layers=FINE_DETAIL
+		if material in ["leaf","bark"]:
+			node.extra_cull_margin = 0.5
+			plant_nodes.append(node)
+			if material == "leaf":
+				node.material_override = foliage
+		if kind == "box" and material in ["asphalt","brick","bricklit","cast","whitewash"] and RenderingServer.get_current_rendering_method() == "forward_plus":
+			surface_batches[node] = material
+		if kind in ["quad","marking"] or rank>0:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node);batches+=1;if rank>0:detail_nodes.append(node)
-	batch.clear();vertex_tints.clear();_rain_setup();apply_modes()
+	batch.clear();vertex_tints.clear();_rain_setup();_select_surfaces();apply_modes()
+
+func _select_surfaces() -> void:
+	for node in surface_batches:
+		var key := surface_batches[node]
+		if detail == 2 and not close_materials.has(key):
+			var source: StandardMaterial3D = mat[key]
+			var shader := ShaderMaterial.new()
+			shader.shader = preload("masonry.gdshader")
+			shader.set_shader_parameter("cloud_map",preload("res://game/sky/kloofendal.exr"))
+			shader.set_shader_parameter("base_color", source.albedo_texture)
+			shader.set_shader_parameter("relief", source.normal_texture)
+			shader.set_shader_parameter("finish", source.roughness_texture)
+			shader.set_shader_parameter("repeats", source.uv1_scale.x)
+			shader.set_shader_parameter("grain", mat.asphalt.normal_texture)
+			shader.set_shader_parameter("variation", mat.cast.albedo_texture)
+			shader.set_shader_parameter("road", key == "asphalt")
+			close_materials[key] = shader
+			_sync_surface(key)
+		node.material_override = close_materials[key] if detail == 2 else mat[key]
+
+func _sync_surface(key: String) -> void:
+	var source: StandardMaterial3D = mat[key]
+	var shader := close_materials[key]
+	shader.set_shader_parameter("tint", source.albedo_color)
+	shader.set_shader_parameter("strength", source.normal_scale)
+	shader.set_shader_parameter("rough", source.roughness)
+	shader.next_pass = source.next_pass
+
 func _rain_setup()->void:
 	rain=GPUParticles3D.new();rain.name="LocalRain";rain.amount=380;rain.lifetime=.67;rain.preprocess=.55;rain.local_coords=false;rain.visibility_aabb=AABB(Vector3(-14,-10,-14),Vector3(28,24,28));rain.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var proc:=ParticleProcessMaterial.new();proc.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX;proc.emission_box_extents=Vector3(9,.35,9);proc.direction=Vector3(.12,-1,.06).normalized();proc.initial_velocity_min=14;proc.initial_velocity_max=17;proc.spread=2.8;proc.gravity=Vector3(0,-2,0)
@@ -400,28 +476,55 @@ func _rain_setup()->void:
 	var drop:=StandardMaterial3D.new();drop.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;drop.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;drop.albedo_color=Color(.68,.77,.85,.40);line.material=drop;rain.process_material=proc;rain.draw_pass_1=line;rain.emitting=false;add_child(rain)
 func _process(_dt:float)->void:
 	if is_instance_valid(rain) and rain.emitting and is_instance_valid(watcher):rain.global_position=watcher.global_position+Vector3.UP*7.7
-func apply_modes()->void:
+func _update_wet_materials()->void:
+	if road_paint:
+		road_paint.set_shader_parameter("wetness", wetness)
 	water_map.apply_weather(mat.asphalt, wetness, rainfall if enable_effects and detail > 0 else 0.0)
+	Palette.wet_asphalt(mat.asphalt, wetness)
+	if detail == 2 and close_materials.has("asphalt"):
+		_sync_surface("asphalt")
+	Palette.wet_pavers(mat.setts, wetness)
+	mat.horizon.albedo_color=Color("#314048") if night_active else Color("#c8d0d0").lerp(Color("#929fa5"),wetness)
+
+func apply_modes()->void:
+	foliage.set_shader_parameter("flutter",detail > 0)
+	if road_paint:
+		road_paint.set_shader_parameter("detailed",detail == 2)
+	_update_wet_materials()
 	for n in detail_nodes:n.visible=int(n.get_meta("rank"))<=density
 	for key in ["brick","bricklit","cast","whitewash","setts","asphalt"]:
 		Palette.set_detail(mat[key], detail)
-	Palette.wet_asphalt(mat.asphalt, wetness)
-	Palette.wet_pavers(mat.setts, wetness)
 	for key in ["light","room"]:
 		mat[key].emission=Color("#edc28b");mat[key].emission_enabled=night_active and enable_lamps;mat[key].emission_energy_multiplier=1.6 if key=="light" else .45
 	for idx in range(8):
-		var room:StandardMaterial3D=mat["shop%d"%idx];room.emission_enabled=night_active and enable_lamps;room.emission_texture=room.albedo_texture;room.emission=Color("#efd6aa");room.emission_energy_multiplier=.36
-	mat.horizon.albedo_color=Color("#314048") if night_active else Color("#c8d0d0").lerp(Color("#929fa5"),wetness)
+		var room:StandardMaterial3D=mat["shop%d"%idx];room.emission_enabled=night_active and enable_lamps;room.emission_texture=room.albedo_texture;room.emission=Color("#efd6aa");room.emission_energy_multiplier=.29
 	for l in lanterns:l.visible=night_active and enable_lamps
 	if is_instance_valid(rain):
 		rain.amount_ratio=[.42,.67,1.0][detail]*rainfall;rain.emitting=rainfall>0.0 and local_rain and enable_effects;rain.visible=rain.emitting
+		set_process(rain.emitting)
 func set_density(v:int)->void:density=clampi(v,0,2);apply_modes()
-func set_detail_level(v:int)->void:detail=clampi(v,0,2);apply_modes()
+func set_detail_level(v:int)->void:
+	detail=clampi(v,0,2)
+	_select_surfaces()
+	apply_modes()
 func set_weather_mode(v:int)->void:
 	weather=clampi(v,0,2)
 	apply_weather_state(weather==1,1.0 if weather==2 else 0.0,1.0 if weather==2 else 0.0,true)
 func apply_weather_state(night:bool,wet:float,rate:float,use_local_rain:bool=false)->void:
-	night_active=night;wetness=clampf(wet,0.0,1.0);rainfall=clampf(rate,0.0,1.0);local_rain=use_local_rain;apply_modes()
+	# Drying changes every tick. Keep the water map exact without reapplying
+	# window emission, street lights, foliage visibility and texture filters.
+	var next_rate := clampf(rate, 0.0, 1.0)
+	var next_wet := clampf(wet, 0.0, 1.0)
+	if night == night_active and next_rate == rainfall and use_local_rain == local_rain:
+		if next_wet != wetness:
+			wetness = next_wet
+			_update_wet_materials()
+		return
+	night_active = night
+	wetness = next_wet
+	rainfall = next_rate
+	local_rain = use_local_rain
+	apply_modes()
 func set_lamps_enabled(v:bool)->void:enable_lamps=v;apply_modes()
 func set_effects_enabled(v:bool)->void:enable_effects=v;apply_modes()
 

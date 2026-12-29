@@ -186,7 +186,11 @@ func _process(dt: float) -> void:
 		cabin = _lab.camera_mode == _lab.rig.CABIN
 		_update_windshield(dt, cabin)
 	if _rain > 0:
-		_fall.global_position = _lab.camera.global_position
+		# Rain follows the active gameplay camera. The car camera is inactive on
+		# foot, so keeping the emitter there leaves the player outside the fall box.
+		var active_camera := get_viewport().get_camera_3d()
+		if not is_instance_valid(active_camera): active_camera = _lab.camera
+		_fall.global_position = active_camera.global_position
 		_fall.material_override.set_shader_parameter("clock",_clock)
 		_fall.material_override.set_shader_parameter("velocity",_car.linear_velocity)
 		var gain := float(_lab.menu.state.get("road_volume",7))*0.1

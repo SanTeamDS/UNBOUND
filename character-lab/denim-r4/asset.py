@@ -3,6 +3,7 @@ import io, json, struct
 from pathlib import Path
 import numpy as np
 from numpy import sin, cos
+from form import ramp
 from PIL import Image
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter
@@ -28,7 +29,7 @@ def unit(v):
     return v / np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-10)
 
 class Outfit:
-    def __init__(self,dressed=True):
+    def __init__(self,dressed=True,source=None):
         import anatomy as m
         self.names = m.names
         self.tree = cKDTree(m.body)
@@ -51,30 +52,46 @@ class Outfit:
         g['skins'] = [dict(joints=list(range(1,56)),skeleton=1+m.names.index('Root'),
                           inverseBindMatrices=self.acc(np.array(inverse,'f4'),'MAT4'))]
         import pigment
-        self.texture('Skin',pigment.atlas(m),.65)
+        if source:
+            original,raw = read(source)
+            binds = array(original,raw,original['skins'][0]['inverseBindMatrices'])
+            assert np.allclose(binds,inverse), 'Rebuild Foundation before dressing'
+            image = original['images'][0]
+            block = original['bufferViews'][image['bufferView']]
+            start = block['byteOffset']
+            atlas = np.asarray(Image.open(io.BytesIO(raw[start:start+block['byteLength']])))
+        else:
+            atlas = pigment.atlas(m)
+        self.texture('Skin',atlas,.65)
         self.texture('Eye',pigment.eye(),.23)
         x,y,z = m.body[m.faces].mean(1).T
-        visible = (y>1.57) | ((y>1.522)&(abs(x)<.069)) | (abs(x)>.657)
+        visible = (y>1.571) | ((y>1.48)&(abs(x)<.104)) | (abs(x)>.639)
         # Darken the actual oral cavity, including UV islands behind the lips.
-        from form import ramp
         ax,h,d = m.body.T*1000
-        cavity = ramp(abs(ax),31,24)*ramp(abs(h-1637),10,3)*ramp(d,132-.019*ax**2,128-.019*ax**2)
-        wear = 1-.86*cavity*ramp(d,59,86)
+        cavity = ramp(abs(ax),31,24)*ramp(abs(h-1640),6,1)*ramp(d,130-.018*ax**2,126-.018*ax**2)
+        wear = 1-.65*cavity*ramp(d,59,86)
         if not dressed:
             visible[:] = True
         pairs,f = np.unique(np.c_[m.faces[visible].ravel(),np.array(m.uvs)[visible].ravel()],
                             axis=0,return_inverse=True)
         self.body_ids,t = pairs.T
-        self.parts['Body']={'Skin':[(m.body[self.body_ids],m.tex[t],f.reshape(-1,3),wear[self.body_ids,None])]}
+        visible_body = m.body[self.body_ids].copy()
+        if dressed:
+            # Tuck only the hidden trapezius border inside the collar stand.
+            x,y,z = visible_body.T
+            neck = ramp(y,1.589,1.541)*ramp(y,1.45,1.478)*ramp(abs(x),.152,.125)
+            visible_body[:,0] *= 1-.36*neck
+            visible_body[:,2] *= 1-.21*neck
+        self.parts['Body']={'Skin':[(visible_body,m.tex[t],f.reshape(-1,3),wear[self.body_ids,None])]}
         # Recessed mouth backing behind the lip seam. It follows the mandible.
-        self.texture('Mouth',np.full((8,8,3),[38,18,19],dtype='u1'),.86)
-        self.grid('Oral','Mouth',[[(x,h,.119-20*x*x) for x in np.linspace(-.027,.027,13)]
+        self.texture('Mouth',np.full((8,8,3),[81,37,35],dtype='u1'),.86)
+        self.grid('Oral','Mouth',[[(x,h,.117-20*x*x) for x in np.linspace(-.027,.027,13)]
                                   for h in [1.628,1.647]])
         for sign in (-1,1):
             center = m.joint('eye.L' if sign==1 else 'eye.R')+m.shift
-            center += [sign*.0004,-.00045,-.00045]
-            angles = np.linspace(-np.pi/2+.001,np.pi/2-.001,29)
-            self.grid('Eyes','Eye',[[center+.015*np.array([cos(b)*sin(a),sin(b),cos(b)*cos(a)])
+            center += [sign*.0004,-.00058,-.00015]
+            angles = np.linspace(-np.pi/2+.001,np.pi/2-.001,35)
+            self.grid('Eyes','Eye',[[center+.0143*np.array([cos(b)*sin(a),sin(b),cos(b)*cos(a)])
                                    for a in angles] for b in angles])
             pts,_,idx,tint = self.parts['Eyes']['Eye'][-1]
             axis = np.linspace(0,1,len(angles))
@@ -100,27 +117,46 @@ class Outfit:
 
     def material(self,name,rgb,rough=.8):
         g = self.g
+        if name in ('Coal','Indigo','Hide','Edge','Trim'):
+            from textiles import fabric
+            rgb,normal,orm = fabric(name,rgb)
+            self.texture(name,rgb,rough)
+            material = g['materials'][-1]
+            material['normalTexture'] = dict(index=self.image(normal),scale=.87)
+            pbr = material['pbrMetallicRoughness']
+            pbr.update(roughnessFactor=1,metallicFactor=0,metallicRoughnessTexture=dict(index=self.image(orm)))
+            return
         rng = np.random.default_rng(len(g['materials']))
         y,x = np.indices((512,512))/512
         noise = rng.normal(size=x.shape)
         tone = 1+.043*noise+.35*gaussian_filter(noise,3,mode='wrap')+.048*np.sin(2*np.pi*89*(x+y))
         col = np.broadcast_to(np.array(rgb,dtype=float),(*x.shape,3)).copy()
         if name=='Check':
-            for t in (x,y):
-                a = abs(t-.5)
-                col[a<.19] *= [.32,.53,.78]
-                col[abs(a-.255)<.027] = [207,171,135]
-                col[a<.017] = [148,153,159]
+            def thread(t):
+                d = abs(t-.5)
+                yarn = np.full((*t.shape,3),[151.,62.,49.])
+                yarn[d<.175] = [41,44,55]
+                yarn[abs(d-.22)<.036] = [187,162,136]
+                yarn[abs(d-.35)<.023] = [64,47,45]
+                yarn[d<.028] = [166,142,120]
+                return yarn
+            col = .5*(thread(x)+thread(y))
+            tone *= .92+.06*np.sin(2*np.pi*42*x)*np.sin(2*np.pi*42*y)
         if name=='Hair':
-            tone += .14*np.sin(2*np.pi*(44*x+1.6*np.sin(6.28*y)))+.09*rng.normal(size=512)
+            tone += .14*np.sin(2*np.pi*(86*x+.45*np.sin(6.28*y)))+.16*rng.normal(size=512)
         self.texture(name,np.clip(col*tone[:,:,None],0,255).astype('u1'),rough)
 
-    def texture(self,name,pixels,rough):
+    def image(self,pixels):
         g = self.g
         stream = io.BytesIO()
         Image.fromarray(pixels).save(stream,'PNG')
         g['images'].append(dict(mimeType='image/png',bufferView=self.view(stream.getvalue())))
         g['textures'].append(dict(source=len(g['images'])-1))
+        return len(g['textures'])-1
+
+    def texture(self,name,pixels,rough):
+        g = self.g
+        self.image(pixels)
         self.materials[name] = len(g['materials'])
         pbr = dict(baseColorTexture=dict(index=len(g['textures'])-1),roughnessFactor=rough,
                    metallicFactor=.68 if name=='Stud' else 0)
@@ -169,6 +205,13 @@ class Outfit:
                 else:
                     dist,idx = self.tree.query(v,k=12)
                     weights = np.einsum('ij,ijk->ik',1/(dist+.003)**3,self.weights[idx])
+                if name in ('Tee','Flannel','Trucker'):
+                    # Keep lapels and collar on the chest when the head turns.
+                    x,y,z = v.T
+                    collar = ramp(y,1.425,1.51)*ramp(abs(x),.19,.114)
+                    weights /= weights.sum(1,keepdims=True)
+                    weights *= 1-collar[:,None]
+                    weights[:,self.names.index('Chest')] += collar
                 j = weights.argsort()[:,-4:][:,::-1]
                 w = np.take_along_axis(weights,j,axis=1)
                 w /= w.sum(1,keepdims=True)

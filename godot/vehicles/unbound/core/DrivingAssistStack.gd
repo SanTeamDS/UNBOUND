@@ -12,6 +12,8 @@ static func wheel_budget(wheel: Wheel, gear: int, comfort: bool, onset: float, g
 	var reserve := 0.96 if comfort else lerpf(0.72, 0.98, smoothstep(0.72, 1.4, demand))
 	var rolling := smoothstep(5.0, 11.0, absf(wheel.longitudinal))
 	var target := 0.76 if comfort else 0.66
+	if comfort and wheel.tire_kind == 0 and wheel.surface == "dry":
+		target = lerpf(0.70, target, smoothstep(0.0, 0.1, wheel.road_wetness))
 	reserve = lerpf(reserve, minf(reserve, target), rolling * (1.0 - smoothstep(1.05, 1.55, demand)))
 	if gain > 0.0:
 		reserve = Budget.lateral_reserve(reserve, demand, gain)

@@ -37,7 +37,7 @@ static func transfer(spec: Spec, wheels: Array[Wheel], gear: int, torque: float,
 # Reflected crank inertia resists the mean axle speed only. The difference
 # between wheel speeds still sees just the two hubs and the clutch LSD.
 static func integrate_pair(left: Wheel, right: Wheel, dt: float, inertia: float, reflected: float, use_abs: bool) -> void:
-	var count := clampi(roundi(dt * 720.0), 1, 48)
+	var count := maxi(left.tire_steps(dt, inertia), right.tire_steps(dt, inertia))
 	var step := dt / (count * inertia)
 	var common_step := dt / (count * (2.0 * inertia + reflected))
 	for wheel in [left, right]:

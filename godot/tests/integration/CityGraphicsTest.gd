@@ -19,15 +19,42 @@ func run() -> void:
 	var env: Environment = world.get_node("World").environment
 	var sky: ShaderMaterial = env.sky.sky_material
 	check(world.get_node("Night").sky == sky and sky.get_shader_parameter("hemisphere") is Texture2D, "shared HDR sky")
-	var mesh: MeshInstance3D = world.player.rig.character_mesh
+	# The hidden native mesh still drives contacts. Inspect the visible rig.
+	var rig = world.player.rig
+	var display: Node = rig.body.get_node_or_null("DenimDisplay")
+	var meshes := display.find_children("*", "MeshInstance3D", true, false) if display else [rig.character_mesh]
 	var found := 0
-	for i in mesh.mesh.get_surface_count():
-		var mat := mesh.get_active_material(i) as StandardMaterial3D
-		if not mat: continue
-		var skin := mat.albedo_texture != null and mat.albedo_texture.resource_path.ends_with("/skin.webp")
-		if skin: found += 1
-		check(mat.subsurf_scatter_enabled == (forward and skin), "SSS surface %d (%s)" % [i,mat.resource_name])
+	for mesh: MeshInstance3D in meshes:
+		if not mesh.is_visible_in_tree() or not mesh.mesh: continue
+		for i in mesh.mesh.get_surface_count():
+			var mat := mesh.get_active_material(i) as StandardMaterial3D
+			if not mat: continue
+			var skin := mat.resource_name == "Skin" or (mat.albedo_texture != null and mat.albedo_texture.resource_path.ends_with("/skin.webp"))
+			if skin: found += 1
+			var source := mesh.mesh.surface_get_material(i) as StandardMaterial3D
+			if display and source and source.resource_name in ["Skin", "Check", "Navy"]:
+				if forward:
+					check(mat != source and mat.normal_enabled and mat.normal_texture != null and mat.roughness_texture != null, "Detail maps " + mesh.name)
+					check(mat.albedo_texture == source.albedo_texture, "Original albedo " + mesh.name)
+				else:
+					check(mat == source, "Mobile original " + mesh.name)
+			if source and source.normal_texture:
+				check(mat.normal_texture == source.normal_texture, "Preserve authored normals " + mesh.name)
+			check(mat.subsurf_scatter_enabled == (forward and skin), "SSS %s surface %d (%s)" % [mesh.name,i,mat.resource_name])
 	check(found > 0, "skin identified")
+	var district = world.city.district
+	check((district.road_paint != null) == forward, "Paint renderer path")
+	if forward:
+		var count := 0
+		for node in district.get_children():
+			if node is MultiMeshInstance3D and node.material_override == district.road_paint:
+				count += node.multimesh.instance_count
+				check(node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "Shadow-free markings")
+		check(count == 29, "Seven center dashes, eight side dashes and two crossings")
+		var previous: int = district.detail
+		for level in [0,1,2,previous]:
+			district.set_detail_level(level)
+			check(district.road_paint.get_shader_parameter("detailed") == (level == 2), "Paint detail %d" % level)
 	for key in ["asphalt","setts","brick","cast"]:
 		var m: StandardMaterial3D = world.city.district.mat[key]
 		check(m.normal_texture != null and m.roughness_texture != null, key + " PBR")
@@ -44,6 +71,8 @@ func run() -> void:
 		world.menu.state.weather = mode[1]
 		world.menu.state.fog = int(forward)
 		world.menu._apply()
+		if forward:
+			check(is_equal_approx(district.road_paint.get_shader_parameter("wetness"),world.road_water), "Paint follows road")
 		check(env.volumetric_fog_enabled == forward, "fog " + renderer)
 		if forward:
 			check(world.get_node("Sun").light_volumetric_fog_energy > 1.0, "sun scattering")

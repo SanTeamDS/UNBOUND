@@ -3,6 +3,7 @@ extends SceneTree
 const Launch := preload("res://tests/physics/p0_launch.gd")
 const Probe := Launch.Probe
 const OUT := "res://../build/p0-symmetry/"
+const Effects := preload("res://vehicles/unbound/view/effects/TireEffects.gd")
 const HZ := 60
 const STEPS := 180
 var summary: FileAccess
@@ -22,7 +23,7 @@ func run() -> void:
 		return
 	var prefix := "model,surface,tcs_enabled,steer,"
 	summary.store_line(prefix+"first_motion_s,first_motion_kmh,t1_s,t20_s,path3_m,end_kmh,peak_beta_deg,tcs_s,cut_s,esc_s,zero_drive_s,no_thrust_s,longest_no_thrust_s,nonaccelerating_s,mean_drive_nm,mean_fx_n,min_fx_n,mirror_max_m")
-	trace.store_line(prefix+"tick,command,rack_rad,kmh_before,kmh_after,x_m,z_m,beta_deg,tcs,cut,esc,drive_nm,brake_nm,fx_n,no_thrust")
+	trace.store_line(prefix+"tick,command,rack_rad,kmh_before,kmh_after,x_m,z_m,beta_deg,tcs,cut,esc,drive_nm,brake_nm,fx_n,no_thrust,rl_alpha_deg,rr_alpha_deg,rl_slip,rr_slip,rl_load_n,rr_load_n,fl_brake,fr_brake,rl_brake,rr_brake,fl_smoke,fr_smoke,rl_smoke,rr_smoke,raw_nm,start_nm,esc_nm,tcs_nm")
 	var stage := preload("res://lab/DrivingStage.tscn").instantiate()
 	stage.get_node("Floor").collision_layer = 33
 	stage.get_node("Floor").collision_mask = 16
@@ -59,6 +60,10 @@ func launch(model: String, surface: String, tcs: bool, turn: float) -> void:
 	car.set_road_wetness(float(surface=="wet"))
 	var driver := Launch.Driver.new()
 	driver.vehicle = car
+	var effects := Effects.new()
+	root.add_child(effects)
+	effects.set_quality(Effects.FULL)
+	effects.bind_vehicle(car)
 	for i in 90:
 		await physics_frame
 	if car.tcs_enabled!=tcs or car.linear_velocity.length()>0.01 or car.wheels.any(func(w): return not w.grounded):
@@ -141,10 +146,28 @@ func launch(model: String, surface: String, tcs: bool, turn: float) -> void:
 		total_drive += drive
 		total_fx += fx
 		pending = [command,car.steering,int(car.traction_control),int(car.limited),car.stability,drive,brake,fx,int(fx<=0.0)]
+		var left := car.wheels[2]
+		var right := car.wheels[3]
+		pending.append_array([rad_to_deg(left.slip_angle),rad_to_deg(right.slip_angle),
+			left.slip,right.slip,left.load_n,right.load_n])
+		for wheel in car.wheels:
+			pending.append(wheel.brake_request_nm)
+		for contact in effects._contacts:
+			pending.append(contact.smoke_emitted)
+		if model == "Sport" and tcs:
+			if i < 50 and maxf(absf(left.slip), absf(right.slip)) > 0.18:
+				push_error("Excess launch slip "+str(key))
+				failed = true
+			if effects._contacts.any(func(c): return c.smoke_emitted > 0.0):
+				push_error("Smoke on controlled launch "+str(key))
+				failed = true
+		var torque := car.torque_trace
+		pending.append_array([torque.x,torque.y,torque.z,torque.w])
 	if not tcs and (cut or tcs_ticks):
 		failed = true
 	summary.store_csv_line(PackedStringArray(key+[motion,first_speed,t1,t20,path,speed,peak,tcs_ticks/60.0,
 		cut/60.0,esc/60.0,zero/60.0,loss/60.0,longest/60.0,decel/60.0,total_drive/STEPS,
 		total_fx/STEPS,minimum,mirror if turn>0 else -1.0]))
+	effects.free()
 	driver.free()
 	car.free()

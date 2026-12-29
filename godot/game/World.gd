@@ -24,7 +24,8 @@ func _ready() -> void:
 	player.position = _foot_spawn()
 	add_child(player)
 	player.setup(preload("res://game/player/native_humanoid.gd").new())
-	preload("res://game/services/SkinScattering.gd").apply(player.rig.character_mesh)
+	var denim := preload("res://game/player/denim_display.gd").new()
+	denim.attach(player.rig)
 	player.set_camera_angles(PI if in_city else -PI/2,0.20)
 	controls.driving_host = self
 	hud.get_parent().add_child(controls)
@@ -63,6 +64,10 @@ func _smoke() -> void:
 
 func _foot_spawn() -> Vector3:
 	return _vehicle_spawn() * Vector3(-2.2,0,1.10)
+
+func apply_quality(ceiling: float, fps: int) -> void:
+	super(ceiling, fps)
+	presentation.tune_lighting(menu.state.ao, menu.state.lod >= 3, get_node_or_null("LocalReflection"))
 
 func _sync_surface() -> void:
 	if not presentation.is_inside_tree() or not is_instance_valid(city.district):return

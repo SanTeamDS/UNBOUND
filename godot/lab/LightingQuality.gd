@@ -14,6 +14,7 @@ class LocalProbe extends ReflectionProbe:
 	var dirty := true
 	var phase := 0.0
 	var jitter := 0.0
+	var city_lighting := []
 
 	func configure(host: Node, low_cost: bool) -> void:
 		lab = host
@@ -57,12 +58,21 @@ class LocalProbe extends ReflectionProbe:
 		course = lab.get_node_or_null("TestCourse")
 		var active: Node = lab.city if "in_city" in lab and lab.in_city else null
 		if active and active != city:
+			dirty = true
 			city = active
 			for part in city.find_children("*", "GeometryInstance3D", true, false):
 				_mark_city(part)
 		city = active
 		if city:
-			dirty = true
+			# Settings reapplies weather even for input/UI changes. Only
+			# invalidate static city reflections when capture inputs change.
+			var state: Dictionary = lab.menu.state
+			var lighting := [state.night, lab.night_active, state.weather,
+				lab.road_water, state.weather_fx, state.city_detail, state.city_density,
+				state.lod, state.get("fog", 0), state.get("gi", 0)]
+			if lighting != city_lighting:
+				city_lighting = lighting
+				dirty = true
 			set_process(true)
 			_process(0.0)
 			return

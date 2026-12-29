@@ -30,11 +30,23 @@ func run() -> void:
 	presentation.set_vehicle(car)
 	var map: RefCounted = world.district.water_map
 	var road: StandardMaterial3D = world.district.mat.asphalt
+	var district = world.district
+	var forward := RenderingServer.get_current_rendering_method() == "forward_plus"
+	world.set_detail_level(2)
+	check(district.close_materials.has("asphalt") == forward, "Renderer-specific road finish")
 	var center := Vector3(8, 0, -20.3)
 	check(car.water_map == map, "Sport samples Riverside basins")
 	check(road.next_pass == null and map.depth_mm(center, car.road_wetness) == 0, "dry road")
 	presentation.set_weather_mode(3)
 	check(road.next_pass == map.surface and map.surface.get_shader_parameter("basins") == map.texture, "shared asphalt texture")
+	if forward:
+		var finish: ShaderMaterial = district.close_materials.asphalt
+		check(finish.next_pass == map.surface and is_equal_approx(finish.get_shader_parameter("rough"), road.roughness), "Wet high-detail road")
+		world.set_detail_level(1)
+		for node in district.surface_batches:
+			check(node.material_override == district.mat[district.surface_batches[node]], "Standard finish restored")
+		world.set_detail_level(2)
+		check(district.close_materials.asphalt == finish and finish.next_pass == map.surface, "Reuse wet finish")
 	check(map.depth_mm(center, car.road_wetness) > 15.0, "deep goods lane basin")
 	check(map.depth_mm(Vector3(12, 0, 11.25), 1) > 14 and map.depth_mm(Vector3(12, 0, 13), 1) == 0, "split water on Quay Street")
 	check(map.depth_mm(center + Vector3.RIGHT * 128, 1) == 0 and map.depth_mm(Vector3.ZERO, 1) == 0, "no repeating basins or training yard water")

@@ -333,6 +333,13 @@ func end_tire(dt: float, count: int) -> Vector2:
 	condition.update(dt, _dissipation / count, longitudinal, maxf(road_wetness, hydro))
 	return _total / count
 
+# Resolve the elastic slope at walking speed instead of softening the tire
+# when one hub step would overshoot rolling speed. Bound work under impacts.
+func tire_steps(dt: float, inertia: float) -> int:
+	var elastic := 10.0 * dt * limit_n * rest.y * rest.y / (inertia * maxf(absf(longitudinal), 2.5))
+	var budget := clampi(roundi(dt * 2880.0), 1, 96)
+	return clampi(maxi(roundi(dt * 720.0), ceili(elastic)), 1, budget)
+
 func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) -> Vector2:
 	if limit_n <= 0:
 		axle_torque_nm = drive
@@ -342,7 +349,7 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 		var losses := 0.8 + 0.035 * absf(omega)
 		omega = move_toward(omega + drive * dt / inertia, 0, (brake + losses) * dt / inertia)
 		return Vector2.ZERO
-	var count := clampi(roundi(dt * 720.0), 1, 48)
+	var count := tire_steps(dt, inertia)
 	var step := dt / (count * inertia)
 	begin_tire(dt, drive, brake, inertia, use_abs, count)
 	for j in count:

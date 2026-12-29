@@ -7,7 +7,8 @@ param(
     [string]$Sdk = "$HOME/AppData/Local/Android/Sdk",
     [string]$Jdk = $env:JAVA_HOME,
     [switch]$CheckOnly,
-    [switch]$CityPreview
+    [switch]$CityPreview,
+    [switch]$ReleasePreview
 )
 $ErrorActionPreference = 'Stop'
 $source = "$PSScriptRoot/godot"
@@ -15,6 +16,16 @@ $package = 'org.teamds.unbound.m1preview'
 $scene = 'game/World.tscn'
 $label = 'UNBOUND M1 Preview'
 $buildName = 'UNBOUND-M1-preview'
+$templateName = 'android_debug.apk'
+$exportMode = '--export-debug'
+if ($ReleasePreview) {
+    if ($CityPreview) { throw 'ReleasePreview requires the full World scene' }
+    $package = 'org.teamds.unbound.preview060'
+    $label = 'UNBOUND 0.6.0 Preview'
+    $buildName = 'UNBOUND-0.6.0-preview'
+    $templateName = 'android_release.apk'
+    $exportMode = '--export-release'
+}
 $credits = @('game/world/slice_district/SOURCES.md')
 $tests = @('integration/DrivingLabTest')
 if ($CityPreview) {
@@ -52,7 +63,7 @@ $tools = Get-ChildItem "$Sdk/build-tools" -Directory -ErrorAction SilentlyContin
     Where-Object Name -Match '^\d+\.\d+\.\d+$' |
     Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1 -ExpandProperty FullName
 $engine = $Godot -replace '_console.exe$', '.exe'
-foreach ($file in @($Godot,$engine,"$Templates/android_debug.apk","$Jdk/bin/java.exe","$Jdk/bin/keytool.exe",
+foreach ($file in @($Godot,$engine,"$Templates/$templateName","$Jdk/bin/java.exe","$Jdk/bin/keytool.exe",
                     "$tools/zipalign.exe","$tools/lib/apksigner.jar","$tools/aapt2.exe")) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { $issues += "Missing $file" }
 }
@@ -93,7 +104,7 @@ try {
     }
     Copy-Item $engine,$Godot -Destination $work
     New-Item -ItemType File -Path "$work/_sc_" | Out-Null
-    Copy-Item "$Templates/android_debug.apk" -Destination $templateDir
+    Copy-Item "$Templates/$templateName" -Destination $templateDir
     @"
 [gd_resource type="EditorSettings" format=3]
 
@@ -121,6 +132,9 @@ export/android/shutdown_adb_on_exit = false
     $preset = $preset.Replace('package/name="UNBOUND"', "package/name=""$label""")
     $preset = $preset.Replace('package/signed=true','package/signed=false')
     $preset = $preset.Replace('version/name="0.4.4"','version/name="M1-preview"')
+    if ($ReleasePreview) {
+        $preset = $preset.Replace('version/name="M1-preview"','version/name="0.6.0"').Replace('version/code=8','version/code=10')
+    }
     $preset = $preset.Replace('*.md,','').Replace('view/geometry.json"', 'view/geometry.json,' + ($credits -join ',') + '"')
     if (!$preset.Contains('package/signed=false') -or !$preset.Contains($package) -or $preset -match 'keystore/') {
         throw 'Review Android preset changes before building'
@@ -134,7 +148,7 @@ export/android/shutdown_adb_on_exit = false
     }
     if (!(Select-String "$stage/project.godot" -Pattern '^config/icon=' -Quiet)) {
         New-Item -ItemType Directory -Path "$stage/.godot" | Out-Null
-        $template = [IO.Compression.ZipFile]::OpenRead("$Templates/android_debug.apk")
+        $template = [IO.Compression.ZipFile]::OpenRead("$Templates/$templateName")
         try {
             $icons = @{ main_192x192='icon'; adaptive_foreground_432x432='icon_foreground'
                         adaptive_background_432x432='icon_background'; adaptive_monochrome_432x432='icon_monochrome' }
@@ -151,7 +165,7 @@ export/android/shutdown_adb_on_exit = false
     foreach ($test in $tests) {
         Invoke-M1Godot ($test.Split('/')[-1]) @('--fixed-fps','60','--script',"res://tests/$test.gd")
     }
-    Invoke-M1Godot export @('--export-debug','Android',"$work/unsigned.apk")
+    Invoke-M1Godot export @($exportMode,'Android',"$work/unsigned.apk")
     $apk = "$work/$buildName.apk"
     & "$tools/zipalign.exe" -P 16 4 "$work/unsigned.apk" "$work/aligned.apk"
     if ($LASTEXITCODE) { throw 'zipalign failed' }

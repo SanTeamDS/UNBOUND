@@ -96,6 +96,30 @@ def circles(unassisted=False):
                        replay=False,aids=aids,commands=[[sign,pedal,0,0]]*ticks)
 
 
+def arc_release_cases():
+    # A recorded pedal schedule, independent of the vehicle's response.
+    for case in circles(True):
+        release = {16: 165, 22: 195}.get(case["radius"])
+        if release is None:
+            continue
+        sign = case["commands"][0][0]
+        case["id"] = case["id"].replace("circle", "release")
+        case["commands"] = [[sign, .5 - .35 * min(1, max(0, (i-release+1)/12)), 0, 0]
+                            for i in range(360)]
+        yield case
+
+
+def speed_turn_cases():
+    for speed, gear in [(65, 2), (90, 2), (130, 4)]:
+        for profile, aids in [("auto", {}), ("off", OFF)]:
+            for level, turn in [("half", .5), ("full", 1.)]:
+                for sign in [1, -1]:
+                    commands = [[sign*turn*min(1, (i+1)/12, max(0, (90-i)/12)), .35, 0, 0]
+                                for i in range(180)]
+                    yield dict(id=f"speed{speed}_{profile}_{level}_{sign}", entry=speed, gear=gear,
+                               replay=False, aids=aids, commands=commands)
+
+
 def steering_cases():
     # Keep pedal and stick traces identical across chassis and steering choices.
     for name, speed, turn, gas in [("part",50,.5,.35), ("arc",50,1,1),
@@ -211,7 +235,57 @@ def verify_off_circles(out):
         gears = [case["gear"]] + [r["gear"] for r in traces[name]]
         if gears[-1] != 2 or any(a > b for a,b in zip(gears,gears[1:])):
             raise ValueError(f"{name}: unexpected gear sequence")
-    print("Unassisted circle checks passed through 90 degrees")
+        # Beyond the quarter turn this is a saturation test, not a lane target.
+        rows = traces[name]
+        peak = max(abs(r["beta"]) for r in rows)
+        if peak > 18:
+            raise ValueError(f"{name}: prolonged half-pedal slide {peak:.2f} deg")
+    print("Unassisted circle checks passed through 90 degrees and five seconds of half pedal")
+
+
+def verify_speed_turn(out):
+    traces = read_traces(out)
+    # Minimum travel heading at 1.5 s, half and full input respectively.
+    floors = {65: ((18, 37), (31, 37)), 90: ((14, 27), (30, 28)),
+              130: ((8, 15), (21, 19))}
+    for case in speed_turn_cases():
+        name, speed = case["id"], case["entry"]
+        rows = traces[name]
+        if len(rows) != len(case["commands"]) or any(
+                r["tick"] != i or r["contacts"] != 4 or r["force_use"] > 1.001
+                or not all(map(math.isfinite, r.values())) for i, r in enumerate(rows)):
+            raise ValueError(f"{name}: invalid trace")
+        off = case["aids"] == OFF
+        if off:
+            verify_unassisted({name: rows})
+        # Direction of travel over the last 50 ms, independent of body yaw.
+        side = math.copysign(1, case["commands"][0][0])
+        a, b = rows[86], rows[89]
+        course = math.degrees(math.atan2(side*(b["x"]-a["x"]), a["z"]-b["z"]))
+        peak = max(abs(r["beta"]) for r in rows)
+        floor = floors[speed][off][abs(case["commands"][30][0]) == 1]
+        if (course < floor or b["kmh"] < speed-12 or peak > (14 if off else 5)
+                or abs(rows[-1]["yaw"]) > 3 or abs(rows[-1]["rack"]) > .1):
+            raise ValueError(f"{name}: course {course:.2f}, peak slip {peak:.2f}, exit {b['kmh']:.2f}")
+    print("Speed turn checks passed")
+
+
+def verify_arc_release(out):
+    traces = read_traces(out)
+    verify_unassisted(traces)
+    for case in arc_release_cases():
+        name, radius = case["id"], case["radius"]
+        rows = traces[name]
+        side = case["commands"][0][0]
+        if len(rows) != len(case["commands"]) or any(
+                r["tick"] != i or not all(map(math.isfinite, r.values()))
+                for i, r in enumerate(rows)):
+            raise ValueError(f"{name}: incomplete trace")
+        error = max(abs(math.hypot(radius-side*r["x"], r["z"])-radius) for r in rows)
+        peak = max(abs(r["beta"]) for r in rows)
+        if error > .65 or peak > 6 or abs(rows[-1]["beta"]) > 3 or rows[-1]["kmh"] < case["entry"]+10:
+            raise ValueError(f"{name}: {error:.3f} m, peak {peak:.2f} deg, exit {rows[-1]['kmh']:.2f}")
+        print(f"{name}: peak error {error:.3f} m, peak slip angle {peak:.2f} deg")
 
 
 def verify_catch(out):
@@ -289,13 +363,19 @@ def main():
     suite.add_argument("--catch",action="store_true")
     suite.add_argument("--handling",action="store_true")
     suite.add_argument("--steering",action="store_true")
+    suite.add_argument("--speed-turn",action="store_true")
     suite.add_argument("--circles",action="store_true")
     suite.add_argument("--circles-off",action="store_true",help="Half pedal on five radii with all aids off")
+    suite.add_argument("--arc-release",action="store_true",help="Ease off while holding a long unassisted turn")
     suite.add_argument("--lift",action="store_true",help="Reproduce 025519 lift-off with fresh and hot tires")
     parser.add_argument("--quick",action="store_true")
     args=parser.parse_args()
     out=args.out.resolve()
-    if args.circles or args.circles_off:
+    if args.speed_turn:
+        items = list(speed_turn_cases())
+    elif args.arc_release:
+        items = list(arc_release_cases())
+    elif args.circles or args.circles_off:
         items = list(circles(args.circles_off))
     elif args.catch or args.handling:
         items = list(catch_cases() if args.catch else handling_cases())
@@ -309,7 +389,7 @@ def main():
             item["pre_lift"]=True
         if args.previous:
             item["previous"]=True
-    if args.quick and not (args.handling or args.catch or args.circles_off):
+    if args.quick and not (args.handling or args.catch or args.circles_off or args.arc_release or args.speed_turn):
         items=[x for x in items if x["replay"] or x["id"].endswith("_auto_1") or x["id"]=="arc_pair_1"]
     out.mkdir(parents=True,exist_ok=False)
     (out/"cases.json").write_text(json.dumps(items))
@@ -320,6 +400,10 @@ def main():
     subprocess.run([args.engine,"--headless","--path",ROOT/"godot","--fixed-fps","60",
         "--script","res://tests/physics/normal_autodrive.gd","--",out],env=env,check=True,timeout=420)
     summarize(out,items)
+    if args.speed_turn:
+        verify_speed_turn(out)
+    if args.arc_release:
+        verify_arc_release(out)
     if args.circles_off:
         verify_off_circles(out)
     if args.catch:

@@ -11,15 +11,19 @@ def shot(angle,w,h,span,center,key='rest'):
     return r.render(key,angle,2*h,2*w,span,center,study=True).resize((w,h),Image.Resampling.LANCZOS)
 
 def portrait(angle):
-    return shot(angle,432,526,.292,[0,1.695,.024])
+    return shot(angle,464,520,.30,[0,1.695,.038])
 
 if __name__=='__main__':
     r.sheet('Face.png',[portrait(a) for a in (0,38,90)])
     r.sheet('Anatomy.png',[shot(a,364,888,1.97,[0,.915,.015],'idle') for a in (0,40,90,180)])
-    if (qa/'before.glb').exists():
-        revised = [portrait(a) for a in (0,77)]
-        r.select(qa/'before.glb')
-        r.sheet('Face-compare.png',[portrait(a) for a in (0,77)]+revised)
+    if (qa/'portrait-before.glb').exists():
+        revised = Image.open(here/'Face.png').convert('RGB')
+        r.select(qa/'portrait-before.glb')
+        sheet = Image.new('RGB',(revised.width,2*revised.height+6),(188,181,173))
+        for i,a in enumerate((0,38,90)):
+            sheet.paste(portrait(a),(464*i,0))
+        sheet.paste(revised,(0,526))
+        sheet.save(here/'Face-compare.png')
         r.select(here/'Foundation.glb')
     if (qa/'foundation-walk.json').exists():
         frames = json.loads((qa/'foundation-walk.json').read_text())

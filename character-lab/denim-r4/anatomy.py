@@ -12,8 +12,14 @@ for name,k in [('caucasian-male-young',1),('universal-male-young-maxmuscle-avera
     v[delta[:,0].astype(int)] += delta[:,1:]*k
 # Additive targets in source coordinates, before deriving joint centres.
 sculpt = {
-    'head-age-incr': .24, 'head-square': .33, 'chin-width-incr': .36,
+    'head-age-incr': .18, 'head-square': .18,
+    'head-scale-depth-decr': .12, 'head-scale-vert-decr': .10, 'head-oval': .18, 'chin-width-incr': .36,
     'chin-cleft-incr': .18, 'chin-prominent-incr': .24,
+    'nose-scale-depth-incr': .07, 'nose-trans-forward': .035, 'nose-trans-backward': .10, 'nose-scale-depth-decr': .12, 'nose-width2-decr': .18,
+    'nose-point-width-decr': .14, 'nose-point-width-incr': .06, 'nose-nostrils-width-decr': .12,
+    'mouth-upperlip-volume-incr': .15, 'mouth-lowerlip-volume-incr': .11,
+    'mouth-scale-horiz-decr': .08, 'mouth-trans-down': .06, 'mouth-cupidsbow-width-incr': .14,
+    'forehead-scale-vert-decr': .20, 'forehead-trans-backward': .10, 'chin-height-incr': .10,
     'eyebrows-trans-forward': .28, 'eyebrows-trans-down': .23,
     'l-cheek-bones-incr': .31, 'r-cheek-bones-incr': .31,
     'torso-vshape-incr': .28, 'torso-muscle-pectoral-incr': .12,

@@ -12,6 +12,8 @@ const LightingQuality := preload("res://lab/LightingQuality.gd")
 const SKY_SHADER := preload("res://game/sky/riverside.gdshader")
 const HEMISPHERE := preload("res://game/sky/kloofendal.exr")
 var _wind := 0.0
+var _gust := 0.0
+var _atmosphere_key := Vector3.INF
 var _stage_bound := false
 const CYCLE_SECONDS := 180.0
 const DRY_SECONDS := 150.0
@@ -91,6 +93,13 @@ func _install_sky() -> void:
 	env.sky.sky_material = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.fog_mode = Environment.FOG_MODE_DEPTH
+	env.fog_depth_begin = 12.0
+	env.fog_depth_end = 145.0
+	env.fog_depth_curve = 1.35
+	env.fog_sky_affect = 0.0
+	env.fog_aerial_perspective = 0.30
+	env.fog_enabled = true
 
 ## The unified host uses the lab's renderer and weather modules. Reuse those
 ## instances, including the night cycle, instead of creating a second sky/rain.
@@ -102,6 +111,7 @@ func sync_driving_stage(stage: Node) -> void:
 	dark = stage.night_active
 	wetness = stage.road_water
 	rain_rate = stage.RAIN_RATE[stage.menu.state.weather]
+	env.fog_enabled = stage.in_city
 	if _stage_bound and RenderingServer.get_current_rendering_method() == "forward_plus":
 		# Night owns fog density throughout the cycle. Scale scattering separately
 		# from illumination so road exposure stays stable with fog disabled.
@@ -118,6 +128,24 @@ func sync_driving_stage(stage: Node) -> void:
 	else:
 		vehicle.water_map = stage.get_node("WetRoad").basins
 	weather_changed.emit(dark,rain_rate,wetness)
+
+## Apply after inherited presets. Standalone DrivingLab keeps its own tuning.
+func tune_lighting(ao: int, detailed: bool, probe: ReflectionProbe) -> void:
+	if is_instance_valid(probe):
+		probe.intensity = 0.88
+		probe.blend_distance = 3.0
+	if RenderingServer.get_current_rendering_method() != "forward_plus":
+		return
+	# Match sheltered brick to the outdoor sky reference at fixed exposure.
+	env.sdfgi_energy = 1.22
+	env.ssil_radius = 1.45
+	env.ssil_intensity = 0.32 if env.sdfgi_enabled else 0.52
+	env.ssao_radius = 0.72
+	env.ssao_intensity = 1.05 if ao == 2 else 0.80
+	env.ssr_max_steps = 64 if detailed else 40
+	env.ssr_depth_tolerance = 0.12
+	env.ssr_fade_in = 0.10
+	env.ssr_fade_out = 1.25
 
 func setup(world_node: Node, environment_node: WorldEnvironment, sun_node: DirectionalLight3D, current_camera: Camera3D) -> void:
 	world = world_node
@@ -265,20 +293,12 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	env.glow_enabled = bool(state.glow)
 	LightingQuality.configure_contrast(env, sun, forward)
 	env.ssao_enabled = forward and bool(state.ssao)
-	env.ssao_intensity = 1.4
 	env.ssr_enabled = forward and bool(state.ssr)
-	env.ssr_max_steps = 80 if state.detail == 2 else 48
-	env.ssr_depth_tolerance = 0.16
-	env.ssr_fade_in = 0.12
-	env.ssr_fade_out = 1.6
 	env.sdfgi_enabled = forward and bool(state.gi)
 	env.sdfgi_cascades = 4
 	env.sdfgi_min_cell_size = 0.35
-	env.sdfgi_energy = 0.45
 	env.sdfgi_read_sky_light = true
 	env.ssil_enabled = forward and bool(state.ssil)
-	env.ssil_radius = 1.8
-	env.ssil_intensity = 0.26 if env.sdfgi_enabled else 0.70
 	env.volumetric_fog_enabled = forward and bool(state.fog)
 	env.volumetric_fog_length = 72.0
 	env.volumetric_fog_sky_affect = 0.22
@@ -294,6 +314,7 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	_apply_vehicle_finish()
 	_update_weather()
 	_configure_probe()
+	tune_lighting(int(state.ssao), state.detail == 2, _probe)
 	settings_changed.emit(settings_snapshot())
 	return rejected
 
@@ -533,10 +554,27 @@ func _adaptive(dt: float) -> void:
 	elif _fast>=5 and _scale_actual<float(state.scale):
 		_apply_scale(minf(state.scale,_scale_actual+.05));_reset_sampler()
 
+func _update_atmosphere(dt: float) -> void:
+	_gust = move_toward(_gust, rain_rate, dt * 0.4)
+	_wind = fposmod(_wind + dt * (0.0015 + _gust * 0.002), 1.0)
+	RenderingServer.global_shader_parameter_set(&"riverside_wind", _wind)
+	RenderingServer.global_shader_parameter_set(&"riverside_gust", _gust)
+	var direction := sun.global_basis.z.normalized()
+	# Night updates the same sky during the cycle. Fade out the projection
+	# before the directional light switches from the sun to the moon.
+	var moon := clampf(float(sky.get_shader_parameter("moon_weight")),0.0,1.0)
+	var shade := 0.24 * smoothstep(0.10,0.40,direction.y) * (1.0-moon) * (1.0-rain_rate)
+	RenderingServer.global_shader_parameter_set(&"riverside_sun",Vector4(direction.x,direction.y,direction.z,shade))
+	var key := Vector3(moon,rain_rate,float(env.volumetric_fog_enabled))
+	if key == _atmosphere_key: return
+	_atmosphere_key = key
+	env.fog_light_color = Color("b0c8db").lerp(Color("445475"),moon)
+	env.fog_light_energy = lerpf(0.78,0.18,moon)
+	env.fog_density = lerpf(0.19,0.46,rain_rate) * (0.58 if env.volumetric_fog_enabled else 1.0)
+
 func _process(dt: float) -> void:
 	if env == null:return
-	_wind = fposmod(_wind + dt * (0.0015 + rain_rate * 0.002), 1.0)
-	RenderingServer.global_shader_parameter_set(&"riverside_wind", _wind)
+	_update_atmosphere(dt)
 	if _stage_bound: return
 	if state.time==4:
 		var was_dark:=dark

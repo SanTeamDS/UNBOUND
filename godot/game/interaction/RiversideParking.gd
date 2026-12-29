@@ -36,11 +36,35 @@ func setup() -> void:
 		view.name = "VehicleView"
 		body.add_child(view)
 		view.attach(body)
+		# Secondary vehicles use the imported screen-space LODs. Keep the
+		# player's chase camera, cabin and all collision meshes untouched.
+		var shell := body.get_node("VisualBody/Shell") as MeshInstance3D
+		var mobile := RenderingServer.get_current_rendering_method() == "mobile"
+		shell.lod_bias = 0.24 if mobile else 1.0
+		_use_shadow_lod(shell, mobile)
+		for hub in view.hubs:
+			for part in hub.get_children():
+				if part is MeshInstance3D and part.name.begins_with("Rim"):
+					part.lod_bias = 0.30 if mobile else 0.85
 		var adapter := ADAPTER.new()
 		adapter.name = "VehicleAdapter"
 		body.add_child(adapter)
 		adapter.bind(body, null, view)
 		cars[model] = adapter
+
+func _use_shadow_lod(shell: MeshInstance3D, mobile: bool) -> void:
+	# Cascade passes need the silhouette, not full panel tessellation.
+	# Share the mesh and surface overrides so windows stay transparent.
+	var caster := MeshInstance3D.new()
+	caster.name = "ShellShadow"
+	caster.mesh = shell.mesh
+	for i in shell.mesh.get_surface_count():
+		caster.set_surface_override_material(i, shell.get_surface_override_material(i))
+	caster.lod_bias = 0.08 if mobile else 0.15
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	shell.add_child(caster)
 
 func _bay(model: String) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, PROFILES[model].bay)

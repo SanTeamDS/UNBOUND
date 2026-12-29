@@ -511,7 +511,7 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 	# Rate is independent of wheelspin, steer, and electronic interventions.
 	if _clutch_fill < 1.0 and shift_time < spec.shift_ramp:
 		_clutch_fill = minf(1.0, _clutch_fill + dt / (spec.shift_duration + spec.shift_ramp))
-		if drive_mode == 3 and spec.front_drive == 0.0:
+		if spec.front_drive == 0.0:
 			var full_load := spec.torque(rpm) * power_scale * ratio * spec.final_drive * spec.efficiency
 			torque = minf(torque, full_load * _clutch_fill)
 	torque_trace.x = torque
@@ -538,8 +538,11 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		# The centre of mass travels sideways even in a tight, rolling turn.
 		# At low speed require rear slip to distinguish a spin from parking.
 		var rear_slip := absf(wheels[2].slip_angle + wheels[3].slip_angle) * 0.5
+		var threshold := float(mode_profile.esc_threshold)
+		if drive_mode == 1 and spec.front_drive == 0.0:
+			threshold = lerpf(threshold, 0.18, smoothstep(0.1, 0.85, road_wetness))
 		esc_torque_cut = DrivingAssistStack.esc_cut(beta, rear_slip, speed,
-				mode_profile.esc_threshold, get_assist_strength("esc"))
+				threshold, get_assist_strength("esc"))
 		torque *= 1.0 - esc_torque_cut
 	torque_trace.z = torque
 	if tcs_enabled and torque > 0:
@@ -547,10 +550,11 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		# On split surfaces, trade some acceleration for less yaw. Use
 		# surface friction here so ordinary roll doesn't cut the throttle.
 		var split := lerpf(absf(wheels[2].profile.x-wheels[3].profile.x),absf(wheels[0].profile.x-wheels[1].profile.x),_front_drive)
-		capacity *= 1.0 - (0.29 if drive_mode == 0 else 0.10) * smoothstep(0.25, 0.85, split)
+		var split_cut := 0.26 if spec.front_drive == 0.0 else 0.29
+		capacity *= 1.0 - (split_cut if drive_mode == 0 else 0.10) * smoothstep(0.25, 0.85, split)
 		# Reduce only the soft profile's excess torque on wet roads.
 		var strength := get_assist_strength("tcs")
-		if drive_mode == 3 and strength > 0.0:
+		if (drive_mode == 3 or (drive_mode == 1 and spec.front_drive == 0.0)) and strength > 0.0:
 			strength = lerpf(strength, 1.0, 0.4 * smoothstep(0.1, 0.85, road_wetness))
 		var limited := DrivingAssistStack.tcs_torque(torque, capacity, strength)
 		traction_control = limited < torque
@@ -681,6 +685,18 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 	# steering command, without probing or applying tire forces twice.
 	if speed_enabled:
 		var falloff: float = mode_profile.falloff
+		if drive_mode == 1 and spec.front_drive == 0.0:
+			falloff = lerpf(falloff, 0.016, smoothstep(0.1, 0.85, road_wetness))
+		elif drive_mode == 0 and spec.front_drive == 0.0:
+			falloff *= 1.12
+		# Keep fine corrections near centre and the low-grip calibration.
+		if drive_mode == 3 and _normal_street_tires() and speed > 16.0:
+			var high_speed := smoothstep(16.0, 34.0, speed)
+			for wheel in wheels:
+				if not wheel.grounded or wheel.surface != "dry":
+					high_speed = 0.0
+					break
+			falloff *= 1.0 - 0.30 * high_speed * smoothstep(0.10, 0.5, absf(steer))
 		# Soften the speed curve, not the physical lock. Blending straight
 		# to full lock would introduce large steering angles at motorway speed.
 		var relief := (1.0 - get_assist_strength("speed")) * (1.0 - smoothstep(19.0, 30.0, absf(speed)))
@@ -724,6 +740,11 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 	if drift_enabled and wheels[0].grounded and wheels[1].grounded:
 		var front_speed := side_speed - yaw * spec.wheelbase * (1.0 - loaded_front_share)
 		align = drift_control.align(dt, speed, front_speed, beta, steer, slide, spec.front_drive)
+		if drive_mode == 2 and spec.front_drive == 0.0:
+			# Dampen yaw under power without reversing the caster contribution.
+			var damping := clampf(yaw * 0.12 - signf(beta) * 0.11, -0.22, 0.22)
+			var bias := damping * slide * drive * (1.0 - absf(steer)) * smoothstep(0.10, 0.25, absf(beta))
+			align = signf(align) * maxf(0.0, absf(align) + signf(align) * bias)
 	else:
 		drift_control.reset()
 	var target := clampf(requested_angle + counter_applied + align, -lock, lock)
@@ -740,7 +761,7 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 	steering = move_toward(steering, target, dt * rate * float(mode_profile.rack_rate) * rack_scale)
 
 func _normal_street_tires() -> bool:
-	return normal_axle_revision and drive_mode == 3 and spec.front_drive == 0.0 \
+	return normal_axle_revision and spec.front_drive == 0.0 \
 			and not spec.offroad and not spec.hatch and road_wetness <= 0.001
 
 func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
@@ -771,19 +792,23 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	BodyDamping.apply(wheels, state.transform.basis.inverse() * state.angular_velocity, mass)
 	var available := 0.0
 	hydro = 0.0
-	# Normal dry compound has 3% more grip. Fade steering stiffness and
+	# All Sport profiles share the dry compound. Fade steering stiffness and
 	# load sensitivity together above 72 km/h, independent of assists.
 	var street := _normal_street_tires()
 	var road_speed := state.linear_velocity.length()
 	var response := 1.0 - smoothstep(20.0, 32.0, road_speed)
-	# Preserve high-speed understeer during sudden steering reversals.
-	var front_falloff := lerpf(0.18, 1.0, smoothstep(20.0, 30.0, road_speed))
+	# Retain a steeper front falloff on reversals, while the rear supports
+	# the extra lateral load when the driver releases the wheel.
+	var front_falloff := lerpf(0.083, 0.60, smoothstep(20.0, 30.0, road_speed))
+	var rear_falloff := lerpf(0.045, 0.104, response)
 	for i in 4:
 		var wheel := wheels[i]
 		var dry := street and wheel.surface == "dry"
 		var gain := response if dry else 0.0
-		wheel.slide_falloff = (front_falloff if i < 2 else 0.18) if dry else 1.0
+		wheel.slide_falloff = (front_falloff if i < 2 else rear_falloff) if dry else 1.0
 		wheel.cornering_stiffness = lerpf(9.6, 12.2, gain) if i >= 2 else lerpf(8.0, 10.6, gain)
+		if dry:
+			wheel.cornering_stiffness *= 1.0 + (0.13 if i < 2 else 0.21) * (1.0 - response)
 		# Cold pressure changes sidewall response independently of heat buildup.
 		var nominal_bar := spec.pressure_kpa / 100.0
 		wheel.cornering_stiffness *= 1.0 + 0.35 * (wheel.condition.cold_bar - nominal_bar) / nominal_bar
@@ -916,10 +941,10 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		_apply_contact(state, wheel)
 	state.apply_central_force(-v * v.length() * spec.drag)
 
-# Model the engaged forward clutch on the Normal RWD road powertrain.
+# Flywheel inertia belongs to the RWD powertrain in every drive profile.
 # Disengage for wheel braking, launch slip and shifts.
 func _reflected_inertia() -> float:
-	if drive_mode != 3 or spec.front_drive != 0.0 or gear <= 0 or not engine_running:
+	if spec.front_drive != 0.0 or gear <= 0 or not engine_running:
 		return 0.0
 	if service > 0.0 or handbrake > 0.0:
 		return 0.0
