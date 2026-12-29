@@ -109,6 +109,25 @@ def arc_release_cases():
         yield case
 
 
+def fast_circles():
+    for radius, speed, gear in [(45, 50, 1), (65, 75, 2), (90, 90, 2), (130, 130, 4)]:
+        for profile, aids, pedal in [("auto", {}, 1.), ("off", OFF, .5)]:
+            for side in (-1, 1):
+                yield dict(id=f"fast{radius}_{profile}_{side}", entry=speed, gear=gear,
+                           radius=radius, fast_arc=True, replay=False, aids=aids, commands=[[side,pedal,0,0]]*420)
+
+
+def smoke_cases():
+    for profile, aids in [("auto", {}), ("off", OFF)]:
+        for steer in (.35, .50, 1.0):
+            for gas in (0., .35):
+                for side in (-1, 1):
+                    commands = [[side*steer*min(1, (i+1)/18) if i < 180 else 0,
+                                 gas if i < 180 else 0, 0, 0] for i in range(240)]
+                    yield dict(id=f"smoke_{profile}_{steer}_{gas}_{side}", entry=60, gear=2,
+                               replay=False, aids=aids, commands=commands)
+
+
 def speed_turn_cases():
     for speed, gear in [(65, 2), (90, 2), (130, 4)]:
         for profile, aids in [("auto", {}), ("off", OFF)]:
@@ -243,8 +262,43 @@ def verify_off_circles(out):
     print("Unassisted circle checks passed through 90 degrees and five seconds of half pedal")
 
 
+def verify_fast_circles(out):
+    from compare_circles import sample
+    traces = read_traces(out)
+    cases, stations = sample(out)
+    for case in cases:
+        name = case["id"]
+        rows = traces[name]
+        if case["aids"] == OFF:
+            verify_unassisted({name: rows})
+        end = stations[name,90]
+        if abs(rows[0]["kmh"]-case["entry"]) > 1 or end["beta_deg"] > 8:
+            raise ValueError(f"{name}: entry or slide {end}")
+        if end["kmh"] < case["entry"]:
+            raise ValueError(f"{name}: lost speed {end}")
+        if end["peak_m"] > .05*case["radius"]:
+            print(f"{name}: outside 5% corridor by peak deviation {end['peak_m']:.2f} m")
+
+
+def verify_smoke(out):
+    traces = read_traces(out)
+    for case in smoke_cases():
+        name = case["id"]
+        rows = traces[name]
+        if case["aids"] == OFF:
+            verify_unassisted({name: rows})
+        if abs(rows[0]["kmh"]-60) > 1 or any(r["contacts"] != 4 for r in rows):
+            raise ValueError(f"{name}: invalid entry or contact")
+        for wheel in ("fl", "fr", "rl", "rr"):
+            puffs = sum(r[wheel+"_smoke"] > 0 for r in rows)
+            if puffs:
+                raise ValueError(f"{name}: {wheel} emitted {puffs} puffs")
+    print("60 km/h smoke checks passed")
+
+
 def verify_speed_turn(out):
     traces = read_traces(out)
+    measurements = []
     # Minimum travel heading at 1.5 s, half and full input respectively.
     floors = {65: ((18, 37), (31, 37)), 90: ((14, 27), (30, 28)),
               130: ((8, 15), (21, 19))}
@@ -262,11 +316,21 @@ def verify_speed_turn(out):
         side = math.copysign(1, case["commands"][0][0])
         a, b = rows[86], rows[89]
         course = math.degrees(math.atan2(side*(b["x"]-a["x"]), a["z"]-b["z"]))
+        mid, end = [(rows[i]["x"], rows[i]["z"]) for i in (44, 89)]
+        cross = abs(mid[0]*end[1]-mid[1]*end[0])
+        if cross < 1e-6:
+            raise ValueError(f"{name}: degenerate turn")
+        radius = math.hypot(*mid)*math.hypot(*end)*math.dist(mid,end)/(2*cross)
+        measurements.append((name, rows[0]["kmh"], b["kmh"], radius, course))
         peak = max(abs(r["beta"]) for r in rows)
         floor = floors[speed][off][abs(case["commands"][30][0]) == 1]
         if (course < floor or b["kmh"] < speed-12 or peak > (14 if off else 5)
                 or abs(rows[-1]["yaw"]) > 3 or abs(rows[-1]["rack"]) > .1):
             raise ValueError(f"{name}: course {course:.2f}, peak slip {peak:.2f}, exit {b['kmh']:.2f}")
+    with (out/"turns.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["case","entry_kmh","kmh_1_5s","fit_radius_m","course_deg"])
+        writer.writerows(measurements)
     print("Speed turn checks passed")
 
 
@@ -364,6 +428,8 @@ def main():
     suite.add_argument("--handling",action="store_true")
     suite.add_argument("--steering",action="store_true")
     suite.add_argument("--speed-turn",action="store_true")
+    suite.add_argument("--smoke60",action="store_true")
+    suite.add_argument("--fast-circles",action="store_true")
     suite.add_argument("--circles",action="store_true")
     suite.add_argument("--circles-off",action="store_true",help="Half pedal on five radii with all aids off")
     suite.add_argument("--arc-release",action="store_true",help="Ease off while holding a long unassisted turn")
@@ -371,7 +437,11 @@ def main():
     parser.add_argument("--quick",action="store_true")
     args=parser.parse_args()
     out=args.out.resolve()
-    if args.speed_turn:
+    if args.fast_circles:
+        items = list(fast_circles())
+    elif args.smoke60:
+        items = list(smoke_cases())
+    elif args.speed_turn:
         items = list(speed_turn_cases())
     elif args.arc_release:
         items = list(arc_release_cases())
@@ -389,7 +459,7 @@ def main():
             item["pre_lift"]=True
         if args.previous:
             item["previous"]=True
-    if args.quick and not (args.handling or args.catch or args.circles_off or args.arc_release or args.speed_turn):
+    if args.quick and not (args.handling or args.catch or args.circles_off or args.arc_release or args.speed_turn or args.smoke60 or args.fast_circles):
         items=[x for x in items if x["replay"] or x["id"].endswith("_auto_1") or x["id"]=="arc_pair_1"]
     out.mkdir(parents=True,exist_ok=False)
     (out/"cases.json").write_text(json.dumps(items))
@@ -400,6 +470,10 @@ def main():
     subprocess.run([args.engine,"--headless","--path",ROOT/"godot","--fixed-fps","60",
         "--script","res://tests/physics/normal_autodrive.gd","--",out],env=env,check=True,timeout=420)
     summarize(out,items)
+    if args.fast_circles:
+        verify_fast_circles(out)
+    if args.smoke60:
+        verify_smoke(out)
     if args.speed_turn:
         verify_speed_turn(out)
     if args.arc_release:

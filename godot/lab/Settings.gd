@@ -1,5 +1,18 @@
 extends Control
 
+signal closed(reload_required: bool)
+
+const Breakout = preload("res://game/ui/shell/BreakoutStyle.gd")
+const INK := Color("141310")
+const PAPER := Color("fff0df")
+const ORANGE := Color("ff4815")
+var return_to_shell := false
+var touch_id := -1
+var touch_origin := Vector2.ZERO
+var touch_scrolled := false
+var touch_scroll_start := 0.0
+var safe_rect := Rect2()
+
 const Hud = preload("res://lab/Hud.gd")
 const Vehicle = preload("res://vehicles/unbound/core/VehicleController.gd")
 const VERSION := 2
@@ -15,8 +28,11 @@ const LEGACY_PATH := "user://settings.cfg"
 const CUSTOM := 7
 const ULTRA_PLUS := 8
 var mobile := OS.has_feature("mobile") or RenderingServer.get_current_rendering_method() == "mobile"
+static func profile_for(is_mobile: bool) -> String:
+	return "user://settings_mobile.cfg" if is_mobile else "user://settings_pc.cfg"
+
 var profile_path: String:
-	get: return "user://settings_mobile.cfg" if mobile else "user://settings_pc.cfg"
+	get: return profile_for(mobile)
 var PATH: String:
 	get:
 		if not FileAccess.file_exists(profile_path) and FileAccess.file_exists(LEGACY_PATH):
@@ -198,6 +214,7 @@ var state := DEFAULTS.duplicate()
 var before: Dictionary
 var previous_lights := false
 var previous_water := 0.0
+var previous_pool := 0.0
 var previous_cycle_night := false
 var previous_phase := 0.0
 var previous_high := false
@@ -247,6 +264,15 @@ func setup(scene: Node) -> void:
 		get_tree().remove_meta("resume_csv")
 		lab.telemetry.toggle_recording()
 
+static func migration_keys(cfg: ConfigFile, is_mobile: bool) -> Array:
+	var saved = cfg.get_value("lab", "preset", -1)
+	if not (saved is int and saved >= 0 and saved < PROFILES.size() and saved != CUSTOM) or (saved < 3) == is_mobile:
+		return []
+	var keys := ["stats","night","weather","wipers","fov"]
+	for section in ["Управление","Помощники","Звук","Автомобиль"]:
+		keys.append_array(CATEGORIES[section])
+	return keys
+
 func _restore(cfg: ConfigFile, legacy := false) -> void:
 	var version = cfg.get_value("lab","version",0)
 	if version not in [1,VERSION]:
@@ -254,13 +280,12 @@ func _restore(cfg: ConfigFile, legacy := false) -> void:
 	replaced_realism = version == 1 and cfg.get_value("lab","drive",-1) == 3
 	var saved = cfg.get_value("lab","preset",-1)
 	var standard: bool = saved is int and saved >= 0 and saved < PROFILES.size() and saved != CUSTOM
-	var migrate: bool = legacy and standard and (saved < 3) != mobile
+	var retained := migration_keys(cfg, mobile) if legacy else []
+	var migrate := not retained.is_empty()
 	var keys := state.keys()
 	if migrate:
 		_reset_state()
-		keys = ["stats","night","weather","wipers","fov"]
-		for section in ["Управление","Помощники","Звук","Автомобиль"]:
-			keys.append_array(CATEGORIES[section])
+		keys = retained
 	for key in keys:
 		var value = cfg.get_value("lab",key,state[key])
 		var limit: int = NAMES.size()-1 if key=="preset" else ROWS[key][1].size()-1
@@ -302,31 +327,91 @@ func choose_profile(index: int) -> void:
 		state.fps = limit
 		_apply()
 
+func _box(fill: Color, margin := 0, tilt := 0.0) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.skew = Vector2(tilt,0)
+	style.set_content_margin_all(margin)
+	return style
+
+func _paper_panel() -> StyleBoxFlat:
+	var paper := _box(PAPER, 20)
+	paper.border_width_top = 7
+	paper.border_color = ORANGE
+	paper.shadow_color = Color(INK, 0.48)
+	paper.shadow_offset = Vector2(7,7)
+	paper.shadow_size = 3
+	return paper
+
+func _style_menu() -> void:
+	theme = Theme.new()
+	theme.default_font = Breakout.font(false)
+	theme.default_font_size = 17
+	theme.set_color("font_color", "Label", INK)
+	theme.set_constant("separation","HBoxContainer",10)
+	var normal := _box(INK, 8, 0.12)
+	var hover := _box(Color("ff9767"), 8, 0.12)
+	var active := _box(ORANGE, 8, 0.12)
+	var disabled := _box(Color("e5d6c6"), 8, 0.12)
+	var focus := _box(ORANGE, 0, 0.12)
+	focus.border_color = INK
+	focus.set_border_width_all(2)
+	for type in ["Button","OptionButton","CheckButton"]:
+		theme.set_stylebox("normal",type,normal)
+		theme.set_stylebox("hover",type,hover)
+		theme.set_stylebox("pressed",type,active)
+		theme.set_stylebox("hover_pressed",type,active)
+		theme.set_stylebox("disabled",type,disabled)
+		theme.set_stylebox("focus",type,focus)
+		theme.set_color("font_color",type,PAPER)
+		theme.set_color("font_hover_color",type,INK)
+		theme.set_color("font_focus_color",type,INK)
+		theme.set_color("font_pressed_color",type,INK)
+		theme.set_color("font_hover_pressed_color",type,INK)
+		theme.set_color("font_disabled_color",type,Color("66594c"))
+	theme.set_stylebox("scroll","VScrollBar",_box(Color("eadac8"),5))
+	theme.set_stylebox("grabber","VScrollBar",_box(INK,5))
+	for slot in ["grabber_highlight","grabber_pressed"]:
+		theme.set_stylebox(slot,"VScrollBar",_box(ORANGE,5))
+
+func _layout_panel(panel: PanelContainer) -> void:
+	safe_rect = Rect2(Vector2.ZERO,size)
+	if OS.has_feature("mobile"):
+		var safe := get_screen_transform().affine_inverse() * Rect2(DisplayServer.get_display_safe_area())
+		if safe_rect.intersects(safe):
+			safe_rect = safe_rect.intersection(safe)
+	panel.offset_right = safe_rect.end.x - size.x - 28
+	panel.offset_left = panel.offset_right - 608
+	panel.offset_top = safe_rect.position.y + 16
+	panel.offset_bottom = safe_rect.end.y - size.y - 16
+
 func _build() -> void:
+	_style_menu()
 	var panel := PanelContainer.new()
 	add_child(panel)
-	panel.set_anchors_and_offsets_preset(PRESET_CENTER_RIGHT)
-	panel.offset_left = -558
-	panel.offset_right = -20
-	panel.offset_top = -348
-	panel.offset_bottom = 348
-	var style := Hud.box(Color("101923fa"),20)
-	style.set_content_margin_all(16)
-	panel.add_theme_stylebox_override("panel",style)
+	panel.set_anchors_and_offsets_preset(PRESET_RIGHT_WIDE)
+	resized.connect(_layout_panel.bind(panel))
+	_layout_panel(panel)
+	panel.add_theme_stylebox_override("panel",_paper_panel())
 	var stack := VBoxContainer.new()
 	panel.add_child(stack)
 	stack.add_theme_constant_override("separation",7)
 	var title := Label.new()
-	title.text = "Настройки  ·  " + ("Телефон" if mobile else "ПК") + ("  /  Forward+" if forward else "  /  Mobile")
-	title.add_theme_font_size_override("font_size",22)
+	title.text = "НАСТРОЙКИ"
+	title.add_theme_font_override("font", Breakout.font(true))
+	title.add_theme_font_size_override("font_size",32)
 	var heading := HBoxContainer.new()
 	stack.add_child(heading)
 	title.size_flags_horizontal = SIZE_EXPAND_FILL
 	heading.add_child(title)
+	var renderer := Label.new()
+	renderer.text = ("ТЕЛЕФОН" if mobile else "ПК") + ("  /  FORWARD+" if forward else "  /  MOBILE")
+	renderer.add_theme_font_size_override("font_size",14)
+	heading.add_child(renderer)
 	if lab.has_method("open_tuning") and lab.car.has_method("set_command"):
 		var tuning := Button.new()
 		tuning.text = "Физика" if OS.has_feature("mobile") else "Физика   F6"
-		tuning.custom_minimum_size.x = 130
+		tuning.custom_minimum_size = Vector2(128,46)
 		tuning.pressed.connect(lab.open_tuning)
 		heading.add_child(tuning)
 	var tabs := HBoxContainer.new()
@@ -334,11 +419,14 @@ func _build() -> void:
 	for name_key in CATEGORIES:
 		category.add_item(name_key)
 	category.size_flags_horizontal = SIZE_EXPAND_FILL
+	category.add_theme_font_override("font", Breakout.font(true))
+	category.add_theme_font_size_override("font_size",21)
 	category.item_selected.connect(_section)
 	for step in [-1,1]:
 		var arrow := Button.new()
 		arrow.text = "‹" if step < 0 else "›"
 		arrow.custom_minimum_size = Vector2(58,46)
+		arrow.add_theme_font_size_override("font_size",24)
 		arrow.pressed.connect(_step_section.bind(step))
 		tabs.add_child(arrow)
 		if step < 0: tabs.add_child(category)
@@ -358,6 +446,9 @@ func _build() -> void:
 	scroll = ScrollContainer.new()
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var inset := StyleBoxEmpty.new()
+	inset.set_content_margin_all(4)
+	scroll.add_theme_stylebox_override("panel",inset)
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	stack.add_child(scroll)
 	var body := VBoxContainer.new()
@@ -371,7 +462,8 @@ func _build() -> void:
 	info.custom_minimum_size.y = 68
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_theme_font_size_override("font_size", 15)
-	info.modulate = Hud.ORANGE
+	info.add_theme_stylebox_override("normal", _box(Color("f3dfc9"),6))
+	info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	stack.add_child(info)
 	_build_actions(stack)
 	add_child(picker)
@@ -384,18 +476,17 @@ func _build() -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			_finish_pick(false))
 	picker.add_child(items)
-	var background := Hud.box(Color("152231"),6)
-	background.set_content_margin_all(6)
+	var background := _box(INK,6)
 	background.set_border_width_all(2)
-	background.border_color = Color("849db4")
+	background.border_color = ORANGE
 	items.add_theme_stylebox_override("panel",background)
 	items.add_theme_stylebox_override("focus",StyleBoxEmpty.new())
-	var highlight := Hud.box(Hud.ORANGE,4)
+	var highlight := _box(ORANGE)
 	for slot in ["selected","selected_focus","hovered_selected","hovered_selected_focus"]:
 		items.add_theme_stylebox_override(slot,highlight)
-	items.add_theme_color_override("font_color",Color.WHITE)
-	items.add_theme_color_override("font_selected_color",Color("101923"))
-	items.add_theme_color_override("font_hovered_selected_color",Color("101923"))
+	items.add_theme_color_override("font_color",PAPER)
+	items.add_theme_color_override("font_selected_color",INK)
+	items.add_theme_color_override("font_hovered_selected_color",INK)
 	items.mouse_force_pass_scroll_events = false
 	items.gui_input.connect(_hover_item)
 	items.add_theme_constant_override("v_separation",16)
@@ -426,29 +517,27 @@ func _hover_item(event: InputEvent) -> void:
 func _build_confirmation() -> void:
 	add_child(confirmation)
 	confirmation.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	confirmation.color = Color(0,0,0,0.6)
+	confirmation.color = Color(INK,0.76)
 	confirmation.hide()
 	var center := CenterContainer.new()
 	confirmation.add_child(center)
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
-	var style := Hud.box(Color("101923"),20)
-	style.set_content_margin_all(20)
-	panel.add_theme_stylebox_override("panel",style)
+	panel.add_theme_stylebox_override("panel",_paper_panel())
 	center.add_child(panel)
 	var stack := VBoxContainer.new()
 	panel.add_child(stack)
 	stack.add_theme_constant_override("separation",10)
 	var title := Label.new()
-	title.text = "Сохранить изменения?"
+	title.text = "СОХРАНИТЬ ИЗМЕНЕНИЯ?"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size",22)
+	title.add_theme_font_override("font", Breakout.font(true))
+	title.add_theme_font_size_override("font_size",26)
 	stack.add_child(title)
 	for action in [["Применить и выйти",_save],["Отменить изменения",_cancel],["Продолжить настройку",_continue_editing]]:
 		var button := Button.new()
 		button.text = action[0]
-		button.custom_minimum_size = Vector2(320,50)
-		button.add_theme_stylebox_override("focus",preset.get_theme_stylebox("focus"))
+		button.custom_minimum_size = Vector2(400,52)
 		button.pressed.connect(action[1])
 		stack.add_child(button)
 		choices.append(button)
@@ -479,7 +568,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 		if not lab.driver and key in ["drive","deadzone","trigger_zone","bumpers"]: continue
 		if key == "aid_abs":
 			assist_heading.custom_minimum_size.y = 42
-			assist_heading.modulate = Hud.ORANGE
+			assist_heading.add_theme_font_override("font",Breakout.font(true))
 			list.add_child(assist_heading)
 			var shortcuts := HBoxContainer.new()
 			list.add_child(shortcuts)
@@ -491,7 +580,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 				button.pressed.connect(_all_assists.bind(i))
 				shortcuts.add_child(button)
 		if key == "deadzone":
-			pad_info.modulate = Hud.ORANGE
+			pad_info.add_theme_font_override("font",Breakout.font(true))
 			pad_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			list.add_child(pad_info)
 			_pad_status()
@@ -509,7 +598,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 		label.size_flags_horizontal = SIZE_EXPAND_FILL
 		row.add_child(label)
 		var option := OptionButton.new()
-		option.custom_minimum_size = Vector2(192,45)
+		option.custom_minimum_size = Vector2(240,48)
 		row.add_child(option)
 		for v in ROWS[key][1]:
 			var percent: bool = key in ["scale","motion","ackermann"] or key.ends_with("_volume")
@@ -526,7 +615,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 		option.item_selected.connect(_change.bind(key))
 		controls[key] = option
 		if key == "cargo":
-			load_info.modulate = Hud.ORANGE
+			load_info.add_theme_font_size_override("font_size",15)
 			load_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			list.add_child(load_info)
 		if key == "telemetry":
@@ -537,28 +626,22 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 func _build_actions(stack: VBoxContainer) -> void:
 	var actions := HBoxContainer.new()
 	stack.add_child(actions)
-	for action in [["Сброс",_defaults],["Отмена",_request_exit],["Продолжить",_request_exit]]:
+	for action in [["Сбросить",_defaults],["Готово",_request_exit]]:
 		var button := Button.new()
 		actions.add_child(button)
 		button.text = action[0]
 		button.custom_minimum_size.y = 50
 		button.size_flags_horizontal = SIZE_EXPAND_FILL
 		button.pressed.connect(action[1])
-		if button.text=="Продолжить":
-			button.add_theme_stylebox_override("normal",Hud.box(Hud.ORANGE))
-			button.add_theme_color_override("font_color",Hud.INK)
+		if button.text=="Готово":
+			button.add_theme_stylebox_override("normal",_box(ORANGE,8,0.12))
+			button.add_theme_color_override("font_color",INK)
+			button.add_theme_font_override("font",Breakout.font(true))
 
 	# Keep controller traversal in layout order even when rows are offscreen.
 	pad_rows = stack.find_children("*","BaseButton",true,false)
 	pad_rows.erase(compare)
 	pad_rows.append(compare)
-	var ring := StyleBoxFlat.new()
-	ring.draw_center = false
-	ring.border_color = Hud.ORANGE
-	ring.set_border_width_all(3)
-	ring.set_corner_radius_all(6)
-	for row in pad_rows:
-		row.add_theme_stylebox_override("focus",ring)
 
 func _step_section(step: int) -> void:
 	_section(posmod(category.selected + step, pages.size()))
@@ -700,7 +783,7 @@ func _sync_assists() -> void:
 	if controls.has("drive"):
 		for i in MODES.size():
 			controls.drive.set_item_text(i,mode_title(i))
-	lab.hud.mode_button.text = "     " + mode_title(state.drive)
+	lab.hud.mode_button.text = mode_title(state.drive)
 	if active_key.begins_with("aid_") or active_key == "drive":
 		_describe(active_key)
 
@@ -790,16 +873,8 @@ func apply_scale(scale_3d: float) -> void:
 	# Retain the requested AA so adaptive scaling can cross native resolution.
 	var aa: int = 0 if temporal else state.aa
 	controls.aa.select(aa)
-	if not temporal and not spatial:
-		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	vp.use_taa = aa == 4
-	vp.msaa_3d = [0,0,1,2,0][aa]
-	vp.screen_space_aa = 1 if aa == 1 else 0
-	vp.scaling_3d_scale = scale_3d
-	if temporal or spatial:
-		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if temporal else Viewport.SCALING_3D_MODE_FSR
-		# RCAS attenuation in stops, zero is sharpest.
-		vp.fsr_sharpness = [2.0,1.0,0.5,0.0][state.sharpness]
+	preload("res://lab/LightingQuality.gd").apply_sampling(vp,scale_3d,temporal,spatial,
+			forward and aa==4,[0,0,1,2,0][aa],aa==1,[2.0,1.0,0.5,0.0][state.sharpness])
 	_describe(active_key)
 
 func _apply() -> void:
@@ -877,6 +952,7 @@ func _apply() -> void:
 
 func open() -> void:
 	if visible: return
+	touch_id = -1
 	held.clear()
 	pad_direction = Vector2i.ZERO
 	csv.button_pressed = lab.telemetry.recording
@@ -885,6 +961,8 @@ func open() -> void:
 	before = state.duplicate()
 	previous_lights = lab.headlights
 	previous_water = lab.road_water
+	if lab.has_method("pool_level"):
+		previous_pool = lab.pool_level()
 	previous_cycle_night = lab.cycle_night
 	previous_high = lab.road_lights.high
 	previous_phase = lab.get_node("Night").get_cycle_phase()
@@ -896,6 +974,7 @@ func open() -> void:
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		pad_direction = Vector2i.ZERO
+		touch_id = -1
 		held.clear()
 	if what == NOTIFICATION_APPLICATION_PAUSED and visible:
 		csv.button_pressed = false
@@ -927,11 +1006,11 @@ func _place_list() -> void:
 	field.position -= picker.global_position
 	var hint_top := info.global_position.y - picker.global_position.y
 	var below := minf(picker.size.y,hint_top) - field.end.y - 6
-	var above := field.position.y - 6
+	var above := field.position.y - safe_rect.position.y - 6
 	var height := mini(400, 44 * items.item_count + 12)
 	var up := below < height and above > below
-	items.size = Vector2(minf(field.size.x,picker.size.x), minf(height, above if up else below))
-	items.position = Vector2(clampf(field.position.x,0,picker.size.x-items.size.x),
+	items.size = Vector2(minf(field.size.x,safe_rect.size.x), minf(height, above if up else below))
+	items.position = Vector2(clampf(field.position.x,safe_rect.position.x,safe_rect.end.x-items.size.x),
 		field.position.y-items.size.y-3 if up else field.end.y+3)
 	items.ensure_current_is_visible()
 
@@ -986,8 +1065,63 @@ func _process(dt: float) -> void:
 		_navigate(pad_direction)
 		pad_delay = 0.105
 
+# DrivingLab also emulates a mouse. Handle the original touch only, so a drag
+# starting on an option cannot open the list or select an item on press.
+func _touch(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed and not event.canceled:
+		if touch_id >= 0: return
+		touch_id = event.index
+		touch_origin = event.position
+		touch_scrolled = false
+		pad_direction = Vector2i.ZERO
+		touch_scroll_start = items.get_v_scroll_bar().value if editing else scroll.scroll_vertical
+		return
+	if event.index != touch_id: return
+	var point: Vector2 = event.position
+	if point.distance_to(touch_origin) > 14.0:
+		touch_scrolled = true
+	if event is InputEventScreenDrag:
+		if not touch_scrolled or confirmation.visible: return
+		var offset := touch_scroll_start + touch_origin.y - point.y
+		if editing:
+			if items.get_global_rect().has_point(touch_origin):
+				items.get_v_scroll_bar().value = offset
+		elif scroll.visible and scroll.get_global_rect().has_point(touch_origin):
+			scroll.scroll_vertical = roundi(offset)
+		return
+	touch_id = -1
+	if event.canceled or touch_scrolled: return
+	if editing:
+		if not items.get_global_rect().has_point(point):
+			_finish_pick(false)
+			return
+		var index := items.get_item_at_position(point - items.global_position, true)
+		if index >= 0 and not items.is_item_disabled(index):
+			items.select(index)
+			_finish_pick(true)
+		return
+	for node in (choices if confirmation.visible else pad_rows):
+		var button := node as BaseButton
+		if not button.is_visible_in_tree() or button.disabled: continue
+		if scroll.is_ancestor_of(button) and not scroll.get_global_rect().has_point(point): continue
+		var rect := button.get_global_rect()
+		if rect.has_point(point) and rect.has_point(touch_origin):
+			button.grab_focus()
+			_accept()
+			return
+
 func _input(event: InputEvent) -> void:
-	if visible and (event is InputEventJoypadMotion or event is InputEventJoypadButton):
+	if not visible: return
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		get_viewport().set_input_as_handled()
+		_touch(event)
+		return
+	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton:
+		touch_id = -1
+	if event is InputEventJoypadMotion or event is InputEventJoypadButton:
 		get_viewport().set_input_as_handled()
 		if lab.pad >= 0 and event.device != lab.pad: return
 		if event is InputEventJoypadMotion:
@@ -1021,18 +1155,21 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_DPAD_RIGHT: _navigate(Vector2i.RIGHT)
 			JOY_BUTTON_A: _accept()
 		return
-	if not visible or not event is InputEventKey: return
-	if editing or confirmation.visible or event.keycode in [KEY_ESCAPE,KEY_ENTER,KEY_KP_ENTER,KEY_SPACE,KEY_UP,KEY_DOWN]:
+	if not event is InputEventKey: return
+	var code: Key = event.keycode if event.keycode else event.physical_keycode
+	if editing or confirmation.visible or code in [KEY_ESCAPE,KEY_ENTER,KEY_KP_ENTER,KEY_SPACE,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_TAB]:
 		get_viewport().set_input_as_handled()
 		if not event.pressed: return
 		pad_direction = Vector2i.ZERO
-		match event.keycode:
+		match code:
 			KEY_ESCAPE:
 				if not event.echo: _request_exit()
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 				if not event.echo: _accept()
 			KEY_UP: _navigate(Vector2i.UP)
 			KEY_DOWN: _navigate(Vector2i.DOWN)
+			KEY_LEFT: _navigate(Vector2i.LEFT)
+			KEY_RIGHT: _navigate(Vector2i.RIGHT)
 			KEY_TAB: _navigate(Vector2i.UP if event.shift_pressed else Vector2i.DOWN)
 
 func _accept() -> void:
@@ -1056,14 +1193,19 @@ func _cancel() -> void:
 	lab.last_weather = state.weather
 	lab.cycle_night = previous_cycle_night
 	_apply()
+	if lab.has_method("restore_pool_level"):
+		lab.restore_pool_level(previous_pool)
 	if state.night == 4:
 		lab.get_node("Night").restore_cycle_phase(previous_phase)
 	if lab.headlights != previous_lights:
 		lab.lights()
 	if lab.road_lights.high != previous_high:
 		lab.toggle_high()
+	csv.button_pressed = lab.telemetry.recording
 	hide()
-	lab.pause_game(false)
+	if not return_to_shell:
+		lab.pause_game(false)
+	closed.emit(false)
 
 func _config() -> ConfigFile:
 	var cfg := ConfigFile.new()
@@ -1082,8 +1224,12 @@ func _save() -> void:
 		return
 	confirmation.hide()
 	hide()
-	lab.pause_game(false)
 	var reload: bool = lab.vehicle_id != state.vehicle or before.get("passengers",0) != state.passengers or before.get("cargo",0) != state.cargo
+	if return_to_shell:
+		closed.emit(reload)
+		return
+	lab.pause_game(false)
+	closed.emit(reload)
 	if reload:
 		if lab.has_method("select_map"):
 			get_tree().set_meta("resume_map",lab.map_index)

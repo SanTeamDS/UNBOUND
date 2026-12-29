@@ -42,7 +42,7 @@ func run() -> void:
 	check(warning.text.contains("Normal") and warning.text.contains("TCS½") and not warning.text.contains("ABS"), "Migration notice lists effective aids")
 	check(lab.drive_mode == 3 and menu.controls.drive.text == "Normal *" and lab.car.manual, "Normal preserves ID and manual gearbox")
 	check(not lab.car.abs_enabled and lab.car.get_assist_strength("tcs") == 0.5 and lab.car.shift_enabled, "Legacy overrides preserved")
-	key(KEY_ESCAPE)
+	menu.open()
 	for i in 4: key(KEY_DOWN)
 	key(KEY_ENTER)
 	key(KEY_UP)
@@ -57,7 +57,7 @@ func run() -> void:
 		lab.select_map(map)
 		for i in 5: await physics_frame
 		check(lab.map_index == map and lab.car.manual and not lab.car.abs_enabled and lab.car.get_assist_strength("tcs") == 0.5, "Map %d retains overrides" % map)
-	key(KEY_ESCAPE)
+	menu.open()
 	key(KEY_DOWN)
 	key(KEY_ENTER)
 	key(KEY_DOWN)

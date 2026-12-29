@@ -52,9 +52,9 @@ var definitions := {}
 var pages: Array[Control] = []
 var tabs: Array[Button] = []
 var selected := 0
-var status := Label.new()
-var tires := Label.new()
-var done := Button.new()
+var status: Label
+var tires: Label
+var done: Button
 var from_menu := false
 var previous_focus: Control
 var mouse_mode := Input.MOUSE_MODE_VISIBLE
@@ -142,6 +142,9 @@ func _button(parent: Control, title: String, action: Callable) -> Button:
 	return button
 
 func _build() -> void:
+	status = Label.new()
+	tires = Label.new()
+	done = Button.new()
 	var panel := PanelContainer.new()
 	add_child(panel)
 	panel.set_anchors_preset(PRESET_CENTER)

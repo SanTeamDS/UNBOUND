@@ -77,11 +77,13 @@ func run() -> void:
 	await process_frame
 	for scroll in lab.menu.find_children("*", "ScrollContainer", true, false):
 		check(not scroll.get_h_scroll_bar().visible, "Unexpected horizontal scroll in settings")
-	if not OS.has_feature("mobile"):
+	if lab.menu.mobile:
+		check(lab.menu.controls.scale.is_item_disabled(4) and lab.menu.controls.scale.is_item_disabled(5), "Mobile must disable 125% and 150%")
+	else:
 		lab.menu.controls.scale.item_selected.emit(4)
 		check(is_equal_approx(root.scaling_3d_scale, 1.25), "Supersampling did not apply")
-		lab.menu.controls.scale.item_selected.emit(2)
-		check(is_equal_approx(root.scaling_3d_scale, 0.85), "Downscaling did not apply")
+	lab.menu.controls.scale.item_selected.emit(2)
+	check(is_equal_approx(root.scaling_3d_scale, 0.85), "Downscaling did not apply")
 	lab.menu._cancel()
 	check(lab.menu.state == initial and not paused, "Menu cancel failed")
 	check(car.drive_mode == initial.drive and driver.steering_mode == initial.steering, "Driving mode rollback failed")

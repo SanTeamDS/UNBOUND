@@ -111,6 +111,14 @@ func drive(item: Dictionary) -> void:
 			var radial_speed := velocity.dot(outward.normalized())
 			var lock := maxf(car.steering_limit, 0.01)
 			var angle := atan(car.spec.wheelbase / radius) + 0.12 * error + 0.075 * radial_speed + 0.003 * velocity.length_squared() / radius
+			if item.get("fast_arc", false):
+				# Test driver only. Scale corrections by the look-ahead distance
+				# and unwind early if rotation overtakes the requested curve.
+				var speed := maxf(10.0, velocity.length())
+				var yaw := -steering * car.angular_velocity.y
+				angle = atan(car.spec.wheelbase / radius) + 0.003 * speed * speed / radius
+				angle += 9.0 * error / (speed * speed) + 0.52 * radial_speed / speed
+				angle += 0.14 * (speed / radius - yaw)
 			steering *= clampf(angle / lock, -1.0, 1.0)
 			if not car.speed_enabled:
 				# The path controller asks for a wheel angle. The manual

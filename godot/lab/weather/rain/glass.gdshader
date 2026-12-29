@@ -4,6 +4,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 
 uniform float strength;
 uniform float clock;
+uniform float airflow;
 varying vec2 local;
 varying float opacity;
 
@@ -38,6 +39,9 @@ void vertex() {
 	p.x = (p.x * 2.0 - 1.0) * (0.694 - p.y * 0.20);
 	float slide = max(0.0, t - 0.035);
 	float travel = (0.008 + run * 0.29) * slide * slide;
+	// Air pushes beads toward the pillars and slows their descent.
+	p.x += airflow * p.x * travel * 0.62;
+	travel *= 1.0 - 0.88 * airflow;
 	p.y -= travel;
 	p.x += run * 0.003 * sin(49.0 * travel + seed.w * TAU);
 	vec2 axis = blade_axis();

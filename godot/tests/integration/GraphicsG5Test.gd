@@ -37,7 +37,7 @@ func run() -> void:
 	check(d.foliage.get_shader_parameter("spray") == d.mat.leaf.albedo_texture, "Original alpha texture")
 	if forward:
 		var sky_map = p.sky.get_shader_parameter("hemisphere")
-		check(d.close_materials.asphalt.get_shader_parameter("cloud_map") == sky_map and
+		check(d.road_finish.get_shader_parameter("cloud_map") == sky_map and
 			d.road_paint.get_shader_parameter("cloud_map") == sky_map, "Road and paint share the sky")
 	else:
 		check(d.close_materials.is_empty() and not d.road_paint, "Mobile omits cloud projection")

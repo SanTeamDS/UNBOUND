@@ -9,11 +9,17 @@ func run() -> void:
 	var failed := false
 	preview.menu.state.weather = 3
 	preview.apply_weather()
+	# The hidden lab surface must not allocate its separate wet-road maps.
+	failed = preview.get_node("WetRoad").basins != null
 	for city in [true, false, true]:
 		for i in 65:
 			await physics_frame
 		var ok: bool = preview.in_city == city and preview.car.road_mask == (32 if city else 1)
 		ok = ok and preview.car.water_map == (preview.city.district.water_map if city else preview.get_node("WetRoad").basins)
+		var lab_road := preview.get_node("WetRoad")
+		ok = ok and lab_road.is_processing() == (not city)
+		if not city:
+			ok = ok and lab_road.basins != null
 		for wheel in preview.car.wheels:
 			ok = ok and wheel.grounded
 		print("City ", city, " ground and water ", ok, " ", preview.car.position)

@@ -19,13 +19,13 @@ func step(w, speed: float, lateral: float, slip: float, angle: float) -> float:
 	w.contact_point += w.velocity * DT
 	w.force.y = -signf(lateral) * w.load_n
 	fx._physics_process(DT)
-	return fx._contacts[2].smoke_emitted
+	return fx._contacts[car.wheels.find(w)].smoke_emitted
 
-func scenario(label, ticks, speed, lateral, slip, lower, upper):
+func scenario(label, ticks, speed, lateral, slip, lower, upper, corner := 2):
 	fx.clear_tracks()
 	var peak := 0.0
 	var count := 0
-	var w = car.wheels[2]
+	var w = car.wheels[corner]
 	for i in ticks:
 		var emitted := step(w,speed,lateral,slip,atan2(lateral,maxf(speed,2.5)))
 		peak = maxf(peak,emitted)
@@ -96,6 +96,15 @@ func run():
 	scenario("light combined",180,15.0,3.1,0.18,0,0)
 	scenario("brief spin",12,15.0,0.0,0.8,0,0.08)
 	scenario("brief slide",12,15.0,9.0,0.0,0,0.08)
+	# 60 km/h, mild lateral slip must not create visible dry smoke.
+	for degrees in [6, 9, 12]:
+		var angle := deg_to_rad(degrees)
+		scenario("60 km/h %d deg" % degrees,180,60/3.6*cos(angle),60/3.6*sin(angle),0.0,0,0)
+	scenario("front scrub",180,15.0,8.0,0.0,0,0,0)
+	scenario("front lock",120,15.0,0.0,-1.0,0.9,1,0)
+	car.wheels[3].lateral = 6.0
+	scenario("front during drift",120,15.0,8.0,0.0,0.9,1,0)
+	car.wheels[3].lateral = 0.0
 	scenario("drift",120,15.0,8.0,0.0,0.9,1)
 	scenario("burnout",120,0.0,0.0,4.0,0.9,1)
 	var args := OS.get_cmdline_user_args()

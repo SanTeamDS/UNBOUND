@@ -60,7 +60,12 @@ func run() -> void:
 	# Synthetic button events exercise the same viewport routing as a physical pad.
 	ui.pad_id = host.pad if host.pad>=0 else 9
 	press(JOY_BUTTON_START)
-	check(paused and host.menu.visible and not ui.menu_open, "Start opens the lab settings directly")
+	await process_frame
+	check(paused and host.pause_panel.visible and not ui.menu_open, "Start opens pause")
+	press(JOY_BUTTON_DPAD_DOWN)
+	press(JOY_BUTTON_A)
+	await process_frame
+	check(paused and host.menu.visible, "D-pad and A open settings")
 	var original: Dictionary = host.menu.state.duplicate(true)
 	press(JOY_BUTTON_A)
 	press(JOY_BUTTON_DPAD_DOWN)
@@ -78,8 +83,7 @@ func run() -> void:
 	press(JOY_BUTTON_B)
 	press(JOY_BUTTON_DPAD_UP)
 	press(JOY_BUTTON_A)
-	check(not paused and host.menu.state==original, "City discards only on explicit choice")
-	press(JOY_BUTTON_START)
+	check(paused and host.pause_panel.visible and host.menu.state==original, "City discards only on explicit choice")
 	press(JOY_BUTTON_B)
 	check(not host.menu.visible and not paused, "Back resumes")
 	if paused:host.menu._cancel()

@@ -96,6 +96,7 @@ func arc(braking := false) -> void:
 	var outside := 0.0
 	var inside := 0.0
 	var normal := 0.0
+	var downforce := 0.0
 	for i in 3 * HZ:
 		var gas := clampf(0.06 + (20.0 - car.linear_velocity.length()) * 0.6, 0, 0.4)
 		car.set_command(TURN, gas, 0, 0)
@@ -105,6 +106,8 @@ func arc(braking := false) -> void:
 			outside += (car.wheels[0].load_n + car.wheels[2].load_n) / HZ
 			inside += (car.wheels[1].load_n + car.wheels[3].load_n) / HZ
 			normal += car.acceleration.x / HZ
+			var forward := -car.linear_velocity.dot(car.global_basis.z)
+			downforce += car.spec.downforce * forward * forward * smoothstep(16, 23, forward) / HZ
 	var speed := car.linear_velocity.length()
 	if not braking:
 		print("Turn %.3f m/s yaw %.3f rad/s ay %.3f m/s2 outer %.0f inner %.0f N beta %.2f deg" % [speed, yaw, normal, outside, inside, beta()])
@@ -112,7 +115,7 @@ func arc(braking := false) -> void:
 		var transfer := car.mass * normal * car.spec.com_height / track
 		check(absf(speed - 20) < 0.2 and yaw > 0.2 and yaw < 0.4 and absf(beta()) < 4, "Steady arc")
 		check(absf(normal - speed * yaw) < 0.3, "Steady lateral acceleration")
-		check(absf(outside + inside - car.mass * 9.81) < 100, "Total wheel load")
+		check(absf(outside + inside - car.mass * 9.81 - downforce) < 100, "Total wheel load")
 		check(absf(0.5 * (outside - inside) / transfer - 1.0) < 0.15, "Lateral weight transfer")
 	var peak := 0.0
 	var rear := 0.0

@@ -29,6 +29,7 @@ keystores/
 /tools/**
 !/tools/**/
 !/tools/**/*.py
+!/tools/lighting/*.ies
 !/tools/**/*.ps1
 !/tools/bake_surface_detail.gd
 !/tools/**/*.md

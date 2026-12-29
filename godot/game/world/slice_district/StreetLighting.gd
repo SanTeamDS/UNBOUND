@@ -1,0 +1,90 @@
+extends RefCounted
+
+const Profiles = preload("LampProfiles.gd")
+const SIZE := Vector2i(320, 224)
+const SCALE := 3.0
+var image := Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
+var emitters: Array[Vector3] = []
+var halos := MultiMeshInstance3D.new()
+var pavement := ShaderMaterial.new()
+var texture: ImageTexture
+var lit_windows := 0
+
+func _pixel(p: Vector3) -> Vector2:
+	return Vector2(p.x, p.z) * SCALE + Vector2(SIZE) * 0.5 - Vector2(0.5, 0.5)
+
+func lamp(p: Vector3, main: bool) -> void:
+	emitters.append(p)
+	var center := _pixel(p)
+	var curve: Array = Profiles.QUAY if main else Profiles.CROSSING
+	var origin := Vector2i(center.round())
+	var hue := Color(1.0,0.64,0.32) if main else Color(1.0,0.81,0.58)
+	for y in range(maxi(0,origin.y-35), mini(SIZE.y,origin.y+36)):
+		for x in range(maxi(0,origin.x-35), mini(SIZE.x,origin.x+36)):
+			var r := center.distance_to(Vector2(x,y)) / SCALE
+			if r >= 12.0:
+				continue
+			var index := int(r*10.0)
+			var lux := lerpf(curve[index], curve[index+1], r*10.0-index)
+			var weight := lux * 0.029 * (1.0-smoothstep(9.0,12.0,r))
+			image.set_pixel(x,y,image.get_pixel(x,y) + hue * weight)
+
+func window(pose: Transform3D, seed_value: float) -> void:
+	# Same threshold, temperature and intensity as the occupied shop in G7.
+	if seed_value < 0.12:
+		return
+	lit_windows += 1
+	var center := _pixel(pose.origin)
+	var width := pose.basis.x.length()
+	var axis := Vector2(pose.basis.z.x,pose.basis.z.z)
+	var origin := Vector2i((center + axis * 10.0).round())
+	var hue := Color(1.0,0.57,0.26).lerp(Color(0.73,0.86,1.0), fposmod(seed_value*7.3,1.0))
+	hue *= (1.1 + fposmod(seed_value*13.7,1.0)) * 0.42
+	for y in range(maxi(0,origin.y-11),mini(SIZE.y,origin.y+12)):
+		for x in range(maxi(0,origin.x-11),mini(SIZE.x,origin.x+12)):
+			var offset := (Vector2(x,y)-center)/SCALE
+			var z := offset.dot(axis)
+			if z < 0.0 or z > 7.0:
+				continue
+			var u := absf(offset.cross(axis))
+			var spread := width * 0.5 + z * 0.28
+			# Outside the full penumbra the additive contribution is exactly zero.
+			if u >= spread + 0.34:
+				continue
+			var falloff := (1.0-smoothstep(0.0,7.0,z))/(1.0+0.12*z*z)
+			var penumbra := 1.0-smoothstep(spread*0.52,spread+0.34,u)
+			var mullion := lerpf(0.45,1.0,smoothstep(0.0,0.26+z*0.12,u))
+			image.set_pixel(x,y,image.get_pixel(x,y) + hue * falloff * penumbra * mullion)
+
+func finish(parent: Node3D, road: ShaderMaterial, stone: StandardMaterial3D, paint: ShaderMaterial) -> void:
+	texture = ImageTexture.create_from_image(image)
+	image = null
+	pavement.shader = preload("pavement_light.gdshader")
+	pavement.set_shader_parameter("tiles",stone.albedo_texture)
+	for mat: ShaderMaterial in [road, pavement, paint]:
+		if not mat:
+			continue
+		mat.set_shader_parameter("street_map",texture)
+		mat.set_shader_parameter("street_scale", Vector2.ONE * SCALE / Vector2(SIZE))
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * 2.45
+	var group := MultiMesh.new()
+	group.transform_format = MultiMesh.TRANSFORM_3D
+	group.mesh = quad
+	group.instance_count = emitters.size()
+	for i in emitters.size():
+		group.set_instance_transform(i,Transform3D(Basis.IDENTITY,emitters[i]))
+	halos.multimesh = group
+	halos.name = "LampHalos"
+	halos.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halos.extra_cull_margin = 1.3
+	var glow := ShaderMaterial.new()
+	glow.shader = preload("lamp_halo.gdshader")
+	halos.material_override = glow
+	parent.add_child(halos)
+
+func apply(road: ShaderMaterial, stone: StandardMaterial3D, enabled: bool, effects: bool, rain: float) -> void:
+	road.set_shader_parameter("street_lit",enabled)
+	stone.next_pass = pavement if enabled else null
+	halos.visible = enabled and effects
+	halos.material_override.set_shader_parameter("mist",rain)

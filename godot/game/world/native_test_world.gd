@@ -55,6 +55,7 @@ var _desired: Dictionary = {}
 var _pending: Array[Vector2i] = []
 var _cell := Vector2i(999,999)
 var _materials: Dictionary = {}
+var _contacts := preload("YardContact.gd").new()
 var _meshes: Dictionary = {}
 var _shapes: Dictionary = {}
 var _wedge_mesh: ArrayMesh
@@ -77,6 +78,10 @@ func setup(owner_player: Node3D) -> void:
 	stream_focus = owner_player
 	_init_resources()
 	district=DISTRICT.new();add_child(district);district.setup(player)
+	district.cover.plaza = _meshes.plaza
+	district.cover.dry_plaza = district.cover.plaza_tiles.duplicate()
+	_meshes.plaza.material = district.cover.dry_plaza
+	district.cover.setup_course(_meshes,_materials)
 	_initialized = true
 	_cell = _get_cell(player.global_position) if is_instance_valid(player) else Vector2i.ZERO
 	_forecast_cell = _cell
@@ -311,6 +316,8 @@ func _build_cell(id: Vector2i) -> void:
 	_box(batch,road,"plaza" if id == Vector2i.ZERO else "road",Vector3(0,-0.2,0),Vector3(CELL_SIZE,0.4,CELL_SIZE),true)
 	if id == Vector2i.ZERO:
 		_training(batch,body,cell,targets,road)
+		_contacts.bake(batch,targets,district.cover.footprints)
+		district.cover.bind_contacts(_contacts.mask)
 	var logical := 0
 	var batches := 0
 	for key in batch.keys():
@@ -441,8 +448,9 @@ func _sign(cell: Node3D,text: String,pos: Vector3, scale_px: float=0.008, ground
 	label.position = pos
 	label.font_size = 58
 	label.pixel_size = scale_px
-	label.modulate = Color("#fcf8ed")
-	label.outline_size = 3
+	label.shaded = true
+	label.modulate = Color("#eee8d7")
+	label.outline_size = 0
 	label.outline_modulate = Color("#283f43")
 	label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	label.no_depth_test = false
@@ -473,7 +481,7 @@ func _obstacle(batch: Dictionary,body: StaticBody3D,cell:Node3D,key:String,cente
 		_box(batch,body,"frame",Vector3(px,size.y*.42,center.y+size.z*.5+.008),Vector3(.066,size.y*.68,.014))
 		for y in [.21,.66]:_box(batch,body,"roof",Vector3(px,size.y*y,center.y+size.z*.5+.02),Vector3(.039,.039,.015))
 	_box(batch,body,"frame",Vector3(center.x,.062,center.y+size.z*.5+.003),Vector3(size.x*.95,.075,.006))
-	_sign(cell,tag,Vector3(center.x,size.y*0.52,center.y+size.z*0.5+0.018),0.0065)
+	_sign(cell,tag,Vector3(center.x,size.y*0.52,center.y+size.z*0.5+0.008),minf(0.0058,(size.x-0.44)/(tag.length()*34.0)))
 
 func _training(batch: Dictionary, body: StaticBody3D, cell: Node3D, targets: Array, road: StaticBody3D) -> void:
 	# Clearly structured 40 m yard. Spawn (0,0,3) faces the low barrier; all

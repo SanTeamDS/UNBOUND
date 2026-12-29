@@ -27,9 +27,29 @@ func run() -> void:
 		await check_turn(model)
 		await check_setup(model)
 		await check_release(model)
+		if model == "VehicleSpec":
+			await check_contact_loss()
 		car.free()
 	print("Steering failures ", failures)
 	quit(1 if failures else 0)
+
+func check_contact_loss() -> void:
+	await start(29.0, 3)
+	car.set_assists({})
+	car.steer = 1.0
+	# Isolate the last-tick contact gate with identical front grip.
+	var rear := car.wheels[2]
+	for condition in ["air", "gravel"]:
+		rear.grounded = condition != "air"
+		rear.surface = "dry" if condition == "air" else "gravel"
+		var limits := []
+		for wetness in [0.0, 0.01]:
+			car.set_road_wetness(wetness)
+			car.steering_grip.reset()
+			car._steer(1.0 / HZ, 29.0, 0.0, 0.0, 0.0)
+			limits.append(rad_to_deg(car.steering_limit))
+		print(condition, " limit vs standard ", limits)
+		check(is_equal_approx(limits[0], limits[1]), condition + " dry steering boost")
 
 func check_turn(model: String) -> void:
 	# Measure actual heading and displacement after one second in Comfort.

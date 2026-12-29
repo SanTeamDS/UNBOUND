@@ -32,11 +32,11 @@ class Contact:
 		smoke_emitted = 0.0
 		next_puff = 0.0
 
-	func dry_density(dt: float, spin_speed: float, scrub: float, intensity: float) -> float:
+	func dry_density(dt: float, spin_speed: float, scrub: float, intensity: float, lateral_scale: float) -> float:
 		# Marks react immediately. Dense smoke needs sustained sliding under load.
 		# Bound the heating rate so one extreme wheel-speed spike cannot saturate it.
 		var spin_work := smoothstep(3.0, 8.0, spin_speed)
-		var lateral_work := smoothstep(3.2, 6.5, scrub)
+		var lateral_work := smoothstep(3.2, 6.5, scrub) * lateral_scale
 		var demand := maxf(spin_work, lateral_work) * intensity
 		var rate := 1.25 if demand > smoke_heat else 3.5
 		smoke_heat = move_toward(smoke_heat, demand, dt * rate)
@@ -187,8 +187,18 @@ func _physics_process(dt: float) -> void:
 			_contacts.append(contact)
 	_time += dt
 	_wet = "road_wetness" in _car and _car.road_wetness > 0.0
+	# Front scrub at full steering lock can be severe even when the rear
+	# tracks cleanly. Keep rubber marks, but reserve a dense lateral plume
+	# for a sliding chassis. Wheelspin and locked brakes remain independent.
+	var front_scale := 1.0
+	if _level == FULL and not _wet and wheels.size() == 4:
+		var rear_slide := 0.0
+		for i in [2, 3]:
+			if wheels[i].grounded:
+				rear_slide = maxf(rear_slide, absf(wheels[i].lateral))
+		front_scale = lerpf(0.18, 1.0, smoothstep(2.5, 5.5, rear_slide))
 	for i in wheels.size():
-		_sample(wheels[i], _contacts[i], dt)
+		_sample(wheels[i], _contacts[i], dt, front_scale if i < 2 else 1.0)
 	if _trails:
 		_trails.tick(_time)
 		if _trails.visible:
@@ -201,7 +211,7 @@ func _physics_process(dt: float) -> void:
 			_plumes.tick(_time)
 		set_process(_plumes.visible)
 
-func _sample(wheel: RefCounted, c: Contact, dt: float) -> void:
+func _sample(wheel: RefCounted, c: Contact, dt: float, lateral_scale: float) -> void:
 	c.smoke_emitted = 0.0
 	var surface: int = SURFACES.get(wheel.surface, -1)
 	if not wheel.grounded or wheel.load_n <= 100.0 or surface < 0:
@@ -242,7 +252,7 @@ func _sample(wheel: RefCounted, c: Contact, dt: float) -> void:
 			density = maxf(density, rolling * (0.72 if surface == 2 else 0.38))
 		else:
 			var scrub: float = maxf(0.0, -wheel.force.y * wheel.lateral) / wheel.load_n
-			density = c.dry_density(dt, absf(slip_speed), scrub, intensity)
+			density = c.dry_density(dt, absf(slip_speed), scrub, intensity, lateral_scale)
 		if density > 0.025 and _time >= c.next_puff:
 			if not loose:
 				c.smoke_emitted = density

@@ -696,7 +696,12 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 				if not wheel.grounded or wheel.surface != "dry":
 					high_speed = 0.0
 					break
-			falloff *= 1.0 - 0.30 * high_speed * smoothstep(0.10, 0.5, absf(steer))
+			if high_speed > 0.0:
+				falloff *= 1.0 - 0.30 * high_speed * smoothstep(0.10, 0.5, absf(steer))
+				# Use the extra front load near full input. Fade the allowance
+				# as aero load levels out to avoid scrubbing speed on fast bends.
+				var extra_lock := smoothstep(24.0, 29.0, speed) * lerpf(0.16, 0.025, smoothstep(30.0, 37.0, speed))
+				falloff *= 1.0 - extra_lock * smoothstep(0.5, 1.0, absf(steer))
 		# Soften the speed curve, not the physical lock. Blending straight
 		# to full lock would introduce large steering angles at motorway speed.
 		var relief := (1.0 - get_assist_strength("speed")) * (1.0 - smoothstep(19.0, 30.0, absf(speed)))
@@ -940,6 +945,12 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 					spec.wheel_inertia, abs_enabled and (i < 2 or handbrake < 0.1))
 		_apply_contact(state, wheel)
 	state.apply_central_force(-v * v.length() * spec.drag)
+	# Deploy progressively with forward airflow. Limit the load at high
+	# speed to preserve suspension travel. Jolt resolves axle reactions.
+	if not spec.offroad and not spec.hatch and speed > 16.0:
+		var pressure := minf(speed * speed, 34.0 * 34.0) * smoothstep(16.0, 23.0, speed)
+		var centre := center_of_mass + Vector3.BACK * spec.aero_offset
+		state.apply_force(-basis_world.y * pressure * spec.downforce, basis_world * centre)
 
 # Flywheel inertia belongs to the RWD powertrain in every drive profile.
 # Disengage for wheel braking, launch slip and shifts.

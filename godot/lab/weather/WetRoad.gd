@@ -3,6 +3,7 @@ extends Node
 const ROAD := preload("res://lab/grid.gdshader")
 var _lab: Node
 var _car: Node3D
+var _floor: Node3D
 var _grid: ShaderMaterial
 var _course := ShaderMaterial.new()
 var _night := false
@@ -15,7 +16,8 @@ var basins: RefCounted
 func bind(lab: Node) -> void:
 	_lab = lab
 	_car = lab.car
-	var grid := lab.get_node("Floor/Grid") as MeshInstance3D
+	_floor = lab.get_node("Floor")
+	var grid := _floor.get_node("Grid") as MeshInstance3D
 	_grid = grid.get_active_material(0).duplicate()
 	grid.material_override = _grid
 	_course.shader = ROAD
@@ -45,8 +47,11 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	_rain = clampf(rain, 0, 1)
 	_wet = clampf(wet, 0, 1)
 	_quality = clampi(quality, 0, 2)
-	set_process(_wet > 0 and _grid != null)
-	if not _grid:
+	# Riverside samples its own basins. The hidden lab floor needs neither
+	# generated noise nor live headlight transforms until it is selected.
+	var active: bool = _grid != null and _floor.visible
+	set_process(active and _wet > 0)
+	if not active:
 		return
 	if _wet > 0 and not _noise:
 		basins = preload("WaterMap.gd").new()
@@ -73,7 +78,7 @@ func set_wetness(value: float) -> void:
 	_wet = clampf(value, 0.0, 1.0)
 	_grid.set_shader_parameter("wet", _wet)
 	_course.set_shader_parameter("wet", _wet)
-	set_process(_wet > 0.0)
+	set_process(_wet > 0.0 and _floor.visible)
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(_car):

@@ -64,11 +64,14 @@ func _exit_tree() -> void:
 func _vehicle_spawn() -> Transform3D:
 	return SPAWN
 
+func _use_saved_vehicle() -> bool:
+	return true
+
 func _ready() -> void:
 	if ResourceLoader.exists(CORE+"Sport.tscn"):
 		car = load(CORE+"Sport.tscn").instantiate()
 		var saved := ConfigFile.new()
-		if not hatch and not offroad and saved.load(menu.PATH) == OK and saved.get_value("lab","version",0) in [1,menu.VERSION]:
+		if _use_saved_vehicle() and not hatch and not offroad and saved.load(menu.PATH) == OK and saved.get_value("lab","version",0) in [1,menu.VERSION]:
 			var choice = saved.get_value("lab","vehicle",0)
 			hatch = choice is int and choice == 1
 			offroad = choice is int and choice == 2
@@ -408,11 +411,14 @@ func _process(dt: float) -> void:
 		hold = -999
 	if hold>0 or hud.progress.value>0:
 		hud.progress.value = maxf(hold,0.0)/0.65
+	_refresh_dashboard(dt)
+	_follow(dt)
+
+func _refresh_dashboard(dt: float) -> void:
 	refresh -= dt
 	# Don't wait for the 15 Hz dashboard timer on brake or reverse edges.
 	if refresh <= 0.0 or (compact_dashboard and (car.braking != dashboard.get("braking", false) or car.gear != dashboard.get("gear", 1))):
 		_read()
-	_follow(dt)
 
 func _read() -> void:
 	refresh = 0.066
@@ -443,9 +449,14 @@ func _read() -> void:
 
 func _follow(dt: float) -> void:
 	var pose := car.get_global_transform_interpolated()
-	var back := pose.basis.z
+	_follow_camera(pose, dt)
+	contact.position = Vector3(pose.origin.x,0.009,pose.origin.z)
+	contact.rotation.y = atan2(pose.basis.z.x,pose.basis.z.z)
+	if contact.visible:
+		_update_contact(pose)
+
+func _follow_camera(pose: Transform3D, dt: float) -> void:
 	var velocity := car.linear_velocity
-	var heading := atan2(back.x,back.z)
 	var speed := velocity.length()
 	if pad >= 0 and driver.enabled and driver.focused:
 		var stick := Vector2(Input.get_joy_axis(pad,JOY_AXIS_RIGHT_X),Input.get_joy_axis(pad,JOY_AXIS_RIGHT_Y))
@@ -459,10 +470,6 @@ func _follow(dt: float) -> void:
 		orbit = orbit.lerp(Vector2.ZERO,smoothing)
 	rig.update(camera, arm, pose, velocity, car.angular_velocity.y, camera_mode, drive_mode == 2,
 		orbit, base_fov, clampf(camera_motion, 0.0, 1.0), dt, snap)
-	contact.position = Vector3(pose.origin.x,0.009,pose.origin.z)
-	contact.rotation.y = heading
-	if contact.visible:
-		_update_contact(pose)
 	snap = false
 
 func _update_contact(pose: Transform3D) -> void:

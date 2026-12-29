@@ -13,6 +13,8 @@ class Mirror:
 	var normal: Vector3
 	var side: int
 	var remaining := 0.0
+	var glass: ShaderMaterial
+	var wet := -1.0
 
 var _lab: Node
 var _car: Node3D
@@ -30,14 +32,32 @@ func bind(lab: Node) -> void:
 func set_quality(level: int) -> void:
 	level = clampi(level, 0, 2)
 	if level == _quality:
+		if level > 0:
+			_sync_samples()
 		return
 	_quality = level
 	if level == 0:
 		_stop()
+	elif _mirrors.is_empty() and is_instance_valid(_car):
+		# Extract the exact glass triangles while applying the profile, before
+		# the first cabin frame. Targets stay disabled until a face is visible.
+		_build()
 	else:
 		for mirror in _mirrors:
 			_configure(mirror)
+	if level > 0:
+		_sync_samples()
 	set_process(level > 0 and is_instance_valid(_car))
+
+func _sync_samples() -> void:
+	# Forward+ can reuse the main view's multisample pipeline variants.
+	# Keep Mobile's offscreen targets single-sampled.
+	if RenderingServer.get_current_rendering_method() != "forward_plus":
+		return
+	var samples := get_viewport().msaa_3d
+	for mirror in _mirrors:
+		if mirror.viewport.msaa_3d != samples:
+			mirror.viewport.msaa_3d = samples
 
 func _configure(mirror: Mirror) -> void:
 	var size := Vector2i(256, 72) if mirror.side == 0 else Vector2i(128, 80)
@@ -60,8 +80,9 @@ func _build() -> void:
 			if material.resource_name.ends_with(" | Silver"):
 				_add_mirror(part, part.mesh.surface_get_arrays(surface), 0)
 			elif material.resource_name in ["HD_M_Silver_backed_mirrors","TrailSilver"]:
+				var arrays := part.mesh.surface_get_arrays(surface)
 				for side in [-1,0,1]:
-					_add_mirror(part,part.mesh.surface_get_arrays(surface),side,true)
+					_add_mirror(part,arrays,side,true)
 			elif material.resource_name == "Sport_Steel":
 				var arrays := part.mesh.surface_get_arrays(surface)
 				_add_mirror(part, arrays, -1)
@@ -112,13 +133,13 @@ func _add_mirror(part: MeshInstance3D, arrays: Array, side: int, hatch := false)
 	camera.fov = 18.0 if side == 0 else 30.0
 	camera.near = 0.2
 	viewport.add_child(camera)
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_texture = viewport.get_texture()
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
-	mat.albedo_color = Color(0.90, 0.94, 0.97)
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://lab/camera/mirror.gdshader")
+	mat.set_shader_parameter("reflection", viewport.get_texture())
+	mat.set_shader_parameter("convex", side != 0)
 	mirror.face.mesh = mesh
 	mirror.face.material_override = mat
+	mirror.glass = mat
 	mirror.face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mirror.face.layers = CABIN_ONLY
 	mirror.face.position.z = 0.0008
@@ -142,6 +163,7 @@ func _exclude(part: GeometryInstance3D) -> void:
 func _start() -> void:
 	if _mirrors.is_empty():
 		_build()
+		_sync_samples()
 		if _mirrors.is_empty():
 			set_process(false)
 			return
@@ -194,6 +216,9 @@ func _process(dt: float) -> void:
 		else:
 			mirror.remaining = interval * (1.0 if mirror.side == 0 else 1.5)
 			mirror.face.show()
+		if mirror.side != 0 and "view" in _lab and mirror.wet != _lab.view.rain_rate:
+			mirror.wet = _lab.view.rain_rate
+			mirror.glass.set_shader_parameter("rain", mirror.wet)
 		var ray := (center - eye.global_position).bounce(pose.basis * mirror.normal)
 		mirror.camera.look_at_from_position(center, center + ray, pose.basis.y)
 		mirror.viewport.render_target_update_mode = SubViewport.UPDATE_ONCE

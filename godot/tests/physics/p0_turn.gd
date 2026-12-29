@@ -20,7 +20,8 @@ func run() -> void:
 	if Engine.physics_ticks_per_second != 60:
 		quit(1)
 		return
-	var folder := ProjectSettings.globalize_path("res://").path_join("../build/p0-turn/current").simplify_path()
+	var smoke_only := "--smoke60" in OS.get_cmdline_user_args()
+	var folder := ProjectSettings.globalize_path("res://../build/p0-turn/").simplify_path().path_join("smoke60" if smoke_only else "current")
 	DirAccess.make_dir_recursive_absolute(folder)
 	summary = FileAccess.open(folder + "/summary.csv", FileAccess.WRITE)
 	summary.store_line("model,water,target_kmh,test,input,side,pedal,entry_kmh,end_kmh,entry_gear,end_gear,downshifts,min_net_Nm,peak_front_deg,peak_rear_deg,peak_beta_deg,peak_yaw_dps,peak_ay_mps2,late_kmh,late_yaw_dps,late_ay_mps2,radius_m,yaw_ms,center_ms,tail_yaw_dps,peak_camera_deg,esc_ticks,tcs_ticks,front_puffs,rear_puffs,slip_kJ,slide_ticks")
@@ -49,11 +50,13 @@ func run() -> void:
 		log_file = FileAccess.open(folder + "/" + model + ".csv", FileAccess.WRITE)
 		var header := "run,tick,raw,filtered,gas,kmh,x,z,gear,rpm,shift_s,coast,front_share,limit_deg,rack_deg,counter_deg,beta_deg,yaw_dps,ay_mps2,ax_mps2,esc,tcs,camera_deg"
 		for name in ["FL","FR","RL","RR"]:
-			for field in "ground surface compression omega angle_deg load_N limit_N Fx_N Fy_N alpha_deg slip lateral_mps torque_Nm brake_Nm abs power_W puff".split(" "):
+			for field in "ground surface compression omega angle_deg load_N limit_N Fx_N Fy_N alpha_deg slip lateral_mps torque_Nm brake_Nm abs power_W puff density".split(" "):
 				header += "," + name + "_" + field
 		log_file.store_line(header)
 		for water in [0.0, 0.85]:
 			for speed in [20,40,60,90,120]:
+				if smoke_only and speed != 60:
+					continue
 				if water > 0 and speed != 60:
 					continue
 				for side in [-1,1]:
@@ -128,7 +131,6 @@ func trial(model: String, water: float, target: int, test: String, source: Strin
 	var sliding := 0
 	var end_speed := 0.0
 	var end_gear := 0
-	var last_puff := [0.,0.,0.,0.]
 	var previous_v := Vector2.ZERO
 	var course_angle := 0.0
 	var invalid := false
@@ -158,14 +160,14 @@ func trial(model: String, water: float, target: int, test: String, source: Strin
 		var slide := false
 		for i in 4:
 			var w := car.wheels[i]
-			var puff: bool = fx._contacts[i].next_puff > last_puff[i]
-			last_puff[i] = fx._contacts[i].next_puff
+			var density: float = fx._contacts[i].smoke_emitted
+			var puff := density > 0.0
 			if w.grounded and w.surface != ("wet" if water > 0 else "dry"):
 				invalid = true
 			var power := maxf(0,w.force.x*(w.omega*w.rest.y-w.longitudinal)-w.force.y*w.lateral)
 			row.append_array([int(w.grounded),w.surface,w.compression,w.omega,rad_to_deg(w.angle),w.load_n,w.limit_n,
 				w.force.x,w.force.y,rad_to_deg(w.slip_angle),w.slip,w.lateral,w.axle_torque_nm,w.brake_request_nm,
-				int(w.abs_active),power,int(puff)])
+				int(w.abs_active),power,int(puff),density])
 			torque += w.axle_torque_nm
 			alpha[i >> 1] += rad_to_deg(w.slip_angle)*0.5
 			slide = slide or (w.grounded and absf(w.slip_angle)>0.105 and absf(w.lateral)>0.95)
@@ -199,7 +201,7 @@ func trial(model: String, water: float, target: int, test: String, source: Strin
 				center = tick-179
 			if tick >= 240:
 				tail = maxf(tail,absf(yaw))
-	if invalid or delay < 0 or (water > 0 and (puffs[0]+puffs[1]) > 0):
+	if invalid or delay < 0 or ((water > 0 or target == 60) and (puffs[0]+puffs[1]) > 0):
 		push_error("Invalid run " + id)
 		failures += 1
 	var radius := late.x/3.6/absf(course_angle) if absf(course_angle)>0.001 and test!="lane" else -1.

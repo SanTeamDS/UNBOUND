@@ -9,6 +9,7 @@ const DROP_COUNTS := [640, 1120, 1640]
 const WINDSHIELD_LAYER := 1 << 18
 enum { AUTO, OFF, SLOW, FAST }
 
+var _cover: Texture2D
 var _lab: Node
 var _car: RigidBody3D
 var _fall: MultiMeshInstance3D
@@ -31,6 +32,15 @@ var _last := -1.0
 var _emit := 0.0
 var _rng := RandomNumberGenerator.new()
 
+func set_city_cover(texture: Texture2D) -> void:
+	if _cover == texture:
+		return
+	_cover = texture
+	if _fall:
+		_fall.material_override.set_shader_parameter("roofs",_cover)
+	if _spray:
+		_spray.material_override.set_shader_parameter("plume",_cover != null)
+
 func bind(lab: Node) -> void:
 	_lab = lab
 	_car = lab.car
@@ -52,9 +62,19 @@ func _batch(shader: Shader, count: int) -> MultiMeshInstance3D:
 	node.multimesh.mesh = QuadMesh.new()
 	node.multimesh.instance_count = count
 	node.custom_aabb = AABB(Vector3.ONE*-20, Vector3.ONE*40)
-	for i in count:
-		node.multimesh.set_instance_transform(i, Transform3D.IDENTITY)
-		node.multimesh.set_instance_custom_data(i, Color(_rng.randf(),_rng.randf(),_rng.randf(),_rng.randf()))
+	# 3 rows of affine transform followed by INSTANCE_CUSTOM. Keep the RNG
+	# sequence identical and submit one buffer instead of 2 calls per drop.
+	var buffer := PackedFloat32Array()
+	buffer.resize(count * 16)
+	for offset in range(0, buffer.size(), 16):
+		buffer[offset] = 1.0
+		buffer[offset + 5] = 1.0
+		buffer[offset + 10] = 1.0
+		buffer[offset + 12] = _rng.randf()
+		buffer[offset + 13] = _rng.randf()
+		buffer[offset + 14] = _rng.randf()
+		buffer[offset + 15] = _rng.randf()
+	node.multimesh.buffer = buffer
 	node.hide()
 	add_child(node)
 	return node
@@ -66,6 +86,7 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	if _rain > 0:
 		if not _fall:
 			_fall = _batch(FALL,6800)
+			_fall.material_override.set_shader_parameter("roofs",_cover)
 			_glass = _batch(GLASS,DROP_COUNTS.back())
 			_glass.layers = WINDSHIELD_LAYER
 			_glass.material_override.render_priority = 100
@@ -99,7 +120,8 @@ func _set_water(water: float) -> void:
 	_wet = water
 	if _wet > 0:
 		if not _spray:
-			_spray = _batch(SPRAY,112)
+			_spray = _batch(SPRAY,192 if _cover else 112)
+			_spray.material_override.set_shader_parameter("plume",_cover != null)
 			_spray.custom_aabb = AABB(_car.global_position-Vector3.ONE*44,Vector3.ONE*88)
 			_spray.multimesh.visible_instance_count = 0
 		_spray.material_override.set_shader_parameter("strength",(0.16 if _night else 0.33)*_wet)
@@ -150,6 +172,8 @@ func _update_windshield(dt: float, cabin: bool) -> void:
 	if _rain > 0:
 		_glass.global_transform = pose
 		_glass.material_override.set_shader_parameter("clock", _clock)
+		var forward_speed: float = -_car.linear_velocity.dot(_car.global_basis.z)
+		_glass.material_override.set_shader_parameter("airflow", smoothstep(5.0, 32.0, forward_speed))
 		_glass.material_override.set_shader_parameter("wipe", wipe)
 	if _wiper_mode == OFF and _phase == 0.0:
 		if _wipers:
@@ -229,12 +253,12 @@ func _update_spray(dt: float) -> void:
 			var basis_data := Basis(side,n*(0.4+force*(1.0+splash))*_rng.randf_range(0.7,1.3),back*0.65+side*(_rng.randf_range(-0.56,0.56)+outward*splash*1.6))
 			var batch := _spray.multimesh
 			batch.set_instance_transform(_next,Transform3D(basis_data,point))
-			batch.set_instance_custom_data(_next,Color(_clock,sqrt(force)*(1.0+0.65*splash),0,1))
+			batch.set_instance_custom_data(_next,Color(_clock,sqrt(force)*(1.0+0.65*splash),force,splash))
 			batch.visible_instance_count = maxi(batch.visible_instance_count,_next+1)
 			_next = (_next+1)%batch.instance_count
 			_last = _clock
 	if _spray.visible:
-		if _clock-_last > 0.4:
+		if _clock-_last > (0.78 if _cover else 0.4):
 			_clear()
 		else:
 			_spray.material_override.set_shader_parameter("clock",_clock)

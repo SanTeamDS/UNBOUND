@@ -3,6 +3,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 uniform vec3 velocity;
 uniform float strength;
 uniform float clock;
+uniform sampler2D roofs : hint_default_black, filter_linear, repeat_disable;
 
 void vertex(){
 	vec3 seed = INSTANCE_CUSTOM.xyz;
@@ -21,7 +22,9 @@ void vertex(){
 	VERTEX = pos + vec3(side*VERTEX.x*width + axis*VERTEX.y*exposure,0.0);
 	MODELVIEW_MATRIX = mat4(1.0);
 	float radius = box.x*0.5;
-	COLOR.a = strength*smoothstep(1.1,2.4,-pos.z)*(1.0-smoothstep(radius*0.7,radius,d))*(0.6+seed.x);
+	vec3 world = CAMERA_POSITION_WORLD + offset;
+	float cover = textureLod(roofs, world.xz/vec2(96.,64.)+0.5, 0.0).r * 4.0;
+	COLOR.a = (cover > 0.0 ? smoothstep(cover,cover+0.12,world.y) : 1.0)*strength*smoothstep(1.1,2.4,-pos.z)*(1.0-smoothstep(radius*0.7,radius,d))*(0.6+seed.x);
 }
 void fragment(){
 	ALBEDO = vec3(0.68,0.81,0.96);

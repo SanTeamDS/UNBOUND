@@ -92,8 +92,7 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	elif _fall:
 		_fall.hide()
 		_glass.hide()
-		_sound.stop()
-		_sound.stream = null
+		_stop_sound()
 	if _wipers:
 		_wipers.material_override.set_shader_parameter("night", _night)
 	_set_water(clampf(wet,0,1))
@@ -189,9 +188,12 @@ func _clear() -> void:
 	_emit = 0.0
 
 func _process(dt: float) -> void:
-	if not is_instance_valid(_host.camera):
+	if not is_instance_valid(_host) or not is_instance_valid(_host.camera):
 		if _fall: _fall.hide()
-		if _sound: _sound.stop()
+		if _glass: _glass.hide()
+		if _wipers: _wipers.hide()
+		if _spray: _clear()
+		_stop_sound()
 		return
 	_clock += dt
 	var cabin: bool = _host.cabin_view
@@ -215,8 +217,8 @@ func _process(dt: float) -> void:
 			if not _sound.playing:
 				if not _sound.stream: _sound.stream = load(SOUND)
 				_sound.play()
-		elif _sound.playing:
-			_sound.stop()
+		else:
+			_stop_sound()
 	if _wet > 0 and is_instance_valid(_car) and _spray and "wheels" in _car:
 		_update_spray(dt)
 
@@ -255,7 +257,10 @@ func _update_spray(dt: float) -> void:
 		else:
 			_spray.material_override.set_shader_parameter("clock",_clock)
 
-func _exit_tree() -> void:
-	if _sound:
+func _stop_sound() -> void:
+	if _sound and _sound.stream:
 		_sound.stop()
 		_sound.stream = null
+
+func _exit_tree() -> void:
+	_stop_sound()

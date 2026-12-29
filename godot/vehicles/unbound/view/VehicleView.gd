@@ -20,13 +20,52 @@ var chassis: RigidBody3D
 var _finishes: Array[ShaderMaterial] = []
 var _amber_pass: ShaderMaterial
 var _glass: StandardMaterial3D
+static var _film: WeakRef
+static var _prisms: WeakRef
+
+# A repeating moulded cell for lamps without UVs. Mips merge distant cells.
+static func _lens_texture() -> ImageTexture:
+	var texture: ImageTexture = _prisms.get_ref() if _prisms else null
+	if not texture:
+		var cell := Image.create(32,32,false,Image.FORMAT_RGB8)
+		for y in 32:
+			for x in 32:
+				var u := (x + 0.5) / 32.0
+				var v := (y + 0.5) / 32.0
+				var rib := sin(PI*u)*sin(PI*v)
+				var intensity := 0.56 + 0.44*sqrt(rib)
+				cell.set_pixel(x,y,Color(intensity,intensity,intensity))
+		cell.generate_mipmaps()
+		texture = ImageTexture.create_from_image(cell)
+		_prisms = weakref(texture)
+	return texture
+
+# One mipmapped, single-channel film shared by the vehicles. Glass lacks UVs.
+static func _glass_film() -> ImageTexture:
+	var texture: ImageTexture = _film.get_ref() if _film else null
+	if not texture:
+		var noise := FastNoiseLite.new()
+		noise.seed = 1597
+		noise.frequency = 0.085
+		var field := noise.get_seamless_image(128,128)
+		field.convert(Image.FORMAT_R8)
+		field.generate_mipmaps()
+		texture = ImageTexture.create_from_image(field)
+		_film = weakref(texture)
+	return texture
+
 var _detail := 1
 var _dirt := 0.0
+var _base_dirt := 0.0
+var _runtime_dirt := 0.0
 var _water := -1.0
+var rain_rate := 0.0
+var _paint_speed := -1.0
 
 func apply_finish(detail: int, dirt: float) -> void:
 	_detail = clampi(detail, 0, 2)
-	_dirt = clampf(dirt, 0.0, 1.0)
+	_base_dirt = clampf(dirt, 0.0, 1.0)
+	_dirt = clampf(_base_dirt + _runtime_dirt, 0.0, 1.0)
 	if not paint.shader:
 		return
 	for mat in _finishes:
@@ -36,8 +75,36 @@ func apply_finish(detail: int, dirt: float) -> void:
 		for overrides in cockpit.finishes.values():
 			for mat in overrides.values():
 				mat.set_shader_parameter("surface_detail", _detail)
+	# Keep the original single material and lamp switching for every light.
+	var prism := _lens_texture() if _detail > 0 else null
+	for lens: StandardMaterial3D in [front, rear, reverse]:
+		if lens and lens.emission_texture != prism:
+			lens.uv1_triplanar = prism != null
+			lens.uv1_scale = Vector3(44,72,44) if prism else Vector3.ONE
+			# ADD would wash the red stop lamps out to white.
+			lens.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY if prism else BaseMaterial3D.EMISSION_OP_ADD
+			lens.emission_texture = prism
+			lens.albedo_texture = prism
 	_water = -1.0
 	_sync_water()
+
+func update_contamination(dt: float, speed: float, wetness: float) -> void:
+	# Deposit per metre of loaded wheel travel. Rain can rinse a parked car.
+	var pickup := 0.0
+	if speed > 0.5 and is_instance_valid(chassis) and "wheels" in chassis:
+		for wheel in chassis.wheels:
+			if wheel.grounded and wheel.load_n >= 100.0 and wheel.surface != "ice":
+				pickup += 0.00030 if wheel.paved else 0.0012
+		pickup *= speed * (1.0 + wetness * 0.65) / maxf(chassis.wheels.size(), 1)
+	var wash := rain_rate * (0.014 + minf(speed, 40.0) * 0.0004)
+	_runtime_dirt = clampf(_runtime_dirt + (pickup - wash) * dt, 0.0, 0.72)
+	var effective := minf(1.0, _base_dirt + _runtime_dirt)
+	if effective == _dirt or (absf(effective - _dirt) < 0.001 and _runtime_dirt > 0.0 and _runtime_dirt < 0.72 and effective < 1.0):
+		return
+	_dirt = effective
+	for mat in _finishes:
+		mat.set_shader_parameter("dirt", _dirt)
+	_sync_glass()
 
 func _sync_water() -> void:
 	# DrivingLab already animates this parameter while the pavement dries.
@@ -49,13 +116,24 @@ func _sync_water() -> void:
 	for mat in _finishes:
 		if mat != paint:
 			mat.set_shader_parameter("wetness", water)
+	_sync_glass()
+
+func _sync_glass() -> void:
+	var water := _water
 	# DriveCamera owns the window alpha, including transitions into the cabin.
 	if _glass:
-		_glass.roughness = 0.075 + _dirt * 0.13 - water * 0.035
+		var film := _detail == 2
+		if film != _glass.uv1_triplanar:
+			_glass.uv1_triplanar = film
+			_glass.uv1_scale = Vector3(1.6,0.64,1.6) if film else Vector3.ONE
+			_glass.roughness_texture = _glass_film() if film else null
+			_glass.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+		# Compensate for the mid-grey mean of the roughness field.
+		_glass.roughness = (0.075 + _dirt * 0.13 - water * 0.035)*(1.95 if film else 1.0)
 		_glass.clearcoat_enabled = _detail > 0
-		_glass.clearcoat = 0.55 + water * 0.29 - _dirt * 0.23
+		_glass.clearcoat = 0.32 + water * 0.29 - _dirt * 0.23
 		_glass.clearcoat_roughness = 0.08 + _dirt * 0.09 - water * 0.04
-		_glass.metallic_specular = 0.68 + water * 0.09 - _dirt * 0.08
+		_glass.metallic_specular = 0.54 + water * 0.09 - _dirt * 0.08
 
 func _hardware(source: StandardMaterial3D, cabin := false, coated := false) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
@@ -91,6 +169,7 @@ func _interior(part: MeshInstance3D, i: int, shared: Dictionary) -> void:
 	part.set_surface_override_material(i,shared[key])
 
 func attach(car: RigidBody3D) -> void:
+	chassis = car
 	var windows: StandardMaterial3D
 	var hatch: bool = "spec" in car and car.spec.hatch
 	var offroad: bool = "spec" in car and car.spec.offroad
@@ -148,22 +227,22 @@ func attach(car: RigidBody3D) -> void:
 		match key:
 			"Sport_Signal":
 				rear = mat
-				mat.albedo_color = Color("980512")
+				mat.albedo_color = Color("650410")
 			"Sport_Reverse":
 				reverse = mat
 				mat.albedo_color = Color("40505e")
 			"Sport_Daylight":
 				front = mat
-				mat.albedo_color = Color("bddef5")
+				mat.albedo_color = Color("82929e")
 			"Sport_Automotive_Glass":
 				windows = mat
 				_glass = mat
 				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-				mat.albedo_color = Color(0.075,0.123,0.153,0.54)
+				mat.albedo_color = Color(0.054,0.083,0.084,0.54)
 				mat.roughness = 0.075
-				mat.metallic_specular = 0.68
+				mat.metallic_specular = 0.54
 				mat.clearcoat_enabled = true
-				mat.clearcoat = 0.55
+				mat.clearcoat = 0.32
 				mat.clearcoat_roughness = 0.08
 				shell.set_surface_override_material(i, mat)
 				continue
@@ -199,7 +278,6 @@ func attach(car: RigidBody3D) -> void:
 		body.add_child(cockpit)
 		cockpit.setup(car,windows,shell)
 	else:
-		chassis = car
 		steering_wheel = model.get_node("Steering")
 		steering_wheel.reparent(body,false)
 		if offroad: model.get_node("Displays").reparent(body,false)
@@ -269,7 +347,7 @@ func attach(car: RigidBody3D) -> void:
 		backup.spot_attenuation = 0.65
 		body.add_child(backup)
 		reverse_beams.append(backup)
-	apply_finish(_detail, _dirt)
+	apply_finish(_detail, _base_dirt)
 	update_lamps({},false)
 	_physics_process(0)
 
@@ -358,9 +436,11 @@ func _finish_wheel(rim: MeshInstance3D, materials: Dictionary) -> void:
 				"Sport_Graphite","Sport_Steel","HD_M_Machined_wheel_alloy","RimGrey","Alloy":
 					var metal := source.duplicate() as StandardMaterial3D
 					var alloy := key != "Sport_Steel"
-					if key.begins_with("Sport_"): metal.albedo_color = Color("68727f") if alloy else Color("c2bbaf")
+					if key.begins_with("Sport_"): metal.albedo_color = Color("51555a") if alloy else Color("c2bbaf")
+					if key == "HD_M_Machined_wheel_alloy":
+						metal.albedo_color = Color("929699")
 					metal.metallic = 0.88
-					metal.roughness = 0.31 if alloy else 0.39
+					metal.roughness = 0.225 if alloy else 0.36
 					materials[key] = _hardware(metal,false,alloy)
 				_: continue
 		rim.set_surface_override_material(i,materials[key])
@@ -371,14 +451,14 @@ func update_lamps(data: Dictionary, headlights: bool) -> void:
 	var state := int(braking) | (int(reversing) << 1) | (int(headlights) << 2)
 	var changed := state ^ _lamp_state
 	if changed & 5:
-		rear.emission_energy_multiplier = 5.0 if braking else (0.30 if headlights else 0.0)
+		rear.emission_energy_multiplier = 2.8 if braking else (0.30 if headlights else 0.0)
 		rear_lamps_changed.emit(braking or headlights, braking)
 	if changed & 2:
 		reverse.emission_energy_multiplier = 4.5 if reversing else 0.0
 		for beam in reverse_beams:
 			beam.visible = reversing
 	if changed & 4:
-		front.emission_energy_multiplier = 3.5 if headlights else 0.9
+		front.emission_energy_multiplier = 3.5 if headlights else 0.36
 		for beam in beams:
 			beam.visible = headlights
 	_lamp_state = state
@@ -386,6 +466,12 @@ func update_lamps(data: Dictionary, headlights: bool) -> void:
 func _physics_process(_delta: float) -> void:
 	if paint.shader:
 		_sync_water()
+		if is_instance_valid(chassis):
+			var speed := chassis.linear_velocity.length()
+			if absf(speed - _paint_speed) >= 0.1 or (speed == 0.0 and _paint_speed != 0.0):
+				paint.set_shader_parameter("vehicle_speed", speed)
+				_paint_speed = speed
+			update_contamination(_delta, speed, _water)
 	if steering_wheel:
 		steering_wheel.basis = Basis(Vector3(0,0.36,0.933).normalized(),-chassis.steering*5.0)
 	# Hub X survives wheel spin, so the caliper follows steering alone.

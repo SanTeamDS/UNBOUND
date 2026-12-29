@@ -147,7 +147,10 @@ var _terrain_speed_mix := 0.0
 var _terrain_grade := 0.0
 var _sampled_terrain_grade := 0.0
 
+var _probe_ray := PhysicsRayQueryParameters3D.new()
+
 func _ready() -> void:
+	_probe_ray.exclude = [get_rid()]
 	collision_layer = 2
 	collision_mask = BODY_BLOCKERS
 	floor_snap_length = STEP_HEIGHT + 0.03
@@ -594,10 +597,11 @@ func _process(delta: float) -> void:
 		rig.call("update_pose", delta, local_velocity, grounded, action, weapon_mode, attack_phase)
 
 func _ray(a: Vector3, b: Vector3, mask: int = WORLD_MASK) -> Dictionary:
-	var query := PhysicsRayQueryParameters3D.create(a, b, mask, [get_rid()])
-	query.collide_with_bodies = true
-	query.collide_with_areas = (mask & TARGET_MASK) != 0
-	return get_world_3d().direct_space_state.intersect_ray(query)
+	_probe_ray.from = a
+	_probe_ray.to = b
+	_probe_ray.collision_mask = mask
+	_probe_ray.collide_with_areas = (mask & TARGET_MASK) != 0
+	return get_world_3d().direct_space_state.intersect_ray(_probe_ray)
 
 ## Monotonic stair geometry: a blocked horizontal sweep, actual raised
 ## clearance, and real flat tread contact are all required. The capsule

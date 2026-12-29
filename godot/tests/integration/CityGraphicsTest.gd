@@ -33,11 +33,8 @@ func run() -> void:
 			if skin: found += 1
 			var source := mesh.mesh.surface_get_material(i) as StandardMaterial3D
 			if display and source and source.resource_name in ["Skin", "Check", "Navy"]:
-				if forward:
-					check(mat != source and mat.normal_enabled and mat.normal_texture != null and mat.roughness_texture != null, "Detail maps " + mesh.name)
-					check(mat.albedo_texture == source.albedo_texture, "Original albedo " + mesh.name)
-				else:
-					check(mat == source, "Mobile original " + mesh.name)
+				check(mat != source and mat.normal_enabled and mat.normal_texture != null and mat.roughness_texture != null, "Detail maps " + mesh.name)
+				check(mat.albedo_texture == source.albedo_texture, "Original albedo " + mesh.name)
 			if source and source.normal_texture:
 				check(mat.normal_texture == source.normal_texture, "Preserve authored normals " + mesh.name)
 			check(mat.subsurf_scatter_enabled == (forward and skin), "SSS %s surface %d (%s)" % [mesh.name,i,mat.resource_name])

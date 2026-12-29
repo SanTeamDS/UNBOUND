@@ -23,7 +23,9 @@ func run() -> void:
 	root.add_child(road)
 	for model in ["Sport","Hatch","Offroad"]:
 		print(model)
-		var slopes := [16, 17, 18] if model == "Offroad" else [17, 12]
+		# Offroad at 84 km/h stays inverted at 15 degrees. At 16 and 17
+		# it rolls through a four-wheel landing before settling on its side.
+		var slopes := [15, 16, 17, 18] if model == "Offroad" else [17, 12]
 		for slope in slopes:
 			var tilt := Basis(Vector3.RIGHT, deg_to_rad(slope))
 			box(Vector3(1,0.3,5), Transform3D(tilt, Vector3(1,0,-80) + tilt * Vector3(0,-0.15,-2.5)))
@@ -128,7 +130,8 @@ func drive(model: String, slope: int) -> void:
 	if expect_return:
 		check(landed > loss and car.global_basis.y.y > 0.95, label + " no recovery")
 	else:
-		if model == "Offroad" and slope == 17:
+		if model == "Offroad" and slope in [16, 17]:
+			check(landed > loss, label + " missing intermediate landing")
 			check(absf(car.global_basis.y.y) < 0.1, label + " not on side at end")
 		else:
 			check(landed < 0 and car.global_basis.y.y < -0.8, label + " not inverted at end")

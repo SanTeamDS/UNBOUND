@@ -102,11 +102,13 @@ class LocalProbe extends ReflectionProbe:
 		var now: float = lab.get_node("Night").get_cycle_phase()
 		# Give the renderer time to finish the six faces and roughness mips.
 		# Large teleports need an immediate new capture.
-		var distance := global_position.distance_to(point)
-		if visible and distance < 20.0:
+		var distance_sq := global_position.distance_squared_to(point)
+		if visible and distance_sq < 400.0:
 			if elapsed < (0.95 if mobile else 0.48):
 				return
-			if not dirty and distance < (10.0 if mobile else 5.0) and absf(now - phase) < 0.018:
+			# The day cycle wraps at 1.0. A tiny change across zero is not a new sky.
+			var drift := absf(wrapf(now-phase,-0.5,0.5))
+			if not dirty and distance_sq < (100.0 if mobile else 25.0) and drift < 0.018:
 				return
 		elapsed = 0.0
 		phase = now
@@ -115,6 +117,31 @@ class LocalProbe extends ReflectionProbe:
 		jitter = 0.004 - jitter
 		global_position = point + Vector3.UP * jitter
 		show()
+
+# Shared by the settings menu and the standalone presentation controller.
+# Preserve temporal history on no-op settings changes. FSR2 owns its own AA.
+static func apply_sampling(vp: Viewport, scale_3d: float, temporal: bool, spatial: bool,
+		taa: bool, msaa: int, fxaa: bool, sharpness: float) -> void:
+	var mode := Viewport.SCALING_3D_MODE_BILINEAR
+	if temporal:
+		mode = Viewport.SCALING_3D_MODE_FSR2
+	elif spatial:
+		mode = Viewport.SCALING_3D_MODE_FSR
+	var use_taa := taa and not temporal
+	var samples := 0 if temporal or use_taa else msaa
+	var post := int(fxaa and not temporal and not use_taa)
+	if vp.use_taa != use_taa: vp.use_taa = use_taa
+	if vp.msaa_3d != samples: vp.msaa_3d = samples
+	if vp.screen_space_aa != post: vp.screen_space_aa = post
+	if not is_equal_approx(vp.scaling_3d_scale,scale_3d): vp.scaling_3d_scale = scale_3d
+	if vp.scaling_3d_mode != mode: vp.scaling_3d_mode = mode
+	if (temporal or spatial) and not is_equal_approx(vp.fsr_sharpness,sharpness):
+		vp.fsr_sharpness = sharpness
+	# Offset part of the automatic negative LOD bias for temporal sampling.
+	var bias := float(ProjectSettings.get_setting("rendering/textures/default_filters/texture_mipmap_bias",0.0))
+	if use_taa or temporal:
+		bias += 0.18 + 0.32*maxf(0.0,1.0-scale_3d)
+	if not is_equal_approx(vp.texture_mipmap_bias,bias): vp.texture_mipmap_bias = bias
 
 static func configure_contrast(env: Environment, sun: DirectionalLight3D, forward: bool) -> void:
 	env.glow_intensity = 0.16 if forward else 0.36

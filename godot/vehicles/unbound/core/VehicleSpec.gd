@@ -52,6 +52,10 @@ var model_scale: Vector3:
 @export var brake_torque := 4400.0 # Per side
 @export var front_bias := 0.64
 @export var drag := 0.52
+# Sport active aero. Combined front/rear load in N per (m/s)^2 and
+# centre of pressure behind the mass centre in metres.
+@export var downforce := 1.65
+@export var aero_offset := 0.06
 @export_range(0.0, 10.0) var tread_mm := 6.5
 @export_range(120, 350) var pressure_kpa := 230.0
 

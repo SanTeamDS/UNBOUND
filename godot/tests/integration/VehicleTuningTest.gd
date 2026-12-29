@@ -86,4 +86,8 @@ func run() -> void:
 		await process_frame
 		await process_frame
 	print("Tuning failures ",failures)
+	# Dummy audio mixes in wall time even when fixed FPS advances simulation faster.
+	var deadline := Time.get_ticks_msec() + 100
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
 	quit(int(failures != 0))

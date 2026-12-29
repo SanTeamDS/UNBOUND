@@ -128,6 +128,8 @@ func sample(mode: int, wet: float, analog: bool, pose: String, box: String, lift
 				at_loss = [car.gear,car.rpm,shaft]
 			valid = valid and (loss == -999 or contacts == 0)
 			if contacts == 0:
+				if t > lift and (car.rpm > rpm_lift + 1.0 or car.rpm >= car.spec.redline):
+					issues.get_or_add("rpm rose after lift or reached limiter", t)
 				if box == "auto" and car.gear < previous_gear:
 					issues.get_or_add("automatic downshift", t)
 				if t >= lift:

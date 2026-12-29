@@ -13,8 +13,14 @@ const SKY_SHADER := preload("res://game/sky/riverside.gdshader")
 const HEMISPHERE := preload("res://game/sky/kloofendal.exr")
 var _wind := 0.0
 var _gust := 0.0
-var _atmosphere_key := Vector3.INF
+var _atmosphere_key := Vector4.INF
+var _glare: MeshInstance3D
+var _glare_material := ShaderMaterial.new()
+var _optics := false
+var _meter: CameraAttributesPractical
 var _stage_bound := false
+var _beam_volume := ShaderMaterial.new()
+var _beam_nodes: Array[MultiMeshInstance3D] = []
 const CYCLE_SECONDS := 180.0
 const DRY_SECONDS := 150.0
 const SCENERY := 1 << 15
@@ -86,9 +92,25 @@ func bind_atmosphere(node: WorldEnvironment, light: DirectionalLight3D) -> void:
 	env.sky = env.sky.duplicate()
 	_install_sky()
 
+# Two seamless, world-locked profiles. Evaluate the noise once, even on Mobile.
+func _horizon() -> ImageTexture:
+	var noise := FastNoiseLite.new()
+	noise.seed = 719
+	noise.frequency = 0.012
+	noise.fractal_octaves = 5
+	noise.fractal_gain = 0.52
+	var image := Image.create_empty(2048,1,false,Image.FORMAT_RG8)
+	for i in image.get_width():
+		var p := Vector2.from_angle(TAU * i / image.get_width()) * 310.0
+		var far_ridge := noise.get_noise_2dv(p)
+		var near_ridge := noise.get_noise_2dv(p * 1.8 + Vector2(830,130))
+		image.set_pixel(i,0,Color(0.5+0.5*far_ridge,0.5+0.5*near_ridge,0))
+	return ImageTexture.create_from_image(image)
+
 func _install_sky() -> void:
 	sky = ShaderMaterial.new()
 	sky.shader = SKY_SHADER
+	sky.set_shader_parameter("ridges",_horizon())
 	sky.set_shader_parameter("hemisphere", HEMISPHERE)
 	env.sky.sky_material = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
@@ -101,8 +123,40 @@ func _install_sky() -> void:
 	env.fog_aerial_perspective = 0.30
 	env.fog_enabled = true
 
-## The unified host uses the lab's renderer and weather modules. Reuse those
-## instances, including the night cycle, instead of creating a second sky/rain.
+func _sync_beams(stage: Node, forward_fog: bool) -> void:
+	# Use native scattering where available. Otherwise integrate over a short
+	# headlight volume. Visibility follows the actual light, including manual L.
+	var active: bool = stage.in_city and dark and not forward_fog and stage.menu.state.weather_fx > 0
+	if active and _beam_nodes.is_empty():
+		_beam_volume.shader = preload("beam_volume.gdshader")
+		# Overlapping soft sections with denser spacing near the light.
+		# Ordinary depth testing handles occlusion without a screen copy.
+		var slices := MultiMesh.new()
+		slices.transform_format = MultiMesh.TRANSFORM_3D
+		slices.mesh = QuadMesh.new()
+		slices.instance_count = 18
+		for i in slices.instance_count:
+			var u := (float(i)+0.5)/slices.instance_count
+			var z := 0.06 + 2.3*u + 7.5*u*u
+			var pose := Transform3D(Basis.IDENTITY, Vector3(0,0,-z))
+			slices.set_instance_transform(i,pose)
+		for beam: SpotLight3D in vehicle_view.beams:
+			var volume := MultiMeshInstance3D.new()
+			volume.name = "HeadlightMist"
+			volume.multimesh = slices
+			volume.extra_cull_margin = 2.5
+			volume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			volume.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			volume.material_override = _beam_volume
+			volume.visibility_range_end = 32
+			beam.add_child(volume)
+			_beam_nodes.append(volume)
+	if active:
+		_beam_volume.set_shader_parameter("scattering",lerpf(0.052,0.22,rain_rate))
+	for volume in _beam_nodes:
+		volume.visible = active
+
+## Share the driving stage sky, weather and night cycle.
 func sync_driving_stage(stage: Node) -> void:
 	world = stage.city
 	vehicle = stage.car
@@ -111,13 +165,18 @@ func sync_driving_stage(stage: Node) -> void:
 	dark = stage.night_active
 	wetness = stage.road_water
 	rain_rate = stage.RAIN_RATE[stage.menu.state.weather]
+	stage.view.rain_rate = rain_rate
 	env.fog_enabled = stage.in_city
-	if _stage_bound and RenderingServer.get_current_rendering_method() == "forward_plus":
+	# Settings applies weather before LightingQuality updates the environment.
+	var use_forward := RenderingServer.get_current_rendering_method() == "forward_plus"
+	_optics = stage.in_city and use_forward and stage.menu.state.weather_fx > 0
+	_sync_beams(stage,use_forward and bool(stage.menu.state.get("fog",0)))
+	if _stage_bound and use_forward:
 		# Night owns fog density throughout the cycle. Scale scattering separately
 		# from illumination so road exposure stays stable with fog disabled.
 		sun.light_volumetric_fog_energy = lerpf(1.6, 2.8, rain_rate)
 		for beam: SpotLight3D in vehicle_view.beams:
-			beam.light_volumetric_fog_energy = lerpf(1.35, 2.2, rain_rate)
+			beam.light_volumetric_fog_energy = lerpf(3.2, 6.0, rain_rate)
 	if stage.in_city:
 		if world.district.density != stage.menu.state.city_density:
 			world.set_density(stage.menu.state.city_density)
@@ -130,12 +189,30 @@ func sync_driving_stage(stage: Node) -> void:
 	weather_changed.emit(dark,rain_rate,wetness)
 
 ## Apply after inherited presets. Standalone DrivingLab keeps its own tuning.
-func tune_lighting(ao: int, detailed: bool, probe: ReflectionProbe) -> void:
+func tune_lighting(ao: int, detailed: bool, probe: ReflectionProbe, meter: CameraAttributesPractical = null) -> void:
+	_meter = meter
+	_atmosphere_key = Vector4.INF
 	if is_instance_valid(probe):
 		probe.intensity = 0.88
 		probe.blend_distance = 3.0
+	# Keep the near split dense at long view distances, including Mobile.
+	if sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS:
+		sun.directional_shadow_split_1 = minf(0.32,16.0/maxf(1.0,sun.directional_shadow_max_distance))
+		sun.directional_shadow_blend_splits = true
 	if RenderingServer.get_current_rendering_method() != "forward_plus":
 		return
+	# Allocate more texels to the walking radius. Preserve the requested
+	# atlas and far distance, including custom profiles and disabled shadows.
+	if sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS:
+		var reach := maxf(sun.directional_shadow_max_distance,1.0)
+		# PCSS has a very narrow contact penumbra. Reserve the nearest
+		# cascade for the vehicle and distribute the remaining range gradually.
+		var soft := sun.light_angular_distance > 0.0
+		var first := 4.5 if soft else clampf(reach*0.1,9.0,12.0)
+		sun.directional_shadow_split_1 = minf(0.15,first/reach)
+		sun.directional_shadow_split_2 = minf(0.32,(14.0 if soft else 20.0)/reach)
+		sun.directional_shadow_split_3 = minf(0.59,(42.0 if soft else 52.0)/reach)
+		sun.shadow_blur = 1.60 if soft else 0.90
 	# Match sheltered brick to the outdoor sky reference at fixed exposure.
 	env.sdfgi_energy = 1.22
 	env.ssil_radius = 1.45
@@ -148,6 +225,8 @@ func tune_lighting(ao: int, detailed: bool, probe: ReflectionProbe) -> void:
 	env.ssr_fade_out = 1.25
 
 func setup(world_node: Node, environment_node: WorldEnvironment, sun_node: DirectionalLight3D, current_camera: Camera3D) -> void:
+	if world != world_node:
+		_clear_probe_bits()
 	world = world_node
 	world_environment = environment_node
 	sun = sun_node
@@ -176,10 +255,17 @@ func setup(world_node: Node, environment_node: WorldEnvironment, sun_node: Direc
 	sun.shadow_bias = 0.06
 	sun.shadow_normal_bias = 0.65
 	sun.shadow_blur = 1.35
-	rain_module = RAIN.new()
-	rain_module.name = "CityRain"
-	add_child(rain_module)
-	rain_module.bind(self)
+	if not is_instance_valid(rain_module):
+		rain_module = RAIN.new()
+		rain_module.name = "CityRain"
+		add_child(rain_module)
+		rain_module.bind(self)
+		if is_instance_valid(vehicle):
+			rain_module.set_vehicle(vehicle)
+	if is_instance_valid(_probe) and _probe_bits.is_empty() and is_instance_valid(world):
+		for node in world.find_children("*", "GeometryInstance3D", true, false):
+			_mark_probe_geometry(node)
+		_probe_dirty = true
 	if not get_tree().node_added.is_connected(_node_added):
 		get_tree().node_added.connect(_node_added)
 	if not get_tree().node_removed.is_connected(_node_removed):
@@ -314,7 +400,7 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	_apply_vehicle_finish()
 	_update_weather()
 	_configure_probe()
-	tune_lighting(int(state.ssao), state.detail == 2, _probe)
+	tune_lighting(int(state.ssao), state.detail == 2, _probe, _meter)
 	settings_changed.emit(settings_snapshot())
 	return rejected
 
@@ -357,17 +443,13 @@ func _apply_scale(value: float) -> void:
 	var vp := get_viewport()
 	var temporal: bool = forward and state.filter == "fsr2" and _scale_actual <= 1.0
 	var spatial: bool = forward and state.filter == "fsr1" and _scale_actual < 1.0
-	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	vp.use_taa = not temporal and state.aa == "taa" and forward
-	vp.msaa_3d = 0 if temporal else (1 if state.aa == "msaa2" else (2 if state.aa == "msaa4" else 0))
-	vp.screen_space_aa = 1 if not temporal and state.aa == "fxaa" else 0
-	vp.scaling_3d_scale = _scale_actual
-	if temporal or spatial:
-		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if temporal else Viewport.SCALING_3D_MODE_FSR
-		vp.fsr_sharpness = state.sharpness
+	LightingQuality.apply_sampling(vp,_scale_actual,temporal,spatial,forward and state.aa=="taa",
+			1 if state.aa=="msaa2" else (2 if state.aa=="msaa4" else 0),state.aa=="fxaa",state.sharpness)
 
 func _apply_camera() -> void:
 	if env == null: return
+	_meter = _exposure if forward and bool(state.auto_exposure) else null
+	_atmosphere_key = Vector4.INF
 	var grading := forward and bool(state.color_grade)
 	if grading and not _grade:
 		_grade = DisplayEffects.grade_curve()
@@ -507,7 +589,7 @@ func _update_probe(dt: float) -> void:
 	_probe_elapsed += dt
 	var at := vehicle.global_position + Vector3.UP*2 if cabin_view and is_instance_valid(vehicle) else camera.global_position
 	if _probe_elapsed < 1.0: return
-	if not _probe_dirty and at.distance_to(_probe_pos) < 10.0 and absf(_phase-_probe_phase) < .02: return
+	if not _probe_dirty and at.distance_squared_to(_probe_pos) < 100.0 and absf(wrapf(_phase-_probe_phase,-0.5,0.5)) < .02: return
 	_probe_elapsed=0.0
 	_probe_dirty=false
 	_probe_pos=at
@@ -565,12 +647,59 @@ func _update_atmosphere(dt: float) -> void:
 	var moon := clampf(float(sky.get_shader_parameter("moon_weight")),0.0,1.0)
 	var shade := 0.24 * smoothstep(0.10,0.40,direction.y) * (1.0-moon) * (1.0-rain_rate)
 	RenderingServer.global_shader_parameter_set(&"riverside_sun",Vector4(direction.x,direction.y,direction.z,shade))
-	var key := Vector3(moon,rain_rate,float(env.volumetric_fog_enabled))
+	var dusk := float(sky.get_shader_parameter("twilight"))
+	var morning := bool(sky.get_shader_parameter("morning"))
+	_update_glare(direction,moon,dusk)
+	var key := Vector4(moon,rain_rate,float(env.volumetric_fog_enabled),-dusk if morning else dusk)
+	# Elevation varies even when the sky colour key stays constant.
+	var depth := lerpf(20.0,110.0,1.0-smoothstep(0.10,0.44,direction.y))
+	if not is_equal_approx(sun.directional_shadow_pancake_size,depth):
+		sun.directional_shadow_pancake_size = depth
 	if key == _atmosphere_key: return
 	_atmosphere_key = key
-	env.fog_light_color = Color("b0c8db").lerp(Color("445475"),moon)
+	if is_instance_valid(world) and "district" in world and is_instance_valid(world.district):
+		world.district.skyline.material.set_shader_parameter("cycle",Vector3(dusk,moon,rain_rate))
+	var warm := dusk * (1.0 - rain_rate)
+	var haze := Color("f6c6ab") if morning else Color("ef9e79")
+	env.fog_light_color = Color("b0c8db").lerp(haze,warm).lerp(Color("445475"),moon)
 	env.fog_light_energy = lerpf(0.78,0.18,moon)
-	env.fog_density = lerpf(0.19,0.46,rain_rate) * (0.58 if env.volumetric_fog_enabled else 1.0)
+	# Keep manual exposure independent. Native metering remains per viewport.
+	if _meter:
+		_meter.auto_exposure_speed = lerpf(1.65,0.95,moon)
+		_meter.auto_exposure_max_sensitivity = 235.0 - 45.0*moon
+		_meter.auto_exposure_scale = 0.245 - 0.045*warm - 0.055*moon
+	if env.adjustment_enabled:
+		env.adjustment_contrast = 1.025 + 0.035*warm
+		env.adjustment_saturation = 1.0 - 0.08*warm - 0.10*rain_rate
+	env.fog_sun_scatter = warm * 0.32
+	env.fog_density = (lerpf(0.19,0.46,rain_rate) + 0.10*warm) * (0.58 if env.volumetric_fog_enabled else 1.0)
+
+func _update_glare(direction: Vector3, moon: float, dusk: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	var active := _optics and moon < 0.08 and rain_rate < 1.0 and is_instance_valid(cam)
+	if active:
+		active = cam.is_position_in_frustum(cam.global_position + direction * 10.0)
+	if not active:
+		if _glare: _glare.hide()
+		return
+	if not _glare:
+		_glare = MeshInstance3D.new()
+		_glare.name = "SolarGlare"
+		_glare.mesh = QuadMesh.new()
+		_glare_material.shader = preload("solar_glare.gdshader")
+		_glare_material.set_shader_parameter("hemisphere",HEMISPHERE)
+		_glare_material.set_shader_parameter("ridges",sky.get_shader_parameter("ridges"))
+		_glare.material_override = _glare_material
+		_glare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_glare.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		_glare.ignore_occlusion_culling = true
+		add_child(_glare)
+	_glare.global_position = cam.global_position + direction * 2.0
+	_glare_material.set_shader_parameter("direction",direction)
+	_glare_material.set_shader_parameter("eye",cam.global_position)
+	var tint := Vector3(1.0,0.86,0.65).lerp(Vector3(1.0,0.43,0.16),dusk)
+	_glare_material.set_shader_parameter("tint",tint * (1.0-rain_rate) * (1.0-smoothstep(0.0,0.08,moon)))
+	_glare.show()
 
 func _process(dt: float) -> void:
 	if env == null:return
@@ -618,6 +747,10 @@ func load_settings() -> Error:
 	return OK
 
 func _exit_tree() -> void:
+	if get_tree().node_added.is_connected(_node_added):
+		get_tree().node_added.disconnect(_node_added)
+	if get_tree().node_removed.is_connected(_node_removed):
+		get_tree().node_removed.disconnect(_node_removed)
 	_vehicle_night.clear()
 	_clear_probe_bits()
 	if state.adaptive and DisplayServer.get_name()!="headless":

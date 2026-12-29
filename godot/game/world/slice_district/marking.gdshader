@@ -1,4 +1,6 @@
 shader_type spatial;
+#include "street_map.gdshaderinc"
+uniform bool street_lit;
 #include "cloud_shadow.gdshaderinc"
 
 uniform sampler2D wear : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -31,5 +33,6 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD = 0.40;
 	ALBEDO = COLOR.rgb * mix(0.92,0.64,wetness) * mix(0.36,1.0,coverage);
 	if (detailed) { ALBEDO *= cloud_light(vec3(world_xz.x,0.0,world_xz.y)); }
+	if (street_lit) { EMISSION = ALBEDO * street_light(world_xz); }
 	ROUGHNESS = mix(0.84,0.39,wetness);
 }

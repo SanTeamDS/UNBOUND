@@ -59,7 +59,35 @@ var _ground_delta:=0.0
 var _terrain_sole_offset:=0.0
 var _terrain_lift:Array[float]=[0.0,0.0]
 var _leg_chain:Array=[]
-var _terrain_verts:Array=[[],[]]
+# One range per unique shoe vertex. Preserve skin influence order for both
+# stair probes and the post-exit contact correction.
+class Shoe:
+	var starts:=PackedInt32Array([0])
+	var bones:=PackedInt32Array()
+	var local_points:=PackedVector3Array()
+	var weights:=PackedFloat32Array()
+
+	func add(influences:Array)->void:
+		for influence in influences:
+			bones.append(influence[0])
+			local_points.append(influence[1])
+			weights.append(influence[2])
+		starts.append(bones.size())
+
+	func point(index:int,poses:Array[Transform3D])->Vector3:
+		var result:=Vector3.ZERO
+		for j in range(starts[index],starts[index+1]):
+			result+=(poses[bones[j]]*local_points[j])*weights[j]
+		return result
+
+var _terrain_verts:Array[Shoe]=[Shoe.new(),Shoe.new()]
+var _terrain_poses:Array[Transform3D]=[]
+
+func _sample_terrain_pose()->void:
+	_terrain_poses.resize(skeleton.get_bone_count())
+	for i in _terrain_poses.size():
+		_terrain_poses[i]=skeleton.get_bone_global_pose(i)
+
 var _terrain_vertex_count:=0
 var _terrain_grace:=0.0
 var _terrain_was_air:=false
@@ -340,7 +368,7 @@ func _configure_terrain_vertices()->void:
 			var side:=0 if bone.begins_with("Left") else 1
 			var key:=str(weights)
 			if not seen[side].has(key):
-				seen[side][key]=true;_terrain_verts[side].append(weights);_terrain_vertex_count+=1
+				seen[side][key]=true;_terrain_verts[side].add(weights);_terrain_vertex_count+=1
 
 func _terrain_candidates(side:Array)->Array[Vector3]:
 	var result:Array[Vector3]=[]
@@ -374,13 +402,11 @@ func _terrain_support(dt:float,allow_air:bool=false,floor_bound:float=0.)->float
 	var space:=get_world_3d().direct_space_state
 	if space==null:return _terrain_sole_offset
 	var sides:Array=[[],[]]
-	var poses:Array[Transform3D]=[]
-	for i in skeleton.get_bone_count():poses.append(skeleton.get_bone_global_pose(i))
+	_sample_terrain_pose()
 	for i in range(2):
-		for probe in _terrain_verts[i]:
-			var point:=Vector3.ZERO
-			for weight in probe:point+=(poses[weight[0]]*weight[1])*weight[2]
-			sides[i].append(point)
+		var shoe:=_terrain_verts[i]
+		for vertex in shoe.starts.size()-1:
+			sides[i].append(shoe.point(vertex,_terrain_poses))
 	var required:Array[float]=[0.0,0.0]
 	var parent_body:=get_parent() as CollisionObject3D
 	var exclude:Array[RID]=[]
@@ -425,9 +451,11 @@ func _recover_exit_shoe_ground()->void:
 	if carrier==null or not carrier.is_on_floor():return
 	for side in 2:
 		var low:=Vector3.INF
-		for probe in _terrain_verts[side]:
-			var p:=Vector3.ZERO
-			for binding in probe:p+=(skeleton.get_bone_global_pose(binding[0])*binding[1])*binding[2]
+		# The first correction can change the second foot's global pose.
+		_sample_terrain_pose()
+		var shoe:=_terrain_verts[side]
+		for vertex in shoe.starts.size()-1:
+			var p:=shoe.point(vertex,_terrain_poses)
 			var world:=skeleton.to_global(p)
 			if world.y<low.y:low=world
 		if not low.is_finite():continue

@@ -8,11 +8,13 @@ const FINE_DETAIL := 1 << 14
 var mat:Dictionary={};var geometry:Dictionary={};var batch:Dictionary={};var shape_cache:Dictionary={}
 var palette_lookup:Dictionary={}
 var vertex_tints:Dictionary={}
+var facade_data := {}
 var base_transform:=Transform3D.IDENTITY
 var static_world:=StaticBody3D.new()
 var curb_support:=StaticBody3D.new()
 var night_active:=false
 var wetness:=0.0
+var cover := preload("RainCover.gd").new()
 var water_map := preload("RiversideWater.gd").new()
 var rainfall:=0.0
 var local_rain:=true
@@ -22,10 +24,13 @@ var plant_nodes:Array[MultiMeshInstance3D]=[]
 var foliage := ShaderMaterial.new()
 var surface_batches: Dictionary[MultiMeshInstance3D, String] = {}
 var close_materials: Dictionary[String, ShaderMaterial] = {}
+var skyline := preload("HarborSkyline.gd").new()
+var street := preload("StreetLighting.gd").new()
 var lanterns:Array[OmniLight3D]=[]
 var rain:GPUParticles3D
 var watcher:Node3D
 var road_paint: ShaderMaterial
+var road_finish := ShaderMaterial.new()
 var batches:=0;var pieces:=0;var touches:=0;var props:=0
 var rng:=RandomNumberGenerator.new()
 func _flat(key:String,color:String,rough:float=.75,metal:float=.0)->StandardMaterial3D:
@@ -49,14 +54,15 @@ func _palette()->void:
 		_flat(a[0],a[1],a[2],a[3])
 	var leaf:=_flat("leaf","#ffffff");leaf.albedo_texture=load(Palette.TEX+"ash_spray.png");leaf.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR;leaf.alpha_scissor_threshold=.43;leaf.cull_mode=BaseMaterial3D.CULL_DISABLED;leaf.backlight_enabled=true;leaf.backlight=Color(.10,.12,.06)
 	var glass:=_flat("tint","#91b7bb",.22,.08);glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;glass.albedo_color=Color(.49,.65,.66,.23)
-	var atlas:Texture2D=load(Palette.TEX+"enamel_signs.jpg")
-	for i in range(16):
-		var m:=StandardMaterial3D.new();m.resource_name="sign_%d"%i;m.albedo_texture=atlas;m.roughness=.66;m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		m.uv1_scale=Vector3(.496,.122,1);m.uv1_offset=Vector3(float(i%2)*.5+.002,float(i/2)*.125+.0015,0);mat["sign%d"%i]=m
-	var shop_tex:Texture2D=load(Palette.TEX+"shop_interiors.jpg")
-	for i in range(8):
-		var g:=StandardMaterial3D.new();g.resource_name="shop%d"%i;g.albedo_texture=shop_tex;g.metallic=.12;g.roughness=.29;g.uv1_scale=Vector3(.247,.493,1);g.uv1_offset=Vector3(float(i%4)*.25+.0015,float(i/4)*.5+.0035,0);mat["shop%d"%i]=g
-	var horizon:=_flat("horizon","#c8d0d0");horizon.albedo_texture=load(Palette.TEX+"harbor_horizon.png");horizon.texture_repeat=false;horizon.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR;horizon.alpha_scissor_threshold=.43
+	var windows := ShaderMaterial.new()
+	windows.shader = preload("storefront.gdshader")
+	windows.set_shader_parameter("atlas", preload("textures/shop_interiors.jpg"))
+	windows.set_shader_parameter("grime", mat.cast.albedo_texture)
+	mat.storefront = windows
+	var signs := ShaderMaterial.new()
+	signs.shader = preload("signage.gdshader")
+	signs.set_shader_parameter("atlas", preload("textures/enamel_signs.jpg"))
+	mat.signage = signs
 	# Four shared PBR finishes for small opaque solids. Actual instance colour is
 	# carried by the MultiMesh to avoid one submission per swatch and sector.
 	for a in [["painted_matte",.85,.02],["painted_satin",.58,.22],["metalwork",.47,.54],["glazing",.27,.39]]:
@@ -83,8 +89,22 @@ func _palette()->void:
 	var branch := ShaderMaterial.new()
 	branch.shader = preload("branch.gdshader")
 	branch.set_shader_parameter("bark",mat.bark.albedo_color)
+	var noise := FastNoiseLite.new()
+	noise.seed = 5402
+	noise.frequency = 0.092
+	noise.fractal_octaves = 4
+	var grain := noise.get_seamless_image(256,256)
+	grain.convert(Image.FORMAT_R8)
+	grain.generate_mipmaps()
+	branch.set_shader_parameter("grain",ImageTexture.create_from_image(grain))
 	mat.bark = branch
+	road_finish.shader = preload("asphalt.gdshader")
+	road_finish.set_shader_parameter("wear", preload("textures/road_wear.png"))
+	road_finish.set_shader_parameter("aggregate", mat.asphalt.albedo_texture)
+	road_finish.set_shader_parameter("relief", mat.asphalt.normal_texture)
+	road_finish.set_shader_parameter("finish", mat.asphalt.roughness_texture)
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		road_finish.set_shader_parameter("cloud_map",preload("res://game/sky/kloofendal.exr"))
 		# A single batch per sector, with no solid sides or shadow casters.
 		var decal := PlaneMesh.new()
 		decal.size = Vector2.ONE
@@ -97,14 +117,34 @@ func _palette()->void:
 		mat.marking = road_paint
 		palette_lookup.paint = "marking"
 		palette_lookup.stripe = "marking"
+	else:
+		# Retain a single tinted batch per sector on Mobile.
+		var lines := _flat("road_lines","#ffffff",0.79)
+		lines.vertex_color_use_as_albedo = true
+		lines.vertex_color_is_srgb = true
+		palette_lookup.paint = "road_lines"
+		palette_lookup.stripe = "road_lines"
 func _local(x:float,z:float,yaw:float=0)->void:
 	base_transform=Transform3D(Basis(Vector3.UP,yaw),Vector3(x,0,z))
-func _geom(kind:String,m:String,pos:Vector3,size:Vector3,angle:Basis,rank:int=0)->Transform3D:
+func _geom(kind:String,m:String,pos:Vector3,size:Vector3,angle:Basis,rank:int=0,tile:int=-1)->Transform3D:
 	var w:=base_transform*Transform3D(angle,pos)
 	var t:=Transform3D(w.basis.scaled_local(size),w.origin)
 	var gx:=floori((w.origin.x+52)/34.0);var gz:=floori((w.origin.z+44)/30.0)
 	var sm:String=palette_lookup.get(m,m)
+	# These opaque, shadow-free cards have only two triangles each. Submit
+	# each atlas once. Keep LOD groups, foliage and blended panes spatial.
+	if rank == 0 and kind == "quad" and sm in ["storefront","signage"]:
+		gx = 0
+		gz = 0
 	var k:="%s/%s/%d/%d/%d"%[sm,kind,gx,gz,rank]
+	if tile >= 0:
+		# Stable across sector rebuilds, independent of the district decoration RNG.
+		var seed_value := float(hash(w.origin) & 65535) / 65536.0
+		if not facade_data.has(k):
+			facade_data[k] = []
+		facade_data[k].append(Color(tile, seed_value, 0, 0))
+		if m == "storefront" and tile < 5:
+			street.window(t,seed_value)
 	if sm!=m:
 		if not vertex_tints.has(k):vertex_tints[k]=[]
 		var tint: Color = mat[m].albedo_color
@@ -126,21 +166,26 @@ func box(m:String,p:Vector3,s:Vector3,solid:bool=false,rot:Vector3=Vector3.ZERO,
 		return
 	var w:=_geom("box",m,p,s,Basis.from_euler(rot),rank)
 	if solid:_shape("box",w,s,m=="setts")
+	if solid and rank==0 and m in ["base","iron"] and w.origin.y-s.y*0.5 < 0.03:
+		cover.footprint(w,s)
 func tube(m:String,p:Vector3,d:float,h:float,solid:bool=false,rank:int=0)->void:
 	var s:=Vector3(d,h,d);var w:=_geom("tube",m,p,s,Basis.IDENTITY,rank)
 	if solid:_shape("tube",w,s)
+	if solid and rank==0 and m=="base" and w.origin.y-h*0.5 < 0.03:
+		cover.footprint(w,s)
 func rod(m:String,a:Vector3,b:Vector3,width:float,solid:bool=false,rank:int=0)->void:
 	var vec:=b-a;var s:=Vector3(width,vec.length(),width);var basis:=Basis(Quaternion(Vector3.UP,vec.normalized()));var w:=_geom("tube",m,(a+b)*.5,s,basis,rank)
 	if solid:_shape("tube",w,s)
 func sign_panel(id:int,p:Vector3,w:float,yaw:float=0.0)->void:
 	var yawbasis:=Basis(Vector3.UP,yaw);var h:=w*.25
 	box("iron",p,Vector3(w+.08,h+.07,.09),false,Vector3(0,yaw,0))
-	_geom("quad","sign%d"%id,p+yawbasis.z*.052,Vector3(w,h,1),yawb(yaw))
+	_geom("quad","signage",p+yawbasis.z*.052,Vector3(w,h,1),yawb(yaw),0,id)
 func yawb(a:float)->Basis:return Basis(Vector3.UP,a)
 func _window(x:float,y:float,z:float,w:float,h:float,n:int)->void:
 	box("base",Vector3(x,y,z+.035),Vector3(w+.22,h+.16,.07))
 	box("iron",Vector3(x,y,z+.084),Vector3(w+.10,h+.08,.075))
-	_geom("quad","shop%d"%(posmod(n,5) if y<3.0 else 5+posmod(n,3)),Vector3(x,y,z+.152),Vector3(w-.14,h-.13,1),Basis.IDENTITY)
+	var tile := posmod(n,5) if y < 3.0 else 5 + posmod(n,3)
+	_geom("quad","storefront",Vector3(x,y,z+.152),Vector3(w-.14,h-.13,1),Basis.IDENTITY,0,tile)
 	# Glass plane, sill with reveal and warm top transom distinguish lit interiors.
 	box("sill",Vector3(x,y-h*.5-.045,z+.125),Vector3(w+.29,.115,.25),h>1.8)
 	box("iron",Vector3(x,y,z+.164),Vector3(.055,h,.04))
@@ -198,6 +243,7 @@ func building(x:float,z:float,w:float,d:float,h:float,yaw:float,typ:int,shop:int
 	# Individual awning stripes follow the actual sloping canopy.
 	var aw:=minf(w-1,8.0);var cx:=w*.5-aw*.5-.4
 	var color:="awning" if typ%2 else "quay"
+	cover.add(base_transform * Transform3D(Basis.IDENTITY, Vector3(cx,3.04,f+.73)), Vector2(aw,1.52))
 	box(color,Vector3(cx,3.04,f+.73),Vector3(aw,.12,1.52),true,Vector3(.11,0,0))
 	if not industrial:
 		for j in range(ceili(aw/.56)):
@@ -207,6 +253,7 @@ func building(x:float,z:float,w:float,d:float,h:float,yaw:float,typ:int,shop:int
 	sign_panel(shop,Vector3(0,3.64,f+.14),minf(w-1.3,5.25))
 	_roof_unit(-w*.25,-d*.13,h+.16)
 	if w>11.0:_roof_unit(w*.22,-d*.19,h+.16)
+	preload("RoofDressing.gd").add(self,w,d,h,typ,shop)
 	if industrial:
 		var big:=minf(4.4,h*.58)
 		sign_panel(8,Vector3(-w*.5-.1,h*.68,-d*.06),big,-PI/2)
@@ -242,9 +289,17 @@ func balconies(x:float,z:float,yaw:float,w:float,d:float)->void:
 			rod("quay",Vector3(bx+s*1.30,yy-.94,zz+.06),Vector3(bx+s*1.30,yy-.11,zz+1.08),.072,true)
 func tree(x:float,z:float,height:float,seed_i:int)->void:
 	_local(x,z);rng.seed=seed_i
-	box("iron",Vector3(0,.044,0),Vector3(1.34,.08,1.34),true)
+	# Keep the original frame collider. Raise only the visible assembly on paving.
+	var frame := base_transform.translated_local(Vector3(0,.044,0))
+	var size := Vector3(1.34,.08,1.34)
+	_shape("box",frame,size)
+	cover.footprint(frame,size)
+	if absf(x)>20.0 or absf(z)>20.0:
+		base_transform.origin.y = 0.058
+	box("iron",Vector3(0,.044,0),size)
 	box("earth",Vector3(0,.09,0),Vector3(1.18,.025,1.18))
 	for i in range(-4,5):box("iron",Vector3(i*.11,.113,0),Vector3(.034,.024,1.05),false,Vector3.ZERO,1)
+	base_transform.origin.y = 0.0
 	var trunkh:=height*.65;rod("bark",Vector3.ZERO,Vector3(.09,trunkh,.08),.27,true)
 	for j in range(10):
 		var a:=j*2.3999+seed_i*.01;var outward:=Vector3(cos(a),0,sin(a));var frac:=j/10.0
@@ -269,8 +324,22 @@ func lamp(x:float,z:float,dir:float,real_light:bool)->void:
 	rod("iron",Vector3(0,4.42,0),Vector3(dir*.86,4.78,0),.084,true)
 	box("iron",Vector3(dir*.94,4.78,0),Vector3(.59,.15,.29),true)
 	box("light",Vector3(dir*.94,4.692,0),Vector3(.48,.036,.214))
+	street.lamp(Vector3(x+dir*.94,4.65,z),real_light)
 	if real_light:
-		var l:=OmniLight3D.new();l.position=Vector3(x+dir,4.4,z);l.light_color=Color("#ffd3a0");l.omni_range=9;l.light_energy=1.65;l.shadow_enabled=false;l.distance_fade_enabled=true;l.distance_fade_begin=22;l.distance_fade_length=8;add_child(l);lanterns.append(l)
+		var l := OmniLight3D.new()
+		l.position = Vector3(x+dir,4.4,z)
+		l.light_color = Color("#ffd3a0")
+		l.omni_range = 9
+		l.light_energy = 1.35
+		l.shadow_enabled = false
+		l.distance_fade_enabled = true
+		l.distance_fade_begin = 22
+		l.distance_fade_length = 8
+		if RenderingServer.get_current_rendering_method() == "mobile":
+			# Mobile shades the car shell dynamically, static ground uses the IES map.
+			l.light_cull_mask = 1 << 17
+		add_child(l)
+		lanterns.append(l)
 func rail(x:float,z:float,w:float,yaw:float)->void:
 	_local(x,z,yaw);var n:=maxi(1,ceili(w/2.1))
 	for i in range(n+1):tube("iron",Vector3(-w/2+w*i/n,.54,0),.088,1.08,true)
@@ -307,6 +376,7 @@ func shelter(x:float,z:float,yaw:float)->void:
 	_local(x,z,yaw)
 	# Open, brace-supported stop. Glass is only at the two visible windscreens.
 	var hh:=2.56
+	cover.add(base_transform.translated_local(Vector3.UP*hh),Vector2(4.96,1.82))
 	for ax in [-2.27,2.27]:
 		for az in [-.73,.65]:
 			box("iron",Vector3(ax,.055,az),Vector3(.23,.11,.21),true)
@@ -386,12 +456,6 @@ func _city()->void:
 	for a in [[-14.9,1.7,-PI/2],[15.93,1.74,PI/2],[-16.0,20.56,PI],[12.68,20.51,PI]]:bench(a[0],a[1],a[2])
 	for a in [[-15.87,8.1,1,true],[16.45,8.0,-1,true],[-16.4,-16.0,1,true],[16.85,-16.01,-1,true],[-25.56,19.7,1,false],[26.4,-24.99,-1,false]]:lamp(a[0],a[1],a[2],a[3])
 	shelter(-8.67,6.8,0);cycle(-13.31,7.33,-.28,"quay");cycle(-14.18,7.1,-.38,"red");crate_stack(12.86,-22.87,.05);crate_stack(-29.5,-19.0,.37);rail(13.45,7.63,4.2,0);rail(17.18,-10.9,7.0,PI/2)
-	# Non-playable painted riverbank wraps the skyline beyond the brick floodwall.
-	for side in [-1,1]:
-		_local(0,side*76.5,PI if side>0 else 0)
-		_geom("quad","horizon",Vector3(0,11.8,0),Vector3(159.,26.,1.),Basis.IDENTITY)
-		_local(side*77.1,0,-PI/2 if side>0 else PI/2)
-		_geom("quad","horizon",Vector3(0,11.8,0),Vector3(159.,26.,1.),Basis.IDENTITY)
 	# Tall brick dock floodwall has a visible coping and reinforcement pilasters.
 	# Inaccessible facilities beyond the wall are not empty playable streets.
 	for side in [-1,1]:
@@ -420,11 +484,23 @@ func setup(actor:Node3D)->void:
 	curb_support.name="CurbSupport";curb_support.collision_layer=1|32;curb_support.collision_mask=0
 	curb_support.set_meta("surface","dry");add_child(curb_support)
 	_palette();_city()
+	pieces += skyline.build(self)
+	batches += 1
+	cover.finish(mat.setts)
+	street.finish(self, road_finish, mat.setts, road_paint)
 	for k:String in batch:
 		var p:=k.split("/");var kind:String=p[1];var material:String=p[0];var rank:=int(p[4])
-		var transforms:Array=batch[k];var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=geometry.spray if material=="leaf" else geometry[kind];mm.use_colors=vertex_tints.has(k);mm.instance_count=transforms.size()
+		var transforms: Array = batch[k]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = geometry.spray if material == "leaf" else geometry[kind]
+		mm.use_colors = vertex_tints.has(k)
+		mm.use_custom_data = facade_data.has(k)
+		mm.instance_count = transforms.size()
 		for i in range(transforms.size()):
 			mm.set_instance_transform(i,transforms[i])
+			if mm.use_custom_data:
+				mm.set_instance_custom_data(i,facade_data[k][i])
 			if mm.use_colors:mm.set_instance_color(i,vertex_tints[k][i])
 		var node:=MultiMeshInstance3D.new();node.name="%s_%s_%s_%s_%d"%[material,kind,p[2],p[3],rank];node.multimesh=mm;node.material_override=mat[material];node.set_meta("rank",rank)
 		if "--capture-layout" in OS.get_cmdline_user_args():node.set_meta("qa_cpu_layout",transforms)
@@ -436,30 +512,38 @@ func setup(actor:Node3D)->void:
 			plant_nodes.append(node)
 			if material == "leaf":
 				node.material_override = foliage
-		if kind == "box" and material in ["asphalt","brick","bricklit","cast","whitewash"] and RenderingServer.get_current_rendering_method() == "forward_plus":
+		if material == "setts":
+			cover.paving.append(node)
+			node.material_override = cover.tiles
+		if material == "asphalt":
+			node.material_override = road_finish
+		if kind == "box" and material in ["brick","bricklit","cast","whitewash"]:
 			surface_batches[node] = material
 		if kind in ["quad","marking"] or rank>0:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node);batches+=1;if rank>0:detail_nodes.append(node)
-	batch.clear();vertex_tints.clear();_rain_setup();_select_surfaces();apply_modes()
+	batch.clear();vertex_tints.clear();facade_data.clear();_rain_setup();_select_surfaces();apply_modes()
 
 func _select_surfaces() -> void:
+	var forward := RenderingServer.get_current_rendering_method() == "forward_plus"
+	var detailed := detail == 2 and (forward or wetness > 0.0)
 	for node in surface_batches:
 		var key := surface_batches[node]
-		if detail == 2 and not close_materials.has(key):
+		if detailed and not close_materials.has(key):
 			var source: StandardMaterial3D = mat[key]
 			var shader := ShaderMaterial.new()
 			shader.shader = preload("masonry.gdshader")
-			shader.set_shader_parameter("cloud_map",preload("res://game/sky/kloofendal.exr"))
+			shader.set_shader_parameter("roofs",cover.texture)
+			if forward:
+				shader.set_shader_parameter("cloud_map",preload("res://game/sky/kloofendal.exr"))
 			shader.set_shader_parameter("base_color", source.albedo_texture)
 			shader.set_shader_parameter("relief", source.normal_texture)
 			shader.set_shader_parameter("finish", source.roughness_texture)
 			shader.set_shader_parameter("repeats", source.uv1_scale.x)
 			shader.set_shader_parameter("grain", mat.asphalt.normal_texture)
 			shader.set_shader_parameter("variation", mat.cast.albedo_texture)
-			shader.set_shader_parameter("road", key == "asphalt")
 			close_materials[key] = shader
 			_sync_surface(key)
-		node.material_override = close_materials[key] if detail == 2 else mat[key]
+		node.material_override = close_materials[key] if detailed else mat[key]
 
 func _sync_surface(key: String) -> void:
 	var source: StandardMaterial3D = mat[key]
@@ -477,16 +561,25 @@ func _rain_setup()->void:
 func _process(_dt:float)->void:
 	if is_instance_valid(rain) and rain.emitting and is_instance_valid(watcher):rain.global_position=watcher.global_position+Vector3.UP*7.7
 func _update_wet_materials()->void:
+	mat.storefront.set_shader_parameter("wetness",wetness)
 	if road_paint:
 		road_paint.set_shader_parameter("wetness", wetness)
-	water_map.apply_weather(mat.asphalt, wetness, rainfall if enable_effects and detail > 0 else 0.0)
+	cover.apply(wetness,detail)
+	for facade in close_materials.values():
+		facade.set_shader_parameter("water",wetness)
+		facade.set_shader_parameter("rain",rainfall if enable_effects else 0.0)
+	water_map.apply_weather(mat.asphalt, wetness, rainfall, enable_effects and detail > 0)
 	Palette.wet_asphalt(mat.asphalt, wetness)
-	if detail == 2 and close_materials.has("asphalt"):
-		_sync_surface("asphalt")
+	road_finish.set_shader_parameter("tint", mat.asphalt.albedo_color)
+	road_finish.set_shader_parameter("strength", mat.asphalt.normal_scale)
+	road_finish.set_shader_parameter("rough", mat.asphalt.roughness)
+	road_finish.set_shader_parameter("wetness", wetness)
+	if road_finish.next_pass != mat.asphalt.next_pass:
+		road_finish.next_pass = mat.asphalt.next_pass
 	Palette.wet_pavers(mat.setts, wetness)
-	mat.horizon.albedo_color=Color("#314048") if night_active else Color("#c8d0d0").lerp(Color("#929fa5"),wetness)
 
 func apply_modes()->void:
+	road_finish.set_shader_parameter("detail", detail)
 	foliage.set_shader_parameter("flutter",detail > 0)
 	if road_paint:
 		road_paint.set_shader_parameter("detailed",detail == 2)
@@ -496,8 +589,22 @@ func apply_modes()->void:
 		Palette.set_detail(mat[key], detail)
 	for key in ["light","room"]:
 		mat[key].emission=Color("#edc28b");mat[key].emission_enabled=night_active and enable_lamps;mat[key].emission_energy_multiplier=1.6 if key=="light" else .45
-	for idx in range(8):
-		var room:StandardMaterial3D=mat["shop%d"%idx];room.emission_enabled=night_active and enable_lamps;room.emission_texture=room.albedo_texture;room.emission=Color("#efd6aa");room.emission_energy_multiplier=.29
+	mat.storefront.set_shader_parameter("night",night_active)
+	mat.storefront.set_shader_parameter("lights_on",night_active and enable_lamps)
+	mat.signage.set_shader_parameter("lights_on",night_active and enable_lamps)
+	mat.storefront.set_shader_parameter("detail",detail)
+	skyline.material.set_shader_parameter("lamps",enable_lamps)
+	var lit := night_active and enable_lamps
+	street.apply(road_finish,mat.setts,lit,enable_effects and detail > 0,rainfall)
+	if cover.tiles.next_pass != mat.setts.next_pass:
+		cover.tiles.next_pass = mat.setts.next_pass
+	if road_paint:
+		road_paint.set_shader_parameter("street_lit",lit)
+	else:
+		# Mobile batches road paint separately from the other tinted solids.
+		mat.road_lines.emission_enabled = lit
+		mat.road_lines.emission = Color("#d8c59d")
+		mat.road_lines.emission_energy_multiplier = 0.075
 	for l in lanterns:l.visible=night_active and enable_lamps
 	if is_instance_valid(rain):
 		rain.amount_ratio=[.42,.67,1.0][detail]*rainfall;rain.emitting=rainfall>0.0 and local_rain and enable_effects;rain.visible=rain.emitting
@@ -517,13 +624,17 @@ func apply_weather_state(night:bool,wet:float,rate:float,use_local_rain:bool=fal
 	var next_wet := clampf(wet, 0.0, 1.0)
 	if night == night_active and next_rate == rainfall and use_local_rain == local_rain:
 		if next_wet != wetness:
+			var transition := (wetness > 0.0) != (next_wet > 0.0)
 			wetness = next_wet
+			if transition:
+				_select_surfaces()
 			_update_wet_materials()
 		return
 	night_active = night
 	wetness = next_wet
 	rainfall = next_rate
 	local_rain = use_local_rain
+	_select_surfaces()
 	apply_modes()
 func set_lamps_enabled(v:bool)->void:enable_lamps=v;apply_modes()
 func set_effects_enabled(v:bool)->void:enable_effects=v;apply_modes()

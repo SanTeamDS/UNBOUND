@@ -31,22 +31,30 @@ func run() -> void:
 	var map: RefCounted = world.district.water_map
 	var road: StandardMaterial3D = world.district.mat.asphalt
 	var district = world.district
-	var forward := RenderingServer.get_current_rendering_method() == "forward_plus"
 	world.set_detail_level(2)
-	check(district.close_materials.has("asphalt") == forward, "Renderer-specific road finish")
+	var finish: ShaderMaterial = district.road_finish
+	var atlas: Texture2D = finish.get_shader_parameter("wear")
+	var strips := 0
+	for node in district.get_children():
+		if node is MultiMeshInstance3D and node.name.begins_with("asphalt_box"):
+			check(node.material_override == finish, "Shared road shader")
+			strips += node.multimesh.instance_count
+	check(strips == 4 and atlas.get_size() == Vector2(2048,1024), "Four strips share one wear atlas")
+	check(finish.get_shader_parameter("relief") == road.normal_texture and
+			finish.get_shader_parameter("finish") == road.roughness_texture, "Original PBR maps")
 	var center := Vector3(8, 0, -20.3)
 	check(car.water_map == map, "Sport samples Riverside basins")
 	check(road.next_pass == null and map.depth_mm(center, car.road_wetness) == 0, "dry road")
 	presentation.set_weather_mode(3)
 	check(road.next_pass == map.surface and map.surface.get_shader_parameter("basins") == map.texture, "shared asphalt texture")
-	if forward:
-		var finish: ShaderMaterial = district.close_materials.asphalt
-		check(finish.next_pass == map.surface and is_equal_approx(finish.get_shader_parameter("rough"), road.roughness), "Wet high-detail road")
-		world.set_detail_level(1)
-		for node in district.surface_batches:
-			check(node.material_override == district.mat[district.surface_batches[node]], "Standard finish restored")
-		world.set_detail_level(2)
-		check(district.close_materials.asphalt == finish and finish.next_pass == map.surface, "Reuse wet finish")
+	check(finish.next_pass == map.surface and is_equal_approx(finish.get_shader_parameter("rough"), road.roughness), "Wet high-detail road")
+	for level in [1,0,2]:
+		world.set_detail_level(level)
+		check(district.road_finish == finish and finish.next_pass == map.surface and
+				finish.get_shader_parameter("detail") == level, "Retain wet finish at detail %d" % level)
+		if level < 2:
+			for node in district.surface_batches:
+				check(node.material_override == district.mat[district.surface_batches[node]], "Standard masonry restored")
 	check(map.depth_mm(center, car.road_wetness) > 15.0, "deep goods lane basin")
 	check(map.depth_mm(Vector3(12, 0, 11.25), 1) > 14 and map.depth_mm(Vector3(12, 0, 13), 1) == 0, "split water on Quay Street")
 	check(map.depth_mm(center + Vector3.RIGHT * 128, 1) == 0 and map.depth_mm(Vector3.ZERO, 1) == 0, "no repeating basins or training yard water")
@@ -76,7 +84,7 @@ func run() -> void:
 	presentation.set_weather_mode(0)
 	await physics_frame
 	await physics_frame
-	check(road.next_pass == null and car.wheels.all(func(w): return w.depth_mm == 0 and w.hydro == 0), "dry reset")
+	check(road.next_pass == null and finish.next_pass == null and finish.get_shader_parameter("wetness") == 0.0 and car.wheels.all(func(w): return w.depth_mm == 0 and w.hydro == 0), "dry reset")
 	presentation.set_vehicle(null)
 	check(car.water_map == null, "unbind")
 	scene.queue_free()

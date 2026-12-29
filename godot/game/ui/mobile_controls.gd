@@ -9,20 +9,22 @@ signal modal_changed(open:bool)
 signal vehicle_tool(action:String)
 signal lab_requested
 const PLAYER_CONTROLLER:=preload("res://game/player/player_controller.gd")
+const STYLE:=preload("res://game/ui/shell/BreakoutStyle.gd")
 const RADIUS:=70.0
 const SPRINT_ARC_SWEEP:=PI*0.70
 const DEAD:=0.09
-const BTN_RADIUS:=42.0
+const BTN_RADIUS:=52.0
 const NO_POINTER:=-9999
 const HOLD_GEAR:=0.46
-const WEAPON_NAMES=["UNARMED","ONE HAND","TWO HAND","KNIFE"]
-const GEAR_LABELS=["Hands","One hand","Two hands","Knife (mockup)"]
-const INK:=Color(0.022,0.045,0.065,0.82)
-const BACK:=Color(0.028,0.05,0.062,0.98)
-const SOFT:=Color(0.88,0.95,0.96,0.82)
-const LIGHT:=Color(0.97,0.99,1.0,0.96)
-const MUTED:=Color(0.57,0.68,0.72,0.98)
-const ACCENT:=Color(0.46,0.89,0.78,1.0)
+const WEAPON_NAMES=["РУКИ","ОДНА РУКА","ДВЕ РУКИ","НОЖ"]
+const GEAR_LABELS=["Руки","Одна рука","Две руки","Нож (макет)"]
+const JUMP_LABELS={"JUMP":"ПРЫЖОК","VAULT":"ПЕРЕПРЫГНУТЬ","CLIMB":"ПОДЪЁМ","MANTLE":"ПОДТЯНУТЬСЯ","SLIDE":"СКОЛЬЖЕНИЕ","GRAB":"ЗАХВАТ"}
+const INK:=Color("141310")
+const BACK:=Color("141310f5")
+const SOFT:=Color("c4b5a7")
+const LIGHT:=Color("fff0df")
+const MUTED:=Color("c4b5a7")
+const ACCENT:=Color("ff4815")
 var vehicle_state:="foot"
 var vehicle_near:=false
 var vehicle_edge:=false
@@ -57,6 +59,7 @@ var jump_context:="JUMP"
 var quality_status:="HIGH"
 var stats_status:=false
 var font:Font
+var _bold:Font
 var gear_press_time:=0.0
 var gear_pointer:=NO_POINTER
 var gear_press_pos:=Vector2.ZERO
@@ -72,16 +75,21 @@ var _previous_weapon:=0
 var _panel_style:StyleBoxFlat
 var _row_style:StyleBoxFlat
 var _active_style:StyleBoxFlat
+var _slot_style:StyleBoxFlat
 var _gear_style:StyleBoxFlat
+var _safe:=Rect2()
 
 func _ready()->void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	process_mode=Node.PROCESS_MODE_ALWAYS
-	font=ThemeDB.fallback_font
-	_panel_style=_style(BACK,18,Color(0.69,0.88,0.90,0.22))
-	_row_style=_style(Color(0.22,0.32,0.35,0.56),10,Color(0.67,0.82,0.84,0.12))
-	_active_style=_style(Color(0.10,0.42,0.37,0.88),10,Color(0.46,0.89,0.78,0.68))
-	_gear_style=_style(INK,22,Color(0.86,0.94,0.95,0.34))
+	font=STYLE.font(false)
+	_bold=STYLE.font(true)
+	_panel_style=_style(BACK,-0.025,Color("a58b73"))
+	_row_style=_style(Color("32291f"),-0.13,Color("65584b"))
+	_active_style=_style(ACCENT,-0.13,ACCENT)
+	_slot_style=_style(Color(INK,.84),0,Color(LIGHT,.6))
+	_slot_style.set_corner_radius_all(31)
+	_gear_style=_style(Color(INK,0.93),-0.18,ACCENT)
 	resized.connect(_layout)
 	# In World the driving input router owns device selection on every map.
 	if not driving_host:
@@ -102,26 +110,31 @@ func _pad_connection(id:int,connected:bool)->void:
 				pad_id=other
 				break
 
-func _style(bg:Color,radius:int,border:Color)->StyleBoxFlat:
+func _style(bg:Color,slant:float,border:Color)->StyleBoxFlat:
 	var st:=StyleBoxFlat.new()
-	st.bg_color=bg;st.set_corner_radius_all(radius)
+	st.bg_color=bg;st.skew=Vector2(slant,0)
 	st.set_border_width_all(1);st.border_color=border
 	st.anti_aliasing=true
 	return st
 
 func _default_joy()->Vector2:
-	return Vector2(132,size.y-131)
+	return Vector2(_safe.position.x+132,_safe.end.y-131)
 
 func _layout()->void:
 	# All dimensions are canvas logical pixels; height/width independent safe anchors.
-	var w:=maxf(size.x,1.0);var h:=maxf(size.y,1.0)
-	car_rect={"LEFT":Rect2(34,h-137,86,74),"RIGHT":Rect2(132,h-137,86,74),"BRAKE":Rect2(w-247,h-141,94,78),"GAS":Rect2(w-135,h-160,98,97),"EXIT":Rect2(w-148,82,110,52),"CAM":Rect2(w-246,82,88,52),"LIGHT":Rect2(w-344,82,88,52),"MODE":Rect2(w-442,82,88,52),"HANDBRAKE":Rect2(w-345,h-141,88,78),"ENTER CAR":Rect2(w-438,h-141,142,58)}
+	_safe=Rect2(Vector2.ZERO,size)
+	if OS.has_feature("mobile"):
+		var display_safe:=get_screen_transform().affine_inverse()*Rect2(DisplayServer.get_display_safe_area())
+		if _safe.intersects(display_safe):_safe=_safe.intersection(display_safe)
+	var w:=_safe.end.x;var h:=_safe.end.y
+	var x:=_safe.position.x;var y:=_safe.position.y
+	car_rect={"LEFT":Rect2(x+34,h-137,86,74),"RIGHT":Rect2(x+132,h-137,86,74),"BRAKE":Rect2(w-247,h-141,94,78),"GAS":Rect2(w-135,h-160,98,97),"EXIT":Rect2(w-148,y+82,110,52),"CAM":Rect2(w-246,y+82,88,52),"LIGHT":Rect2(w-344,y+82,88,52),"MODE":Rect2(w-442,y+82,88,52),"HANDBRAKE":Rect2(w-345,h-141,88,78),"ENTER CAR":Rect2(w-438,h-141,142,58)}
 	buttons={
 		"jump":Vector2(w-92,h-112),
 		"attack":Vector2(w-96,h-231),
 		"aim":Vector2(w-211,h-227),
 		"weapon":Vector2(w-217,h-105),
-		"menu":Vector2(w-45,43)
+		"menu":Vector2(w-45,y+43)
 	}
 	hit_rects={
 		"weapon":Rect2(buttons.weapon-Vector2(66,36),Vector2(132,72)),
@@ -134,14 +147,14 @@ func _layout()->void:
 func _layout_modal()->void:
 	modal_rects.clear()
 	if menu_open:
-		panel_rect=Rect2(size*0.5-Vector2(210,218),Vector2(420,436))
+		panel_rect=Rect2(_safe.get_center()-Vector2(210,218),Vector2(420,436))
 		var x:=panel_rect.position.x+20
 		for i in range(5):
 			var keys:=["resume","quality","metrics","reset","lab"]
 			modal_rects[keys[i]]=Rect2(Vector2(x,panel_rect.position.y+72+i*59),Vector2(380,51))
 	elif picker_open:
 		var w:=316.0;var h:=250.0
-		panel_rect=Rect2(Vector2(size.x-w-35,size.y-h-65),Vector2(w,h))
+		panel_rect=Rect2(_safe.end-Vector2(w+35,h+65),Vector2(w,h))
 		for i in range(4):
 			modal_rects["slot_%d"%i]=Rect2(panel_rect.position+Vector2(12,48+i*46),Vector2(w-24,42))
 
@@ -157,14 +170,21 @@ func _pick_button(p:Vector2)->String:
 	if vehicle_state not in ["foot","approach"]:return ""
 	if hit_rects.get("weapon",Rect2()).has_point(p):return "weapon"
 	for n in ["jump","attack","aim"]:
-		if _visible_action(n) and p.distance_to(buttons[n])<=52.0:return n
+		if _visible_action(n) and p.distance_to(buttons[n])<=BTN_RADIUS:return n
 	return ""
 
 func set_jump_context(label:String)->void:
 	var v:=label.strip_edges().to_upper()
 	if v.is_empty():v="JUMP"
 	if v not in ["JUMP","VAULT","CLIMB","MANTLE","SLIDE","GRAB"]:v="JUMP"
-	if jump_context!=v:jump_context=v;queue_redraw()
+	if jump_context!=v:
+		jump_context=v
+		queue_redraw()
+		if driving_host and not visible:
+			driving_host.hud.queue_redraw()
+
+func get_jump_label()->String:
+	return JUMP_LABELS[jump_context]
 
 func set_menu_status(quality:String,stats:bool)->void:
 	if quality_status==quality and stats_status==stats:return
@@ -182,6 +202,7 @@ func set_weapon_mode(mode:int)->void:
 func is_modal_open()->bool:return menu_open or picker_open
 
 func _clear_gameplay()->void:
+	queue_redraw()
 	pad_blocked=true
 	menu_axis_held=false
 	roles.clear();joystick_id=NO_POINTER;look_id=NO_POINTER
@@ -265,7 +286,7 @@ func handle_touch(index:int,p:Vector2,pressed:bool,canceled:bool=false)->bool:
 		if p.x<size.x*0.47 and p.y>=size.y*0.37 and joystick_id==NO_POINTER:
 			roles[index]="move";joystick_id=index
 			touch_origin=p
-			joy_origin=Vector2(clampf(p.x,RADIUS+16,size.x*.47-RADIUS),clampf(p.y,RADIUS+18,size.y-RADIUS-18))
+			joy_origin=Vector2(clampf(p.x,_safe.position.x+RADIUS+16,_safe.position.x+_safe.size.x*.47-RADIUS),clampf(p.y,_safe.position.y+RADIUS+18,_safe.end.y-RADIUS-18))
 			joy_value=Vector2.ZERO;queue_redraw();return true
 		if p.x>=size.x*0.40 and look_id==NO_POINTER:
 			roles[index]="look";look_id=index;return true
@@ -295,12 +316,15 @@ func handle_drag(index:int,p:Vector2,relative:Vector2)->bool:
 			# The action thumb can still turn the camera if no separate look finger is active.
 			if look_id==NO_POINTER:look_sum+=relative
 		"weapon":
-			if not hit_rects.weapon.has_point(p) or p.distance_to(gear_press_pos)>25.0:gear_canceled=true
+			if not gear_canceled and (not hit_rects.weapon.has_point(p) or p.distance_to(gear_press_pos)>25.0):
+				gear_canceled=true
+				queue_redraw()
 	return true
 
 func _process(delta:float)->void:
 	if gear_pointer!=NO_POINTER and not gear_canceled and not is_modal_open():
 		gear_press_time+=delta
+		queue_redraw()
 		if gear_press_time>=HOLD_GEAR:_set_picker(true)
 
 func _pad_event(event:InputEvent)->void:
@@ -339,6 +363,7 @@ func _pad_event(event:InputEvent)->void:
 
 func _input(event:InputEvent)->void:
 	if driving_host:
+		driving_host.hud.observe_input(event)
 		if driving_host.modal:return
 		if not visible:
 			if event is InputEventScreenTouch or event is InputEventScreenDrag:return
@@ -456,8 +481,9 @@ func _notification(what:int)->void:
 		queue_redraw()
 
 func _center_text(value:String,p:Vector2,font_size:int,color:Color)->void:
-	var tw:=font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
-	draw_string(font,p+Vector2(-tw/2.0,font_size*.36),value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
+	var tw:=_bold.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
+	var baseline:=(_bold.get_ascent(font_size)-_bold.get_descent(font_size))*0.5
+	draw_string(_bold,p+Vector2(-tw/2.0,baseline),value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
 
 func _left_text(value:String,p:Vector2,font_size:int,color:Color)->void:
 	draw_string(font,p,value,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
@@ -465,32 +491,70 @@ func _left_text(value:String,p:Vector2,font_size:int,color:Color)->void:
 func _line(a:Vector2,b:Vector2,col:Color,width:float=2.3)->void:
 	draw_line(a,b,col,width,true)
 
+func _disc(c:Vector2,r:float,color:Color)->void:
+	draw_circle(c,r,color,true,-1,true)
+
+func _ring(c:Vector2,r:float,color:Color,width:float=1.5)->void:
+	draw_arc(c,r,0,TAU,64,color,width,true)
+
+func _limb(points:PackedVector2Array,width:float,fg:Color)->void:
+	draw_polyline(points,fg,width,true)
+	for point in points:
+		_disc(point,width*.5,fg)
+
+func _leap(fg:Color)->void:
+	# Local coordinates, facing right, rear leg extended.
+	_disc(Vector2(6,-16),4.8,fg)
+	_limb([Vector2(2,-8),Vector2(-5,3)],9,fg)
+	_limb([Vector2(-5,3),Vector2(8,0),Vector2(14,10)],5.4,fg)
+	_limb([Vector2(-5,3),Vector2(-13,13),Vector2(-23,11)],5,fg)
+	_limb([Vector2(2,-8),Vector2(10,-6),Vector2(18,-14)],4.3,fg)
+	_limb([Vector2(1,-8),Vector2(-10,-9),Vector2(-17,-2)],4.3,fg)
+
+func _fist(fg:Color,cut:Color)->void:
+	draw_colored_polygon([Vector2(-14,-4),Vector2(14,-4),Vector2(13,5),Vector2(7,11),
+		Vector2(7,16),Vector2(-9,16),Vector2(-9,11),Vector2(-15,4)],fg)
+	for i in 4:
+		var x:=float(i*7-11)
+		_limb([Vector2(x,[-10,-14,-13,-10][i]),Vector2(x,-3)],5.6,fg)
+	_limb([Vector2(-15,2),Vector2(-8,-3),Vector2(1,-1)],9,cut)
+	_limb([Vector2(-16,3),Vector2(-8,-2),Vector2(0,0)],5.5,fg)
+	_line(Vector2(-10,11),Vector2(9,11),cut,1.8)
+
 func _action(n:String,c:Vector2,radius:float)->void:
-	var selected:=n=="aim" and aim_toggle
 	var pressed:=roles.values().has(n)
-	var color:Color=Color(0.08,0.27,0.26,0.86) if selected or pressed else INK
+	var active:=pressed or (n=="aim" and aim_toggle)
 	var contextual:=n=="jump" and jump_context!="JUMP"
-	var stroke:Color=ACCENT if selected or pressed or contextual else SOFT
-	draw_circle(c,radius,color,true,-1,true)
-	draw_arc(c,radius-1.0,0,TAU,64,stroke,1.6,true)
-	if contextual or pressed:draw_arc(c,radius-5.0,-PI*.5,PI*.5,32,ACCENT,2.4,true)
-	if n=="jump":
-		# Universal upward arrow; context label describes the actual action.
-		_line(c+Vector2(-10,1),c+Vector2(0,-10),LIGHT,2.7)
-		_line(c+Vector2(0,-10),c+Vector2(10,1),LIGHT,2.7)
-		_line(c+Vector2(0,-9),c+Vector2(0,12),LIGHT,2.7)
-		_center_text(jump_context,c+Vector2(0,radius+15),13,ACCENT if contextual else LIGHT)
-	elif n=="attack":
-		# Abstract action marker, not a physical weapon image.
-		draw_arc(c,12,0,TAU,32,LIGHT,2.0,true)
-		draw_circle(c,2.7,LIGHT,true,-1,true)
-		for vec in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:
-			_line(c+vec*16,c+vec*21,LIGHT)
-		_center_text("PUNCH" if weapon_mode==0 else "ATTACK",c+Vector2(0,radius+14),12,LIGHT)
-	elif n=="aim":
-		draw_arc(c,11,0,TAU,32,LIGHT,2.0,true)
-		for v in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:_line(c+v*5,c+v*15,LIGHT,1.8)
-		_center_text("AIM",c+Vector2(0,radius+14),12,ACCENT if selected else LIGHT)
+	var fg:=INK if active else LIGHT
+	var r:=radius-(3.0 if pressed else 0.0)
+	_disc(c+Vector2.DOWN*3,r+1,Color(INK,.32))
+	_disc(c,r,ACCENT if active else Color(INK,.81))
+	_ring(c,r-1,Color(LIGHT,.92 if active else .6))
+	_ring(c,r-6,Color(fg,.18),1)
+	var sweep:=1.36 if contextual or active else .81
+	draw_arc(c,r-3,-PI*.5-sweep,-PI*.5+sweep,36,fg if active else ACCENT,4,true)
+	var title:="ПРИЦЕЛ"
+	var icon:=c+Vector2.UP*8
+	draw_set_transform(icon,-0.2 if n=="attack" else 0.0)
+	match n:
+		"jump":
+			_leap(fg)
+			title=get_jump_label()
+		"attack":
+			_fist(fg,ACCENT if active else INK)
+			title="УДАР" if weapon_mode==0 else "АТАКА"
+		"aim":
+			_ring(Vector2.ZERO,11,fg,2.4)
+			_disc(Vector2.ZERO,2.4,fg)
+			for v in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:
+				_line(v*7,v*17,fg,2.4)
+	draw_set_transform(Vector2.ZERO)
+	var px:=15 if title.length()<=7 else 12
+	var limit:=r*1.52
+	var width:=_bold.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	draw_set_transform(c+Vector2.DOWN*18,0,Vector2(minf(1,limit/width),1))
+	_center_text(title,Vector2.ZERO,px,fg)
+	draw_set_transform(Vector2.ZERO)
 
 func _menu_icon()->void:
 	if driving_host:return
@@ -506,41 +570,47 @@ func _menu_icon()->void:
 
 func _gear()->void:
 	var c:Vector2=buttons.weapon
-	var r:=Rect2(c-Vector2(61,25),Vector2(122,50))
-	draw_style_box(_gear_style,r)
-	var p:=c+Vector2(-43,0)
-	# Compact 4-way icon with selected item indicated through mode label.
-	for i in range(4):
-		var at:=p+Vector2(float(i%2)*8.0,float(i/2)*8.0)-Vector2(4,4)
-		draw_circle(at,2.3,ACCENT if weapon_mode==i else SOFT,true,-1,true)
-	_center_text(WEAPON_NAMES[weapon_mode],c+Vector2(7,-2),12,LIGHT)
-	_center_text("HOLD TO SELECT",c+Vector2(7,12),10,MUTED)
+	var held:=gear_pointer!=NO_POINTER and not gear_canceled
+	var a:=c-Vector2(36,0)
+	draw_style_box(_slot_style,Rect2(c-Vector2(65,31),Vector2(130,62)))
+	# Four indexed slots around the current loadout.
+	for i in 4:
+		var start:=i*PI*.5-PI*.5
+		draw_arc(a,18,start+.1,start+PI*.5-.1,14,ACCENT if i==weapon_mode else Color(LIGHT,.38),3,true)
+	_center_text(str(weapon_mode+1),a,19,LIGHT)
+	if held:
+		draw_arc(a,22,-PI*.5,TAU*gear_press_time/HOLD_GEAR-PI*.5,48,ACCENT,3.8,true)
+	_center_text(WEAPON_NAMES[weapon_mode],c+Vector2(22,-3),12 if weapon_mode in [1,2] else 15,LIGHT)
+	for i in 3:
+		_disc(c+Vector2(15+i*7,12),1.6,ACCENT if held else SOFT)
 
 func _draw_modal()->void:
-	draw_rect(Rect2(Vector2.ZERO,size),Color(0.01,0.03,0.045,0.53),true)
+	draw_rect(Rect2(Vector2.ZERO,size),Color(INK,0.62),true)
 	draw_style_box(_panel_style,panel_rect)
 	if menu_open:
-		_left_text("Пауза",panel_rect.position+Vector2(24,43),21,LIGHT)
+		draw_string(_bold,panel_rect.position+Vector2(24,43),"ПАУЗА",HORIZONTAL_ALIGNMENT_LEFT,-1,25,LIGHT)
 		_left_text("Riverside Works",panel_rect.position+Vector2(24,62),12,MUTED)
 		var labels:Dictionary={"resume":"Продолжить","quality":"Графика","metrics":"Статистика","reset":"К контрольной точке","lab":"Автополигон"}
 		var vals:Dictionary={"resume":"","quality":quality_status+"  >","metrics":"Вкл." if stats_status else "Выкл.","reset":">","lab":">"}
 		for key in modal_rects:
 			var r:Rect2=modal_rects[key]
-			draw_style_box(_active_style if key==modal_rects.keys()[menu_index] else _row_style,r)
-			_left_text(labels[key],r.position+Vector2(15,33),16,LIGHT)
+			var active:bool=key==modal_rects.keys()[menu_index]
+			var fg:=INK if active else LIGHT
+			draw_style_box(_active_style if active else _row_style,r)
+			_left_text(labels[key],r.position+Vector2(15,33),16,fg)
 			var value:String=vals[key]
 			var sw:=font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
-			_left_text(value,r.position+Vector2(r.size.x-sw-15,33),13,ACCENT if key!="reset" else MUTED)
+			_left_text(value,r.position+Vector2(r.size.x-sw-15,33),13,INK if active else MUTED)
 		_left_text("Motion: Kevin Iglesias · Quaternius CC0 · CMU",panel_rect.position+Vector2(24,388),11,MUTED)
 		_left_text("Ready clips · keviniglesias.com · mocap.cs.cmu.edu",panel_rect.position+Vector2(24,406),10,MUTED)
 		_menu_icon()
 	elif picker_open:
-		_left_text("SELECT EQUIPMENT",panel_rect.position+Vector2(16,32),15,LIGHT)
+		draw_string(_bold,panel_rect.position+Vector2(16,32),"СНАРЯЖЕНИЕ",HORIZONTAL_ALIGNMENT_LEFT,-1,19,LIGHT)
 		for i in range(4):
 			var r:Rect2=modal_rects["slot_%d"%i]
 			draw_style_box(_active_style if i==weapon_mode else _row_style,r)
-			_left_text(GEAR_LABELS[i],r.position+Vector2(16,27),16,LIGHT)
-			if i==weapon_mode:_center_text("ACTIVE",r.position+Vector2(r.size.x-35,22),11,ACCENT)
+			_left_text(GEAR_LABELS[i],r.position+Vector2(16,27),16,INK if i==weapon_mode else LIGHT)
+			if i==weapon_mode:_center_text("ВЫБРАНО",r.position+Vector2(r.size.x-39,22),11,INK)
 
 # Screen-space cue uses exactly the stick's active direction and the same
 # analog sprint threshold as the controller. No extra gameplay state or polling.
@@ -554,34 +624,57 @@ func _draw()->void:
 	if is_modal_open():
 		_draw_modal();return
 	for n in car_buttons():
-		var r:Rect2=car_rect[n];draw_style_box(_active_style if roles.values().has(n) else _panel_style,r)
-		var cap:String={"LEFT":"◀","RIGHT":"▶","HANDBRAKE":"HAND"}.get(n,n)
+		var r:Rect2=car_rect[n]
+		var pressed:=roles.values().has(n)
+		draw_style_box(_active_style if pressed else _gear_style,r)
+		var cap:String={"LEFT":"◀","RIGHT":"▶","HANDBRAKE":"РУЧН.","GAS":"ГАЗ","BRAKE":"СТОП","CAM":"ВИД","LIGHT":"СВЕТ","MODE":"РЕЖИМ"}.get(n,n)
 		if n=="EXIT" or n=="ENTER CAR":
 			cap="Выйти" if n=="EXIT" else "Сесть"
 			if not OS.has_feature("mobile"):cap+= " · Y" if pad_id>=0 else " · C"
-		_center_text(cap,r.get_center()-Vector2(0,5 if n=="BRAKE" else 0),16,LIGHT)
-		if n=="BRAKE":_center_text("AT STOP: TAP R",r.get_center()+Vector2(0,12),10,MUTED)
+		_center_text(cap,r.get_center(),16,INK if pressed else LIGHT)
 	if vehicle_state not in ["foot","approach"]:
 		_menu_icon()
 		return
-	var active:=joystick_id!=NO_POINTER
-	var opacity:=1.0 if active else .62
-	draw_circle(joy_origin,RADIUS,Color(.025,.05,.07,.63*opacity),true,-1,true)
-	draw_circle(joy_origin,RADIUS*.72,Color(.12,.25,.27,.15*opacity),true,-1,true)
-	draw_arc(joy_origin,RADIUS-1,0,TAU,64,Color(.69,.85,.85,.68*opacity),1.8,true)
-	for a in [0.,PI*.5,PI,PI*1.5]:
-		var v:=Vector2.from_angle(a);_line(joy_origin+v*(RADIUS-11),joy_origin+v*(RADIUS-4),Color(.55,.78,.77,.6*opacity),1.6)
-	var knob:=joy_origin+joy_value*RADIUS*.69
-	draw_circle(knob,24.5,Color(.78,.89,.90,.63*opacity),true,-1,true)
-	draw_arc(knob,24.0,0,TAU,32,Color(.96,.99,1.0,.62*opacity),1.2,true)
-	var sprint_arc:=get_sprint_arc()
-	if sprint_arc.visible:
-		draw_arc(joy_origin,RADIUS-2,sprint_arc.start_angle,sprint_arc.end_angle,24,ACCENT,2.8,true)
-	_action("jump",buttons.jump,42.0)
-	_action("attack",buttons.attack,42.0)
-	if weapon_mode in [1,2]:_action("aim",buttons.aim,36.0)
+	_draw_stick()
+	_action("jump",buttons.jump,BTN_RADIUS)
+	_action("attack",buttons.attack,46)
+	if weapon_mode in [1,2]:_action("aim",buttons.aim,43)
 	_gear();_menu_icon()
 	if aim_toggle or weapon_mode in [1,2]:
 		var c:=size*.5
 		for v in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:
-			_line(c+v*5,c+v*12,Color(.97,.99,1,.95),1.5)
+			_line(c+v*4,c+v*13,INK,3.4)
+			_line(c+v*5,c+v*12,LIGHT,1.5)
+
+func _draw_stick()->void:
+	var c:=joy_origin
+	var active:=joystick_id!=NO_POINTER
+	var knob:=c+joy_value*(RADIUS-25)
+	var strength:=joy_value.length()
+	_disc(c,RADIUS,Color(INK,.54 if active else .43))
+	_ring(c,RADIUS,Color(LIGHT,.57))
+	_ring(c,RADIUS-13,Color(INK,.43),2)
+	for i in 4:
+		var a:=i*PI*.5
+		var axis:=Vector2.from_angle(a)
+		var d:=axis.orthogonal()
+		var p:=c+axis*(RADIUS-8)
+		var tint:=ACCENT if joy_value.dot(axis)>.42 else Color(LIGHT,.88)
+		draw_arc(c,RADIUS-5,a+.23,a+PI*.5-.23,18,Color(LIGHT,.36),2,true)
+		draw_polyline([p-axis*5-d*7,p,p-axis*5+d*7],tint,2.8,true)
+	if strength>.05:
+		var arc:=get_sprint_arc()
+		var sweep:=SPRINT_ARC_SWEEP*.5 if arc.visible else .2+strength*.42
+		draw_arc(c,RADIUS+1,joy_value.angle()-sweep,joy_value.angle()+sweep,36,ACCENT,6 if arc.visible else 3,true)
+		_line(c,knob,Color(ACCENT,.65),11)
+		_disc(c,5.5,ACCENT)
+	_disc(knob+Vector2.DOWN*4,32,Color(INK,.48))
+	_disc(knob,31,INK)
+	_disc(knob,28,ACCENT if active else LIGHT)
+	_ring(knob,24,Color(INK,.28),1)
+	# Slashed U echoes the wordmark.
+	draw_set_transform(knob)
+	draw_colored_polygon([Vector2(-10,-11),Vector2(-3,-11),Vector2(-7,5),Vector2(0,5),
+		Vector2(5,-11),Vector2(12,-11),Vector2(7,6),Vector2(1,11),Vector2(-9,11),Vector2(-13,6)],INK)
+	_line(Vector2(-16,6),Vector2(16,-6),ACCENT if active else LIGHT,2.2)
+	draw_set_transform(Vector2.ZERO)

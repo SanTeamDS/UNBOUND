@@ -3,9 +3,11 @@ extends Control
 const Symbols := preload("res://lab/hud/Symbols.gd")
 const GROUPS := ["Вождение","Камера","Свет","Телеметрия","Погода","Машина"]
 const VIEWS := ["Ближняя","Дальняя","Капот","Салон"]
-const ACCENT := Color("ff9c43")
-const DIM := Color("b0c1d4")
-const DARK := Color("101923")
+const Style := preload("res://game/ui/shell/BreakoutStyle.gd")
+var from_pause := false
+const ACCENT := Color("ff4815")
+const DIM := Color("e6d6c6")
+const DARK := Color("141310")
 var lab: Node
 var page := -1
 var selected := -1
@@ -63,17 +65,22 @@ func _page(index: int) -> void:
 				labels[2] = "Карта"
 				details[2] = lab.MAPS[lab.map_index]
 		6:
-			labels = lab.MAPS
-			details = ["Riverside","Без препятствий","Тестовые трассы"]
+			labels = lab.MAPS + ["Стресс-тест"]
+			details = ["Riverside","Без препятствий","Тестовые трассы","Автозаезд · 3 круга"]
 	queue_redraw()
 
-func close() -> void:
+func close(resume := false) -> void:
 	hide()
 	pointer = -2
+	var restore := from_pause and not resume
+	from_pause = false
+	if restore:
+		lab._reopen_pause(true)
+		return
 	lab.pause_game(false)
 
 func back() -> void:
-	if page < 0: close()
+	if page < 0 or from_pause: close()
 	elif page == 6: _page(5)
 	else: _page(-1)
 
@@ -87,7 +94,7 @@ func choose(index: int) -> void:
 	if page == 5 and index == 2 and lab.has_method("select_map"):
 		_page(6)
 		return
-	close()
+	close(true)
 	match page:
 		6: lab.select_map(index)
 		0:
@@ -187,10 +194,10 @@ func _step(direction: int) -> void:
 	queue_redraw()
 
 func _text(at: Vector2, value: String, px: int, color: Color) -> void:
-	draw_string(ThemeDB.fallback_font,at-Vector2(105,0),value,HORIZONTAL_ALIGNMENT_CENTER,210,px,color)
+	draw_string(Style.font(px >= 19),at-Vector2(105,0),value,HORIZONTAL_ALIGNMENT_CENTER,210,px,color)
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO,size),Color("07111d97"))
+	draw_rect(Rect2(Vector2.ZERO,size),Color("14131097"))
 	draw_set_transform(size/2,0,Vector2.ONE*_scale_factor())
 	var step := TAU/labels.size()
 	for i in labels.size():
@@ -200,8 +207,8 @@ func _draw() -> void:
 		for j in 33: poly.append(Vector2.from_angle(a+step*(0.5-j/32.0)-0.028+0.056*j/32.0)*111)
 		var focus := selected == i
 		var active: bool = i == lab.map_index if page == 6 else i == [lab.drive_mode,lab.camera_mode,-1,lab.telemetry.level,lab.menu.state.weather,-1,-1][page if page>=0 else 6]
-		draw_colored_polygon(poly, ACCENT if focus else Color("132130f5"))
-		draw_arc(Vector2.ZERO,306,a-step/2+0.02,a+step/2-0.02,40,ACCENT if active or focus else Color("445466"),4,true)
+		draw_colored_polygon(poly, ACCENT if focus else Color("211f1cf5"))
+		draw_arc(Vector2.ZERO,306,a-step/2+0.02,a+step/2-0.02,40,ACCENT if active or focus else Color("76685c"),4,true)
 		var p := Vector2.from_angle(a)*211
 		var color := DARK if focus else Color.WHITE
 		if page == -1: _icon(i,p-Vector2(0,32),DARK if focus else ACCENT)
@@ -217,10 +224,10 @@ func _draw() -> void:
 		_text(p+Vector2(0,y),labels[i],23,color)
 		_text(p+Vector2(0,y+25),details[i],17,DARK if focus else DIM)
 	draw_circle(Vector2.ZERO,101,DARK,true,-1,true)
-	draw_arc(Vector2.ZERO,100,0,TAU,100,Color("657586"),2,true)
+	draw_arc(Vector2.ZERO,100,0,TAU,100,Color("ff4815"),2,true)
 	if page == 0 and selected >= 0 and selected < lab.menu.MODES.size():
 		_text(Vector2(0,-44),labels[selected],19,ACCENT)
-		draw_multiline_string(ThemeDB.fallback_font,Vector2(-87,-17),lab.menu.MODE_HINTS[selected],HORIZONTAL_ALIGNMENT_CENTER,174,15)
+		draw_multiline_string(Style.font(),Vector2(-87,-17),lab.menu.MODE_HINTS[selected],HORIZONTAL_ALIGNMENT_CENTER,174,15)
 		_text(Vector2(0,62),"Назад",15,DIM)
 		return
 	_text(Vector2(0,-25),"П А У З А",15,ACCENT)

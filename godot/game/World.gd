@@ -12,6 +12,14 @@ var modal := false
 var remote := false
 var notice := Label.new()
 var notice_left := 0.0
+var _action_state := ""
+var _action_pad := -2
+var _action_remote := false
+var _action_near := false
+var pause_panel := preload("res://game/ui/shell/PauseMenu.gd").new()
+var preview_settings := false
+var _previous_back := true
+var _action_device: StringName
 
 func _ready() -> void:
 	presentation.bind_atmosphere($World, $Sun)
@@ -20,12 +28,16 @@ func _ready() -> void:
 	add_child(presentation)
 	add_child(parking)
 	parking.setup()
+	for vehicle in [car,parking.cars.Hatch.body,parking.cars.Offroad.body]:
+		preload("res://game/interaction/ChassisOcclusion.gd").new().attach(vehicle)
 	player.name = "Player"
 	player.position = _foot_spawn()
 	add_child(player)
 	player.setup(preload("res://game/player/native_humanoid.gd").new())
 	var denim := preload("res://game/player/denim_display.gd").new()
 	denim.attach(player.rig)
+	# Cover the diagonal to the far bank from either end of the district.
+	player.camera.far = 240.0
 	player.set_camera_angles(PI if in_city else -PI/2,0.20)
 	controls.driving_host = self
 	hud.get_parent().add_child(controls)
@@ -48,6 +60,14 @@ func _ready() -> void:
 	driver.command_sink = _drive
 	driver.pad_changed.connect(_pad_changed)
 	controls.pad_id = driver.pad
+	_previous_back = get_tree().quit_on_go_back
+	get_tree().quit_on_go_back = false
+	hud.get_parent().add_child(pause_panel)
+	pause_panel.resume_requested.connect(_resume)
+	pause_panel.settings_requested.connect(_pause_settings)
+	pause_panel.maps_requested.connect(_pause_maps)
+	pause_panel.home_requested.connect(_return_home)
+	notice.add_theme_font_override("font", preload("res://game/ui/shell/BreakoutStyle.gd").font())
 	rig.sweep.collision_mask = 1 | 8 | 16
 	rig.sweep.exclude = [car.get_rid(),player.get_rid()]
 	_ownership("foot")
@@ -55,6 +75,14 @@ func _ready() -> void:
 	var first := int(get_tree().get_meta("resume_map",0))
 	get_tree().remove_meta("resume_map")
 	if first != 0: select_map(first)
+	if preview_settings:
+		menu.return_to_shell = true
+		menu.closed.connect(_preview_closed, CONNECT_ONE_SHOT)
+		menu.open()
+		menu._section(0)
+	elif get_tree().has_meta("unbound_resume_pause"):
+		get_tree().remove_meta("unbound_resume_pause")
+		_reopen_pause()
 	if OS.get_cmdline_user_args().has("--merge-smoke"):
 		_smoke.call_deferred()
 
@@ -67,15 +95,37 @@ func _foot_spawn() -> Vector3:
 
 func apply_quality(ceiling: float, fps: int) -> void:
 	super(ceiling, fps)
-	presentation.tune_lighting(menu.state.ao, menu.state.lod >= 3, get_node_or_null("LocalReflection"))
+	var meter = display_effects.exposure if menu.state.auto_exposure and in_city else null
+	presentation.tune_lighting(menu.state.ao, menu.state.lod >= 3, get_node_or_null("LocalReflection"),meter)
 
 func _sync_surface() -> void:
 	if not presentation.is_inside_tree() or not is_instance_valid(city.district):return
+	city.district.water_map.gradual = true
 	presentation.sync_driving_stage(self)
+	$Rain.set_city_cover(city.district.cover.texture if in_city else null)
 	parking.set_wetness(road_water)
+
+func pool_level() -> float:
+	return city.district.water_map.level
+
+func restore_pool_level(value: float) -> void:
+	var pools = city.district.water_map
+	pools.level = value
+	pools.surface.set_shader_parameter("wet",value)
+
+func _dry_road(dt: float) -> void:
+	super(dt)
+	if in_city and road_water > 0.0:
+		city.district.water_map.advance(dt,road_water,presentation.rain_rate,car,
+				menu.state.weather_fx > 0 and city.district.enable_effects)
 
 func _driving() -> bool:
 	return remote or session.state=="drive"
+
+func _follow_camera(pose: Transform3D, dt: float) -> void:
+	# The pedestrian has a separate camera. Keep reset/handoff snaps and wheel shadows.
+	if dt == 0.0 or camera.current or _driving():
+		super(pose, dt)
 
 func _drive(steer:float,gas:float,brake:float,hand:float) -> void:
 	if remote:
@@ -106,14 +156,24 @@ func _ownership(state:String) -> void:
 	hud.queue_redraw()
 
 func _update_action() -> void:
+	# The vehicle model stays fixed for the lifetime of this World.
+	if _action_state == session.state and _action_pad == pad and _action_remote == remote and _action_near == controls.vehicle_near and _action_device == hud.last_device:
+		return
+	_action_device = hud.last_device
+	_action_state = session.state
+	_action_pad = pad
+	_action_remote = remote
+	_action_near = controls.vehicle_near
 	var action := hud.interaction
-	var key := "" if OS.has_feature("mobile") else (" · Y" if pad>=0 else " · C")
-	action.disabled = session.state not in ["drive","foot"]
+	var key := "" if _action_device == &"touch" else (" · Y" if _action_device == &"gamepad" else " · C")
+	var disabled := session.state != "drive" and session.state != "foot"
 	if vehicle_id!=0:
 		action.text = ("К герою" if remote else "Тест") + key
 	else:
 		action.text = ("Выйти" if _driving() else "Сесть") + key
-		action.disabled = action.disabled or (not _driving() and not controls.vehicle_near)
+		disabled = disabled or (not _driving() and not controls.vehicle_near)
+	if action.disabled != disabled:
+		action.disabled = disabled
 
 func _notice(message:String) -> void:
 	notice.text = message
@@ -170,6 +230,61 @@ func pause_game(active:bool) -> void:
 	_sync_foot_input()
 	controls._clear_gameplay()
 
+func open_pause() -> void:
+	if modal or resetting or not is_node_ready(): return
+	pause_game(true)
+	pause_panel.open(hud.last_device)
+
+func _resume() -> void:
+	pause_panel.close()
+	pause_game(false)
+
+func _pause_settings() -> void:
+	pause_panel.close()
+	menu.closed.connect(_settings_closed, CONNECT_ONE_SHOT)
+	menu.open()
+
+func _settings_closed(reload_required: bool) -> void:
+	if reload_required:
+		get_tree().set_meta("unbound_resume_pause", true)
+	else:
+		_reopen_pause()
+
+func _reopen_pause(from_maps := false) -> void:
+	pause_game(true)
+	pause_panel.open(hud.last_device, not from_maps, from_maps)
+
+func _pause_maps() -> void:
+	pause_panel.close()
+	radial.open()
+	radial.from_pause = true
+	radial._page(6)
+
+func _preview_closed(_reload_required: bool) -> void:
+	if menu.csv.button_pressed:
+		get_tree().set_meta("resume_csv", true)
+	_return_home()
+
+func _return_home() -> void:
+	var shell := load("res://game/ui/shell/MainMenu.tscn").instantiate() as Control
+	shell.set("return_focus", 1 if preview_settings else 0)
+	pause_panel.close()
+	var tree := get_tree()
+	if tree.change_scene_to_node(shell) == OK:
+		tree.paused = false
+	else:
+		shell.free()
+		if preview_settings: menu.open()
+		else: _reopen_pause()
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or not is_node_ready(): return
+	if pause_panel.visible: return # Its MenuInput owns this notification.
+	if tuning.visible: tuning.close()
+	elif menu.visible: menu._request_exit()
+	elif radial.visible: radial.back()
+	elif not modal: open_pause.call_deferred()
+
 func over_toolbar(point:Vector2) -> bool:
 	for button in hud._toolbar:
 		if button.visible and button.get_global_rect().has_point(point):return true
@@ -184,6 +299,9 @@ func toggle_course() -> void:
 	open_maps()
 
 func select_map(index:int) -> void:
+	if index == MAPS.size() and not resetting:
+		get_tree().change_scene_to_file("res://game/stress/CityStress.tscn")
+		return
 	if index==map_index or index<0 or index>=MAPS.size() or resetting:return
 	if session.state not in ["drive","foot"]:
 		_notice("Дождитесь окончания посадки или выхода")
@@ -256,7 +374,9 @@ func _input(event:InputEvent) -> void:
 	if key==KEY_C or button==JOY_BUTTON_Y:interact()
 	elif key==KEY_T:open_maps()
 	elif key==KEY_TAB or button==JOY_BUTTON_BACK:open_radial()
-	elif key==KEY_ESCAPE or button==JOY_BUTTON_START:menu.open()
+	elif key==KEY_ESCAPE or button==JOY_BUTTON_START:
+		hud.observe_input(event)
+		open_pause()
 	elif key==KEY_BACKSPACE:reset()
 	elif _driving() and (key==KEY_V or button==JOY_BUTTON_RIGHT_STICK):change_view()
 	elif _driving():
@@ -281,5 +401,6 @@ func _process(dt:float) -> void:
 	super(dt)
 
 func _exit_tree() -> void:
+	get_tree().quit_on_go_back = _previous_back
 	if not parking.get_parent():parking.free()
 	super()
