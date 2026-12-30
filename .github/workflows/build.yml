@@ -20,8 +20,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install export templates
+        working-directory: /github/workspace
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq unzip wget
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          wget -q https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz -O /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/godot-templates
+          cp /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+
       - name: Prepare build directory
         run: mkdir -p build
+
+      - name: Disable icon metadata for headless export
+        run: sed -i 's|^config/icon=.*|config/icon=""|' project.godot
 
       - name: Export Windows
         run: godot --headless --path . --export-release "Windows Desktop" build/UNBOUND.exe
