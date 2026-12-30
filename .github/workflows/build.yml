@@ -46,7 +46,7 @@ jobs:
         run: godot --headless --path . --export-release "Windows Desktop" build/UNBOUND.exe
 
       - name: Export Android
-        run: godot --headless --path . --export-debug "Android" build/UNBOUND-debug.apk
+        run: |`n          echo "JAVA_HOME=$JAVA_HOME ANDROID_HOME=$ANDROID_HOME"`n          godot --headless --path . --export-debug "Android" build/UNBOUND-debug.apk
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -61,3 +61,4 @@ jobs:
           files: |
             godot/build/UNBOUND.exe
             godot/build/UNBOUND-debug.apk
+
