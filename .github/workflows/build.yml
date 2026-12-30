@@ -57,7 +57,7 @@ jobs:
           echo "JAVA_HOME=$JAVA_HOME ANDROID_HOME=$ANDROID_HOME"
           godot --headless --path . --export-debug "Android" build/UNBOUND-debug.apk
 
-      - name: Upload build artifacts
+      - name: Sign Android APK`n        run: |`n          APKSIGNER=$(find "${ANDROID_HOME:-/opt/android-sdk}" -type f -name apksigner | head -n 1)`n          "$APKSIGNER" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey build/UNBOUND-debug.apk`n          "$APKSIGNER" verify --verbose build/UNBOUND-debug.apk`n`n      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: unbound-builds
@@ -70,3 +70,4 @@ jobs:
           files: |
             godot/build/UNBOUND.exe
             godot/build/UNBOUND-debug.apk
+
