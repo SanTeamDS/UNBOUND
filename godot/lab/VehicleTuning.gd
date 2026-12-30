@@ -274,7 +274,8 @@ func open() -> void:
 	if visible or not lab.is_node_ready() or lab.radial.visible: return
 	from_menu = lab.menu.visible
 	if from_menu:
-		if lab.menu.editing or lab.menu.confirmation.visible: return
+		if lab.menu.editing or lab.menu.confirmation.visible or lab.menu.comparing: return
+		if lab.menu.bindings and lab.menu.bindings.pending!="": return
 		previous_focus = get_viewport().gui_get_focus_owner()
 		lab.menu.pad_direction = Vector2i.ZERO
 		lab.menu.held.clear()

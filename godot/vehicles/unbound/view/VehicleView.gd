@@ -237,7 +237,12 @@ func attach(car: RigidBody3D) -> void:
 			"Sport_Automotive_Glass":
 				windows = mat
 				_glass = mat
-				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+				# The depth prepass makes panes opaque to headlights. Separate
+				# shadow coverage from the camera-dependent cockpit tint.
+				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				var pane_shadow := ShaderMaterial.new()
+				pane_shadow.shader = preload("res://vehicles/unbound/view/glass_shadow.gdshader")
+				mat.next_pass = pane_shadow
 				mat.albedo_color = Color(0.054,0.083,0.084,0.54)
 				mat.roughness = 0.075
 				mat.metallic_specular = 0.54
@@ -329,6 +334,9 @@ func attach(car: RigidBody3D) -> void:
 		if offroad: beam.position = Vector3(side*0.76,1.39,-2.36)
 		beam.rotation_degrees.x = -7
 		beam.spot_range = 28
+		beam.shadow_enabled = true
+		beam.shadow_blur = 1.05
+		beam.light_specular = 0.32
 		beam.spot_angle = 29
 		beam.light_energy = 5
 		beams.append(beam)
@@ -342,6 +350,9 @@ func attach(car: RigidBody3D) -> void:
 		backup.light_color = Color("edf5ff")
 		backup.light_energy = 2.5
 		backup.spot_range = 8.0
+		backup.shadow_enabled = true
+		backup.shadow_blur = 1.05
+		backup.light_specular = 0.32
 		backup.spot_angle = 40.0
 		backup.spot_angle_attenuation = 0.62
 		backup.spot_attenuation = 0.65

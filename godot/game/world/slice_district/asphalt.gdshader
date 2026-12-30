@@ -4,6 +4,7 @@ uniform bool street_lit;
 
 #if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 #include "cloud_shadow.gdshaderinc"
+#include "road_film.gdshaderinc"
 #define ROAD_FILTER filter_linear_mipmap_anisotropic
 #else
 #define ROAD_FILTER filter_linear_mipmap
@@ -58,6 +59,16 @@ void fragment() {
 	float grit = 0.88;
 	if (!street_lit || wetness > 0.0) { grit = texture(finish,a).r; }
 #endif
+	float film = 0.0;
+	float porosity = 0.0;
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+	if (wetness > 0.0) {
+		film = road_film(UV);
+		porosity = smoothstep(-0.15, 0.23, age + 0.46*warp + dust - 0.24*repair - oil);
+		// Exposed grain breaks up the fringe, never the deep water.
+		film += film * (1.0-film) * (0.90 - 1.80*porosity);
+	}
+#endif
 	if (detail > 0) {
 		vec2 n = texture(relief,a).rg * 2.0 - 1.0;
 #if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
@@ -79,20 +90,28 @@ void fragment() {
 			grit = mix(grit, texture(finish,b).r, blend);
 		}
 #endif
-		NORMAL_MAP = normalize(vec3(slope * strength, 1.0)) * 0.5 + 0.5;
+		float relief_scale = mix(1.0 + wetness * porosity * 0.58, 0.045, film);
+		NORMAL_MAP = normalize(vec3(slope * strength * relief_scale, 1.0)) * 0.5 + 0.5;
 	}
 	vec3 road = stone * tint.rgb * vec3(0.97,1.0,0.93);
-	road *= 1.0 + age * 0.52;
+	road *= 1.0 + age * 0.62;
 	road *= 1.0 - repair * 0.39;
 	road *= 1.0 - min(0.62, oil * 1.26);
 	road = mix(road, vec3(0.20,0.157,0.108) * (1.0-wetness*0.52), dust * 0.91);
 	road *= 1.0 - 0.88 * split;
 #if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
 	if (detail == 2) { road *= cloud_light(vec3(UV.x,0.0,UV.y)); }
+	road *= mix(1.0, mix(0.65, 1.14, porosity), wetness) * (1.0 - 0.31*film);
 #endif
 	ALBEDO = road;
 	if (street_lit) {
 		EMISSION = road * street_light(UV) * (1.1 + wetness * 0.6);
 	}
 	ROUGHNESS = clamp(rough * (grit + 0.09*age - 0.16*repair - 0.68*oil + 0.32*dust + 0.2*split), 0.12, 1.0);
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+	// Keep the water highlight in the opaque pass so SSR can resolve it.
+	float pavement = clamp(ROUGHNESS + wetness * (0.25*porosity - 0.085), 0.12, 1.0);
+	ROUGHNESS = mix(pavement, 0.064, film);
+	SPECULAR = mix(0.50, 0.36, film);
+#endif
 }

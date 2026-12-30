@@ -53,13 +53,19 @@ func setup() -> void:
 		cars[model] = adapter
 
 func _use_shadow_lod(shell: MeshInstance3D, mobile: bool) -> void:
-	# Cascade passes need the silhouette, not full panel tessellation.
-	# Share the mesh and surface overrides so windows stay transparent.
+	# Keep the live glass material, including its fractional shadow pass.
 	var caster := MeshInstance3D.new()
 	caster.name = "ShellShadow"
-	caster.mesh = shell.mesh
-	for i in shell.mesh.get_surface_count():
-		caster.set_surface_override_material(i, shell.get_surface_override_material(i))
+	if shell.mesh.has_meta("parking_depth") and shell.mesh.has_meta("parking_sources"):
+		caster.mesh = shell.mesh.get_meta("parking_depth")
+		var sources: PackedInt32Array = shell.mesh.get_meta("parking_sources")
+		for i in sources.size():
+			if sources[i] >= 0:
+				caster.set_surface_override_material(i,shell.get_active_material(sources[i]))
+	else:
+		caster.mesh = shell.mesh
+		for i in shell.mesh.get_surface_count():
+			caster.set_surface_override_material(i, shell.get_surface_override_material(i))
 	caster.lod_bias = 0.08 if mobile else 0.15
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	caster.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

@@ -62,4 +62,10 @@ void fragment() {
 	ROUGHNESS = mix(0.22, 0.055, pool);
 	SPECULAR = 0.42;
 	ALPHA = smoothstep(0.0, 0.4, depth_mm) * mix(0.68, 0.91, pool);
+#if CURRENT_RENDERER == RENDERER_FORWARD_PLUS
+	// The opaque pavement carries SSR. Overlay only the moving water and
+	// absorption, keeping the aggregate visible through shallow edges.
+	float disturbance = min(1.0, foam + rainfall * 0.35);
+	ALPHA = smoothstep(0.0, 1.8, depth_mm) * (0.10 + 0.16*pool + 0.27*disturbance);
+#endif
 }

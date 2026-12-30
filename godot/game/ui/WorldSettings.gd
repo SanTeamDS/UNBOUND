@@ -16,10 +16,13 @@ const PAGES=[
     [["time","Время суток",[0,1,2,3,4],["День","Ночь","Рассвет","Закат","Цикл"]],["weather","Погода",[0,1,2,3],["Сухо","Мокро","Дождь","Ливень"]],["density","Плотность",[0,1,2],["Normal","Dense","Stress"]],["detail","Детализация",[0,1,2],["Low","Med","High"]],["lamps","Фонари",BOOL,OFF_ON],["quality","Эффекты погоды",[0,1,2],["Low","Med","High"]]],
     [["shadow","Карта теней",[0,1024,2048,4096],["Off","1024","2048","4096"]],["distance","Дальность теней",[20.,35.,55.,75.,100.,150.],["20","35","55","75","100","150"]],["cascades","Каскады",[1,2,4],["1","2","4"]],["af","Фильтрация",[0,1,2,3,4],["Off","2×","4×","8×","16×"]],["probe","Локальные отражения",BOOL,OFF_ON],["glow","Свечение",BOOL,OFF_ON]],
     [["filter","Реконструкция",["bilinear","fsr1","fsr2"],["Linear","FSR 1","FSR 2"]],["sharpness","Резкость",[.25,.5,1.,1.5,2.],[".25",".5","1","1.5","2"]],["ssao","SSAO",BOOL,OFF_ON],["ssr","SSR",BOOL,OFF_ON],["gi","SDFGI",BOOL,OFF_ON],["ssil","SSIL",BOOL,OFF_ON]],
+    [["ssao_quality","Качество SSAO",[0,1,2],["Выкл.","Среднее","Высокое"]],["ssr_quality","Качество SSR",[0,1,2],["Выкл.","Среднее","Высокое"]],["shadow_softness","Мягкость теней",[0,1,2],["Резкие","Баланс","Мягкие"]],["motion_blur_strength","Сила размытия",[0.0,.25,.5,.75,1.0],["0","25","50","75","100"]]],
+    [["dlss","DLSS",["off","quality","balanced","performance","ultra_performance"],["Выкл.","Качество","Баланс","Производительность","Ультра-производительность"]],["dlss_mode","Режим DLSS",["quality","balanced","performance","ultra_performance"],["Качество","Баланс","Производительность","Ультра-производительность"]],["dlss_sharpness","Резкость DLSS",[0.0,.25,.5,.75,1.0],["0","25","50","75","100"]],["frame_generation","Генерация кадров",BOOL,OFF_ON],["reflex","NVIDIA Reflex",BOOL,OFF_ON]],
+    [["rtgi_quality","Качество RTGI",[0,1,2],["Быстродействие","Баланс","Качество"]],["rt_shadow_quality","Качество RT-теней",[0,1,2],["Быстродействие","Баланс","Качество"]],["rt_reflection_quality","Качество RT-отражений",[0,1,2],["Быстродействие","Баланс","Качество"]],["rt_shadows","RT-тени",BOOL,OFF_ON],["rtgi","RT-глобальное освещение",BOOL,OFF_ON],["rt_wet_road","RT-отражения",BOOL,OFF_ON]],
     [["fog","Объёмный туман",BOOL,OFF_ON],["auto_exposure","Автоэкспозиция",BOOL,OFF_ON],["color_grade","Цветокоррекция",BOOL,OFF_ON],["motion_blur","Размытие",BOOL,OFF_ON],["effects","Частицы и брызги",BOOL,OFF_ON],["road_volume","Звук дороги",[0.,.25,.5,.75,1.],["0","25","50","75","100"]]],
     [["wipers","Дворники",[0,1,2,3],["Авто","Выкл.","Медл.","Быстро"]],["finish","Отделка кузова",[0,1,2],["Low","Med","High"]],["dirt","Загрязнение",[0.,.25,.5,.75,1.],["0","25","50","75","100"]],["coat","Лак кузова",BOOL,OFF_ON]]
 ]
-const TABS=["Экран","Мир","Тени и свет","Forward+","Эффекты","Автомобиль"]
+const TABS=["Экран","Мир","Тени и свет","Forward+","Расширенные","DLSS / кадры","RT-качество","Эффекты","Автомобиль"]
 var service: Node
 var page := 0
 var font: Font
@@ -101,7 +104,7 @@ func _section(index: int) -> void:
     rows.clear()
     rects.clear()
     for row in PAGES[page]:
-        if row[0]=="preset" or service.available(row[0]):
+        if row[0]=="preset" or service.available(row[0]) or (service.has_method("supported") and service.supported(row[0])):
             rows.append(row)
     queue_redraw()
 
@@ -109,6 +112,10 @@ func _accept() -> void:
     if rows.is_empty(): return
     var row: Array=rows[cursor]
     var key: String=row[0]
+    if service.has_method("is_feature_available") and not service.is_feature_available(key):
+        options.clear()
+        queue_redraw()
+        return
     if options.is_empty():
         var allowed: Array=service.allowed_values(key) if key!="preset" else []
         for i in row[2].size():
@@ -227,6 +234,8 @@ func _draw() -> void:
         var value: Variant=profile if key=="preset" else state.get(key)
         var selected: int=row[2].find(value)
         var caption: String=row[3][selected] if selected>=0 else ("Свой" if key=="preset" else str(value))
+        if service.has_method("is_feature_available") and not service.is_feature_available(key):
+            caption="Скоро"
         var field:=Rect2(card.end.x-250*s,card.get_center().y-21*s,234*s,42*s)
         draw_style_box(styles.chip,field)
         _center(caption+"   ▾",field,roundi(16*s))

@@ -20,6 +20,11 @@ var pause_panel := preload("res://game/ui/shell/PauseMenu.gd").new()
 var preview_settings := false
 var _previous_back := true
 var _action_device: StringName
+var _seat_focus := Vector3.ZERO
+var _seat_turn := 0.0
+var _seat_pitch := 0.0
+var _seat_start := Transform3D.IDENTITY
+var _seat_fov := 0.0
 
 func _ready() -> void:
 	presentation.bind_atmosphere($World, $Sun)
@@ -32,12 +37,12 @@ func _ready() -> void:
 		preload("res://game/interaction/ChassisOcclusion.gd").new().attach(vehicle)
 	player.name = "Player"
 	player.position = _foot_spawn()
+	player.camera = camera
+	player.camera_base_fov = base_fov
 	add_child(player)
 	player.setup(preload("res://game/player/native_humanoid.gd").new())
 	var denim := preload("res://game/player/denim_display.gd").new()
 	denim.attach(player.rig)
-	# Cover the diagonal to the far bank from either end of the district.
-	player.camera.far = 240.0
 	player.set_camera_angles(PI if in_city else -PI/2,0.20)
 	controls.driving_host = self
 	hud.get_parent().add_child(controls)
@@ -94,14 +99,20 @@ func _foot_spawn() -> Vector3:
 	return _vehicle_spawn() * Vector3(-2.2,0,1.10)
 
 func apply_quality(ceiling: float, fps: int) -> void:
+	player.camera_base_fov = base_fov
+	presentation.detach_road_rt()
 	super(ceiling, fps)
 	var meter = display_effects.exposure if menu.state.auto_exposure and in_city else null
 	presentation.tune_lighting(menu.state.ao, menu.state.lod >= 3, get_node_or_null("LocalReflection"),meter)
+	presentation.sync_city_rt(self)
 
 func _sync_surface() -> void:
 	if not presentation.is_inside_tree() or not is_instance_valid(city.district):return
 	city.district.water_map.gradual = true
 	presentation.sync_driving_stage(self)
+	for adapter in parking.cars.values():
+		adapter.body.water_map = city.district.water_map
+	presentation.sync_city_rt(self)
 	$Rain.set_city_cover(city.district.cover.texture if in_city else null)
 	parking.set_wetness(road_water)
 
@@ -111,7 +122,6 @@ func pool_level() -> float:
 func restore_pool_level(value: float) -> void:
 	var pools = city.district.water_map
 	pools.level = value
-	pools.surface.set_shader_parameter("wet",value)
 
 func _dry_road(dt: float) -> void:
 	super(dt)
@@ -123,9 +133,37 @@ func _driving() -> bool:
 	return remote or session.state=="drive"
 
 func _follow_camera(pose: Transform3D, dt: float) -> void:
-	# The pedestrian has a separate camera. Keep reset/handoff snaps and wheel shadows.
-	if dt == 0.0 or camera.current or _driving():
+	if _driving():
 		super(pose, dt)
+	elif session.state in ["enter","exit"] and dt > 0.0:
+		_follow_seat(pose,dt)
+
+func _follow_seat(pose: Transform3D, dt: float) -> void:
+	# Use the validated door animation as the clock. A blocked door also
+	# stops the camera. Orbit the focus instead of cutting through the car.
+	var entering := session.state == "enter"
+	var phase := lerpf(session.previous_phase,session.phase,Engine.get_physics_interpolation_fraction())
+	var w := smoothstep(0.0,1.0,phase)
+	var heading := atan2(pose.basis.z.x,pose.basis.z.z)
+	var yaw := session.eye_yaw + _seat_turn*w
+	orbit = Vector2(angle_difference(heading,yaw),clampf(session.eye_pitch-_seat_pitch,-0.18,1.05))
+	camera.transform = Transform3D.IDENTITY
+	rig.update(camera,arm,pose,car.linear_velocity,car.angular_velocity.y,rig.CLOSE,
+			drive_mode == 2,orbit,base_fov,camera_motion,dt,true)
+	# Both endpoints face the same azimuth, so the lens follows an arc.
+	var pivot := _seat_focus + Vector3.UP*player.CAMERA_HEIGHT
+	var foot := player.walk_camera_pose(pivot,yaw,session.eye_pitch)
+	var goal := foot.interpolate_with(arm.global_transform,w)
+	var progress := w if entering else 1.0-w
+	var ease := smoothstep(0.0,0.15,progress)
+	goal = _seat_start.interpolate_with(goal,ease)
+	camera.fov = lerpf(_seat_fov,base_fov,ease)
+	var sweep := rig.sweep
+	sweep.transform.origin = pivot.lerp(sweep.transform.origin,w)
+	sweep.motion = goal.origin-sweep.transform.origin
+	var safe := get_world_3d().direct_space_state.cast_motion(sweep)[0]
+	goal.origin = sweep.transform.origin + sweep.motion*safe
+	arm.global_transform = goal
 
 func _drive(steer:float,gas:float,brake:float,hand:float) -> void:
 	if remote:
@@ -142,15 +180,27 @@ func _ownership(state:String) -> void:
 	hud.view_button.disabled = not driving
 	hud.map_button.text = MAPS[map_index]
 	city.set_stream_focus(car if driving else player)
+	player.camera_control_enabled = not remote
+	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON if session.foot_mode() and not driving else Node.PHYSICS_INTERPOLATION_MODE_OFF
+	if state in ["enter","exit"]:
+		_seat_start = camera.global_transform
+		_seat_fov = camera.fov
+		# Pick the shortest arc once, even if the chassis wobbles around +/- PI.
+		_seat_turn = angle_difference(session.eye_yaw,car.global_rotation.y) if state=="enter" else 0.0
+		_seat_pitch = session.eye_pitch
+		_seat_focus = player.global_position if state=="enter" else session.anchor("exit_left")
 	if driving:
-		camera.make_current()
-		_reset_camera()
+		var current := camera.global_transform
+		camera.transform = Transform3D.IDENTITY
+		arm.global_transform = current
+		finger = -1
+		idle = 0.0
+		snap = true
 	else:
-		if state=="exit":
-			player.camera.global_transform = camera.global_transform
-		player.camera.make_current()
 		player.rig.show()
-		set_view(0)
+		if camera_mode != rig.CLOSE:
+			set_view(rig.CLOSE)
+	camera.reset_physics_interpolation()
 	_read()
 	_update_action()
 	hud.queue_redraw()
@@ -214,7 +264,7 @@ func set_view(index:int) -> void:
 func _sync_foot_input() -> void:
 	var active := session.foot_mode() and not remote and not modal
 	controls.set_process_input(active)
-	controls.visible = active and OS.has_feature("mobile") and not (driver.hide_touch_with_pad and pad >= 0)
+	controls.visible = active and (OS.has_feature("mobile") or driver.force_touch) and not (driver.hide_touch_with_pad and pad >= 0)
 
 func _pad_changed(device:int) -> void:
 	controls.pad_id = device

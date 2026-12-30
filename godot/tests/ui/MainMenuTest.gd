@@ -1,6 +1,7 @@
 extends SceneTree
 
 const MAIN_MENU := preload("res://game/ui/shell/MainMenu.tscn")
+const WORLD := "res://game/World.tscn"
 const ROOT_LABELS := ["Запуск", "Настройки", "Моды (скоро)", "Лаборатория (скоро)", "Авторы", "Выход"]
 const ROOT_DISABLED := [false, false, true, true, false, false]
 
@@ -45,20 +46,39 @@ func _run() -> void:
 	_check(buttons[0].has_focus(), "Up moves focus back to Launch")
 	await _press_key(KEY_DOWN)
 	await _press_key(KEY_ENTER)
-	var settings: Control = navigator.current_screen()
-	_check(_subscreen_has_focus(settings, main) and navigator.depth() == 2,
-		"Enter opens Settings with focus inside the screen")
+	_check(menu.loading and not navigator.visible and not menu.controls.is_processing_input(),
+		"Loading hides the menu and locks menu navigation")
 	await _press_key(KEY_ESCAPE)
-	_check(navigator.current_screen() == main and navigator.depth() == 1 and buttons[1].has_focus(),
-		"Escape dismisses Settings and restores focus to its main menu action")
-	_check(_buttons(main) == buttons and buttons.map(func(button: Button) -> bool: return button.disabled) == ROOT_DISABLED,
-		"Dismissing Settings leaves the main menu actions unchanged")
+	if not _check(await _wait_for_scene(WORLD) and current_scene.preview_settings,
+			"Enter opens World in settings preview mode"):
+		quit(1)
+		return
+	var settings = current_scene.menu
+	var focused := root.gui_get_focus_owner()
+	_check(settings.is_visible_in_tree() and focused != null and settings.is_ancestor_of(focused),
+		"Full-screen Settings owns focus")
+	await _press_key(KEY_ESCAPE)
+	if not _check(await _wait_for_scene(MAIN_MENU.resource_path),
+			"Escape returns from unchanged Settings without confirmation"):
+		quit(1)
+		return
+	menu = current_scene
+	navigator = menu.navigator
+	main = navigator.current_screen()
+	if not _check(main != null and navigator.depth() == 1 and _labels(_buttons(main)) == ROOT_LABELS,
+			"Returning from Settings restores the main menu without the splash"):
+		quit(1)
+		return
+	buttons = _buttons(main)
+	_check(buttons[1].has_focus(), "Escape restores focus to Settings")
+	_check(buttons.map(func(button: Button) -> bool: return button.disabled) == ROOT_DISABLED,
+		"Returning from Settings preserves disabled actions")
 
 	await _press_key(KEY_DOWN)
 	_check(buttons[4].has_focus(), "Down skips both disabled actions and focuses Credits")
 	await _press_key(KEY_ENTER)
 	var credits: Control = navigator.current_screen()
-	_check(_subscreen_has_focus(credits, main) and credits != settings and navigator.depth() == 2,
+	_check(_subscreen_has_focus(credits, main) and navigator.depth() == 2,
 		"Enter opens Credits with focus inside the screen")
 	await _press_key(KEY_ESCAPE)
 	_check(navigator.current_screen() == main and navigator.depth() == 1 and buttons[4].has_focus(),
@@ -69,7 +89,7 @@ func _run() -> void:
 	await _press_key(KEY_ENTER)
 	var exit_confirmation: Control = navigator.current_screen()
 	_check(_subscreen_has_focus(exit_confirmation, main) and exit_confirmation != credits
-		and exit_confirmation != settings and navigator.depth() == 2,
+		and navigator.depth() == 2,
 		"Enter opens the Exit confirmation with focus inside the screen")
 	await _press_key(KEY_ESCAPE)
 	_check(navigator.current_screen() == main and navigator.depth() == 1 and buttons[5].has_focus(),
@@ -77,24 +97,26 @@ func _run() -> void:
 
 	await _press_key(KEY_UP)
 	await _press_key(KEY_UP)
-	await _press_key(KEY_ENTER)
-	await _press_key(KEY_RIGHT)
-	await _press_key(KEY_ESCAPE)
-	_check(navigator.depth() == 3, "Changed settings require confirmation")
-	await _press_key(KEY_ESCAPE)
-	_check(navigator.current_screen() == settings, "Back keeps editing the draft")
-	await _press_key(KEY_LEFT)
-	await _press_key(KEY_ESCAPE)
-	_check(navigator.current_screen() == main, "Restoring the original value removes the prompt")
 	await _press_key(KEY_UP)
+	_check(buttons[0].has_focus(), "Up returns to Launch across disabled actions")
 	await _press_key(KEY_ENTER)
-	for i in 12:
-		await process_frame
-		if current_scene != null and current_scene != menu:
-			break
-	_check(current_scene != null and current_scene.scene_file_path == "res://game/World.tscn",
-		"Launch transfers input to World")
+	_check(await _wait_for_scene(WORLD) and not current_scene.preview_settings and not current_scene.menu.visible,
+		"Launch transfers input to World with Settings closed")
+	if current_scene: current_scene.queue_free()
+	await process_frame
+	await process_frame
 	quit(0 if failures == 0 else 1)
+
+
+func _wait_for_scene(path: String) -> bool:
+	# Threaded resource loading follows wall time, even at a fixed simulation FPS.
+	var deadline := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline:
+		if current_scene != null and current_scene.scene_file_path == path:
+			return true
+		OS.delay_msec(10)
+		await process_frame
+	return false
 
 
 func _subscreen_has_focus(screen: Control, main: Control) -> bool:

@@ -121,7 +121,7 @@ class LocalProbe extends ReflectionProbe:
 # Shared by the settings menu and the standalone presentation controller.
 # Preserve temporal history on no-op settings changes. FSR2 owns its own AA.
 static func apply_sampling(vp: Viewport, scale_3d: float, temporal: bool, spatial: bool,
-		taa: bool, msaa: int, fxaa: bool, sharpness: float) -> void:
+		taa: bool, msaa: int, fxaa: bool, sharpness: float, native_detail: bool) -> void:
 	var mode := Viewport.SCALING_3D_MODE_BILINEAR
 	if temporal:
 		mode = Viewport.SCALING_3D_MODE_FSR2
@@ -141,13 +141,27 @@ static func apply_sampling(vp: Viewport, scale_3d: float, temporal: bool, spatia
 	var bias := float(ProjectSettings.get_setting("rendering/textures/default_filters/texture_mipmap_bias",0.0))
 	if use_taa or temporal:
 		bias += 0.18 + 0.32*maxf(0.0,1.0-scale_3d)
+	elif native_detail and is_equal_approx(scale_3d,1.0):
+		# Keep oblique detail at native resolution without sharpening upscalers.
+		bias -= 0.35
 	if not is_equal_approx(vp.texture_mipmap_bias,bias): vp.texture_mipmap_bias = bias
 
+static func configure_local_shadows(vp: Viewport, forward: bool, shadow_size: int) -> void:
+	# The first two quadrants each hold a low beam. Leave space for high
+	# beams and reverse lamps, and restore the project budget on downgrade.
+	var size := int(ProjectSettings.get_setting("rendering/lights_and_shadows/positional_shadow/atlas_size",2048))
+	if forward and shadow_size >= 4096:
+		size = maxi(size,4096)
+	if vp.positional_shadow_atlas_size != size:
+		vp.positional_shadow_atlas_size = size
+
 static func configure_contrast(env: Environment, sun: DirectionalLight3D, forward: bool) -> void:
-	env.glow_intensity = 0.16 if forward else 0.36
+	# Keep HDR highlights on the emitter while preventing a broad veil over
+	# storefronts and headlight receivers.
+	env.glow_intensity = 0.08 if forward else 0.12
 	if not forward:
 		return
-	env.glow_hdr_threshold = 1.65
+	env.glow_hdr_threshold = 2.20
 	# Keep the nearest cascade dense around the car even at 150 m.
 	if sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS:
 		sun.directional_shadow_split_1 = minf(0.18, 12.0 / sun.directional_shadow_max_distance)

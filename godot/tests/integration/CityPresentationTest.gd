@@ -67,8 +67,14 @@ func run()->void:
 	var bad:Dictionary=p.apply_settings({"bogus":true,"fps":12345})
 	ck(bad.has("bogus") and bad.has("fps") and Engine.max_fps==45,"invalid options rejected")
 	if not p.forward:
+		var unsupported := p.apply_settings({"ssao_quality":2,"motion_blur_strength":0.75,"time":1})
+		ck(unsupported.has("ssao_quality") and unsupported.has("motion_blur_strength") and p.state.ssao_quality is int and p.state.motion_blur_strength is float and p.state.time == 1,"Mobile keeps types and applies remaining settings")
+		p.set_time_mode(0)
 		p.apply_settings({"filter":"fsr2","gi":true,"ssr":true,"fog":true,"aa":"taa"})
 		ck(p.state.filter=="bilinear" and not e.environment.sdfgi_enabled and not e.environment.ssr_enabled and not e.environment.volumetric_fog_enabled and p.state.aa!="taa","desktop only options not faked")
+	else:
+		p.apply_settings({"ssao_quality":2,"ssr_quality":1,"shadow_softness":2,"motion_blur_strength":0.75})
+		ck(is_equal_approx(e.environment.ssao_radius,1.0) and e.environment.ssr_max_steps==40 and is_equal_approx(sun.shadow_blur,1.35) and p.state.motion_blur_strength==0.75,"Explicit controls survive lighting defaults")
 	# Target vehicle session now attached to the same weather source.
 	var car:RigidBody3D=preload("res://vehicles/unbound/core/Sport.tscn").instantiate()
 	car.position=Vector3(4,1,12)

@@ -22,18 +22,30 @@ func run() -> void:
 	menu.open()
 	var initial: Dictionary = menu.state.duplicate()
 	var seen := {}
-	check(menu.pages.size() == 9, "Nine sections")
+	var city_rt: bool = "presentation" in lab and lab.presentation.supports_city_rt()
+	var reachable := 0
+	check(menu.pages.size() == 6, "Six top-level tabs")
+	check(menu.GROUPS["Графика"].has("Трассировка лучей"), "RT belongs to Graphics")
+	for row in menu.pages[1].get_children():
+		if row is Label and row.text=="ТРАССИРОВКА ЛУЧЕЙ":
+			check(city_rt, "No empty RT header on unsupported devices")
 	for i in menu.pages.size():
-		menu.category.item_selected.emit(i)
+		menu.tabs.get_child(i).pressed.emit()
 		await process_frame
 		await process_frame
 		check(menu.pages[i].is_visible_in_tree() and not menu.scroll.get_h_scroll_bar().visible, "Page %d" % i)
 		for key in menu.CATEGORIES.values()[i]:
-			check(not seen.has(key) and menu.controls[key].is_visible_in_tree(), key)
+			check(menu.ROWS.has(key) and not seen.has(key), "Unique setting " + key)
 			seen[key] = true
-	check(seen.size() == menu.ROWS.size(), "Every setting reachable")
+			var requires_rt: bool = key=="rt_master" or key in menu.RT_PARENT.values() or key in menu.RT_PARENT
+			if (not menu.forward and key in menu.FORWARD_ONLY) or (not city_rt and requires_rt):
+				check(not menu.controls.has(key), "Hidden unsupported setting " + key)
+				continue
+			reachable += 1
+			check(menu.controls.has(key) and menu.controls[key].is_visible_in_tree(), key)
+	check(seen.size() == menu.ROWS.size() and reachable == menu.controls.size(), "Every supported setting reachable")
 	menu._step_section(1)
-	check(menu.category.selected == 0, "Wrap to display")
+	check(menu.section_index == 0, "Wrap to display")
 	var path: String = menu.profile_path
 	menu.mobile = not menu.mobile
 	check(path != menu.profile_path and menu.profile_path != menu.LEGACY_PATH, "Independent profiles")
@@ -88,7 +100,8 @@ func run() -> void:
 		lab.adaptive._change_profile(1, 2.0)
 		check(menu.state.preset == 8 and menu.state.af == 4, "Promote past custom")
 		for key in menu.ADVANCED:
-			check(menu.state[key] == int(key != "motion_blur"), "Ultra+ " + key)
+			check(menu.state[key] == int(key not in ["motion_blur","auto_exposure"]), "Ultra+ " + key)
+		check(not lab.camera.attributes, "Preset promotion keeps manual exposure")
 		lab.adaptive._change_profile(-1, 18.0)
 		check(menu.state.preset == 6 and menu.state.gi == 0, "Demote past custom")
 		menu._change(0, "adaptive")
@@ -111,7 +124,7 @@ func run() -> void:
 		menu._apply()
 		check(menu.preset.is_item_disabled(8) and menu.state.preset != 8 and not root.use_taa, "Mobile fallback")
 		for key in menu.FORWARD_ONLY:
-			check(menu.controls[key].disabled and menu.state[key] == 0, "Unsupported " + key)
+			check(not menu.controls.has(key) and menu.state[key] == 0, "Unsupported " + key)
 	menu._compare()
 	menu._cancel()
 	check(menu.state == initial and not paused and not menu.comparing, "Cancel during preview")

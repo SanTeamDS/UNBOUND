@@ -1,6 +1,10 @@
 extends Control
 
+const Motion := preload("res://game/ui/shell/MenuMotion.gd")
+
 const WORLD := "res://game/World.tscn"
+# Keep script initialization on the main thread. Only stream scene assets in the worker.
+const WorldScript := preload("res://game/World.gd")
 const ART := preload("res://game/ui/shell/Breakout.png")
 const INK := Color("#141310")
 const ORANGE := Color("#ff4815")
@@ -12,9 +16,6 @@ var return_focus := -1
 var home: VBoxContainer
 var credits: VBoxContainer
 var confirm_exit: VBoxContainer
-var settings: VBoxContainer
-var confirm_changes: VBoxContainer
-var options := preload("LaunchOptions.gd").new()
 var hint := Label.new()
 var intro: Tween
 var loading := false
@@ -42,7 +43,7 @@ func _ready() -> void:
 	navigator.screen_changed.connect(_screen_changed)
 	home = _page()
 	_button(home, "Запуск", _start)
-	_button(home, "Настройки", _settings)
+	_button(home, "Настройки", _start.bind(true))
 	_button(home, "Моды (скоро)")
 	_button(home, "Лаборатория (скоро)")
 	_button(home, "Авторы", func(): navigator.push_screen(credits))
@@ -55,18 +56,6 @@ func _ready() -> void:
 	_label(confirm_exit, "Выйти из игры?", 34)
 	_button(confirm_exit, "Остаться", _back)
 	_button(confirm_exit, "Выйти", get_tree().quit)
-	settings = _page()
-	_label(settings, "Настройки", 36)
-	for key in options.KEYS:
-		var option := _button(settings, key, _adjust.bind(key, 1))
-		option.gui_input.connect(_step.bind(key))
-	_button(settings, "Применить", _save)
-	_button(settings, "Назад", _back)
-	confirm_changes = _page()
-	_label(confirm_changes, "Сохранить изменения?", 30)
-	_button(confirm_changes, "Продолжить настройку", _back)
-	_button(confirm_changes, "Применить и выйти", _save)
-	_button(confirm_changes, "Отменить изменения", _discard)
 	add_child(hint)
 	hint.add_theme_font_override("font", Style.font())
 	hint.add_theme_color_override("font_color", INK)
@@ -111,7 +100,7 @@ func _button(page: VBoxContainer, title: String, action := Callable()) -> Button
 	var b := Button.new()
 	b.text = title
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(410, 56 if page == settings else 62)
+	b.custom_minimum_size = Vector2(410, 62)
 	b.add_theme_font_override("font", face)
 	b.add_theme_font_size_override("font_size", 38 if page == home else 31)
 	for state in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
@@ -125,6 +114,7 @@ func _button(page: VBoxContainer, title: String, action := Callable()) -> Button
 		b.add_theme_color_override("font" + suffix + "_color", Color("#736960") if suffix == "_disabled" else INK)
 	page.add_child(b)
 	if action.is_valid():
+		Motion.new().attach(b)
 		b.pressed.connect(action)
 		b.mouse_entered.connect(func():
 			if controls.last_device == controls.KEYBOARD_MOUSE:
@@ -190,47 +180,16 @@ func _screen_changed(screen: Control) -> void:
 	if not screen or not is_inside_tree():
 		return
 	_hint(controls.last_device)
-	screen.modulate.a = 0.35
-	create_tween().tween_property(screen, "modulate:a", 1.0, 0.16)
+	Motion.cascade(screen)
 
 func _hint(device: StringName) -> void:
 	hint.text = {&"touch":"", &"gamepad":"A   Выбрать     B   Назад", &"keyboard_mouse":"Enter   Выбрать     Esc   Назад"}[device]
-
-func _settings() -> void:
-	if options.read_profile():
-		_refresh()
-		navigator.push_screen(settings)
-
-func _refresh() -> void:
-	for i in options.KEYS.size():
-		settings.get_child(i + 1).text = options.caption(options.KEYS[i])
-
-func _step(event: InputEvent, key: String) -> void:
-	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
-		_adjust(key, -1 if event.is_action_pressed("ui_left") else 1)
-		accept_event()
-
-func _adjust(key: String, step: int) -> void:
-	options.advance(key, step)
-	_refresh()
-
-func _save() -> void:
-	if options.save():
-		_discard()
-
-func _discard() -> void:
-	if navigator.current_screen() == confirm_changes:
-		navigator.pop_screen()
-	if navigator.current_screen() == settings:
-		navigator.pop_screen()
 
 func _back() -> void:
 	if loading:
 		return
 	if navigator.depth() == 0:
 		_show_home()
-	elif navigator.current_screen() == settings and options.values != options.saved:
-		navigator.push_screen(confirm_changes)
 	elif not navigator.request_back():
 		navigator.push_screen(confirm_exit)
 
@@ -239,18 +198,44 @@ func _start(settings_only := false) -> void:
 		return
 	loading = true
 	controls.set_process_input(false)
+	controls.clear_touch()
 	navigator.hide()
-	hint.text = "Подготовка настроек…" if settings_only else "Загрузка…"
-	await get_tree().process_frame
-	var scene := load(WORLD) as PackedScene
-	var world := scene.instantiate() if scene else null
+	hint.hide()
+	_reveal(1.0)
+	var screen := preload("LoadingScreen.gd").new()
+	screen.settings_only = settings_only
+	add_child(screen)
+	var scene: PackedScene
+	if ResourceLoader.load_threaded_request(WORLD, "PackedScene") == OK:
+		var progress := []
+		while is_inside_tree():
+			var status := ResourceLoader.load_threaded_get_status(WORLD, progress)
+			if status == ResourceLoader.THREAD_LOAD_LOADED:
+				screen.progress = 1.0
+				scene = ResourceLoader.load_threaded_get(WORLD) as PackedScene
+				break
+			if status != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				break
+			if not progress.is_empty():
+				screen.progress = maxf(screen.progress, progress[0])
+			await get_tree().process_frame
+	if scene:
+		# Present a completed rail before synchronous scene instantiation.
+		while screen.elapsed < 0.16:
+			await get_tree().process_frame
+		await get_tree().process_frame
+	var world := scene.instantiate() as WorldScript if scene else null
 	if world:
 		world.preview_settings = settings_only
 	if not world or get_tree().change_scene_to_node(world) != OK:
 		if world:
 			world.free()
+		screen.queue_free()
 		loading = false
+		hint.show()
+		if navigator.depth() == 0:
+			_show_home()
 		navigator.show()
 		controls.set_process_input(true)
-		home.get_child(0).grab_focus()
+		home.get_child(1 if settings_only else 0).grab_focus()
 		hint.text = "Ошибка загрузки города"

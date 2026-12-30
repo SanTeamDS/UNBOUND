@@ -51,6 +51,12 @@ func run() -> void:
 	var slow := await cross_pool(10.0)
 	var fast := await cross_pool(32.0)
 	check(slow < 0.01 and fast > 0.6, "Speed dependent lift")
+	var wheel = car.wheels[1]
+	wheel.water_contact(1.0 / 60.0, 15.0, 8.0, 230.0)
+	check(wheel.depth_mm > 0 and wheel.hydro_critical_speed_mps > 0, "Loaded wet patch")
+	wheel.road_wetness = 0.0
+	wheel.water_contact(1.0 / 60.0, 15.0, 8.0, 230.0)
+	check(wheel.depth_mm == 0 and wheel.hydro_critical_speed_mps == 0 and wheel.hydro == 0, "Dry patch clears water state")
 	print("Water and manual failures ",failures)
 	quit(1 if failures else 0)
 

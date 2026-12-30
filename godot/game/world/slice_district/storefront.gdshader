@@ -50,7 +50,10 @@ void fragment() {
 	float transmission = (1.0 - grazing * grazing * 0.8) * (1.0 - dust);
 	ALBEDO = vec3(0.022, 0.041, 0.052) + vec3(0.15, 0.13, 0.10) * dust;
 	// Environment specular supplies the reflection, without a second viewport.
-	ROUGHNESS = 0.16 + dust * 0.47 - 0.065 * wetness;
-	SPECULAR = 0.62 + 0.08 * wetness;
+	// Resolve the pane's micro-roughness at range. A mirror-like lobe on
+	// an entire flat quad otherwise obscures the room under two headlights.
+	float distant = smoothstep(5.0, 17.0, ray.z);
+	ROUGHNESS = mix(0.18, 0.40, distant) + dust * 0.38 - 0.045 * wetness;
+	SPECULAR = mix(0.52, 0.36, distant) + 0.04 * wetness;
 	EMISSION = interior * transmission * (lamp + (night ? vec3(0.025) : vec3(0.37 - 0.16 * wetness)));
 }

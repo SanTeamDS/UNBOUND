@@ -13,6 +13,8 @@ func check(ok: bool, label: String) -> void:
 func run() -> void:
 	var world = load("res://game/World.tscn").instantiate()
 	root.add_child(world)
+	# Keep the idle loop out of this fixed-FPS graphics-only test.
+	world.vehicle_audio.bind_vehicle(null)
 	for i in 12: await physics_frame
 	var renderer := RenderingServer.get_current_rendering_method()
 	var forward := renderer == "forward_plus"

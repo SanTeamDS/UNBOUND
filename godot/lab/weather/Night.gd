@@ -140,7 +140,7 @@ func _update_light() -> void:
 	sky.set_shader_parameter("morning", morning)
 	sky.set_shader_parameter("moon_weight", moon)
 	for beam: SpotLight3D in host.view.beams:
-		beam.light_energy = lerpf(5.0, 11.0, lamps) * (1.0 + 0.16 * _wet)
+		beam.light_energy = lerpf(5.0, 11.0, lamps) * (1.0 + 0.04 * _wet)
 	host.view.rear.emission = rear_emission.lerp(Color(1.65, 0.10, 0.035), lamps)
 	fill.get_child(0).light_energy = 0.72 * lamps
 	fill.get_child(1).mesh.material.set_shader_parameter("strength", lamps)

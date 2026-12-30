@@ -13,6 +13,8 @@ func _initialize() -> void:
 func run() -> void:
 	var world = load("res://game/World.tscn").instantiate()
 	root.add_child(world)
+	# Don't start the idle loop during the graphics-only warmup.
+	world.vehicle_audio.bind_vehicle(null)
 	for i in 30: await physics_frame
 	var env: Environment = world.get_node("World").environment
 	var forward := RenderingServer.get_current_rendering_method() == "forward_plus"
@@ -30,13 +32,13 @@ func run() -> void:
 	if forward:
 		check(is_equal_approx(env.sdfgi_energy, 1.22) and env.sdfgi_read_sky_light, "daylight bounce")
 		check(is_equal_approx(env.ssil_intensity, 0.32), "SSIL with GI")
-		check(is_equal_approx(env.ssao_intensity, 1.05), "high AO")
+		check(is_equal_approx(env.ssao_intensity, 2.15) and is_equal_approx(env.ssao_light_affect,0.38), "high AO")
 		check(env.ssr_max_steps == 64 and is_equal_approx(env.ssr_depth_tolerance, 0.12), "SSR")
 		check(probe != null and probe.update_mode == ReflectionProbe.UPDATE_ONCE and is_equal_approx(probe.intensity, 0.88), "local reflection")
 		menu.state.merge({"gi":0,"ao":1,"lod":1},true)
 		menu._apply()
 		check(not env.sdfgi_enabled and is_equal_approx(env.ssil_intensity,0.52), "standalone SSIL")
-		check(is_equal_approx(env.ssao_intensity,0.8) and env.ssr_max_steps == 40, "lighter profile")
+		check(is_equal_approx(env.ssao_intensity,1.35) and is_equal_approx(env.ssao_light_affect,0.24) and env.ssr_max_steps == 40, "lighter profile")
 		check(world.get_node_or_null("LocalReflection") == probe, "reuse probe")
 	else:
 		check(probe == null, "Mobile sky fallback")
@@ -45,7 +47,6 @@ func run() -> void:
 	await process_frame
 	check(not env.sdfgi_enabled and not env.ssil_enabled and not env.ssao_enabled and not env.ssr_enabled and not env.volumetric_fog_enabled, "effects off")
 	check(not world.has_node("LocalReflection") and not world.city.district.mat.light.emission_enabled, "restore day")
-	world.vehicle_audio.bind_vehicle(null)
 	world.queue_free()
 	await process_frame
 	quit(int(failures > 0))

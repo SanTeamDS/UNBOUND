@@ -39,6 +39,13 @@ func run() -> void:
 		pad._process(0.5)
 		check(pad.picker_open and pad.roles.is_empty(), "Hold opens equipment and releases pointers")
 		pad.release_all()
+	for factor in [0.7,1.3]:
+		pad.configure_touch(factor,0.55,true)
+		check(pad.buttons.jump.x<pad.size.x*.5 and pad.joy_origin.x>pad.size.x*.5,"Left hand swaps sides")
+		check(pad._pick_button(pad.buttons.jump+Vector2.RIGHT*50*factor)=="jump","Scaled target")
+		pad.handle_touch(4,pad.joy_origin,true)
+		check(pad.joystick_id==4,"Mirrored stick accepts touch")
+		pad.handle_touch(4,pad.joy_origin,false)
 	pad.queue_free()
 	await process_frame
 	quit(1 if failures else 0)

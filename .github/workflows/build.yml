@@ -1,0 +1,44 @@
+name: Build UNBOUND
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    defaults:
+      run:
+        working-directory: godot
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare build directory
+        run: mkdir -p build
+
+      - name: Export Windows
+        run: godot --headless --path . --export-release "Windows Desktop" build/UNBOUND.exe
+
+      - name: Export Android
+        run: godot --headless --path . --export-debug "Android" build/UNBOUND-debug.apk
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: unbound-builds
+          path: godot/build/
+
+      - name: Attach binaries to tagged release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            godot/build/UNBOUND.exe
+            godot/build/UNBOUND-debug.apk

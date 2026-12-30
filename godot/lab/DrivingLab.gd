@@ -39,6 +39,8 @@ var finger := -1
 var camera_mode := 0
 var base_fov := 47.0
 var sensitivity := 1.0
+var touch_sensitivity := 1.0
+var pad_sensitivity := 1.0
 var refresh := 0.0
 var hold := 0.0
 var snap := true
@@ -385,13 +387,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.position.y < get_viewport().get_visible_rect().size.y*0.61:
 			finger = event.index
 	elif event is InputEventScreenDrag and event.index == finger:
-		_rotate(event.relative)
+		_rotate(event.relative * touch_sensitivity)
 	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT and finger < 0:
-		_rotate(event.relative)
+		_rotate(event.relative * sensitivity)
 
 func _rotate(motion: Vector2) -> void:
-	orbit.x = wrapf(orbit.x-motion.x*0.006*sensitivity,-PI,PI)
-	orbit.y = clampf(orbit.y+motion.y*0.004*sensitivity,-0.18,1.05)
+	orbit.x = wrapf(orbit.x-motion.x*0.006,-PI,PI)
+	orbit.y = clampf(orbit.y+motion.y*0.004,-0.18,1.05)
 	if camera_mode >= rig.HOOD:
 		orbit.x = clampf(orbit.x,-0.95,0.95)
 		orbit.y = clampf(orbit.y,-0.16,0.16)
@@ -463,7 +465,7 @@ func _follow_camera(pose: Transform3D, dt: float) -> void:
 		var zone: float = driver.deadzone
 		if stick.length() > zone:
 			var amount := (minf(stick.length(), 1.0) - zone) / (1.0 - zone)
-			_rotate(stick.normalized()*amount*dt*450)
+			_rotate(stick.normalized()*amount*dt*450*pad_sensitivity)
 	idle -= dt
 	var smoothing := 1.0-exp(-4.0*dt)
 	if idle<0.0 and finger<0 and speed>1 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):

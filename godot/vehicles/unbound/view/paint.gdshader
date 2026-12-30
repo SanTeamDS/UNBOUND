@@ -12,7 +12,10 @@ void vertex() {
 	local = VERTEX;
 	// Lower returns and inward-facing lips see less of the sky than the roof.
 	float lower = 1.0 - smoothstep(0.18, offroad ? 1.15 : 0.78, VERTEX.y);
-	panel_access = 1.0 - 0.27*lower - 0.39*max(-NORMAL.y, 0.0);
+	// Fade the concave-lip AO smoothly. A linear normal term makes the
+	// imported license recess read as a row of triangular shadow teeth.
+	float underside = smoothstep(0.0, 0.72, max(-NORMAL.y, 0.0));
+	panel_access = 1.0 - 0.27*lower - 0.39*underside;
 	TANGENT = panel_tangent(NORMAL);
 	BINORMAL = cross(NORMAL,TANGENT);
 }
@@ -25,7 +28,11 @@ void fragment() {
 	float mask = stripes*smoothstep(cutoff-edge_width,cutoff+edge_width,local.y);
 	// Metallic pigment darkens off-axis. The clear layer keeps neutral reflections.
 	float edge = 1.0-clamp(dot(NORMAL,VIEW),0.0,1.0);
+	// Broad pigment falloff under a separate, neutral dielectric layer.
+	float finish_weight = surface_detail == 2 ? coat : 0.0;
+	edge = mix(edge, smoothstep(0.04,0.82,edge), finish_weight);
 	vec3 enamel = mix(vec3(0.76,0.139,0.009),vec3(0.31,0.045,0.006),edge);
+	enamel = mix(enamel, mix(vec3(0.86,0.121,0.005),vec3(0.20,0.017,0.003),edge),finish_weight);
 	if (hatch) {
 		enamel = mix(vec3(0.016,0.088,0.29),vec3(0.009,0.029,0.078),edge);
 		mask = 0.0;
@@ -49,13 +56,16 @@ void fragment() {
 	ANISOTROPY_FLOW = vec2(1.0,0.0);
 	ANISOTROPY = surface_detail > 0 ? 0.075*exposed : 0.0;
 	if (surface_detail > 0 && coat > 0.0) {
+		// Satin vinyl stripes retain a wider highlight than polished paint.
+		CLEARCOAT *= 1.0 - 0.48 * mask * (1.0-wetness);
+		ROUGHNESS = mix(ROUGHNESS, sqrt(0.041 + variance + 0.095*mask), finish_weight);
 		// Subtle orange peel in panel space, filtered by projected pixel size.
 		float close = 1.0-smoothstep(0.004,0.026,footprint);
 		if (close > 0.0 && wetness < 1.0) {
 			vec3 ripple = sin(local.yzx*223.0 + sin(local.zxy*132.0))*cos(local.zxy*175.0);
 			NORMAL = normalize(NORMAL+mat3(VIEW_MATRIX*MODEL_MATRIX)*ripple*(0.005*close*(1.0-wetness)));
 		}
-		CLEARCOAT_ROUGHNESS = sqrt((detailed ? 0.007 : 0.009)+variance+0.006*mask);
+		CLEARCOAT_ROUGHNESS = sqrt((detailed ? 0.0036 : 0.009)+variance+0.038*mask);
 		if (surface_detail == 2 && footprint < 0.003) {
 			float grain = fleck(local * 225.0, footprint * 225.0) * exposed;
 			vec3 flake = vec3(grain, -grain*0.4, grain*0.7);
@@ -67,8 +77,11 @@ void fragment() {
 		}
 	}
 	if (wetness > 0.0) {
-		ALBEDO *= 1.0 - 0.11 * wetness;
-		ROUGHNESS = mix(ROUGHNESS, sqrt(0.012+variance), wetness);
+		float upward = clamp((INV_VIEW_MATRIX * vec4(NORMAL,0.0)).y,0.0,1.0);
+		float film = wetness * mix(0.54,1.0,upward);
+		ALBEDO *= 1.0 - 0.19 * film;
+		ROUGHNESS = mix(ROUGHNESS, sqrt(0.012+variance), film);
+		CLEARCOAT_ROUGHNESS = mix(CLEARCOAT_ROUGHNESS, sqrt(0.0025+variance),film);
 		SPECULAR += 0.14 * wetness;
 		// Object-space droplets stay attached to the panels and fade before aliasing.
 		float detail = 1.0 - smoothstep(0.003, 0.013, footprint);
@@ -78,9 +91,11 @@ void fragment() {
 			h += dot(h,h.yzx + 19.19);
 			h = fract((h.xxy + h.yxx) * h.zyx);
 			vec3 delta = fract(p) - 0.5 - (h - 0.5) * 0.46;
-			float drop = 1.0 - smoothstep(0.08,0.26,length(delta));
+			delta.y *= mix(0.76,1.0,upward);
+			float radius = mix(0.12,0.28,h.z);
+			float drop = 1.0 - smoothstep(radius*0.40,radius,length(delta));
 			vec3 bend = mat3(VIEW_MATRIX * MODEL_MATRIX) * delta;
-			NORMAL = normalize(NORMAL + bend * (4.0 * drop * detail * wetness));
+			NORMAL = normalize(NORMAL + bend * (5.0 * drop * detail * wetness));
 		}
 		// Thin runoff lines gather below panel seams when the car is moving.
 		// They are object-space and fade with distance through footprint.

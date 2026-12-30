@@ -114,7 +114,8 @@ func check_aids(mode: int) -> Array:
 	check(flags()==original,"restore")
 	check(car.abs_enabled and (mode!=0 or not original.has(false)),"Comfort/ABS")
 	if mode==2:
-		check(not (car.tcs_enabled or car.stability_enabled or car.start_enabled or car.counter_enabled or car.drift_enabled),"Drift")
+		check(not (car.tcs_enabled or car.stability_enabled or car.start_enabled or car.counter_enabled),"Drift")
+		check(car.drift_enabled, "Drift alignment default")
 	else:
 		check(car.tcs_enabled and car.stability_enabled,"TCS/ESC")
 	return row

@@ -63,11 +63,16 @@ func bind(lab: Node) -> void:
 		if tall: beam.position = Vector3(side*0.76,1.39,-2.36)
 		beam.rotation_degrees = Vector3(-1.3, -side * 0.75, 0)
 		beam.light_color = Color("f5f8ff")
-		beam.light_energy = 18.0
+		# This is the additional long throw over the always active low pair.
+		# Ramp its contribution up with distance, then let spot_range cut it off.
+		beam.light_energy = 0.18
 		beam.spot_angle = 10.0
 		beam.spot_angle_attenuation = 1.6
 		beam.spot_range = 86.0
-		beam.spot_attenuation = 0.32
+		beam.shadow_enabled = true
+		beam.shadow_blur = 1.05
+		beam.light_specular = 0.24
+		beam.spot_attenuation = -0.65
 		_high_beams.add_child(beam)
 		var group := _left if side < 0 else _right
 		group.scale.x = side

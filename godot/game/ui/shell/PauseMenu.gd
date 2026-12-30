@@ -1,5 +1,7 @@
 extends Control
 
+const Motion := preload("res://game/ui/shell/MenuMotion.gd")
+
 signal resume_requested
 signal settings_requested
 signal maps_requested
@@ -183,6 +185,7 @@ func _show_confirmation() -> void:
 func _show_page(page: Control) -> void:
 	_controls.clear_touch()
 	if page != null:
+		Motion.cascade(page)
 		_title.text = "Выйти из сессии?" if page == _confirm else "ПАУЗА"
 
 
@@ -229,6 +232,7 @@ func _button(page: VBoxContainer, id: String, caption: String, action: Callable)
 	for state in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		button.add_theme_color_override(state, INK)
 	page.add_child(button)
+	Motion.new().attach(button)
 	button.pressed.connect(action)
 	_buttons.append(button)
 	return button

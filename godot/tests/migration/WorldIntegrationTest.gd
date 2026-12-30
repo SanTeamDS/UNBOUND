@@ -20,6 +20,8 @@ func run()->void:
     check(is_instance_valid(h.session) and h.car is RigidBody3D,"actual RigidBody Sport")
     check(h.car.get_script().resource_path=="res://vehicles/unbound/core/VehicleController.gd","original controller intact")
     check(h.car.collision_layer==16 and h.car.road_mask==32,"dedicated vehicle/support layers")
+    for model in ["Hatch", "Offroad"]:
+        check(h.parking.cars[model].body.water_map == h.city.district.water_map and h.car.water_map == h.city.district.water_map, model+" uses the city water map")
     check(h.session.can_board(),"experimental real Sport seat enabled")
     check(h.car.wheels.size()==4 and h.car.wheels.all(func(w):return w.grounded and w.surface=="dry"),"four real wheel contacts")
     check(is_instance_valid(h.vehicle_audio) and is_instance_valid(h.tire_effects) and is_instance_valid(h.road_lights),"vehicle presentation modules")

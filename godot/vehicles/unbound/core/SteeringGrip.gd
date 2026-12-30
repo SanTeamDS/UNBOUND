@@ -42,6 +42,36 @@ func road_boost(dt: float, speed: float, steer: float, beta: float, left: Wheel,
 	roll *= smoothstep(0.01, 0.05, slip_demand) * (1.0 - smoothstep(0.0, 0.04, steer * beta))
 	return falloff + 0.8 * boost * roll + 0.34 * trim * (1.0 - smoothstep(0.0, 0.04, steer * beta))
 
+# The geometric part of the steering angle falls with speed squared.
+# The slip angle needed to generate lateral force does not. Retain the
+# full speed limiter near centre, on opposite lock and at tire saturation.
+static func fast_turn_scale(speed: float, steer: float, yaw: float, left: Wheel, right: Wheel,
+		engine_demand: float) -> float:
+	if speed <= 32.0 or steer * yaw > 0.0:
+		return 1.0
+	# Blend with the engine ramp so lifting the pedal unwinds progressively.
+	var power := smoothstep(0.5, 1.0, engine_demand)
+	var window := lerpf(smoothstep(34.0, 36.0, speed), smoothstep(32.0, 36.0, speed), power)
+	var demand := smoothstep(0.45, 0.95, absf(steer)) * window
+	var alpha := maxf(absf(left.slip_angle), absf(right.slip_angle))
+	var reserve := 1.0 - smoothstep(0.11 + 0.025 * power, 0.15 + 0.015 * power, alpha)
+	# Back off during the yaw overshoot before tire slip catches up.
+	reserve *= 1.0 - smoothstep(10.5 + 1.5 * power, 14.0 + 2.0 * power, speed * absf(yaw))
+	# Beyond the tested road-speed range, resume reducing available lock.
+	var ratio := lerpf(30.0, 25.0, power) / minf(speed, 50.0)
+	return lerpf(1.0, ratio * ratio, demand * reserve)
+
+# During turn-in the front contacts can saturate before the body has
+# rotated. Slow further winding only, never unwind the driver's rack.
+static func turn_in_rate(speed: float, steer: float, yaw: float, rack: float, target: float,
+		left: Wheel, right: Wheel) -> float:
+	if steer * yaw >= 0.0 or rack * steer <= 0.0 or target * steer <= rack * steer:
+		return 1.0
+	var direction := -signf(steer)
+	var slip := minf(direction * left.slip_angle, direction * right.slip_angle)
+	var window := smoothstep(3.0, 5.0, speed) * (1.0 - smoothstep(12.0, 16.0, speed))
+	return 1.0 - 0.85 * window * smoothstep(0.085, 0.135, slip) * smoothstep(0.48, 0.78, absf(steer))
+
 func _lateral_budget(wheel: Wheel) -> float:
 	if not wheel.grounded or wheel.limit_n <= 0.0:
 		return 0.0

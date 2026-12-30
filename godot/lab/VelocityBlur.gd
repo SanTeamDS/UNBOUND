@@ -39,6 +39,7 @@ var shader: RID
 var pipeline: RID
 var point: RID
 var last_us := 0
+var strength := 0.5
 
 func _init() -> void:
 	effect_callback_type = EFFECT_CALLBACK_TYPE_POST_TRANSPARENT
@@ -104,6 +105,7 @@ func _render_callback(_type: int, data: RenderData) -> void:
 			if stage: rd.compute_list_add_barrier(cmd)
 			rd.compute_list_bind_uniform_set(cmd,blur if stage else copy,0)
 			var shutter := clampf(0.006/maxf(dt,0.001),0.15,1.0) if stage else 0.0
+			shutter *= strength
 			rd.compute_list_set_push_constant(cmd,PackedFloat32Array([shutter,0,0,0]).to_byte_array(),16)
 			rd.compute_list_dispatch(cmd,ceili(size.x/8.0),ceili(size.y/8.0),1)
 		rd.compute_list_end()

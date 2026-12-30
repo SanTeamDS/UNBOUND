@@ -6,7 +6,15 @@ var surface := ShaderMaterial.new()
 # Standalone previews keep their instantaneous weather presets. World advances
 # the same pool level for both tire sampling and rendering.
 var gradual := false
-var level := 0.0
+var _receivers: Array[ShaderMaterial] = []
+var level := 0.0:
+	set(value):
+		if level == value: return
+		level = value
+		surface.set_shader_parameter("wet", level)
+		for material in _receivers:
+			material.set_shader_parameter("pool_level", level)
+
 var _last_wet := 0.0
 var _remaining := 0.0
 var _clock := 0.0
@@ -15,16 +23,20 @@ var _travel := PackedVector2Array()
 var _next := 0
 var _interval := 0.0
 
+func bind_road(asphalt: ShaderMaterial, marking: ShaderMaterial) -> void:
+	_receivers.assign([asphalt, marking])
+	for material in _receivers:
+		material.set_shader_parameter("basins", texture)
+		material.set_shader_parameter("period", PERIOD)
+		material.set_shader_parameter("pool_level", level)
+
 func advance(dt: float, wet: float, rain: float, car: RigidBody3D, effects: bool) -> void:
 	if not gradual or wet <= 0.0:
 		return
-	var before := level
 	if rain > 0.0:
 		level = move_toward(level, wet, dt * rain / 9.0)
 	else:
 		level = minf(level, wet)
-	if before != level:
-		surface.set_shader_parameter("wet", level)
 	if not effects or not is_instance_valid(car) or (car.sleeping and _remaining == 0.0):
 		_clear_wakes()
 		return
@@ -98,6 +110,7 @@ func _init() -> void:
 	surface.shader = preload("RiversideWater.gdshader")
 	surface.set_shader_parameter("basins", texture)
 	surface.set_shader_parameter("period", PERIOD)
+	surface.set_shader_parameter("wet", level)
 
 func depth_mm(point: Vector3, wet: float) -> float:
 	# The sampler wraps at PERIOD. Never repeat outside the resident district
@@ -123,6 +136,5 @@ func apply_weather(asphalt: StandardMaterial3D, wet: float, rainfall: float, eff
 	else:
 		level = minf(wet, level)
 	_last_wet = wet
-	surface.set_shader_parameter("wet", level)
 	surface.set_shader_parameter("rainfall", rainfall if effects else 0.0)
 	asphalt.next_pass = surface if wet > 0.0 else null

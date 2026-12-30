@@ -37,6 +37,16 @@ func run() -> void:
 	menu.state.merge({"aa":2,"filter":0},true)
 	menu.apply_scale(1.0)
 	check(not root.use_taa and root.msaa_3d==Viewport.MSAA_2X and is_equal_approx(root.texture_mipmap_bias,base),"MSAA restores base bias")
+	var atlas := int(ProjectSettings.get_setting("rendering/lights_and_shadows/positional_shadow/atlas_size"))
+	menu._profile(8 if forward else 2)
+	menu._apply()
+	check(root.positional_shadow_atlas_size == (4096 if forward else atlas),"Local shadow budget")
+	check(not w.camera.attributes and w.presentation.env.glow_intensity <= 0.13,"Stable exposure and glow")
+	if forward:
+		check(root.texture_mipmap_bias < base and root.scaling_3d_scale == 1.0,"Native detail")
+		menu._profile(3)
+		menu._apply()
+		check(root.positional_shadow_atlas_size == atlas and is_equal_approx(root.texture_mipmap_bias,base),"Restore low sampling and atlas")
 	w.vehicle_audio.bind_vehicle(null)
 	w.queue_free()
 	await process_frame

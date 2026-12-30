@@ -27,6 +27,7 @@ func run() -> void:
 	lab.apply_weather()
 	check(view.reverse_beams.size() == 2, "Pair of reverse beams")
 	for beam: SpotLight3D in view.reverse_beams:
+		check(beam.shadow_enabled, "Reverse light respects obstacles")
 		var axis := -beam.basis.z
 		check(beam.position.z > 2 and axis.z > 0.8 and axis.y < -0.1, "Behind bumper, directed at road")
 		check(beam.spot_range > 5 and not view.beams.has(beam), "Independent from headlights")

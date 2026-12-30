@@ -117,6 +117,27 @@ def fast_circles():
                            radius=radius, fast_arc=True, replay=False, aids=aids, commands=[[side,pedal,0,0]]*420)
 
 
+def steady_circles():
+    for case in fast_circles():
+        if case["radius"] == 130:
+            yield dict(case, id=case["id"].replace("fast", "steady"), steady=True)
+
+
+def verify_steady_circles(out):
+    from compare_circles import sample
+    traces = read_traces(out)
+    cases, stations = sample(out)
+    for case in cases:
+        name = case["id"]
+        rows = traces[name]
+        end = stations[name, 90]
+        if max(abs(r["kmh"] - case["entry"]) for r in rows) > 3:
+            raise ValueError(f"{name}: speed controller left the comparison window")
+        if end["peak_m"] > .05 * case["radius"] or end["beta_deg"] > 6:
+            raise ValueError(f"{name}: missed steady arc {end}")
+        print(f"{name}: peak {end['peak_m']:.2f} m, 90 deg in {end['time_s']:.3f} s")
+
+
 def smoke_cases():
     for profile, aids in [("auto", {}), ("off", OFF)]:
         for steer in (.35, .50, 1.0):
@@ -277,6 +298,8 @@ def verify_fast_circles(out):
         if end["kmh"] < case["entry"]:
             raise ValueError(f"{name}: lost speed {end}")
         if end["peak_m"] > .05*case["radius"]:
+            if not case["aids"] and not case.get("previous") and case["radius"] in (90, 130):
+                raise ValueError(f"{name}: left 5% corridor before 90 degrees, peak {end['peak_m']:.2f} m")
             print(f"{name}: outside 5% corridor by peak deviation {end['peak_m']:.2f} m")
 
 
@@ -430,6 +453,7 @@ def main():
     suite.add_argument("--speed-turn",action="store_true")
     suite.add_argument("--smoke60",action="store_true")
     suite.add_argument("--fast-circles",action="store_true")
+    suite.add_argument("--steady-circles",action="store_true",help="R130 near 130 km/h with pedal feedback")
     suite.add_argument("--circles",action="store_true")
     suite.add_argument("--circles-off",action="store_true",help="Half pedal on five radii with all aids off")
     suite.add_argument("--arc-release",action="store_true",help="Ease off while holding a long unassisted turn")
@@ -437,7 +461,9 @@ def main():
     parser.add_argument("--quick",action="store_true")
     args=parser.parse_args()
     out=args.out.resolve()
-    if args.fast_circles:
+    if args.steady_circles:
+        items = list(steady_circles())
+    elif args.fast_circles:
         items = list(fast_circles())
     elif args.smoke60:
         items = list(smoke_cases())
@@ -459,7 +485,7 @@ def main():
             item["pre_lift"]=True
         if args.previous:
             item["previous"]=True
-    if args.quick and not (args.handling or args.catch or args.circles_off or args.arc_release or args.speed_turn or args.smoke60 or args.fast_circles):
+    if args.quick and not (args.handling or args.catch or args.circles_off or args.arc_release or args.speed_turn or args.smoke60 or args.fast_circles or args.steady_circles):
         items=[x for x in items if x["replay"] or x["id"].endswith("_auto_1") or x["id"]=="arc_pair_1"]
     out.mkdir(parents=True,exist_ok=False)
     (out/"cases.json").write_text(json.dumps(items))
@@ -470,6 +496,8 @@ def main():
     subprocess.run([args.engine,"--headless","--path",ROOT/"godot","--fixed-fps","60",
         "--script","res://tests/physics/normal_autodrive.gd","--",out],env=env,check=True,timeout=420)
     summarize(out,items)
+    if args.steady_circles:
+        verify_steady_circles(out)
     if args.fast_circles:
         verify_fast_circles(out)
     if args.smoke60:

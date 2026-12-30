@@ -9,8 +9,8 @@ void vertex() {
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
 	float r = dot(p,p);
-	float core = exp(-85.0 * r);
-	float haze = exp(-5.4*r) * (1.0-smoothstep(0.6,1.0,r));
-	ALBEDO = vec3(1.,0.68,0.32) * (core * 1.8 + haze * (0.17 + mist * 0.25));
+	float core = exp(-145.0 * r);
+	float haze = exp(-10.0*r) * (1.0-smoothstep(0.6,1.0,r));
+	ALBEDO = vec3(1.,0.68,0.32) * (core * 0.72 + haze * (0.042 + mist * 0.16));
 	ALPHA = 1.0 - smoothstep(27.0,58.0,length(VERTEX));
 }

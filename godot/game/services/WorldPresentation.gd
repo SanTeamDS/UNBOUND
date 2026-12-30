@@ -19,12 +19,98 @@ var _glare_material := ShaderMaterial.new()
 var _optics := false
 var _meter: CameraAttributesPractical
 var _stage_bound := false
+const WetRoadRT = preload("WetRoadRT.gd")
+var road_rt: WetRoadRT
+var _rt_camera: Camera3D
+var _rt_stack: Compositor
+var _base_stack: Compositor
+
+func supports_city_rt() -> bool:
+	var device := RenderingServer.get_rendering_device()
+	return OS.has_feature("pc") and RenderingServer.get_current_rendering_method() == "forward_plus" \
+		and RenderingServer.get_current_rendering_driver_name() == "vulkan" \
+		and device != null and device.has_feature(RenderingDevice.SUPPORTS_RAY_QUERY)
+
+func detach_road_rt() -> void:
+	if road_rt and _rt_camera: road_rt.history_epoch += 1
+	if RenderingServer.frame_pre_draw.is_connected(_snapshot_rt):
+		RenderingServer.frame_pre_draw.disconnect(_snapshot_rt)
+	if is_instance_valid(_rt_camera) and _rt_camera.compositor == _rt_stack:
+		_rt_camera.compositor = _base_stack
+	_rt_camera = null
+	_rt_stack = null
+	_base_stack = null
+
+func _snapshot_rt() -> void:
+	road_rt.actors.snapshot()
+	if road_rt.shadows:
+		var stage := get_parent()
+		var sources: Array[Light3D] = []
+		for beam: SpotLight3D in stage.view.beams:
+			# Direct lighting and fog need the spot map even for casters
+			# missing from the RT scene, including partially tinted glass.
+			if beam.is_visible_in_tree(): sources.append(beam)
+		for lamp: OmniLight3D in stage.city.district.lanterns:
+			if lamp.is_visible_in_tree() and not lamp.shadow_enabled: sources.append(lamp)
+		road_rt.snapshot_lights(sources)
+	var direction := sun.global_basis.z.normalized()
+	road_rt.sunlight = Vector4(direction.x, direction.y, direction.z, sun.light_energy)
+
+func sync_city_rt(stage: Node) -> void:
+	if not is_inside_tree(): return
+	var settings: Dictionary = stage.menu.state
+	var enabled := bool(settings.rt_master)
+	if not road_rt and (not enabled or not (settings.rt_wet_road or settings.rt_shadows or settings.rtgi or settings.rtao)): return
+	var rtao := enabled and bool(settings.rtao)
+	var gi := enabled and bool(settings.rtgi)
+	var active: Camera3D = stage.get_viewport().get_camera_3d()
+	var shadows := enabled and bool(settings.rt_shadows)
+	var reflections: bool = enabled and settings.rt_wet_road and stage.road_water > 0.0
+	if not (shadows or reflections or gi or rtao) or not stage.in_city or not active \
+			or not supports_city_rt() or (road_rt and road_rt.failed):
+		detach_road_rt()
+		if not enabled or (not settings.rt_wet_road and not shadows and not gi and not rtao): road_rt = null
+		env.ssao_enabled = bool(settings.ao) and RenderingServer.get_current_rendering_method() == "forward_plus"
+		env.sdfgi_enabled = bool(settings.gi)
+		env.ssr_enabled = bool(settings.ssr)
+		sun.shadow_enabled = settings.shadow > 0
+		return
+	if not road_rt:
+		road_rt = WetRoadRT.new()
+		road_rt.capture(stage)
+	road_rt.set_weather(stage.road_water, stage.night_active, stage.city.district.enable_lamps)
+	road_rt.ao_quality = int(settings.rtao_quality)
+	road_rt.gi_quality = int(settings.get("rtgi_quality",1))
+	road_rt.shadow_quality = int(settings.get("rt_shadow_quality",1))
+	road_rt.reflection_quality = int(settings.get("rt_reflection_quality",1))
+	road_rt.shadow_distance = sun.directional_shadow_max_distance * lerpf(0.82,1.12,float(road_rt.shadow_quality) / 2.0)
+	if _rt_camera != active or active.compositor != _rt_stack or road_rt.shadows != shadows or road_rt.reflections != reflections or road_rt.gi != gi or road_rt.rtao != rtao:
+		detach_road_rt()
+		road_rt.shadows = shadows
+		road_rt.gi = gi
+		road_rt.rtao = rtao
+		road_rt.reflections = reflections
+		_rt_camera = active
+		_base_stack = active.compositor
+		_rt_stack = Compositor.new()
+		var effects: Array[CompositorEffect] = []
+		if shadows or gi or rtao: effects.append(road_rt.lighting_pass())
+		if reflections: effects.append(road_rt)
+		if _base_stack: effects.append_array(_base_stack.compositor_effects)
+		_rt_stack.compositor_effects = effects
+		active.compositor = _rt_stack
+		RenderingServer.frame_pre_draw.connect(_snapshot_rt)
+	sun.shadow_enabled = settings.shadow > 0 and not shadows
+	env.ssao_enabled = bool(settings.ao) and not rtao
+	env.sdfgi_enabled = bool(settings.gi) and not gi
+	env.ssr_enabled = bool(settings.ssr) and not reflections
+
 var _beam_volume := ShaderMaterial.new()
 var _beam_nodes: Array[MultiMeshInstance3D] = []
 const CYCLE_SECONDS := 180.0
 const DRY_SECONDS := 150.0
 const SCENERY := 1 << 15
-const FORWARD_ONLY := ["gi","ssil","ssao","ssr","fog","auto_exposure","motion_blur","color_grade"]
+const FORWARD_ONLY := ["gi","ssil","ssao","ssr","fog","auto_exposure","motion_blur","color_grade","ssao_quality","ssr_quality","shadow_softness","motion_blur_strength"]
 const RAIN_RATE := [0.0,0.0,0.48,1.0]
 const ROAD_WATER := [0.0,0.85,0.65,1.0]
 const DEFAULTS := {
@@ -32,6 +118,9 @@ const DEFAULTS := {
 	"shadow":2048,"distance":55.0,"cascades":2,"af":2,
 	"density":1,"detail":2,"time":0,"weather":0,"quality":1,"lamps":true,"effects":true,
 	"probe":false,"gi":false,"ssil":false,"ssao":false,"ssr":false,"fog":false,"glow":false,
+	"dlss":"off","dlss_mode":"quality","dlss_sharpness":0.0,"frame_generation":false,"reflex":false,
+	"rtgi_quality":1,"rt_shadow_quality":1,"rt_reflection_quality":1,
+	"ssao_quality":1,"ssr_quality":1,"shadow_softness":1,"motion_blur_strength":0.5,
 	"auto_exposure":false,"motion_blur":false,"color_grade":false,"adaptive":false,
 	"road_volume":0.7,"wipers":0,"finish":1,"dirt":0.0,"coat":true
 }
@@ -152,7 +241,7 @@ func _sync_beams(stage: Node, forward_fog: bool) -> void:
 			beam.add_child(volume)
 			_beam_nodes.append(volume)
 	if active:
-		_beam_volume.set_shader_parameter("scattering",lerpf(0.052,0.22,rain_rate))
+		_beam_volume.set_shader_parameter("scattering",lerpf(0.045,0.15,rain_rate))
 	for volume in _beam_nodes:
 		volume.visible = active
 
@@ -176,7 +265,7 @@ func sync_driving_stage(stage: Node) -> void:
 		# from illumination so road exposure stays stable with fog disabled.
 		sun.light_volumetric_fog_energy = lerpf(1.6, 2.8, rain_rate)
 		for beam: SpotLight3D in vehicle_view.beams:
-			beam.light_volumetric_fog_energy = lerpf(3.2, 6.0, rain_rate)
+			beam.light_volumetric_fog_energy = lerpf(1.25, 2.45, rain_rate)
 	if stage.in_city:
 		if world.district.density != stage.menu.state.city_density:
 			world.set_density(stage.menu.state.city_density)
@@ -217,8 +306,11 @@ func tune_lighting(ao: int, detailed: bool, probe: ReflectionProbe, meter: Camer
 	env.sdfgi_energy = 1.22
 	env.ssil_radius = 1.45
 	env.ssil_intensity = 0.32 if env.sdfgi_enabled else 0.52
-	env.ssao_radius = 0.72
-	env.ssao_intensity = 1.05 if ao == 2 else 0.80
+	# Occlude a fraction of direct light too. Keep open pavement and sky unchanged.
+	env.ssao_radius = 1.05 if ao == 2 else 0.75
+	env.ssao_intensity = 2.15 if ao == 2 else 1.35
+	env.ssao_detail = 0.82 if ao == 2 else 0.58
+	env.ssao_light_affect = 0.38 if ao == 2 else 0.24
 	env.ssr_max_steps = 64 if detailed else 40
 	env.ssr_depth_tolerance = 0.12
 	env.ssr_fade_in = 0.10
@@ -275,10 +367,18 @@ func setup(world_node: Node, environment_node: WorldEnvironment, sun_node: Direc
 
 func supported(key: String) -> bool:
 	if not DEFAULTS.has(key): return false
+	if key in ["rtgi_quality","rt_shadow_quality","rt_reflection_quality"]:
+		return _stage_bound and supports_city_rt()
 	if key in FORWARD_ONLY: return forward
 	if key == "filter" or key == "sharpness": return forward
 	if key == "probe": return renderer in ["mobile","forward_plus"]
+	if key in ["dlss","dlss_mode","dlss_sharpness","frame_generation","reflex"]: return forward and not mobile
 	return true
+
+func is_feature_available(key: String) -> bool:
+	# Godot's stock 4.8 renderer has no NVIDIA DLSS or frame-generation backend.
+	# Keep the rows in the PC menu so a future plugin can expose them cleanly.
+	return key not in ["dlss","dlss_mode","dlss_sharpness","frame_generation","reflex"]
 
 func available(key: String) -> bool:
 	if not supported(key): return false
@@ -290,11 +390,16 @@ func allowed_values(key: String) -> Array:
 	match key:
 		"aa": return ["off","fxaa","msaa2","msaa4","taa"] if forward else ["off","fxaa","msaa2","msaa4"]
 		"filter": return ["bilinear","fsr1","fsr2"] if forward else ["bilinear"]
+		"dlss": return ["off","quality","balanced","performance","ultra_performance"]
+		"dlss_mode": return ["quality","balanced","performance","ultra_performance"]
+		"dlss_sharpness": return [0.0,0.25,0.5,0.75,1.0]
 		"fps": return [30,45,60,90,120,0]
 		"shadow": return [0,1024,2048,4096]
 		"cascades": return [1,2,4]
 		"time": return [0,1,2,3,4]
 		"weather": return [0,1,2,3]
+		"rtgi_quality","rt_shadow_quality","rt_reflection_quality": return [0,1,2]
+		"ssao_quality","ssr_quality","shadow_softness": return [0,1,2]
 		"density","detail","quality","finish": return [0,1,2]
 		"af": return [0,1,2,3,4]
 		"wipers": return [0,1,2,3]
@@ -319,18 +424,22 @@ func apply_settings(request: Dictionary) -> Dictionary:
 			rejected[key] = "unknown"
 			continue
 		var value: Variant = request[key]
+		if not is_feature_available(key):
+			state[key] = DEFAULTS[key]
+			if not is_same(value,state[key]): rejected[key] = "backend_unavailable"
+			continue
 		if not supported(key):
-			# Unsupported rendering features remain explicitly off. Bilinear is the
-			# mobile scaler even when desktop options were in a saved profile.
-			state[key] = ("bilinear" if key == "filter" else (0.5 if key == "sharpness" else false))
-			if value != state[key]: rejected[key] = "renderer_unsupported"
+			# Keep sliders numeric and switches boolean when loading PC settings
+			# on Mobile. A boolean in a quality slot aborts the whole load.
+			state[key] = DEFAULTS[key]
+			if not is_same(value,state[key]): rejected[key] = "renderer_unsupported"
 			continue
 		var allowed := allowed_values(key)
 		if not allowed.is_empty():
 			if value in allowed: state[key] = value
 			elif value is float and int(value) == value and int(value) in allowed: state[key] = int(value)
 			else: rejected[key] = "invalid_value"
-		elif key in ["scale","distance","sharpness","road_volume","dirt"]:
+		elif key in ["scale","distance","sharpness","road_volume","dirt","motion_blur_strength"]:
 			if not (value is int or value is float) or not is_finite(float(value)):
 				rejected[key] = "invalid_number"
 				continue
@@ -368,6 +477,7 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	get_viewport().anisotropic_filtering_level = int(state.af)
 	get_viewport().mesh_lod_threshold = [4.0,2.0,1.0][state.detail]
 	sun.shadow_enabled = state.shadow > 0
+	LightingQuality.configure_local_shadows(get_viewport(),forward,state.shadow)
 	if sun.shadow_enabled:
 		RenderingServer.directional_shadow_atlas_set_size(int(state.shadow),true)
 	sun.directional_shadow_max_distance = state.distance
@@ -378,8 +488,8 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	sun.directional_shadow_blend_splits = state.cascades > 1
 	env.glow_enabled = bool(state.glow)
 	LightingQuality.configure_contrast(env, sun, forward)
-	env.ssao_enabled = forward and bool(state.ssao)
-	env.ssr_enabled = forward and bool(state.ssr)
+	env.ssao_enabled = forward and bool(state.ssao) and int(state.ssao_quality) > 0
+	env.ssr_enabled = forward and bool(state.ssr) and int(state.ssr_quality) > 0
 	env.sdfgi_enabled = forward and bool(state.gi)
 	env.sdfgi_cascades = 4
 	env.sdfgi_min_cell_size = 0.35
@@ -401,6 +511,12 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	_update_weather()
 	_configure_probe()
 	tune_lighting(int(state.ssao), state.detail == 2, _probe, _meter)
+	# Explicit controls take precedence over shared scene defaults.
+	if forward:
+		sun.shadow_blur = [0.55,0.95,1.35][int(state.shadow_softness)]
+		env.ssao_radius = [0.48,0.72,1.0][int(state.ssao_quality)]
+		env.ssao_intensity = [0.65,0.85,1.05][int(state.ssao_quality)]
+		env.ssr_max_steps = [24,40,64][int(state.ssr_quality)]
 	settings_changed.emit(settings_snapshot())
 	return rejected
 
@@ -444,7 +560,8 @@ func _apply_scale(value: float) -> void:
 	var temporal: bool = forward and state.filter == "fsr2" and _scale_actual <= 1.0
 	var spatial: bool = forward and state.filter == "fsr1" and _scale_actual < 1.0
 	LightingQuality.apply_sampling(vp,_scale_actual,temporal,spatial,forward and state.aa=="taa",
-			1 if state.aa=="msaa2" else (2 if state.aa=="msaa4" else 0),state.aa=="fxaa",state.sharpness)
+			1 if state.aa=="msaa2" else (2 if state.aa=="msaa4" else 0),state.aa=="fxaa",state.sharpness,
+			forward and state.af == 4 and state.detail == 2 and state.aa == "msaa4")
 
 func _apply_camera() -> void:
 	if env == null: return
@@ -464,7 +581,11 @@ func _apply_camera() -> void:
 	var blur := forward and bool(state.motion_blur)
 	if blur and not _compositor:
 		_compositor = Compositor.new()
-		_compositor.compositor_effects = [preload("res://lab/VelocityBlur.gd").new()]
+		var velocity_blur = preload("res://lab/VelocityBlur.gd").new()
+		velocity_blur.strength = float(state.motion_blur_strength)
+		_compositor.compositor_effects = [velocity_blur]
+	elif blur and _compositor and not _compositor.compositor_effects.is_empty():
+		_compositor.compositor_effects[0].strength = float(state.motion_blur_strength)
 	if blur: camera.compositor = _compositor
 	elif camera.compositor == _compositor: camera.compositor = null
 
@@ -534,7 +655,7 @@ func _update_light() -> void:
 			beam.spot_angle_attenuation = 1.65
 			beam.spot_range = [28.0,32.0,34.0][state.quality]
 			beam.spot_attenuation = 0.56
-			beam.light_energy = lerpf(5.0,11.0,lamps)*(1.0+0.16*wetness)
+			beam.light_energy = lerpf(5.0,11.0,lamps)*(1.0+0.04*wetness)
 
 func _configure_probe() -> void:
 	if not state.probe or not supported("probe"):
@@ -663,13 +784,17 @@ func _update_atmosphere(dt: float) -> void:
 	var haze := Color("f6c6ab") if morning else Color("ef9e79")
 	env.fog_light_color = Color("b0c8db").lerp(haze,warm).lerp(Color("445475"),moon)
 	env.fog_light_energy = lerpf(0.78,0.18,moon)
+	# Reserve highlight range for overlapping beams on pale receivers.
+	env.tonemap_white = lerpf(4.8,16.0,moon)
 	# Keep manual exposure independent. Native metering remains per viewport.
 	if _meter:
-		_meter.auto_exposure_speed = lerpf(1.65,0.95,moon)
-		_meter.auto_exposure_max_sensitivity = 235.0 - 45.0*moon
+		# Prevent dark pavement from driving the night meter into lamp clipping.
+		_meter.auto_exposure_min_sensitivity = lerpf(78.0,140.0,moon)
+		_meter.auto_exposure_speed = lerpf(1.35,0.90,moon)
+		_meter.auto_exposure_max_sensitivity = 205.0 - 25.0*moon
 		_meter.auto_exposure_scale = 0.245 - 0.045*warm - 0.055*moon
 	if env.adjustment_enabled:
-		env.adjustment_contrast = 1.025 + 0.035*warm
+		env.adjustment_contrast = lerpf(1.025 + 0.035*warm,1.0,moon)
 		env.adjustment_saturation = 1.0 - 0.08*warm - 0.10*rain_rate
 	env.fog_sun_scatter = warm * 0.32
 	env.fog_density = (lerpf(0.19,0.46,rain_rate) + 0.10*warm) * (0.58 if env.volumetric_fog_enabled else 1.0)
@@ -703,6 +828,9 @@ func _update_glare(direction: Vector3, moon: float, dusk: float) -> void:
 
 func _process(dt: float) -> void:
 	if env == null:return
+	if _stage_bound and road_rt and _rt_stack:
+		if road_rt.failed or _rt_camera != get_viewport().get_camera_3d():
+			sync_city_rt(get_parent())
 	_update_atmosphere(dt)
 	if _stage_bound: return
 	if state.time==4:
@@ -747,6 +875,8 @@ func load_settings() -> Error:
 	return OK
 
 func _exit_tree() -> void:
+	detach_road_rt()
+	road_rt = null
 	if get_tree().node_added.is_connected(_node_added):
 		get_tree().node_added.disconnect(_node_added)
 	if get_tree().node_removed.is_connected(_node_removed):

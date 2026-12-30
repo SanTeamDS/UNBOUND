@@ -227,8 +227,14 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 			return move_toward(current, 0.0, dt * reversal)
 		dt -= crossing
 		current = 0.0
-	# Soften taps near centre, then restore the normal rate on a sustained press.
+	# Keep short taps precise. Once a button is held through centre travel,
+	# bring in the remaining input faster as the speed-sensitive rack narrows.
 	var gain := 1.0 - 0.5 * blend * (1.0 - smoothstep(0.0, 0.45, absf(current)))
+	gain += 0.90 * blend * smoothstep(0.08, 0.32, absf(current))
+	# Keep the first tap unchanged, then wind on lock sooner in tight streets.
+	if is_instance_valid(vehicle):
+		var speed := vehicle.linear_velocity.length()
+		gain += 0.52 * (1.0 - smoothstep(10.0, 16.0, speed)) * smoothstep(0.15, 0.35, absf(current))
 	return move_toward(current, target, dt * steer_rate * 1.25 * gain)
 
 func _physics_process(dt: float) -> void:

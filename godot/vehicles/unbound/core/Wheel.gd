@@ -213,7 +213,9 @@ func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, f
 	profile = SURFACES.get(surface, Vector2.ONE)
 	# Only ordinary pavement changes. Dedicated wet, gravel and ice pads keep their calibration.
 	if surface == "dry" and road_wetness > 0.0:
-		profile = profile.lerp(SURFACES.wet, road_wetness)
+		# Rain film leaves tread contact. Standing water removes grip
+		# separately in water_contact, according to depth and wheel speed.
+		profile = profile.lerp(Vector2(0.83, 1.1), road_wetness)
 		surface = "wet"
 	normal = hit.normal
 	offset = hit.position - pose.origin
@@ -233,6 +235,8 @@ func water_contact(dt: float, depth: float, tread: float, pressure: float) -> vo
 	water_drag = Vector3.ZERO
 	if not grounded or load_n <= 0 or road_wetness == 0:
 		hydro = 0.0
+		hydro_critical_speed_mps = 0.0
+		depth_mm = 0.0
 		return
 	var flow := velocity.slide(normal)
 	var speed := flow.length()

@@ -1,24 +1,40 @@
 # UNBOUND
 
-Team DS. Объединённый этап M1 на Godot 4.8 (Jolt, Forward+ для ПК, Mobile для Android), на базе автомобильной лаборатории.
+UNBOUND is Team DS's Godot 4.8 vehicle sandbox and city prototype.
 
-## Локальный запуск
+## Included systems
 
-В текущем командном снимке сохранены игровой код, тесты, исходная автомобильная лаборатория, окружение, шесть необходимых бинарных библиотек/моделей персонажа и материалы разработки и QA. Сторонние материалы сохраняют условия их правообладателей; включение в проект не является отдельной лицензией на их распространение.
+- Forward+ desktop rendering and Mobile Android rendering.
+- Jolt Physics vehicle simulation with steering, grip, assists, drift and water interaction.
+- Day/night lighting, road lamps, rain, wet-road response, water and atmosphere effects.
+- Riverside city slice, vehicle lab, settings, pause/menu shell and touch controls.
+- Regression tests under `godot/tests`.
 
-Для старых снимков или восстановления точной оригинальной версии ресурсов участники команды, у которых уже есть разрешённая копия **UNBOUND-Integration-M1-source.zip**, могут использовать:
+## Project layout
 
-```sh
-python tools/hydrate_m1_native.py "<path-to-authorized-private-source.zip>"
-```
+- `godot/project.godot` - Godot project entry point.
+- `godot/game/World.tscn` - main city scene.
+- `godot/lab/DrivingLab.tscn` - vehicle laboratory.
+- `godot/vehicles` - vehicle controllers and views.
+- `godot/game/world/slice_district` - Riverside district, roads, water and materials.
+- `godot/tests` - integration, graphics, UI and physics checks.
 
-Скрипт не скачивает и не публикует данные. Он проверяет SHA-256 точной версии архива, извлекает только шесть перечисленных файлов, проверяет их SHA-256 и сохраняет отличающиеся локальные файлы без изменений. При добавлении новых сторонних библиотек необходимо отдельно учитывать разрешения правообладателей.
+## Local run
 
-Затем откройте `godot/project.godot` в Godot 4.8. Основная игровая сцена — `game/World.tscn`; самостоятельная автомобильная лаборатория — `lab/DrivingLab.tscn`. Для текущего снимка отдельное восстановление шести библиотек не требуется.
+Open `godot/project.godot` in Godot 4.8 stable. Use Forward+ on desktop and Mobile on Android. The project requires the Jolt Physics module available in the selected Godot build.
 
-## Лицензии и ограничения
+## CI builds
 
-- Сведения об анимациях, моделях и текстурах: `godot/game/player/provenance/credits.txt` и `CHARACTER_CREDITS.md`. Условия Kevin Iglesias, Quaternius, KinemIQ и CMU применяются к соответствующим сторонним материалам; публичная ветка не меняет эти условия.
-- Девять WebP текстур в `native_assets/slice_human/` основаны на CC0-ассетах MakeHuman; фотоматериалы окружения — CC0 Poly Haven. Ссылки и сведения об источниках сохранены в проекте.
-- M1 — рабочий интеграционный этап, а не финальный релиз. Посадка в Sport экспериментальная; подгонка переходных поз ещё требует доработки. Поддержка автомобиля и погодных эффектов требует дальнейших проверок на реальных Android-устройствах.
-- Android SDK, экспортные шаблоны, настройки подписи и ключи устанавливаются локально; APK, ключи подписи, кэши редактора и временные сборки не включаются в Git.
+GitHub Actions workflow: `.github/workflows/build.yml`.
+
+- Push a tag matching `v*` or run the workflow manually.
+- The workflow exports `UNBOUND.exe` and `UNBOUND-debug.apk`.
+- Both files are uploaded as workflow artifacts. Tagged builds also receive a GitHub Release.
+
+## Android
+
+The Android export uses package id `org.teamds.unbound` and arm64/x86_64 targets. For a signed production package, configure the Android keystore locally or in GitHub Actions secrets; the repository does not contain signing keys.
+
+## Credits and licenses
+
+Third-party assets and attribution requirements are documented in `godot/game/player/provenance/credits.txt`, `CHARACTER_CREDITS.md` and the asset-specific files. Keep those notices with every redistribution.

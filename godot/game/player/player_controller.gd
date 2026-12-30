@@ -52,7 +52,10 @@ const NATIVE_MANTLE_ANCHOR = [Vector3(0.000000,0.820000,0.000000), Vector3(0.100
 const NATIVE_CLIMB_ANCHOR = [Vector3(0.000000,0.920000,0.000000), Vector3(0.200000,0.920000,0.000000), Vector3(0.300000,0.750000,0.000000), Vector3(0.367000,0.505000,0.010000), Vector3(0.400000,0.530000,-0.010000), Vector3(0.433000,0.605000,-0.010000), Vector3(0.467000,0.605000,-0.010000), Vector3(0.500000,0.655000,-0.010000), Vector3(0.533000,0.655000,-0.050000), Vector3(0.567000,0.755000,-0.110000), Vector3(0.600000,0.880000,-0.230000), Vector3(0.633000,0.880000,-0.230000), Vector3(0.667000,0.880000,-0.170000), Vector3(0.700000,0.905000,-0.190000), Vector3(0.733000,0.905000,-0.190000), Vector3(0.817000,0.920000,-0.100000), Vector3(0.900000,0.920000,-0.040000), Vector3(0.967000,0.920000,-0.100000), Vector3(1.050000,0.920000,-0.120000), Vector3(1.133000,0.920000,-0.100000), Vector3(1.217000,0.920000,-0.100000), Vector3(1.300000,0.920000,-0.153000)]
 
 var rig: Node3D
+const CAMERA_HEIGHT := 1.48
 var camera: Camera3D
+var camera_base_fov := 65.0
+var camera_control_enabled := true
 var body_shape: CapsuleShape3D
 var camera_shape: SphereShape3D
 var _camera_query: PhysicsShapeQueryParameters3D
@@ -177,14 +180,16 @@ func _ready() -> void:
 	_camera_query.collision_mask = BODY_BLOCKERS
 	_camera_query.exclude = [get_rid()]
 	_camera_query.margin = 0.015
-	camera = Camera3D.new()
-	camera.name = "ThirdPersonCamera"
-	camera.fov = 65.0
-	camera.near = 0.06
-	camera.far = 100.0
-	add_child(camera)
-	camera.top_level = true
-	camera.current = true
+	# World supplies its persistent gameplay camera. Keep the module standalone.
+	if not camera:
+		camera = Camera3D.new()
+		camera.name = "ThirdPersonCamera"
+		camera.fov = camera_base_fov
+		camera.near = 0.06
+		camera.far = 100.0
+		add_child(camera)
+		camera.top_level = true
+		camera.current = true
 	_update_camera(1.0 / 60.0, true)
 
 func setup(rig_node: Node3D) -> void:
@@ -1545,10 +1550,19 @@ func _advance_parkour(delta: float) -> void:
 		_land_remaining = 0.18
 		_set_action("land")
 
+func _walk_offset(basis_y: Basis, elevation: float) -> Vector3:
+	return basis_y * Vector3(_camera_shoulder,sin(elevation)*_camera_distance,cos(elevation)*_camera_distance)
+
+func walk_camera_pose(pivot: Vector3, heading: float, elevation: float) -> Transform3D:
+	var basis_y := Basis(Vector3.UP,heading)
+	var offset := _walk_offset(basis_y,elevation)
+	var aim := basis_y.x * (_camera_shoulder*0.88)
+	return Transform3D(Basis.looking_at(aim-offset),pivot+offset)
+
 func _update_camera(delta: float, instant: bool = false) -> void:
 	if not is_instance_valid(camera) or not is_inside_tree():
 		return
-	var actual_pivot := global_position + Vector3.UP * 1.48
+	var actual_pivot := global_position + Vector3.UP * CAMERA_HEIGHT
 	if instant:
 		# Camera-angle changes may happen during play; only reset the stair
 		# reference on initial placement/respawn, not after a touch look.
@@ -1562,7 +1576,7 @@ func _update_camera(delta: float, instant: bool = false) -> void:
 		# offset from the preceding free fall must not sink them into it.
 		if grounded and _landing_variant in ["brace","roll"] and ("_landing_visual" in rig and bool(rig.get("_landing_visual"))):presentation_y=maxf(presentation_y,0.)
 		rig.position.y=presentation_y
-	var view_y:float=_terrain_presentation.y+1.48
+	var view_y:float=_terrain_presentation.y+CAMERA_HEIGHT
 	if instant or not _camera_initialized:
 		_camera_pivot_y=view_y
 		_camera_initialized=true
@@ -1572,15 +1586,18 @@ func _update_camera(delta: float, instant: bool = false) -> void:
 		# and traversal retain a gently damped follow camera.
 		var rate:=38.0 if _terrain_presentation.smoothing() else (17.0 if _parkour_points.is_empty() else 13.0)
 		_camera_pivot_y=lerpf(_camera_pivot_y,view_y,1.0-exp(-rate*delta))
+	if not camera_control_enabled:
+		return
 	var pivot := Vector3(actual_pivot.x,_camera_pivot_y,actual_pivot.z)
 	var basis_y := Basis(Vector3.UP,yaw)
-	var target_distance := 2.8 if _aim else 4.15
+	# Preserve the standing actor's screen height with the shared vertical lens.
+	var target_distance := (2.8 if _aim else 4.15) * tan(deg_to_rad(32.5)) / tan(deg_to_rad(camera_base_fov * 0.5))
 	_camera_distance = target_distance if instant else lerpf(_camera_distance,target_distance,1.0-exp(-10.0*delta))
 	var target_shoulder := 0.48 if _aim else 0.25
 	_camera_shoulder = target_shoulder if instant else lerpf(_camera_shoulder,target_shoulder,1.0-exp(-12.0*delta))
-	var target_fov := 57.0 if _aim else lerpf(65.0,69.0,clampf((Vector2(_visual_velocity.x,_visual_velocity.z).length()-3.0)/3.2,0.0,1.0))
+	var target_fov := camera_base_fov + (-8.0 if _aim else 4.0*clampf((Vector2(_visual_velocity.x,_visual_velocity.z).length()-3.0)/3.2,0.0,1.0))
 	camera.fov = target_fov if instant else lerpf(camera.fov,target_fov,1.0-exp(-7.0*delta))
-	var offset := basis_y * Vector3(_camera_shoulder,sin(pitch)*_camera_distance,cos(pitch)*_camera_distance)
+	var offset := _walk_offset(basis_y,pitch)
 	# Query one coherent sphere-cast arm along the smoothed view pivot.
 	# A pivot can lag the collision capsule briefly; if this puts the
 	# sphere inside geometry (ceiling, wall, edge), fall back to the

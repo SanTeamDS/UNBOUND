@@ -57,6 +57,22 @@ func verify(drive: float, hz: int) -> float:
 	return held
 
 func _initialize() -> void:
+	var aid := DriftControl.new()
+	for side in [-1, 1]:
+		var growing := aid.catch_amount(8, side * 0.18, side * 1.5, -side, 1)
+		check(growing > aid.catch_amount(8, side * 0.18, 0, -side, 1), "Anticipate yaw")
+		check(aid.catch_amount(8, side * 0.18, side * 1.5, side, 1) == 0, "Manual countersteer")
+		check(aid.catch_amount(8, side * 0.18, side * 1.5, -side, 0) == 0, "Disabled catch")
+		check(aid.catch_amount(-8, side * 0.18, side * 1.5, -side, 1) == 0, "Reverse")
+	for wetness in [0.0, 0.3, 0.65, 1.0]:
+		var cap := aid.pedal(1.0, 0.5, 0.4, 18, wetness, 1)
+		check(cap > 0 and cap <= 1, "Pedal bounds")
+		check(is_equal_approx(aid.pedal(1, 0.5, -0.4, 18, wetness, 0.5), (1 + cap) / 2), "Soft pedal")
+		check(aid.pedal(1, 0.5, 0.4, 18, wetness, 0) == 1, "Disabled")
+		check(aid.pedal(1, 0.05, 0.4, 18, wetness, 1) == 1, "Rolling")
+		check(aid.pedal(0, 0.5, 0.4, 18, wetness, 1) == 0, "Lift")
+		check(aid.pedal(1, 0.5, 0.4, 3, wetness, 1) == 1, "Walking speed")
+		check(cap == 1 if wetness == 0 else cap < 1, "Wet spin only")
 	var previous := INF
 	for drive in [0.0, 0.45, 1.0]:
 		var held := verify(drive, 60)

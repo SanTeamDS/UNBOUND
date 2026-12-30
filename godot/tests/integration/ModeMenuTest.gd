@@ -50,7 +50,7 @@ func run() -> void:
 	key(KEY_ENTER)
 	check(lab.drive_mode == 2 and not lab.car.abs_enabled and lab.car.tcs_enabled and not lab.car.stability_enabled, "Switch retains overrides")
 	key(KEY_ESCAPE)
-	key(KEY_DOWN)
+	check(menu.confirmation.visible and menu.choices[1].has_focus(), "Save mode selected by default")
 	key(KEY_ENTER)
 	check(cfg.load(path) == OK and cfg.get_value("lab","version") == 2 and cfg.get_value("lab","aid_tcs") == 3, "Version 2 explicit save")
 	for map in [1,2,0]:
@@ -63,7 +63,7 @@ func run() -> void:
 	key(KEY_DOWN)
 	key(KEY_ENTER)
 	key(KEY_ESCAPE)
-	key(KEY_DOWN)
+	check(menu.confirmation.visible and menu.choices[1].has_focus(), "Save vehicle selected by default")
 	key(KEY_ENTER)
 	await scene_changed
 	lab = current_scene

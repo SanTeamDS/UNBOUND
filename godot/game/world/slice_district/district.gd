@@ -23,6 +23,7 @@ var detail_nodes:Array[MultiMeshInstance3D]=[]
 var plant_nodes:Array[MultiMeshInstance3D]=[]
 var foliage := ShaderMaterial.new()
 var surface_batches: Dictionary[MultiMeshInstance3D, String] = {}
+var reflection_batches: Dictionary[MultiMeshInstance3D, String] = {}
 var close_materials: Dictionary[String, ShaderMaterial] = {}
 var skyline := preload("HarborSkyline.gd").new()
 var street := preload("StreetLighting.gd").new()
@@ -111,6 +112,7 @@ func _palette()->void:
 		geometry.marking = decal
 		road_paint = ShaderMaterial.new()
 		road_paint.shader = preload("marking.gdshader")
+		water_map.bind_road(road_finish, road_paint)
 		road_paint.set_shader_parameter("cloud_map",preload("res://game/sky/kloofendal.exr"))
 		road_paint.set_shader_parameter("wear", mat.cast.albedo_texture)
 		road_paint.set_shader_parameter("grit", mat.asphalt.normal_texture)
@@ -517,6 +519,8 @@ func setup(actor:Node3D)->void:
 			node.material_override = cover.tiles
 		if material == "asphalt":
 			node.material_override = road_finish
+		if rank == 0 and kind in ["box", "tube", "quad"] and material not in ["leaf", "tint"]:
+			reflection_batches[node] = material
 		if kind == "box" and material in ["brick","bricklit","cast","whitewash"]:
 			surface_batches[node] = material
 		if kind in ["quad","marking"] or rank>0:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

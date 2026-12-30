@@ -29,6 +29,18 @@ var vehicle_state:="foot"
 var vehicle_near:=false
 var vehicle_edge:=false
 var driving_host: Node
+var bindings := preload("FootBindings.gd").new()
+var action_scale := 1.0
+var mirrored := false
+
+func configure_touch(factor: float, opacity: float, left: bool) -> void:
+	action_scale = factor
+	mirrored = left
+	self_modulate.a = opacity
+	_layout()
+
+func _side_x(x: float) -> float:
+	return _safe.position.x+_safe.end.x-x if mirrored else x
 var car_rect:Dictionary={}
 func vehicle_context(state:String,near:bool)->void:
 	if vehicle_state==state and vehicle_near==near:return
@@ -118,7 +130,7 @@ func _style(bg:Color,slant:float,border:Color)->StyleBoxFlat:
 	return st
 
 func _default_joy()->Vector2:
-	return Vector2(_safe.position.x+132,_safe.end.y-131)
+	return Vector2(_side_x(_safe.position.x+132),_safe.end.y-131)
 
 func _layout()->void:
 	# All dimensions are canvas logical pixels; height/width independent safe anchors.
@@ -136,8 +148,11 @@ func _layout()->void:
 		"weapon":Vector2(w-217,h-105),
 		"menu":Vector2(w-45,y+43)
 	}
+	for key in ["jump","attack","aim","weapon"]:
+		var point: Vector2 = _safe.end+(buttons[key]-_safe.end)*action_scale
+		buttons[key] = Vector2(_side_x(point.x),point.y)
 	hit_rects={
-		"weapon":Rect2(buttons.weapon-Vector2(66,36),Vector2(132,72)),
+		"weapon":Rect2(buttons.weapon-Vector2(66,36)*action_scale,Vector2(132,72)*action_scale),
 		"menu":Rect2(buttons.menu-Vector2(30,27),Vector2(60,54))
 	}
 	if joystick_id==NO_POINTER:joy_origin=_default_joy()
@@ -170,7 +185,7 @@ func _pick_button(p:Vector2)->String:
 	if vehicle_state not in ["foot","approach"]:return ""
 	if hit_rects.get("weapon",Rect2()).has_point(p):return "weapon"
 	for n in ["jump","attack","aim"]:
-		if _visible_action(n) and p.distance_to(buttons[n])<=BTN_RADIUS:return n
+		if _visible_action(n) and p.distance_to(buttons[n])<=BTN_RADIUS*action_scale:return n
 	return ""
 
 func set_jump_context(label:String)->void:
@@ -283,12 +298,13 @@ func handle_touch(index:int,p:Vector2,pressed:bool,canceled:bool=false)->bool:
 			if p.x>size.x*.30 and look_id==NO_POINTER:
 				roles[index]="look";look_id=index
 			return true
-		if p.x<size.x*0.47 and p.y>=size.y*0.37 and joystick_id==NO_POINTER:
+		var local_x := _side_x(p.x)-_safe.position.x
+		if local_x<_safe.size.x*0.47 and p.y>=size.y*0.37 and joystick_id==NO_POINTER:
 			roles[index]="move";joystick_id=index
 			touch_origin=p
-			joy_origin=Vector2(clampf(p.x,_safe.position.x+RADIUS+16,_safe.position.x+_safe.size.x*.47-RADIUS),clampf(p.y,_safe.position.y+RADIUS+18,_safe.end.y-RADIUS-18))
+			joy_origin=Vector2(_side_x(_safe.position.x+clampf(local_x,RADIUS+16,_safe.size.x*.47-RADIUS)),clampf(p.y,_safe.position.y+RADIUS+18,_safe.end.y-RADIUS-18))
 			joy_value=Vector2.ZERO;queue_redraw();return true
-		if p.x>=size.x*0.40 and look_id==NO_POINTER:
+		if local_x>=_safe.size.x*0.40 and look_id==NO_POINTER:
 			roles[index]="look";look_id=index;return true
 		return false
 	if not roles.has(index):return false
@@ -302,6 +318,11 @@ func handle_touch(index:int,p:Vector2,pressed:bool,canceled:bool=false)->bool:
 			set_weapon_mode((weapon_mode+1)%WEAPON_NAMES.size())
 	queue_redraw();return true
 
+func _add_look(relative:Vector2,mouse:bool)->void:
+	if driving_host:
+		relative *= driving_host.sensitivity if mouse else driving_host.touch_sensitivity
+	look_sum += relative
+
 func handle_drag(index:int,p:Vector2,relative:Vector2)->bool:
 	if is_modal_open():return true
 	if not roles.has(index):return false
@@ -311,10 +332,10 @@ func handle_drag(index:int,p:Vector2,relative:Vector2)->bool:
 			var m:=minf(v.length(),1.0)
 			joy_value=v.normalized()*clampf((m-DEAD)/(1.0-DEAD),0.0,1.0) if m>DEAD else Vector2.ZERO
 			queue_redraw()
-		"look":look_sum+=relative
+		"look":_add_look(relative,index == -100)
 		"attack","jump":
 			# The action thumb can still turn the camera if no separate look finger is active.
-			if look_id==NO_POINTER:look_sum+=relative
+			if look_id==NO_POINTER:_add_look(relative,index == -100)
 		"weapon":
 			if not gear_canceled and (not hit_rects.weapon.has_point(p) or p.distance_to(gear_press_pos)>25.0):
 				gear_canceled=true
@@ -389,7 +410,7 @@ func _input(event:InputEvent)->void:
 		elif event.button_index==MOUSE_BUTTON_RIGHT:
 			mouse_look=event.pressed and not is_modal_open();get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion:
-		if mouse_look and not is_modal_open():look_sum+=event.relative;get_viewport().set_input_as_handled()
+		if mouse_look and not is_modal_open():_add_look(event.relative,true);get_viewport().set_input_as_handled()
 		elif visible and handle_drag(-100,event.position,event.relative):get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var key:int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
@@ -407,14 +428,11 @@ func _input(event:InputEvent)->void:
 				if key==KEY_L:vehicle_tool.emit("LIGHT")
 				if key==KEY_M:vehicle_tool.emit("MODE")
 			return
-		match key:
-			KEY_SPACE,KEY_E:jump_edge=true
-			KEY_F:
-				attack_edge=true
-			KEY_Q:set_weapon_mode((weapon_mode+1)%WEAPON_NAMES.size())
-			KEY_R:
-				if weapon_mode in [1,2]:aim_toggle=not aim_toggle;queue_redraw()
-			KEY_BACKSPACE:reset_requested.emit()
+		if key==bindings.keys.jump or key==KEY_E:jump_edge=true
+		elif key==bindings.keys.attack:attack_edge=true
+		elif key==bindings.keys.weapon:set_weapon_mode((weapon_mode+1)%WEAPON_NAMES.size())
+		elif key==bindings.keys.aim and weapon_mode in [1,2]:aim_toggle=not aim_toggle;queue_redraw()
+		elif key==KEY_BACKSPACE:reset_requested.emit()
 
 func _stick(x:int,y:int)->Vector2:
 	var raw:=Vector2(Input.get_joy_axis(pad_id,x),Input.get_joy_axis(pad_id,y))
@@ -430,12 +448,13 @@ func sample_controls()->Dictionary:
 	if weapon_mode!=_previous_weapon:
 		weapon_mode=clampi(weapon_mode,0,WEAPON_NAMES.size()-1)
 		_previous_weapon=weapon_mode;aim_toggle=false;attack_edge=false;queue_redraw()
-	var k:=Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)),float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN))-float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
+	var keys := bindings.keys if vehicle_state in ["foot","approach"] else bindings.DEFAULTS
+	var k:=Vector2(float(Input.is_physical_key_pressed(keys.right) or Input.is_physical_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(keys.left) or Input.is_physical_key_pressed(KEY_LEFT)),float(Input.is_physical_key_pressed(keys.back) or Input.is_physical_key_pressed(KEY_DOWN))-float(Input.is_physical_key_pressed(keys.forward) or Input.is_physical_key_pressed(KEY_UP)))
 	if keyboard_blocked:
 		if k.length_squared()==0.0:keyboard_blocked=false
 		k=Vector2.ZERO
 	var keyboard:=k.length_squared()>0.0
-	var sprint_key:=keyboard and Input.is_physical_key_pressed(KEY_SHIFT)
+	var sprint_key:=keyboard and Input.is_physical_key_pressed(keys.sprint)
 	# WASD walks without Shift on desktop, full run on Shift. Mobile uses exact stick.
 	var v:Vector2=k.normalized()*(1.0 if sprint_key else 0.68) if keyboard else joy_value
 	var data:Dictionary={"move":v,"look_delta":look_sum.limit_length(500.0),"sprint":sprint_key,"jump_pressed":jump_edge,"parkour_pressed":false,"aim":aim_toggle and weapon_mode in [1,2],"attack_pressed":attack_edge,"weapon_mode":weapon_mode}
@@ -453,7 +472,8 @@ func sample_controls()->Dictionary:
 		if pad_blocked:
 			pad_blocked=not (left.is_zero_approx() and right.is_zero_approx() and gas==0 and brake==0 and not a)
 		else:
-			data.look_delta+=right*minf(get_process_delta_time(),0.05)*640.0
+			var speed:float=driving_host.pad_sensitivity if driving_host else 1.0
+			data.look_delta+=right*minf(get_process_delta_time(),0.05)*640.0*speed
 			if vehicle_state=="drive":
 				if absf(left.x)>absf(data.steer):data.steer=left.x
 				data.gas=maxf(data.gas,gas)
@@ -526,7 +546,7 @@ func _action(n:String,c:Vector2,radius:float)->void:
 	var active:=pressed or (n=="aim" and aim_toggle)
 	var contextual:=n=="jump" and jump_context!="JUMP"
 	var fg:=INK if active else LIGHT
-	var r:=radius-(3.0 if pressed else 0.0)
+	var r:=(radius-(3.0 if pressed else 0.0))*action_scale
 	_disc(c+Vector2.DOWN*3,r+1,Color(INK,.32))
 	_disc(c,r,ACCENT if active else Color(INK,.81))
 	_ring(c,r-1,Color(LIGHT,.92 if active else .6))
@@ -534,8 +554,8 @@ func _action(n:String,c:Vector2,radius:float)->void:
 	var sweep:=1.36 if contextual or active else .81
 	draw_arc(c,r-3,-PI*.5-sweep,-PI*.5+sweep,36,fg if active else ACCENT,4,true)
 	var title:="ПРИЦЕЛ"
-	var icon:=c+Vector2.UP*8
-	draw_set_transform(icon,-0.2 if n=="attack" else 0.0)
+	var icon:=c+Vector2.UP*8*action_scale
+	draw_set_transform(icon,-0.2 if n=="attack" else 0.0,Vector2.ONE*action_scale)
 	match n:
 		"jump":
 			_leap(fg)
@@ -552,7 +572,7 @@ func _action(n:String,c:Vector2,radius:float)->void:
 	var px:=15 if title.length()<=7 else 12
 	var limit:=r*1.52
 	var width:=_bold.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
-	draw_set_transform(c+Vector2.DOWN*18,0,Vector2(minf(1,limit/width),1))
+	draw_set_transform(c+Vector2.DOWN*18*action_scale,0,Vector2(minf(action_scale,limit/width),action_scale))
 	_center_text(title,Vector2.ZERO,px,fg)
 	draw_set_transform(Vector2.ZERO)
 
@@ -639,7 +659,10 @@ func _draw()->void:
 	_action("jump",buttons.jump,BTN_RADIUS)
 	_action("attack",buttons.attack,46)
 	if weapon_mode in [1,2]:_action("aim",buttons.aim,43)
-	_gear();_menu_icon()
+	draw_set_transform(buttons.weapon*(1.0-action_scale),0,Vector2.ONE*action_scale)
+	_gear()
+	draw_set_transform(Vector2.ZERO)
+	_menu_icon()
 	if aim_toggle or weapon_mode in [1,2]:
 		var c:=size*.5
 		for v in [Vector2.RIGHT,Vector2.LEFT,Vector2.UP,Vector2.DOWN]:

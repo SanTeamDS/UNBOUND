@@ -23,6 +23,8 @@ func run() -> void:
 # Only the rolling start sets body and wheel speeds. From here on the driver
 # sees the previous sample and controls the car solely through set_command.
 func drift(side: int, direct := false) -> void:
+	# This driver supplies its own closed-loop correction. Test the raw rack.
+	car.set_assists({"aid_drift": 1})
 	if direct:
 		var off := {}
 		for key in car.assist_defaults(3):

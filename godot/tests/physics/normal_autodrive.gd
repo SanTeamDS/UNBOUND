@@ -132,7 +132,12 @@ func drive(item: Dictionary) -> void:
 					else:
 						high = mid
 				steering = (low + high) * 0.5
-		car.set_command(steering,cmd[1],cmd[2],cmd[3],false)
+		var pedal := float(cmd[1])
+		if item.get("steady", false):
+			# Test driver only. Hold entry speed with the pedal, never by
+			# writing the body's velocity or adding a lateral force.
+			pedal = clampf(0.5 + 0.2 * (float(item.entry) - car.linear_velocity.length() * 3.6), 0.0, 1.0)
+		car.set_command(steering,pedal,cmd[2],cmd[3],false)
 		await physics_frame
 		var v := car.global_basis.inverse()*car.linear_velocity
 		var trace := car.torque_trace

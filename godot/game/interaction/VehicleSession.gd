@@ -20,6 +20,7 @@ var player_home: Node3D
 var pose: RefCounted
 var state := "foot"
 var phase := 0.0
+var previous_phase := 0.0
 var modal := false
 var driving_input_external := false
 var camera_external := false
@@ -107,6 +108,7 @@ func near_door() -> bool:
 	return d.is_finite() and absf(d.y) < 0.8 and Vector2(d.x,d.z).length() <= 3.9
 
 func change(value: String) -> void:
+	previous_phase = phase
 	blocked_seconds = 0.0
 	var previous := state
 	state = value
@@ -325,6 +327,7 @@ func submit(c: Dictionary) -> void:
 			hold_view=1.5
 
 func _physics_process(dt: float) -> void:
+	previous_phase = phase
 	if not is_instance_valid(p) or modal or _host_resetting():
 		return
 	if foot_mode() and view_return>0.0:
@@ -399,6 +402,9 @@ func _physics_process(dt: float) -> void:
 		release()
 
 func camera_follow(dt: float) -> void:
+	# World follows the same phase at render time with its persistent camera.
+	if camera_external:
+		return
 	hold_view=maxf(0.0,hold_view-dt)
 	var speed := absf(car.get_speed_mps())
 	var w := smoothstep(0.20,0.93,phase)

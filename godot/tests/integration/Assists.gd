@@ -17,7 +17,8 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	await process_frame
-	assert(menu.scroll.scroll_vertical > 0)
+	# The whole section can fit without scrolling on a tall viewport.
+	assert(menu.scroll.get_global_rect().encloses(menu.controls.aid_abs.get_global_rect()))
 	assert(paused and menu.visible and menu.controls.aid_abs.has_focus())
 	var fields := ["abs_enabled","tcs_enabled","stability_enabled","counter_enabled","speed_enabled","drift_enabled","parking_enabled","shift_enabled","start_enabled","split_enabled"]
 	var keys := ["aid_abs","aid_tcs","aid_esc","aid_counter","aid_speed","aid_drift","aid_parking","aid_shift","aid_start","aid_split"]

@@ -35,11 +35,16 @@ func run() -> void:
 	lab.apply_weather()
 	check(not lights.high and not beams.visible and not lights.blink and lights.signal_mode == 0, "Startup")
 	var low: SpotLight3D = lab.view.beams[0]
+	for beam: SpotLight3D in lab.view.beams:
+		check(beam.shadow_enabled, "Low beam respects obstacles")
+	check(lab.view._glass.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA, "Tinted glass passes light")
+	check(lab.view._glass.next_pass is ShaderMaterial, "Glass attenuates the beam independently of camera tint")
 	var original := [low.spot_range, low.light_energy, low.spot_angle, low.transform]
 	lab.toggle_high()
 	check(low.visible and lab.headlights and lights.high and lab.dashboard.high, "High also enables low")
 	check(lab.view.beams.size() == 2 and beams.get_child_count() == 2, "Two independent high beams")
 	for beam: SpotLight3D in beams.get_children():
+		check(beam.shadow_enabled, "High beam respects obstacles")
 		check(beam.is_visible_in_tree() and beam.spot_range > low.spot_range and beam.spot_angle < low.spot_angle, "Longer, narrower beam")
 	lab.toggle_high()
 	check(not beams.visible and not lights.high and low.visible, "Return to low")

@@ -46,6 +46,7 @@ func run() -> void:
 	cam.look_at(eye+p.sun.global_basis.z)
 	p._update_atmosphere(0.0)
 	check(not p._glare or not p._glare.visible,"No lunar glare")
+	check(is_equal_approx(p.env.tonemap_white,16.0),"Night headlight range")
 	if forward:
 		check(cam.attributes.auto_exposure_speed < 1.0,"Slower dark adaptation")
 	w.menu.state.merge({"night":3,"weather_fx":0,"color_grade":0,"auto_exposure":0},true)
@@ -53,6 +54,7 @@ func run() -> void:
 	cam.look_at(eye+p.sun.global_basis.z)
 	p._update_atmosphere(0.0)
 	check(not p._glare or not p._glare.visible,"Economy omits glare")
+	check(is_equal_approx(p.env.tonemap_white,4.8),"Restore daylight white point")
 	check(not cam.attributes and not p.env.adjustment_enabled and p.env.tonemap_exposure==manual,"Manual exposure")
 	check(p.sky.get_shader_parameter("ridges")==ridges,"Reuse horizon across settings")
 	w.vehicle_audio.bind_vehicle(null)

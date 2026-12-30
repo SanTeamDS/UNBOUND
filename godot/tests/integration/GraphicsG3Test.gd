@@ -36,9 +36,18 @@ func run() -> void:
 	for adapter in world.parking.cars.values():
 		var shell: MeshInstance3D = adapter.body.get_node("VisualBody/Shell")
 		var caster: MeshInstance3D = shell.get_node("ShellShadow")
-		check(caster.mesh == shell.mesh and caster.lod_bias < shell.lod_bias and
+		check(caster.mesh == shell.mesh.get_meta("parking_depth") and caster.lod_bias < shell.lod_bias and
 			caster.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and
-			shell.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "Single shared shadow caster " + adapter.body.name)
+			shell.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "Single grouped shadow caster " + adapter.body.name)
+		var count := 0
+		var glass := false
+		for i in shell.mesh.get_surface_count():
+			count += shell.mesh.surface_get_array_index_len(i)
+		for i in caster.mesh.get_surface_count():
+			count -= caster.mesh.surface_get_array_index_len(i)
+			if caster.get_active_material(i) == adapter.view._glass: glass = true
+		check(count == 0 and glass and caster.mesh.get_surface_count() < shell.mesh.get_surface_count(),
+				"All triangles and glass retained " + adapter.body.name)
 	var probe = world.get_node_or_null("LocalReflection")
 	if forward and probe:
 		probe._process(1.0)

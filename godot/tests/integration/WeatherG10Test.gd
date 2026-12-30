@@ -27,6 +27,11 @@ func run() -> void:
 	w._dry_road(2.7)
 	var low: float = pools.depth_mm(center,1.0)
 	check(low > 3.0 and low < 5.0 and is_equal_approx(pools.level,pools.surface.get_shader_parameter("wet")), "Shared partial depth")
+	if d.road_paint:
+		for receiver in [d.road_finish,d.road_paint]:
+			check(receiver.get_shader_parameter("basins") == pools.texture and
+					receiver.get_shader_parameter("period") == pools.PERIOD and
+					is_equal_approx(receiver.get_shader_parameter("pool_level"), pools.level), "Shared road film")
 	check(d.cover.texture == rain._fall.material_override.get_shader_parameter("roofs") and
 			d.cover.plaza.material == d.cover.plaza_tiles and d.cover.tiles == d.cover.paving[0].material_override, "Shared cover and paving")
 	if DisplayServer.get_name() != "headless":
@@ -38,6 +43,9 @@ func run() -> void:
 	w.menu._change(0,"weather")
 	w.menu._cancel()
 	check(is_equal_approx(pools.depth_mm(center,1.0),low), "Cancel restores pool level")
+	if d.road_paint:
+		check(is_equal_approx(d.road_finish.get_shader_parameter("pool_level"),pools.level) and
+				is_equal_approx(d.road_paint.get_shader_parameter("pool_level"),pools.level), "Cancel restores road film")
 	w.menu.state.weather = 1
 	w.menu._apply()
 	w._dry_road(15.0)

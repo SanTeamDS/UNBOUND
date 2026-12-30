@@ -1,5 +1,7 @@
 extends Control
 
+const Motion := preload("res://game/ui/shell/MenuMotion.gd")
+
 const Symbols := preload("res://lab/hud/Symbols.gd")
 const GROUPS := ["Вождение","Камера","Свет","Телеметрия","Погода","Машина"]
 const VIEWS := ["Ближняя","Дальняя","Капот","Салон"]
@@ -9,6 +11,7 @@ const ACCENT := Color("ff4815")
 const DIM := Color("e6d6c6")
 const DARK := Color("141310")
 var lab: Node
+var reveal := 1.0
 var page := -1
 var selected := -1
 var labels: Array
@@ -28,6 +31,8 @@ func open() -> void:
 
 func _page(index: int) -> void:
 	page = index
+	var transition := Motion.replace_tween(self)
+	transition.tween_method(_reveal,0.0,1.0,0.19)
 	selected = -1
 	stick = Vector2.ZERO
 	var m = lab.menu
@@ -196,9 +201,13 @@ func _step(direction: int) -> void:
 func _text(at: Vector2, value: String, px: int, color: Color) -> void:
 	draw_string(Style.font(px >= 19),at-Vector2(105,0),value,HORIZONTAL_ALIGNMENT_CENTER,210,px,color)
 
+func _reveal(value: float) -> void:
+	reveal = value
+	queue_redraw()
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("14131097"))
-	draw_set_transform(size/2,0,Vector2.ONE*_scale_factor())
+	draw_set_transform(size/2,0,Vector2.ONE*_scale_factor()*lerpf(.91,1.0,reveal))
 	var step := TAU/labels.size()
 	for i in labels.size():
 		var a := i*step-PI/2

@@ -27,9 +27,11 @@ void fragment() {
 	float contact = texture(contacts,UV/span+0.5).r;
 	ALBEDO *= 1.0-0.62*contact;
 	AO = 1.0-0.68*contact;
-	ROUGHNESS = texture(finish,uv).r * mix(0.92,0.43,wet);
+	float grain = texture(finish,uv).r;
+	float soak = wet * mix(1.0,0.63,smoothstep(0.62,0.94,grain));
+	ROUGHNESS = grain * mix(0.92,0.34,soak);
 	if (relief_enabled) {
 		NORMAL_MAP = texture(relief,uv).rgb;
-		NORMAL_MAP_DEPTH = mix(0.65,0.51,wet);
+		NORMAL_MAP_DEPTH = mix(0.65,0.43,soak);
 	}
 }

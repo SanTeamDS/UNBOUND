@@ -4,6 +4,12 @@ render_mode unshaded;
 uniform vec2 canvas;
 uniform float margin;
 uniform float reveal = 0.0;
+varying float poster_scale;
+
+void vertex() {
+	// Slow camera push on the printed artwork only. Keep the title and UI still.
+	poster_scale = 1.0 - 0.013 * (1.0 - cos(TIME * 0.72));
+}
 
 void fragment() {
 	vec2 p = UV * canvas;
@@ -13,6 +19,7 @@ void fragment() {
 	vec3 base = texture(TEXTURE, paper / source).rgb;
 	float s = canvas.y / 791.;
 	vec2 q = vec2(1585. - (canvas.x - p.x) / s, p.y / s);
+	q = mix(vec2(1150., 335.), q, poster_scale);
 	vec3 poster = texture(TEXTURE, clamp(q / source, vec2(0.), vec2(1.))).rgb;
 	float cut = max(margin + 75. - p.y * 0.18, margin - 5.);
 	float mask = smoothstep(cut - 56., cut + 62., p.x);
