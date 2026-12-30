@@ -29,6 +29,13 @@ jobs:
           unzip -q /tmp/templates.tpz -d /tmp/godot-templates
           cp /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
 
+      - name: Configure Android toolchain
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq openjdk-17-jdk-headless
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000 || true
+
       - name: Prepare build directory
         run: mkdir -p build
 
@@ -54,5 +61,3 @@ jobs:
           files: |
             godot/build/UNBOUND.exe
             godot/build/UNBOUND-debug.apk
-
-
