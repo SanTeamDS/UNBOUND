@@ -3,61 +3,75 @@ extends ColorRect
 const Hud = preload("res://lab/Hud.gd")
 const SAVE_PATH := "user://vehicle_tuning.cfg"
 const GROUPS := {
-	"TIRES": [
-		["grip", "Overall grip", 0.4, 2.5, 0.01, "%.2f"],
-		["front_grip", "Front axle grip", 0.5, 1.8, 0.01, "%.2f"],
-		["rear_grip", "Rear axle grip", 0.5, 1.8, 0.01, "%.2f"],
-		["front_bar", "Front pressure", 1.2, 3.5, 0.05, "%.2f bar"],
-		["rear_bar", "Rear pressure", 1.2, 3.5, 0.05, "%.2f bar"],
-		["load_sensitivity", "Load sensitivity", 0, 0.25, 0.01, "%.2f"],
+	"ШИНЫ": [
+		["grip", "Общее сцепление", 0.4, 2.5, 0.01, "%.2f"],
+		["front_grip", "Сцепление передней оси", 0.5, 1.8, 0.01, "%.2f"],
+		["rear_grip", "Сцепление задней оси", 0.5, 1.8, 0.01, "%.2f"],
+		["front_bar", "Давление спереди", 1.2, 3.5, 0.05, "%.2f бар"],
+		["rear_bar", "Давление сзади", 1.2, 3.5, 0.05, "%.2f бар"],
+		["load_sensitivity", "Чувствительность к нагрузке", 0, 0.25, 0.01, "%.2f"],
 	],
-	"POWERTRAIN": [
-		["mass_kg", "Vehicle mass", 900, 2600, 10, "%.0f kg"],
-		["power_scale", "Engine power", 0.1, 3, 0.01, "%.2f x"],
-		["final_drive", "Final drive", 2, 6, 0.01, "%.2f"],
-		["reverse_ratio", "Reverse ratio", 1, 5.5, 0.01, "%.2f"],
-		["gear1", "1st gear", 1, 5.5, 0.01, "%.2f"],
-		["gear2", "2nd gear", 0.8, 4.5, 0.01, "%.2f"],
-		["gear3", "3rd gear", 0.6, 3.5, 0.01, "%.2f"],
-		["gear4", "4th gear", 0.5, 3.0, 0.01, "%.2f"],
-		["gear5", "5th gear", 0.4, 2.5, 0.01, "%.2f"],
-		["gear6", "6th gear", 0.3, 2.0, 0.01, "%.2f"],
+	"ТРАНСМИССИЯ": [
+		["mass_kg", "Масса автомобиля", 900, 2600, 10, "%.0f кг"],
+		["power_scale", "Мощность двигателя", 0.1, 3, 0.01, "%.2f x"],
+		["final_drive", "Главная пара", 2, 6, 0.01, "%.2f"],
+		["reverse_ratio", "Передача заднего хода", 1, 5.5, 0.01, "%.2f"],
+		["gear1", "1-я передача", 1, 5.5, 0.01, "%.2f"],
+		["gear2", "2-я передача", 0.8, 4.5, 0.01, "%.2f"],
+		["gear3", "3-я передача", 0.6, 3.5, 0.01, "%.2f"],
+		["gear4", "4-я передача", 0.5, 3.0, 0.01, "%.2f"],
+		["gear5", "5-я передача", 0.4, 2.5, 0.01, "%.2f"],
+		["gear6", "6-я передача", 0.3, 2.0, 0.01, "%.2f"],
 	],
-	"CHASSIS": [
-		["gravity_scale", "Gravity scale", 0.2, 2, 0.01, "%.2f x"],
-		["com_height", "Centre of mass height", 0.2, 1.2, 0.01, "%.2f m"],
-		["front_hz", "Front spring rate", 1, 3, 0.01, "%.2f Hz"],
-		["rear_hz", "Rear spring rate", 1, 3, 0.01, "%.2f Hz"],
-		["damping", "Damping", 0.2, 1.5, 0.01, "%.2f"],
-		["travel", "Suspension travel", 0.03, 0.2, 0.005, "%.3f m"],
-		["anti_roll", "Anti-roll stiffness", 0, 30000, 100, "%.0f N/m"],
-		["front_roll_share", "Front roll share", 0.1, 0.9, 0.01, "%.2f"],
+	"ПОДВЕСКА": [
+		["gravity_scale", "Масштаб гравитации", 0.2, 2, 0.01, "%.2f x"],
+		["com_height", "Высота центра масс", 0.2, 1.2, 0.01, "%.2f м"],
+		["front_hz", "Жёсткость пружин спереди", 1, 3, 0.01, "%.2f Гц"],
+		["rear_hz", "Жёсткость пружин сзади", 1, 3, 0.01, "%.2f Гц"],
+		["damping", "Демпфирование", 0.2, 1.5, 0.01, "%.2f"],
+		["travel", "Ход подвески", 0.03, 0.2, 0.005, "%.3f м"],
+		["anti_roll", "Жёсткость стабилизаторов", 0, 30000, 100, "%.0f Н/м"],
+		["front_roll_share", "Доля крена спереди", 0.1, 0.9, 0.01, "%.2f"],
 	],
-	"BRAKES & STEERING": [
-		["steering_deg", "Steering lock", 15, 50, 1, "%.0f deg"],
-		["rack_scale", "Steering response", 0.3, 2.5, 0.01, "%.2f x"],
-		["brake_torque", "Service brake torque", 500, 10000, 10, "%.0f Nm"],
-		["front_bias", "Front brake bias", 0.35, 0.85, 0.01, "%.2f"],
-		["handbrake_torque", "Handbrake torque", 0, 9000, 50, "%.0f Nm"],
-		["handbrake_bias", "Handbrake front bias", 0, 1, 0.01, "%.2f"],
-		["drag", "Aerodynamic drag", 0, 2, 0.01, "%.2f"],
+	"ТОРМОЗА И РУЛЬ": [
+		["steering_deg", "Угол поворота руля", 15, 50, 1, "%.0f°"],
+		["rack_scale", "Отклик руля", 0.3, 2.5, 0.01, "%.2f x"],
+		["brake_torque", "Сила рабочего тормоза", 500, 10000, 10, "%.0f Н·м"],
+		["front_bias", "Баланс тормозов вперёд", 0.35, 0.85, 0.01, "%.2f"],
+		["handbrake_torque", "Сила ручника", 0, 9000, 50, "%.0f Н·м"],
+		["handbrake_bias", "Баланс ручника вперёд", 0, 1, 0.01, "%.2f"],
+		["drag", "Аэродинамическое сопротивление", 0, 2, 0.01, "%.2f"],
 	],
-	"DRIVER AIDS": [
-		["differential_type", "Differential type", 0, 2, 1, "%.0f (0/1/2)"],
-		["diff_power_lock", "Diff power lock", 0, 0.45, 0.01, "%.2f"],
-		["diff_coast_lock", "Diff coast lock", 0, 0.45, 0.01, "%.2f"],
+	"ПОМОЩНИКИ": [
+		["differential_type", "Тип дифференциала", 0, 2, 1, "%.0f (0/1/2)"],
+		["diff_power_lock", "Блокировка под тягой", 0, 0.45, 0.01, "%.2f"],
+		["diff_coast_lock", "Блокировка на сбросе", 0, 0.45, 0.01, "%.2f"],
 		["aid_abs", "ABS", 0, 1, 1, "%.0f"],
-		["aid_tcs", "Traction control", 0, 1, 1, "%.0f"],
-		["aid_esc", "Stability control", 0, 1, 1, "%.0f"],
+		["aid_tcs", "Антипробуксовка (TCS)", 0, 1, 1, "%.0f"],
+		["aid_esc", "Стабилизация (ESC)", 0, 1, 1, "%.0f"],
 	],
 }
 const HINTS := [
-	"Tune tire grip and pressure independently for each axle.",
-	"Change mass, final drive and every available gear ratio. Higher ratios accelerate harder but shorten each gear.",
-	"Set centre of mass, spring rates, damping and roll stiffness. Changes apply to the live vehicle.",
-	"Balance service brakes and handbrake between axles, then tune steering response and drag.",
-	"Configure the differential and driver aids. Values are saved per vehicle profile.",
+	"Настройте сцепление и давление в шинах отдельно для каждой оси.",
+	"Изменяйте массу, главную пару и каждую передачу. Больший коэффициент даёт разгон, но укорачивает передачу.",
+	"Настройте центр масс, пружины, демпфирование и стабилизаторы. Изменения применяются сразу.",
+	"Распределите усилие тормозов и ручника по осям, затем настройте руль и сопротивление.",
+	"Настройте дифференциал и электронные помощники. Профиль сохраняется отдельно для каждой машины.",
 ]
+const FIELD_HINTS := {
+	"mass_kg": "Масса влияет на разгон, торможение и инерцию автомобиля.",
+	"final_drive": "Главная пара меняет тягу на всех передачах и максимальную скорость.",
+	"handbrake_bias": "0% — ручник только сзади; увеличение значения добавляет торможение передней оси.",
+	"front_bias": "Баланс рабочего тормоза. Слишком большое значение может блокировать передние колёса.",
+	"com_height": "Низкий центр масс уменьшает крены и риск опрокидывания.",
+	"travel": "Больший ход лучше поглощает неровности, но замедляет реакцию кузова.",
+	"differential_type": "Тип дифференциала: открытый, ограниченного скольжения или заблокированный.",
+	"diff_power_lock": "Степень блокировки под тягой. Больше значения помогают передавать мощность.",
+	"diff_coast_lock": "Степень блокировки на сбросе газа и входе в поворот.",
+	"aid_abs": "ABS не даёт колёсам полностью заблокироваться при торможении.",
+	"aid_tcs": "TCS уменьшает пробуксовку ведущих колёс при разгоне.",
+	"aid_esc": "ESC помогает стабилизировать автомобиль при заносе.",
+}
 var lab
 var car
 var model: String
@@ -202,10 +216,10 @@ func _build() -> void:
 	var panel := PanelContainer.new()
 	add_child(panel)
 	panel.set_anchors_preset(PRESET_CENTER)
-	panel.offset_left = -456
-	panel.offset_right = 456
-	panel.offset_top = -322
-	panel.offset_bottom = 322
+	panel.offset_left = -420
+	panel.offset_right = 420
+	panel.offset_top = -300
+	panel.offset_bottom = 300
 	var box := Hud.box(Color("101923fc"),20)
 	box.set_content_margin_all(24)
 	panel.add_theme_stylebox_override("panel",box)
@@ -213,7 +227,7 @@ func _build() -> void:
 	panel.add_child(stack)
 	stack.add_theme_constant_override("separation",10)
 	var title := Label.new()
-	title.text = "Настройка физики    /    " + model
+	title.text = "НАСТРОЙКА ФИЗИКИ    /    " + model
 	title.add_theme_font_size_override("font_size",26)
 	stack.add_child(title)
 	var bar := HBoxContainer.new()
@@ -239,13 +253,13 @@ func _build() -> void:
 	tires.size_flags_horizontal = SIZE_EXPAND_FILL
 	tires.modulate = Hud.BLUE
 	info.add_child(tires)
-	_button(info,"Новые шины",_renew).custom_minimum_size.x = 174
+	_button(info,"Сбросить износ шин",_renew).custom_minimum_size.x = 174
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation",8)
 	stack.add_child(actions)
-	_button(actions,"Сохранить",_save).custom_minimum_size.x = 145
-	_button(actions,"Загрузить",_load_profile).custom_minimum_size.x = 145
-	_button(actions,"Сбросить всё",_restore).custom_minimum_size.x = 172
+	_button(actions,"Сохранить профиль",_save).custom_minimum_size.x = 145
+	_button(actions,"Загрузить профиль",_load_profile).custom_minimum_size.x = 145
+	_button(actions,"Сбросить параметры",_restore).custom_minimum_size.x = 172
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = SIZE_EXPAND_FILL
 	actions.add_child(spacer)
@@ -254,6 +268,7 @@ func _build() -> void:
 	done.add_theme_stylebox_override("normal",Hud.box(Hud.ORANGE,9))
 	done.add_theme_color_override("font_color",Hud.INK)
 	done.pressed.connect(close)
+
 
 func _row(page: Control, field: Array) -> void:
 	var key: String = field[0]
@@ -284,7 +299,13 @@ func _row(page: Control, field: Array) -> void:
 	readouts[key] = value
 	var undo := _button(row,"↺",_change.bind(defaults[key],key))
 	undo.custom_minimum_size.x = 44
-	undo.tooltip_text = "Вернуть " + (field[5] % defaults[key])
+	undo.tooltip_text = "Сбросить к значению по умолчанию: " + (field[5] % defaults[key])
+	var hint: String = FIELD_HINTS.get(key, "Изменение применяется к текущему автомобилю и сохраняется в профиле.")
+	slider.tooltip_text = hint
+	title.tooltip_text = hint
+	slider.mouse_entered.connect(func(): status.text = hint)
+	slider.focus_entered.connect(func(): status.text = hint)
+	title.mouse_entered.connect(func(): status.text = hint)
 
 func _select(index: int) -> void:
 	selected = index
@@ -297,32 +318,32 @@ func _renew() -> void:
 	for wheel in car.wheels:
 		wheel.condition.reset()
 	_tire_info()
-	status.text = "Установлены новые холодные шины. Выбранное давление сохранено."
+	status.text = "Износ шин сброшен. Давление и состояние обновлены."
 
 func _restore() -> void:
 	for key in defaults:
 		_change(defaults[key],key)
-	status.text = "Заводские параметры восстановлены. Износ и нагрев шин сохранены."
+	status.text = "Параметры сброшены к значениям по умолчанию."
 
 func _save() -> void:
 	var cfg := ConfigFile.new()
 	if FileAccess.file_exists(SAVE_PATH) and cfg.load(SAVE_PATH) != OK:
-		status.text = "Ошибка чтения профиля. Файл оставлен без изменений."
+		status.text = "Не удалось прочитать профиль. Сохранение отменено."
 		return
 	for key in defaults:
 		cfg.set_value(model,key,_read(key))
-	status.text = "Профиль сохранён для " + model + ". Загрузка вручную." if cfg.save(SAVE_PATH) == OK else "Ошибка сохранения."
+	status.text = "Профиль сохранён для " + model + "." if cfg.save(SAVE_PATH) == OK else "Не удалось сохранить профиль."
 
 func _load_profile() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) != OK or not cfg.has_section(model):
-		status.text = "Для " + model + " пока нет сохранённого профиля."
+		status.text = "Для " + model + " нет сохранённого профиля."
 		return
 	for key in defaults:
 		var value = cfg.get_value(model,key,defaults[key])
 		if (value is float or value is int) and is_finite(value):
 			_change(clampf(value,definitions[key][2],definitions[key][3]), key)
-	status.text = "Загружен профиль " + model + "."
+	status.text = "Профиль загружен: " + model + "."
 
 func open() -> void:
 	if visible or not lab.is_node_ready() or lab.radial.visible: return
@@ -344,7 +365,7 @@ func open() -> void:
 	for key in defaults: _refresh(key)
 	_tire_info()
 	_select(selected)
-	done.text = "К настройкам" if from_menu else "Продолжить   F6"
+	done.text = "Назад в меню" if from_menu else "Закрыть   F6"
 	show()
 	tabs[selected].grab_focus()
 
