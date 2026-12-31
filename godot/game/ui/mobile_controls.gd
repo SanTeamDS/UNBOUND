@@ -34,12 +34,40 @@ var action_scale := 1.0
 var mirrored := false
 var control_profile: Node
 var touch_scales:Dictionary = {}
+var touch_alphas:Dictionary = {}
+const TOUCH_ACTIONS := {
+	"GAS":"accelerate", "BRAKE":"brake", "LEFT":"steer_left", "RIGHT":"steer_right",
+	"HANDBRAKE":"handbrake", "ENTER CAR":"interact", "EXIT":"interact",
+	"CAM":"camera", "LIGHT":"lights", "MODE":"pause",
+	"jump":"jump", "attack":"interact", "aim":"camera", "weapon":"interact"
+}
 
 func configure_touch(factor: float, opacity: float, left: bool) -> void:
 	action_scale = factor
 	mirrored = left
 	self_modulate.a = opacity
 	_layout()
+
+func _touch_data(button:String) -> Dictionary:
+	if not is_instance_valid(control_profile): return {}
+	var action:String = TOUCH_ACTIONS.get(button, button)
+	return control_profile.touch.get(action, {})
+
+func _touch_alpha(button:String) -> float:
+	return float(touch_alphas.get(button, 0.76))
+
+func _touch_position(button:String, fallback:Vector2) -> Vector2:
+	var data:=_touch_data(button)
+	if data.is_empty(): return fallback
+	var p:Vector2=data.get("position", Vector2(-1,-1))
+	return Vector2(_safe.position.x + _safe.size.x*p.x, _safe.position.y + _safe.size.y*p.y) if p.x >= 0.0 and p.y >= 0.0 else fallback
+
+func _scale_rect(rect:Rect2, button:String) -> Rect2:
+	var data:=_touch_data(button)
+	var scale:=float(data.get("size",1.0))
+	if scale <= 0.0: scale=1.0
+	var center:=_touch_position(button,rect.get_center())
+	return Rect2(center-rect.size*scale*.5,rect.size*scale)
 
 func _side_x(x: float) -> float:
 	return _safe.position.x+_safe.end.x-x if mirrored else x
@@ -167,10 +195,16 @@ func _layout()->void:
 	}
 	if is_instance_valid(control_profile):
 		for key in ["jump","attack","aim","weapon"]:
-			var data:Dictionary=control_profile.touch.get(key,{})
+			var data:Dictionary=_touch_data(key)
 			if not data.is_empty():
-				buttons[key]=Vector2(_safe.size.x*float(data.get("position",Vector2(.8,.7)).x),_safe.size.y*float(data.get("position",Vector2(.8,.7)).y))
+				buttons[key]=_touch_position(key,buttons[key])
 				touch_scales[key]=float(data.get("size",1.0))
+				touch_alphas[key]=float(data.get("alpha",0.76))
+		for key in car_rect:
+			var data:Dictionary=_touch_data(key)
+			if not data.is_empty():
+				car_rect[key]=_scale_rect(car_rect[key],key)
+				touch_alphas[key]=float(data.get("alpha",0.76))
 	if joystick_id==NO_POINTER:joy_origin=_default_joy()
 	if menu_open or picker_open:_layout_modal()
 	queue_redraw()
@@ -337,7 +371,10 @@ func handle_touch(index:int,p:Vector2,pressed:bool,canceled:bool=false)->bool:
 
 func _add_look(relative:Vector2,mouse:bool)->void:
 	if driving_host:
-		relative *= driving_host.sensitivity if mouse else driving_host.touch_sensitivity
+		var sensitivity:float = driving_host.sensitivity if mouse else driving_host.touch_sensitivity
+		if not mouse and is_instance_valid(control_profile):
+			sensitivity *= float(control_profile.right_stick_sensitivity)
+		relative *= sensitivity
 	look_sum += relative
 
 func handle_drag(index:int,p:Vector2,relative:Vector2)->bool:
@@ -571,12 +608,13 @@ func _action(n:String,c:Vector2,radius:float)->void:
 	var pressed:=roles.values().has(n)
 	var active:=pressed or (n=="aim" and aim_toggle)
 	var contextual:=n=="jump" and jump_context!="JUMP"
-	var fg:=INK if active else LIGHT
+	var alpha:=_touch_alpha(n)
+	var fg:=Color(INK,alpha) if active else Color(LIGHT,alpha)
 	var local_scale:=action_scale*float(touch_scales.get(n,1.0))
 	var r:=(radius-(3.0 if pressed else 0.0))*local_scale
-	_disc(c+Vector2.DOWN*3,r+1,Color(INK,.32))
-	_disc(c,r,ACCENT if active else Color(INK,.81))
-	_ring(c,r-1,Color(LIGHT,.92 if active else .6))
+	_disc(c+Vector2.DOWN*3,r+1,Color(INK,.32*alpha))
+	_disc(c,r,Color(ACCENT,alpha) if active else Color(INK,.81*alpha))
+	_ring(c,r-1,Color(LIGHT,.92*alpha if active else .6*alpha))
 	_ring(c,r-6,Color(fg,.18),1)
 	var sweep:=1.36 if contextual or active else .81
 	draw_arc(c,r-3,-PI*.5-sweep,-PI*.5+sweep,36,fg if active else ACCENT,4,true)
@@ -672,13 +710,16 @@ func _draw()->void:
 		_draw_modal();return
 	for n in car_buttons():
 		var r:Rect2=car_rect[n]
+		var alpha:=_touch_alpha(n)
 		var pressed:=roles.values().has(n)
-		draw_style_box(_active_style if pressed else _gear_style,r)
+		var bg:=ACCENT if pressed else INK
+		var border:=ACCENT if pressed else Color(LIGHT,.6)
+		draw_style_box(_style(Color(bg,alpha),-0.18,Color(border,alpha)),r)
 		var cap:String={"LEFT":"◀","RIGHT":"▶","HANDBRAKE":"РУЧН.","GAS":"ГАЗ","BRAKE":"СТОП","CAM":"ВИД","LIGHT":"СВЕТ","MODE":"РЕЖИМ"}.get(n,n)
 		if n=="EXIT" or n=="ENTER CAR":
 			cap="Выйти" if n=="EXIT" else "Сесть"
 			if not OS.has_feature("mobile"):cap+= " · Y" if pad_id>=0 else " · C"
-		_center_text(cap,r.get_center(),16,INK if pressed else LIGHT)
+		_center_text(cap,r.get_center(),16,Color(INK,alpha) if pressed else Color(LIGHT,alpha))
 	if vehicle_state not in ["foot","approach"]:
 		_menu_icon()
 		return
