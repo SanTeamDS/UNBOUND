@@ -48,7 +48,7 @@ jobs:
           SDKMANAGER=$(find "$ANDROID_HOME" /usr/lib/android-sdk /opt/android-sdk -type f -name sdkmanager 2>/dev/null | head -n 1)
           if [ -n "$SDKMANAGER" ]; then
             yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-            "$SDKMANAGER" "build-tools;36.1.0" "platform-tools" >/dev/null
+            "$SDKMANAGER" "build-tools;36.1.0" "platform-tools" "platforms;android-36" >/dev/null
           fi
           mkdir -p "$HOME/.android"
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000 || true
@@ -108,6 +108,7 @@ jobs:
 
       - name: Run startup/settings benchmark
         run: |
+          set -o pipefail
           export HOME=/tmp/unbound-home
           export XDG_DATA_HOME=/tmp/unbound-data
           mkdir -p "$HOME" "$XDG_DATA_HOME" /tmp/unbound-user-data
@@ -117,6 +118,10 @@ jobs:
             --user-data-dir /tmp/unbound-user-data \
             --script tests/performance/StartupBenchmark.gd -- \
             --startup-benchmark --runs=1 2>&1 | tee /tmp/unbound-startup-benchmark.log
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Failed to load script|Project export .*failed' /tmp/unbound-startup-benchmark.log; then
+            echo 'Godot runtime benchmark found script/resource errors.' >&2
+            exit 1
+          fi
 
       - name: Upload runtime logs
         if: always()
