@@ -1,6 +1,7 @@
 extends Node3D
 
 const CORE := "res://vehicles/unbound/core/"
+var rc12_physics := false
 var hatch := false
 var offroad := false
 var vehicle_id: int:

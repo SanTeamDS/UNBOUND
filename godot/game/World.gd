@@ -48,7 +48,7 @@ func _ready() -> void:
 	player.setup(preload("res://game/player/native_humanoid.gd").new())
 	if benchmark_start: print("BENCH_PHASE player_ready_ms=", snappedf(float(Time.get_ticks_usec() - benchmark_start) / 1000.0, 0.01))
 	var denim := preload("res://game/player/denim_display.gd").new()
-	denim.attach(player.rig,session)
+	denim.attach(player.rig)
 	player.set_camera_angles(PI if in_city else -PI/2,0.20)
 	controls.driving_host = self
 	hud.get_parent().add_child(controls)
