@@ -98,6 +98,10 @@ var done: Button
 var from_menu := false
 var previous_focus: Control
 var mouse_mode := Input.MOUSE_MODE_VISIBLE
+var panel: PanelContainer
+var stack: VBoxContainer
+var content_scroll: ScrollContainer
+var content: VBoxContainer
 
 func setup(host: Node) -> void:
 	lab = host
@@ -242,17 +246,31 @@ func _button(parent: Control, title: String, action: Callable) -> Button:
 	parent.add_child(button)
 	return button
 
+func _panel_rect(viewport: Vector2) -> Rect2:
+	var margin_x := clampf(viewport.x * 0.045, 24.0, 72.0)
+	var margin_y := clampf(viewport.y * 0.04, 18.0, 40.0)
+	var width := minf(920.0, maxf(320.0, viewport.x - margin_x * 2.0))
+	var height := minf(760.0, maxf(300.0, viewport.y - margin_y * 2.0))
+	return Rect2((viewport - Vector2(width,height)) * 0.5, Vector2(width,height))
+
+func _layout_panel(for_size := Vector2.ZERO) -> void:
+	if not is_instance_valid(panel): return
+	var viewport := get_viewport_rect().size if for_size == Vector2.ZERO else for_size
+	var rect := _panel_rect(viewport)
+	panel.set_anchors_preset(PRESET_CENTER)
+	panel.offset_left = -rect.size.x * 0.5
+	panel.offset_right = rect.size.x * 0.5
+	panel.offset_top = -rect.size.y * 0.5
+	panel.offset_bottom = rect.size.y * 0.5
+
 func _build() -> void:
 	status = Label.new()
 	tires = Label.new()
 	done = Button.new()
-	var panel := PanelContainer.new()
+	panel = PanelContainer.new()
 	add_child(panel)
-	panel.set_anchors_preset(PRESET_CENTER)
-	panel.offset_left = -420
-	panel.offset_right = 420
-	panel.offset_top = -300
-	panel.offset_bottom = 300
+	_layout_panel()
+	resized.connect(_layout_panel)
 	var box := _paper_box(PAPER,20)
 	box.border_width_top = 5
 	box.border_color = ORANGE
@@ -261,7 +279,7 @@ func _build() -> void:
 	box.shadow_size = 3
 	box.set_content_margin_all(24)
 	panel.add_theme_stylebox_override("panel",box)
-	var stack := VBoxContainer.new()
+	stack = VBoxContainer.new()
 	panel.add_child(stack)
 	stack.add_theme_constant_override("separation",10)
 	var heading := HBoxContainer.new()
@@ -275,6 +293,16 @@ func _build() -> void:
 	var bar := HBoxContainer.new()
 	stack.add_child(bar)
 	bar.add_theme_constant_override("separation",8)
+	content_scroll = ScrollContainer.new()
+	content_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	content_scroll.follow_focus = true
+	content_scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	content_scroll.custom_minimum_size.y = 120
+	stack.add_child(content_scroll)
+	content = VBoxContainer.new()
+	content.size_flags_horizontal = SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation",8)
+	content_scroll.add_child(content)
 	for group in GROUPS:
 		var tab := _button(bar,group,_select.bind(tabs.size()))
 		tab.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -283,7 +311,7 @@ func _build() -> void:
 		Print.tab_style(tab)
 		tabs.append(tab)
 		var page := VBoxContainer.new()
-		stack.add_child(page)
+		content.add_child(page)
 		page.size_flags_vertical = SIZE_EXPAND_FILL
 		page.hide()
 		pages.append(page)
@@ -347,9 +375,9 @@ func _row(page: Control, field: Array) -> void:
 		_change(float(field[2]) + float(field[4]) * index, key))
 	row.add_child(slider)
 	sliders[key] = slider
-	reset_buttons[key] = undo
 	readouts[key] = null
 	var undo := _button(row,"↺",_change.bind(defaults[key],key))
+	reset_buttons[key] = undo
 	undo.custom_minimum_size.x = 44
 	undo.tooltip_text = "Сбросить к значению по умолчанию: " + (field[5] % defaults[key])
 	var hint: String = FIELD_HINTS.get(key, "Изменение применяется к текущему автомобилю и сохраняется в профиле.")
@@ -510,7 +538,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		var code:=event.keycode if event.keycode else event.physical_keycode
+		var code: Key = event.keycode if event.keycode else event.physical_keycode
 		match code:
 			KEY_ESCAPE: close()
 			KEY_ENTER,KEY_KP_ENTER,KEY_SPACE: _activate_control()

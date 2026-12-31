@@ -80,6 +80,14 @@ func run() -> void:
 		check(dense_field.selected == dense_target, "multi-point SettingField selects end value")
 		panel._refresh("anti_roll")
 		if dense_field.has_method("_reset"): dense_field._reset()
+		for viewport_size in [Vector2(1280,720),Vector2(1920,1080),Vector2(800,480)]:
+			panel._layout_panel(viewport_size)
+			await process_frame
+			var panel_rect: Rect2 = panel._panel_rect(viewport_size)
+			check(panel_rect.position.y >= -1.0 and panel_rect.end.y <= viewport_size.y + 1.0,
+				"Panel bottom fits viewport " + str(viewport_size))
+		panel._layout_panel(Vector2(1280,720))
+		await process_frame
 		panel.sliders.power_scale.grab_focus()
 		await process_frame
 		check(panel.sliders.power_scale.has_focus(), "SettingField focus")
