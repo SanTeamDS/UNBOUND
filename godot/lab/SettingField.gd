@@ -4,6 +4,7 @@ const INK := Color("141310")
 const PAPER := Color("fff0df")
 const ORANGE := Color("ff4815")
 const PAD := 25.0
+const MAX_VISUAL_MARKS := 13
 var binary := false
 var caption: Label
 var _position := -1.0
@@ -126,18 +127,18 @@ func _draw() -> void:
 		draw_string(font,Vector2(0,y+6),title,HORIZONTAL_ALIGNMENT_RIGHT,a.x-28,17,fg)
 		return
 	var rail := size.x-2*PAD
-	var spacing := rail/maxi(1,values.size()-1)
 	var x := roundf(PAD+_position*rail)
 	var h := size.y-14
 	draw_string(font,Vector2(PAD,23),title,HORIZONTAL_ALIGNMENT_CENTER,rail,17,fg)
-	for i in range(values.size()-1):
-		var left := roundf(PAD+i*spacing)
-		var right := roundf(PAD+(i+1)*spacing)
-		draw_rect(Rect2(left+2,h-3,right-left-4,6),Color("cbbbac"))
-		if x>left+2:
-			draw_rect(Rect2(left+2,h-3,minf(right-2,x)-left-2,6),mark)
-	for i in values.size():
-		var at := Vector2(roundf(PAD+i*spacing),h)
+	# Keep the visual rail readable even when the value has hundreds of steps.
+	# The value resolution remains unchanged; only tick marks are normalized.
+	draw_rect(Rect2(PAD+2,h-3,rail-4,6),Color("cbbbac"))
+	if x > PAD+2:
+		draw_rect(Rect2(PAD+2,h-3,minf(rail-4,x-PAD-2),6),mark)
+	var mark_count := mini(MAX_VISUAL_MARKS, values.size())
+	var mark_spacing := rail/maxi(1,mark_count-1)
+	for i in mark_count:
+		var at := Vector2(roundf(PAD+i*mark_spacing),h)
 		draw_line(at-Vector2(0,5),at+Vector2(0,5),fg,1)
 	draw_rect(Rect2(x-7,h-9,14,18),fg)
 	draw_line(Vector2(x,h-5),Vector2(x,h+5),PAPER,2)

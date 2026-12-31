@@ -72,6 +72,14 @@ func run() -> void:
 			lab.queue_free()
 			await process_frame
 			continue
+		var dense_field: OptionButton = panel.sliders.anti_roll
+		check(dense_field.item_count > 100, "multi-point SettingField retains values")
+		var dense_target := dense_field.item_count - 1
+		dense_field.choose(dense_target)
+		await process_frame
+		check(dense_field.selected == dense_target, "multi-point SettingField selects end value")
+		panel._refresh("anti_roll")
+		if dense_field.has_method("_reset"): dense_field._reset()
 		panel.sliders.power_scale.grab_focus()
 		await process_frame
 		check(panel.sliders.power_scale.has_focus(), "SettingField focus")
