@@ -81,7 +81,7 @@ func _ready() -> void:
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
 		$Rain.prepare_effects()
 		mirrors.prepare_target()
-		if DisplayServer.get_name() != "headless":
+		if DisplayServer.get_name() != "headless" or OS.get_cmdline_user_args().has("--benchmark-sync-warmup"):
 			# Warm shader/material variants after the first frame so the scene becomes interactive sooner.
 			# The warmup still runs unchanged, preserving final rendering quality.
 			if OS.get_cmdline_user_args().has("--benchmark-sync-warmup"):
