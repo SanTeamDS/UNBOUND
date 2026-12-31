@@ -81,7 +81,9 @@ func _ready() -> void:
 		$Rain.prepare_effects()
 		mirrors.prepare_target()
 		if DisplayServer.get_name() != "headless":
-			preload("res://game/services/CityPipelineWarmup.gd").new().prepare(self)
+			# Warm shader/material variants after the first frame so the scene becomes interactive sooner.
+			# The warmup still runs unchanged, preserving final rendering quality.
+			call_deferred("_warm_render_pipeline")
 	var first := int(get_tree().get_meta("resume_map",0))
 	get_tree().remove_meta("resume_map")
 	if first != 0: select_map(first)
@@ -95,6 +97,11 @@ func _ready() -> void:
 		_reopen_pause()
 	if OS.get_cmdline_user_args().has("--merge-smoke"):
 		_smoke.call_deferred()
+
+func _warm_render_pipeline() -> void:
+	await get_tree().process_frame
+	if is_inside_tree():
+		preload("res://game/services/CityPipelineWarmup.gd").new().prepare(self)
 
 func _smoke() -> void:
 	for i in 30: await get_tree().physics_frame
