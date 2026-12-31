@@ -107,6 +107,7 @@ jobs:
           install -m 0755 /tmp/godot48/Godot_v4.8-stable_linux.x86_64 "$GODOT_BIN"
 
       - name: Run startup/settings benchmark
+        shell: bash
         run: |
           set -o pipefail
           export HOME=/tmp/unbound-home
