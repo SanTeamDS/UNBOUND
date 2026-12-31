@@ -83,7 +83,11 @@ var car
 var model: String
 var defaults := {}
 var sliders := {}
+var reset_buttons := {}
 var readouts := {}
+var control_profile: Node
+var nav_index := 0
+var nav_axis_held := false
 var definitions := {}
 var pages: Array[Control] = []
 var tabs: Array[Button] = []
@@ -97,6 +101,7 @@ var mouse_mode := Input.MOUSE_MODE_VISIBLE
 
 func setup(host: Node) -> void:
 	lab = host
+	control_profile = get_node_or_null("/root/ControlProfile")
 	car = host.car
 	model = ["Sport", "Hatch", "Offroad"][host.vehicle_id]
 	name = "VehicleTuning"
@@ -342,6 +347,7 @@ func _row(page: Control, field: Array) -> void:
 		_change(float(field[2]) + float(field[4]) * index, key))
 	row.add_child(slider)
 	sliders[key] = slider
+	reset_buttons[key] = undo
 	readouts[key] = null
 	var undo := _button(row,"↺",_change.bind(defaults[key],key))
 	undo.custom_minimum_size.x = 44
@@ -424,7 +430,7 @@ func open() -> void:
 	_select(selected)
 	done.text = "Назад в меню" if from_menu else "Закрыть   F6"
 	show()
-	tabs[selected].grab_focus()
+	_focus_first()
 
 func close() -> void:
 	if not visible: return
@@ -436,11 +442,83 @@ func close() -> void:
 	else:
 		lab.pause_game(false)
 
+func _focusables() -> Array[Control]:
+	var result:Array[Control]=[]
+	if not tabs.is_empty(): result.append_array(tabs)
+	for field in GROUPS.values()[selected]:
+		var key:String=field[0]
+		if sliders.has(key): result.append(sliders[key])
+		if reset_buttons.has(key): result.append(reset_buttons[key])
+	return result
+
+func _focus_first() -> void:
+	var fields:=_focusables()
+	nav_index=0
+	if not sliders.is_empty() and not GROUPS.values()[selected].is_empty():
+		var first_key:String=GROUPS.values()[selected][0][0]
+		if sliders.has(first_key):
+			nav_index=fields.find(sliders[first_key])
+	fields[nav_index].grab_focus() if not fields.is_empty() else tabs[selected].grab_focus()
+
+func _move_focus(delta:int) -> void:
+	var fields:=_focusables()
+	if fields.is_empty(): return
+	nav_index=posmod(nav_index+delta,fields.size())
+	fields[nav_index].grab_focus()
+
+func _active_control() -> Control:
+	var focus:=get_viewport().gui_get_focus_owner()
+	return focus if focus else (_focusables()[nav_index] if not _focusables().is_empty() else null)
+
+func _activate_control() -> void:
+	var focus:=_active_control()
+	if focus is Field:
+		if focus.binary: focus.choose(1-focus.selected)
+		else: focus.show_popup()
+	elif focus is BaseButton:
+		focus.pressed.emit()
+
+func _change_active(delta:int) -> void:
+	var focus:=_active_control()
+	if focus is Field: focus.step(delta)
+	elif focus in tabs: _select(posmod(tabs.find(focus)+(1 if delta>0 else -1),tabs.size()))
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_F6 or event.physical_keycode == KEY_F6):
 		if visible: close()
 		else: open()
-	elif visible and (event.is_action_pressed("ui_cancel") or (event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_B,JOY_BUTTON_START])):
-		close()
-	else: return
-	get_viewport().set_input_as_handled()
+		get_viewport().set_input_as_handled()
+		return
+	if not visible: return
+	if event is InputEventJoypadMotion:
+		if event.axis == JOY_AXIS_LEFT_Y:
+			if absf(event.axis_value)<0.35: nav_axis_held=false
+			elif not nav_axis_held and absf(event.axis_value)>.65:
+				nav_axis_held=true; _move_focus(1 if event.axis_value>0 else -1)
+		elif event.axis == JOY_AXIS_LEFT_X and absf(event.axis_value)>.65: _change_active(1 if event.axis_value>0 else -1)
+		return
+	if event is InputEventJoypadButton and event.pressed:
+		if control_profile and control_profile.event_matches(event,"pause"): close()
+		elif event.button_index == JOY_BUTTON_B: close()
+		elif event.button_index == JOY_BUTTON_A: _activate_control()
+		elif event.button_index == JOY_BUTTON_DPAD_UP: _move_focus(-1)
+		elif event.button_index == JOY_BUTTON_DPAD_DOWN: _move_focus(1)
+		elif event.button_index == JOY_BUTTON_DPAD_LEFT: _change_active(-1)
+		elif event.button_index == JOY_BUTTON_DPAD_RIGHT: _change_active(1)
+		elif event.button_index == JOY_BUTTON_LEFT_SHOULDER: _select(posmod(selected-1,tabs.size()))
+		elif event.button_index == JOY_BUTTON_RIGHT_SHOULDER: _select(posmod(selected+1,tabs.size()))
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var code:=event.keycode if event.keycode else event.physical_keycode
+		match code:
+			KEY_ESCAPE: close()
+			KEY_ENTER,KEY_KP_ENTER,KEY_SPACE: _activate_control()
+			KEY_UP: _move_focus(-1)
+			KEY_DOWN: _move_focus(1)
+			KEY_LEFT: _change_active(-1)
+			KEY_RIGHT: _change_active(1)
+			KEY_PAGEUP: _select(posmod(selected-1,tabs.size()))
+			KEY_PAGEDOWN: _select(posmod(selected+1,tabs.size()))
+			_: return
+		get_viewport().set_input_as_handled()

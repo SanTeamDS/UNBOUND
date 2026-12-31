@@ -325,6 +325,7 @@ var stick_x := 0.0
 var active_key := ""
 var assist_heading := Label.new()
 var replaced_realism := false
+var assignments_panel: Control
 
 func setup(scene: Node) -> void:
 	lab = scene
@@ -647,6 +648,16 @@ func _build() -> void:
 		if section=="Управление" and bindings:
 			list.add_child(Print.group_title("Клавиатура  /  Пешком"))
 			bindings.build(list,info)
+			var assignments_title:=Label.new()
+			assignments_title.text="Назначения устройств: Keyboard / Mouse / Gamepad / Touch"
+			assignments_title.add_theme_font_size_override("font_size",20)
+			assignments_title.add_theme_color_override("font_color",PAPER)
+			list.add_child(assignments_title)
+			var assignments_button:=Button.new()
+			assignments_button.text="Открыть полное переназначение кнопок"
+			assignments_button.custom_minimum_size.y=52
+			assignments_button.pressed.connect(func(): hide(); assignments_panel.open())
+			list.add_child(assignments_button)
 	info.custom_minimum_size.y = 68
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_theme_font_size_override("font_size", 17)
@@ -659,6 +670,10 @@ func _build() -> void:
 	info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	stack.add_child(info)
 	_build_actions(stack)
+	assignments_panel = preload("res://game/ui/ControlSettingsPanel.gd").new()
+	add_child(assignments_panel)
+	assignments_panel.closed.connect(func(): show(); _section(section_index))
+	assignments_panel.hide()
 	add_child(preview)
 	preview.show_before.connect(_preview_graphics)
 	preview.closed.connect(_compare)
@@ -849,9 +864,12 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 			Input.joy_connection_changed.connect(_pad_status.unbind(2), CONNECT_DEFERRED)
 			var hint := Label.new()
 			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			hint.text = "Левый стик — руль, правый — обзор. RT / LT — газ и тормоз. После остановки отпустите LT и нажмите снова для заднего хода.\nA — ручник, B — сброс удержанием, X — режим, Y — камера.\nКрестовина ↑ фары, ↓ аварийка, ← → поворотники. L3 — дворники, R3 — дальний. Start — пауза и продолжение."
+			hint.text = "Левый стик — руль, правый — обзор. RT / LT — газ и тормоз. После остановки отпустите LT и нажмите снова для заднего хода.
+A — ручник, B — сброс удержанием, X — режим, Y — камера.
+Крестовина ↑ фары, ↓ аварийка, ← → поворотники. L3 — дворники, R3 — дальний. Start — пауза и продолжение."
 			list.add_child(hint)
-			hint.text += "\nВ ручном режиме LB / RB — передачи вниз / вверх. Если на них педали, переключайте крестовиной ← / →. В ручном режиме для заднего хода выберите R через N и нажмите газ."
+			hint.text += "
+В ручном режиме LB / RB — передачи вниз / вверх. Если на них педали, переключайте крестовиной ← / →. В ручном режиме для заднего хода выберите R через N и нажмите газ."
 		var row := HBoxContainer.new()
 		list.add_child(row)
 		var label := Label.new()
@@ -1098,12 +1116,14 @@ func _assist_summary(mode: int) -> String:
 	return "Включены: " + ", ".join(enabled) if enabled.size() else "Все помощники выключены"
 
 func _describe_mode(mode: int) -> void:
-	info.text = MODE_HINTS[mode] + " Без заметной нагрузки.\n" + _assist_summary(mode)
+	info.text = MODE_HINTS[mode] + " Без заметной нагрузки.
+" + _assist_summary(mode)
 
 func _show_migration() -> void:
 	var notice := Label.new()
 	notice.name = "ModeMigration"
-	notice.text = "«Реализм» заменён на Normal. Ручные настройки сохранены.\n" + _assist_summary(3)
+	notice.text = "«Реализм» заменён на Normal. Ручные настройки сохранены.
+" + _assist_summary(3)
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.mouse_filter = MOUSE_FILTER_IGNORE
