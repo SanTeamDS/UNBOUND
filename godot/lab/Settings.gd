@@ -355,7 +355,8 @@ static func migration_keys(cfg: ConfigFile, is_mobile: bool) -> Array:
 		return []
 	var keys := ["stats","night","weather","wipers","fov"]
 	for section in ["Управление","Помощники","Звук","Автомобиль"]:
-		keys.append_array(CATEGORIES[section])
+		if CATEGORIES.has(section):
+			keys.append_array(CATEGORIES[section])
 	return keys
 
 func _restore(cfg: ConfigFile, legacy := false) -> void:
