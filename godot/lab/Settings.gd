@@ -1059,11 +1059,14 @@ func _pad_status() -> void:
 	pad_info.text = "ГЕЙМПАД    /    " + (Input.get_joy_name(device) if device >= 0 else "Не подключён")
 
 func open_assists() -> void:
-	if is_instance_valid(lab) and lab.has_method("open_tuning"):
-		lab.open_tuning()
-		await get_tree().process_frame
-		if is_instance_valid(lab.tuning) and lab.tuning.has_method("_select"):
-			lab.tuning._select(4) # ПОМОЩНИКИ
+	open()
+	_section(CATEGORIES.keys().find("Помощники"))
+	controls.aid_abs.grab_focus()
+	# Wait for the hidden list to receive its final row sizes.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if visible and controls.aid_abs.has_focus():
+		scroll.scroll_vertical = maxi(0, controls.aid_abs.get_parent().position.y - 58)
 
 func _all_assists(index: int) -> void:
 	if state.preset != CUSTOM:
