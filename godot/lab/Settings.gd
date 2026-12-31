@@ -60,6 +60,7 @@ const ADVANCED := ["gi","ssil","probe","fog","auto_exposure","motion_blur","colo
 const FORWARD_ONLY := ["ao","ssr","soft","filter","sharpness"] + ADVANCED
 const RT_QUALITY := ["Быстродействие","Баланс","Качество"]
 const RT_PARENT := {"rtao_quality":"rtao","rtgi_quality":"rtgi","rt_shadow_quality":"rt_shadows","rt_reflection_quality":"rt_wet_road"}
+const ASSIST_KEYS := ["aid_abs","aid_tcs","aid_esc","aid_counter","aid_speed","aid_drift","aid_parking","aid_shift","aid_start","aid_split"]
 const GROUPS := {
 	"Экран":{
 		"Частота кадров":["fps","vsync","stats"],
@@ -81,11 +82,6 @@ const GROUPS := {
 		"Рулевое управление":["steering","steer","return"],
 		"Геймпад":["deadzone","trigger_zone","bumpers"],
 		"Телеметрия":["telemetry"],
-	},
-	"Помощники":{
-		"Торможение и устойчивость":["aid_abs","aid_tcs","aid_esc"],
-		"Руление и занос":["aid_counter","aid_speed","aid_drift","aid_parking"],
-		"Трансмиссия и старт":["aid_shift","aid_start","aid_split"],
 	},
 	"Звук":{
 		"Автомобиль":["engine_volume"],
@@ -1043,23 +1039,20 @@ func _pad_status() -> void:
 	pad_info.text = "ГЕЙМПАД    /    " + (Input.get_joy_name(device) if device >= 0 else "Не подключён")
 
 func open_assists() -> void:
-	open()
-	_section(CATEGORIES.keys().find("Помощники"))
-	controls.aid_abs.grab_focus()
-	# Wait for the hidden list to receive its final row sizes.
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if visible and controls.aid_abs.has_focus():
-		scroll.scroll_vertical = maxi(0, controls.aid_abs.get_parent().position.y - 58)
+	if is_instance_valid(lab) and lab.has_method("open_tuning"):
+		lab.open_tuning()
+		await get_tree().process_frame
+		if is_instance_valid(lab.tuning) and lab.tuning.has_method("_select"):
+			lab.tuning._select(4) # ПОМОЩНИКИ
 
 func _all_assists(index: int) -> void:
-	for key in CATEGORIES["Помощники"]:
+	for key in ASSIST_KEYS:
 		state[key] = index
 		controls[key].select(index)
 	_sync_assists()
 
 func modified() -> bool:
-	for key in CATEGORIES["Помощники"]:
+	for key in ASSIST_KEYS:
 		if state[key] != 0: return true
 	return false
 
@@ -1069,7 +1062,7 @@ func mode_title(mode: int) -> String:
 func _assist_summary(mode: int) -> String:
 	var defaults := Vehicle.assist_defaults(mode)
 	var enabled := PackedStringArray()
-	var keys: Array = CATEGORIES["Помощники"]
+	var keys: Array = ASSIST_KEYS
 	for i in keys.size():
 		var key: String = keys[i]
 		var choice: int = state[key]
@@ -1102,7 +1095,7 @@ func _sync_assists() -> void:
 	if lab.car.has_method("set_assists"):
 		lab.car.set_assists(state)
 	var defaults := Vehicle.assist_defaults(state.drive)
-	for key in CATEGORIES["Помощники"]:
+	for key in ASSIST_KEYS:
 		var status: String = OFF_ON[int(defaults[key.trim_prefix("aid_")])]
 		controls[key].set_item_text(0,"По режиму · " + status)
 	assist_heading.text = MODES[state.drive] + ("  *  Помощники изменены" if modified() else "  ·  По режиму")
