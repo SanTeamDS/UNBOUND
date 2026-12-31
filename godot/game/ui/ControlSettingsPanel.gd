@@ -35,8 +35,8 @@ func _build() -> void:
     var title:=Label.new(); title.text="НАСТРОЙКИ УПРАВЛЕНИЯ"; title.add_theme_font_size_override("font_size",30); title.size_flags_horizontal=Control.SIZE_EXPAND_FILL; head.add_child(title)
     var back:=Button.new(); back.text="Назад"; back.pressed.connect(func(): hide(); closed.emit()); head.add_child(back)
     tabs=HBoxContainer.new(); tabs.add_theme_constant_override("separation",8); root.add_child(tabs)
-    for i in 3:
-        var b:=Button.new(); b.text=["Сенсорный экран","Клавиатура + мышь","Геймпад"][i]; b.pressed.connect(_set_mode.bind(i)); tabs.add_child(b)
+    for i in 4:
+        var b:=Button.new(); b.text=["Клавиатура","Мышь","Геймпад","Сенсорный экран"][i]; b.pressed.connect(_set_mode.bind([1,3,2,0][i])); tabs.add_child(b)
     scroll=ScrollContainer.new(); scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL; root.add_child(scroll)
     body=VBoxContainer.new(); body.add_theme_constant_override("separation",8); body.size_flags_horizontal=Control.SIZE_EXPAND_FILL; scroll.add_child(body)
     var reset:=Button.new(); reset.text="Сбросить все профили управления"; reset.pressed.connect(func(): profile.reset_defaults()); root.add_child(reset)
