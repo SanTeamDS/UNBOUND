@@ -1097,7 +1097,8 @@ func _sync_assists() -> void:
 	var defaults := Vehicle.assist_defaults(state.drive)
 	for key in ASSIST_KEYS:
 		var status: String = OFF_ON[int(defaults[key.trim_prefix("aid_")])]
-		controls[key].set_item_text(0,"По режиму · " + status)
+		if controls.has(key):
+			controls[key].set_item_text(0,"По режиму · " + status)
 	assist_heading.text = MODES[state.drive] + ("  *  Помощники изменены" if modified() else "  ·  По режиму")
 	if controls.has("drive"):
 		for i in MODES.size():

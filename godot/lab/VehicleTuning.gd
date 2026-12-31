@@ -189,6 +189,7 @@ func _change(value: float, key: String) -> void:
 	_refresh(key)
 	status.text = HINTS[selected]
 func _refresh(key: String) -> void:
+	if not sliders.has(key): return
 	var value := _read(key)
 	var definition: Array = definitions[key]
 	var option: Field = sliders[key]
@@ -279,10 +280,9 @@ func _build() -> void:
 		var page := VBoxContainer.new()
 		stack.add_child(page)
 		page.size_flags_vertical = SIZE_EXPAND_FILL
+		page.hide()
 		pages.append(page)
-		page.add_child(Print.group_title(group))
-		for field in GROUPS[group]:
-			_row(page,field)
+	_build_page(0)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.custom_minimum_size.y = 48
 	status.modulate = PAPER
@@ -355,10 +355,21 @@ func _row(page: Control, field: Array) -> void:
 
 func _select(index: int) -> void:
 	selected = index
+	_build_page(index)
 	for i in pages.size():
 		pages[i].visible = index == i
 		tabs[i].set_pressed_no_signal(index == i)
 	status.text = HINTS[index]
+
+func _build_page(index: int) -> void:
+	if index < 0 or index >= pages.size() or pages[index].get_child_count() > 0:
+		return
+	var page := pages[index]
+	var group: String = GROUPS.keys()[index]
+	page.add_child(Print.group_title(group))
+	for field in GROUPS[group]:
+		_row(page,field)
+		_refresh(field[0])
 
 func _renew() -> void:
 	for wheel in car.wheels:
