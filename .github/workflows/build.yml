@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+env:
+  GODOT_VERSION: 4.8-stable
+  GODOT_BIN: /usr/local/bin/godot48
+
 jobs:
   export:
     runs-on: ubuntu-latest
@@ -24,10 +28,13 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq unzip wget
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          wget -q https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz -O /tmp/templates.tpz
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.8-stable_linux.x86_64.zip" -O /tmp/godot48.zip
+          unzip -q /tmp/godot48.zip -d /tmp/godot48
+          install -m 0755 /tmp/godot48/Godot_v4.8-stable_linux.x86_64 "$GODOT_BIN"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.8-stable_export_templates.tpz" -O /tmp/templates.tpz
           unzip -q /tmp/templates.tpz -d /tmp/godot-templates
-          cp /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+          cp /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/4.8.stable/"
 
       - name: Configure Android toolchain
         run: |
@@ -48,11 +55,11 @@ jobs:
         run: sed -i 's|^config/icon=.*|config/icon=""|' project.godot
 
       - name: Export Windows
-        run: godot --headless --path . --export-release "Windows Desktop" build/UNBOUND.exe
+        run: timeout 300s "$GODOT_BIN" --headless --path . --export-release "Windows Desktop" build/UNBOUND.exe
 
       - name: Export Android
         run: |
-          godot --headless --path . --export-debug "Android" build/UNBOUND-debug.apk
+          timeout 300s "$GODOT_BIN" --headless --path . --export-debug "Android" build/UNBOUND-debug.apk
 
       - name: Sign Android APK
         run: |
@@ -73,3 +80,42 @@ jobs:
           files: |
             godot/build/UNBOUND.exe
             godot/build/UNBOUND-debug.apk
+
+  runtime-test:
+    name: Godot 4.8 headless runtime test
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    defaults:
+      run:
+        working-directory: godot
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.8
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq unzip wget coreutils
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v4.8-stable_linux.x86_64.zip" -O /tmp/godot48.zip
+          unzip -q /tmp/godot48.zip -d /tmp/godot48
+          install -m 0755 /tmp/godot48/Godot_v4.8-stable_linux.x86_64 "$GODOT_BIN"
+
+      - name: Run startup/settings benchmark
+        run: |
+          export HOME=/tmp/unbound-home
+          export XDG_DATA_HOME=/tmp/unbound-data
+          mkdir -p "$HOME" "$XDG_DATA_HOME" /tmp/unbound-user-data
+          timeout 180s "$GODOT_BIN" --headless --path . --editor --quit \
+            --user-data-dir /tmp/unbound-user-data
+          timeout 180s "$GODOT_BIN" --headless --path . \
+            --user-data-dir /tmp/unbound-user-data \
+            --script tests/performance/StartupBenchmark.gd -- \
+            --startup-benchmark --runs=1 2>&1 | tee /tmp/unbound-startup-benchmark.log
+
+      - name: Upload runtime logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unbound-runtime-logs
+          path: /tmp/unbound-startup-benchmark.log
