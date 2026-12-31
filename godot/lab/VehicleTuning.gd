@@ -2,6 +2,7 @@ extends ColorRect
 
 const Hud = preload("res://lab/Hud.gd")
 const Print = preload("res://lab/SettingsPrint.gd")
+const Field := preload("SettingField.gd")
 const INK := Color("141310")
 const PAPER := Color("fff0df")
 const ORANGE := Color("ff4815")
@@ -189,9 +190,14 @@ func _change(value: float, key: String) -> void:
 	status.text = HINTS[selected]
 func _refresh(key: String) -> void:
 	var value := _read(key)
-	sliders[key].set_value_no_signal(value)
-	readouts[key].text = definitions[key][5] % value
-	readouts[key].modulate = Color.WHITE if is_equal_approx(value, defaults[key]) else Hud.ORANGE
+	var definition: Array = definitions[key]
+	var option: Field = sliders[key]
+	var index := clampi(roundi((value - float(definition[2])) / float(definition[4])), 0, option.item_count - 1)
+	option.select(index)
+	option._move(index)
+	if readouts.get(key) and is_instance_valid(readouts[key]):
+		readouts[key].text = definition[5] % value
+		readouts[key].modulate = Color.WHITE if is_equal_approx(value, defaults[key]) else Hud.ORANGE
 
 func _tire_info() -> void:
 	var text := PackedStringArray()
@@ -254,7 +260,6 @@ func _build() -> void:
 	stack.add_theme_constant_override("separation",10)
 	var heading := HBoxContainer.new()
 	stack.add_child(heading)
-	heading.add_child(Print.brand())
 	var title := Label.new()
 	title.text = "НАСТРОЙКА ФИЗИКИ    /    " + model
 	title.add_theme_font_size_override("font_size",26)
@@ -285,7 +290,6 @@ func _build() -> void:
 	status_box.content_margin_left = 16
 	status_box.content_margin_right = 16
 	status.add_theme_stylebox_override("normal",status_box)
-	status.draw.connect(Print.help_icon.bind(status))
 	stack.add_child(status)
 	var info := HBoxContainer.new()
 	stack.add_child(info)
@@ -328,25 +332,17 @@ func _row(page: Control, field: Array) -> void:
 	title.custom_minimum_size.x = 240
 	title.add_theme_color_override("font_color",INK)
 	row.add_child(title)
-	var slider := HSlider.new()
-	slider.size_flags_horizontal = SIZE_EXPAND_FILL
-	slider.size_flags_vertical = SIZE_SHRINK_CENTER
-	slider.custom_minimum_size.y = 36
-	slider.min_value = field[2]
-	slider.max_value = field[3]
-	slider.step = field[4]
-	slider.add_theme_stylebox_override("slider",_paper_box(PAPER_MID,3))
-	slider.add_theme_stylebox_override("grabber_area",_paper_box(ORANGE,3))
-	slider.add_theme_stylebox_override("grabber_area_highlight",_paper_box(ORANGE,3))
-	slider.value_changed.connect(_change.bind(key))
+	var slider: Field = Field.new()
+	slider.configure(title, false)
+	var count := int(round((float(field[3]) - float(field[2])) / float(field[4]))) + 1
+	for i in count:
+		var value := float(field[2]) + float(field[4]) * i
+		slider.add_item(field[5] % value)
+	slider.item_selected.connect(func(index: int):
+		_change(float(field[2]) + float(field[4]) * index, key))
 	row.add_child(slider)
 	sliders[key] = slider
-	var value := Label.new()
-	value.custom_minimum_size.x = 118
-	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	value.add_theme_color_override("font_color",INK)
-	row.add_child(value)
-	readouts[key] = value
+	readouts[key] = null
 	var undo := _button(row,"↺",_change.bind(defaults[key],key))
 	undo.custom_minimum_size.x = 44
 	undo.tooltip_text = "Сбросить к значению по умолчанию: " + (field[5] % defaults[key])
