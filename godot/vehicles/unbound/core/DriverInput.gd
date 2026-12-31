@@ -31,6 +31,7 @@ var analog := 0.0
 var slider := Rect2()
 var released := true
 var _pad_steering := false
+var control_profile: Node
 const SLIDER_SPAN := 0.36
 
 func set_steering_mode(index: int) -> void:
@@ -40,6 +41,12 @@ func set_steering_mode(index: int) -> void:
 		_clear()
 
 func _ready() -> void:
+	control_profile = get_node_or_null("/root/ControlProfile")
+	if is_instance_valid(control_profile):
+		deadzone = control_profile.left_deadzone
+		trigger_zone = control_profile.trigger_deadzone
+		button_scale = float(control_profile.touch.get("accelerate", {}).get("size", button_scale))
+		opacity = float(control_profile.touch.get("accelerate", {}).get("alpha", opacity))
 	Input.joy_connection_changed.connect(_refresh_pad)
 	_refresh_pad()
 	buttons.draw.connect(_draw_buttons)
@@ -245,20 +252,26 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 			gain += 0.55 * smoothstep(0.13, 0.30, absf(current))
 	return move_toward(current, target, dt * steer_rate * 1.25 * gain)
 
+func _key_down(action:String, fallback:int) -> bool:
+	if is_instance_valid(control_profile):
+		return control_profile.is_key_pressed(action)
+	return Input.is_physical_key_pressed(fallback)
+
 func _physics_process(dt: float) -> void:
 	if not enabled or not focused or not is_instance_valid(vehicle):
 		return
-	var left := Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or (held_mask & 1)!=0
-	var right := Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or (held_mask & 2)!=0
+	var left := _key_down("steer_left", KEY_A) or Input.is_key_pressed(KEY_LEFT) or (held_mask & 1)!=0
+	var right := _key_down("steer_right", KEY_D) or Input.is_key_pressed(KEY_RIGHT) or (held_mask & 2)!=0
 	var target := float(right) - float(left)
 	var precise := steering_finger >= 0
 	if precise:
 		target = analog
-	var gas := float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP) or (held_mask & 4)!=0)
-	var stop := float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN) or (held_mask & 8)!=0)
-	var park := float(Input.is_key_pressed(KEY_SPACE) or (held_mask & 16)!=0)
+	var gas := float(_key_down("accelerate", KEY_W) or Input.is_key_pressed(KEY_UP) or (held_mask & 4)!=0)
+	var stop := float(_key_down("brake", KEY_S) or Input.is_key_pressed(KEY_DOWN) or (held_mask & 8)!=0)
+	var park := float(_key_down("handbrake", KEY_SPACE) or (held_mask & 16)!=0)
 	if pad >= 0:
-		var axis := _axis_value(Input.get_joy_axis(pad, JOY_AXIS_LEFT_X), deadzone)
+		var axis := _axis_value(Input.get_joy_axis(pad, JOY_AXIS_LEFT_X), control_profile.left_deadzone if is_instance_valid(control_profile) else deadzone)
+		axis *= control_profile.left_stick_sensitivity if is_instance_valid(control_profile) else 1.0
 		# Send the stick's final neutral sample directly, without slowing keyboard return.
 		if not precise and (axis != 0.0 or (_pad_steering and target == 0.0)):
 			precise = true

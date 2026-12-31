@@ -1,5 +1,8 @@
 config_version=5
 
+[autoload]
+ControlProfile="*res://game/ui/ControlProfile.gd"
+
 [application]
 config/name="UNBOUND"
 run/main_scene="res://game/ui/shell/MainMenu.tscn"
@@ -28,6 +31,9 @@ jolt_physics_3d/limits/temporary_memory_buffer_size.pc=16
 common/physics_interpolation=true
 
 [rendering]
+; Keep the first Riverside drive below the incremental Vulkan cache save
+; threshold. Godot still writes the complete cache on normal shutdown.
+rendering_device/pipeline_cache/save_chunk_size_mb.windows=48.0
 textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="mobile"
