@@ -1,0 +1,225 @@
+{
+  "outline": {
+    "source": "tomsk-7261645.geojson",
+    "source_sha256": "1e240621c149ab4654c5f181ead3060119ec5cb8eb4990743d75de03e27a7486",
+    "source_area_m2": 176801455.4717901,
+    "smoothed_area_m2": 176800855.32270858,
+    "symmetric_difference_m2": 174245.1527179248,
+    "symmetric_difference_fraction": 0.000985541393044283,
+    "hausdorff_m": 30.345298809375596,
+    "smoothing_sigma_m": 39.99891067529429,
+    "simplify_tolerance_m": 0.2,
+    "source_ring_length_m": 113484.90936794496,
+    "smoothed_ring_length_m": 110337.85754074759,
+    "source_bounds_m": [
+      -9913.568727525024,
+      -10646.965560294604,
+      9913.568727525319,
+      10646.96556029384
+    ],
+    "smoothed_bounds_m": [
+      -9905.061537350124,
+      -10617.475777901065,
+      9895.847946217473,
+      10639.470586123727
+    ],
+    "ring_vertices": 3780,
+    "topology": "1 valid Polygon, 0 holes",
+    "southern_cross_sections": [
+      {
+        "world_z": 5600.0,
+        "source_width_total_m": 3768.42,
+        "smoothed_width_total_m": 3768.5
+      },
+      {
+        "world_z": 5800.0,
+        "source_width_total_m": 3920.79,
+        "smoothed_width_total_m": 3921.04
+      },
+      {
+        "world_z": 6000.0,
+        "source_width_total_m": 4057.53,
+        "smoothed_width_total_m": 4057.58
+      },
+      {
+        "world_z": 6200.0,
+        "source_width_total_m": 4239.02,
+        "smoothed_width_total_m": 4239.04
+      },
+      {
+        "world_z": 6400.0,
+        "source_width_total_m": 5444.2,
+        "smoothed_width_total_m": 5444.12
+      },
+      {
+        "world_z": 6600.0,
+        "source_width_total_m": 5509.51,
+        "smoothed_width_total_m": 5509.45
+      },
+      {
+        "world_z": 6800.0,
+        "source_width_total_m": 5574.83,
+        "smoothed_width_total_m": 5574.78
+      },
+      {
+        "world_z": 7000.0,
+        "source_width_total_m": 5640.14,
+        "smoothed_width_total_m": 5637.9
+      },
+      {
+        "world_z": 7200.0,
+        "source_width_total_m": 4662.28,
+        "smoothed_width_total_m": 4687.95
+      },
+      {
+        "world_z": 7400.0,
+        "source_width_total_m": 4069.77,
+        "smoothed_width_total_m": 4071.32
+      },
+      {
+        "world_z": 7600.0,
+        "source_width_total_m": 3381.36,
+        "smoothed_width_total_m": 3353.82
+      },
+      {
+        "world_z": 7800.0,
+        "source_width_total_m": 2809.49,
+        "smoothed_width_total_m": 2807.6
+      },
+      {
+        "world_z": 8000.0,
+        "source_width_total_m": 2000.98,
+        "smoothed_width_total_m": 2000.92
+      },
+      {
+        "world_z": 8200.0,
+        "source_width_total_m": 1055.12,
+        "smoothed_width_total_m": 1050.43
+      },
+      {
+        "world_z": 8400.0,
+        "source_width_total_m": 228.3,
+        "smoothed_width_total_m": 228.31
+      },
+      {
+        "world_z": 8600.0,
+        "source_width_total_m": 243.13,
+        "smoothed_width_total_m": 240.17
+      },
+      {
+        "world_z": 8800.0,
+        "source_width_total_m": 127.68,
+        "smoothed_width_total_m": 129.6
+      },
+      {
+        "world_z": 9000.0,
+        "source_width_total_m": 1014.99,
+        "smoothed_width_total_m": 1014.9
+      },
+      {
+        "world_z": 9200.0,
+        "source_width_total_m": 2021.79,
+        "smoothed_width_total_m": 2005.12
+      },
+      {
+        "world_z": 9400.0,
+        "source_width_total_m": 2139.5,
+        "smoothed_width_total_m": 2131.98
+      },
+      {
+        "world_z": 9600.0,
+        "source_width_total_m": 2496.37,
+        "smoothed_width_total_m": 2491.06
+      },
+      {
+        "world_z": 9800.0,
+        "source_width_total_m": 2802.09,
+        "smoothed_width_total_m": 2797.27
+      },
+      {
+        "world_z": 10000.0,
+        "source_width_total_m": 2303.96,
+        "smoothed_width_total_m": 2300.61
+      },
+      {
+        "world_z": 10200.0,
+        "source_width_total_m": 2001.3,
+        "smoothed_width_total_m": 2001.1
+      },
+      {
+        "world_z": 10400.0,
+        "source_width_total_m": 1673.85,
+        "smoothed_width_total_m": 1671.57
+      }
+    ]
+  },
+  "elevation": {
+    "old_data_sha256": "2b23fdc43570547c4289739236a29ba9d799d03045069b7fea3e2729fe22eb69",
+    "data_sha256": "86fe3afc262364739e41904be1e038e5c00273c833e52fc8b00ffc124bfbfc87",
+    "old_grid": [
+      641,
+      689
+    ],
+    "refined_grid": [
+      1281,
+      1377
+    ],
+    "source_step_m": 31.25,
+    "interpolated_step_m": 15.625,
+    "extra_gaussian_sigma_source_samples": 0.6,
+    "cubic": "local four-node range-clamped, quantized 0.01 m storage only",
+    "departure_from_initial_T2_m": {
+      "p50": 0.089996337890625,
+      "p95": 0.5,
+      "p99": 0.850006103515625,
+      "max": 2.1800003051757812
+    },
+    "departure_from_raw_GLO30_m": {
+      "p50": 0.569671630859375,
+      "p95": 4.44232788085937,
+      "p99": 8.37066619873048,
+      "max": 36.597007751464844
+    },
+    "old_range_m": [
+      68.0,
+      207.39999389648438
+    ],
+    "refined_range_m": [
+      68.0,
+      207.3699951171875
+    ],
+    "abs_laplacian_at_source_nodes_before": {
+      "p50": 0.5000076293945312,
+      "p95": 3.0,
+      "p99": 5.099998474121094,
+      "max": 13.099998474121094
+    },
+    "abs_laplacian_at_source_nodes_after": {
+      "p50": 0.420013427734375,
+      "p95": 2.4100112915039062,
+      "p99": 4.0399932861328125,
+      "max": 9.930000305175781
+    }
+  },
+  "mesh": {
+    "meshed_area_m2": 176800855.32270724,
+    "precision": "double clipping; float32 runtime",
+    "terrain_min_max_egm2008_m": [
+      68.0,
+      207.37
+    ],
+    "sectors": {
+      "outside": 882,
+      "interior": 581,
+      "clipped": 257
+    },
+    "rim_triangle_count": 280894,
+    "inside_outside_probe_pairs": 17
+  },
+  "ground_texture": {
+    "seed": 7261645,
+    "size_px": 512,
+    "sha256": "9b147a4bcc8b236fd31db584734665580ff75c1557497f50bb79d8ff0373b177",
+    "license": "Original project-generated numerical texture"
+  }
+}

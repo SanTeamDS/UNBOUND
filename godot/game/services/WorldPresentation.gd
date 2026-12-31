@@ -24,6 +24,7 @@ var _glare_eye := Vector3.INF
 var _atmosphere_key := Vector4.INF
 var _glare: MeshInstance3D
 var _glare_material := ShaderMaterial.new()
+var _geographic_horizon := false
 var _optics := false
 var _shafts := false
 var _meter: CameraAttributesPractical
@@ -294,6 +295,13 @@ func _sync_beams(stage: Node, forward_fog: bool) -> void:
 		_beam_volume.set_shader_parameter("scattering",lerpf(0.045,0.15,rain_rate))
 	for volume in _beam_nodes:
 		volume.visible = active
+
+## One shared sky; Tomsk uses measured terrain rather than decorative mountain ridges.
+func set_geographic_horizon(enabled: bool) -> void:
+	if _geographic_horizon == enabled: return
+	_geographic_horizon = enabled
+	if sky: sky.set_shader_parameter("use_ridges",not enabled)
+	if _glare: _glare_material.set_shader_parameter("use_ridges",not enabled)
 
 ## Share the driving stage sky, weather and night cycle.
 func sync_driving_stage(stage: Node) -> void:
@@ -885,6 +893,7 @@ func _update_glare(direction: Vector3, moon: float, dusk: float) -> void:
 		_glare_material.set_shader_parameter("shafts",_shafts)
 		_glare_material.set_shader_parameter("hemisphere",HEMISPHERE)
 		_glare_material.set_shader_parameter("ridges",sky.get_shader_parameter("ridges"))
+		_glare_material.set_shader_parameter("use_ridges",not _geographic_horizon)
 		_glare.material_override = _glare_material
 		_glare.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_glare.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

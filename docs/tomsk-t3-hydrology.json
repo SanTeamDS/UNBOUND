@@ -1,0 +1,2313 @@
+{
+  "osm_source": "tomsk-t3-water.osm.json",
+  "osm_sha256": "6bd0aa7935c23f6487cfdf1645ac8235cb640745c08703b9cd546573c4850082",
+  "osm_timestamp": "2026-12-31T21:11:20Z",
+  "license": "ODbL 1.0",
+  "source_city_area_m2": 176800855.32270858,
+  "coast_outer_area_m2": 194652320.5865696,
+  "shore_minimum_width_m": 112.0,
+  "shore_maximum_requested_width_m": 300.0,
+  "synthetic_sea_egm2008_m": 65.0,
+  "coast_geometry": "valid single variable-width smooth exterior envelope; measured dry T2 unchanged; no holes",
+  "wet_area_m2": 11286833.957648642,
+  "removed_original_support_m2": 10016470.957955543,
+  "changed_tiles": 312,
+  "coast_triangles": 238238,
+  "water_triangles": 31408,
+  "bank_triangles": 74835,
+  "shore_mask": {
+    "size": 1536,
+    "span_m": [
+      24000.0,
+      24000.0
+    ],
+    "distance_clamp_m": 220
+  },
+  "profiles": {
+    "tom_fit_world_y_intercept": 8.576647159509491,
+    "tom_fit_slope_m_per_m_z": 6.25613831637199e-05,
+    "tom_sample_band_medians_world_y": [
+      [
+        -10500,
+        8.080001831054688
+      ],
+      [
+        -9500,
+        8.169998168945312
+      ],
+      [
+        -8500,
+        8.150001525878906
+      ],
+      [
+        -7500,
+        8.310001373291016
+      ],
+      [
+        -6500,
+        8.169998168945312
+      ],
+      [
+        -5500,
+        8.0
+      ],
+      [
+        -4500,
+        8.0
+      ],
+      [
+        -3500,
+        8.0
+      ],
+      [
+        -2500,
+        8.0
+      ],
+      [
+        -1500,
+        8.0
+      ],
+      [
+        -500,
+        8.0
+      ],
+      [
+        500,
+        8.0
+      ],
+      [
+        1500,
+        8.0
+      ],
+      [
+        2500,
+        8.5
+      ],
+      [
+        3500,
+        9.0
+      ],
+      [
+        4500,
+        9.0
+      ],
+      [
+        5500,
+        9.0
+      ],
+      [
+        6500,
+        9.0
+      ],
+      [
+        7500,
+        9.5
+      ]
+    ],
+    "ushaika_centerline_samples": 2324
+  },
+  "warnings": [],
+  "features": [
+    {
+      "id": "relation/149426",
+      "name": "Томь",
+      "kind": "tom",
+      "width_estimate": false,
+      "area_m2": 8555414.488964843
+    },
+    {
+      "id": "way/70369736",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": false,
+      "area_m2": 86756.93060112868
+    },
+    {
+      "id": "way/93449583",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": false,
+      "area_m2": 1668.7488107330869
+    },
+    {
+      "id": "way/108334103",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 1468.4435128816306
+    },
+    {
+      "id": "way/127628266",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 9689.587985016935
+    },
+    {
+      "id": "way/200105043",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 1167.9675736745892
+    },
+    {
+      "id": "way/232123285",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 2962.5873652796136
+    },
+    {
+      "id": "way/23511027",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 1687.7723888977334
+    },
+    {
+      "id": "way/392145054",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 52134.82386410806
+    },
+    {
+      "id": "way/92088359",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 23194.656460944167
+    },
+    {
+      "id": "way/93450028",
+      "name": "Ушайка",
+      "kind": "ushaika",
+      "width_estimate": true,
+      "area_m2": 3.1923660049532447
+    },
+    {
+      "id": "relation/13411038",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 84008.99154669877
+    },
+    {
+      "id": "relation/13460778",
+      "name": "Басандайка",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 36365.10635394899
+    },
+    {
+      "id": "relation/14231546",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 12.373998260498047,
+      "area_m2": 783.9792748114769
+    },
+    {
+      "id": "relation/14396735",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 65161.759806440714
+    },
+    {
+      "id": "relation/14442707",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 95.66400451660157,
+      "area_m2": 1175.649263081338
+    },
+    {
+      "id": "relation/14466260",
+      "name": "Белое озеро",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 52.56899642944336,
+      "area_m2": 14746.538765257987
+    },
+    {
+      "id": "relation/14468131",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 33.03600006103515,
+      "area_m2": 1535.3718216626119
+    },
+    {
+      "id": "relation/14486203",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.43000030517578,
+      "area_m2": 3966.657245678393
+    },
+    {
+      "id": "relation/14644217",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 59069.4283896557
+    },
+    {
+      "id": "relation/14644239",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 415964.0087162211
+    },
+    {
+      "id": "relation/14644241",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 8.618002319335938,
+      "area_m2": 3725.617929329819
+    },
+    {
+      "id": "relation/14781235",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 22.32700119018555,
+      "area_m2": 12090.784623533307
+    },
+    {
+      "id": "relation/15985317",
+      "name": "Малые Штаны",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.266001892089843,
+      "area_m2": 21727.857146408536
+    },
+    {
+      "id": "relation/8162727",
+      "name": "Эуштинская протока",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 34195.11188643594
+    },
+    {
+      "id": "relation/8397540",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 2604.529967620318
+    },
+    {
+      "id": "relation/8402912",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 73553.4560523314
+    },
+    {
+      "id": "way/1000320981",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.150001525878906,
+      "area_m2": 54159.419218718285
+    },
+    {
+      "id": "way/1000320983",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.529998779296875,
+      "area_m2": 2724.3361472674783
+    },
+    {
+      "id": "way/1000427046",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.842496871948242,
+      "area_m2": 13833.505749843807
+    },
+    {
+      "id": "way/1000427059",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.533498764038086,
+      "area_m2": 766.7012050828436
+    },
+    {
+      "id": "way/1000427060",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.713997268676756,
+      "area_m2": 381.3156225105082
+    },
+    {
+      "id": "way/1000427061",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.897498321533202,
+      "area_m2": 192.9231994333626
+    },
+    {
+      "id": "way/1000427062",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.884000396728515,
+      "area_m2": 855.0954357403026
+    },
+    {
+      "id": "way/1000427065",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.355998992919922,
+      "area_m2": 681.9625236482439
+    },
+    {
+      "id": "way/1000427066",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.660997772216795,
+      "area_m2": 735.6299506312132
+    },
+    {
+      "id": "way/1000849923",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.04200096130371,
+      "area_m2": 283.9077308050447
+    },
+    {
+      "id": "way/1000851692",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.782498931884765,
+      "area_m2": 743.9910476589939
+    },
+    {
+      "id": "way/1000851693",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.896002197265625,
+      "area_m2": 1290.9361799800924
+    },
+    {
+      "id": "way/1000963780",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.747999572753907,
+      "area_m2": 873.1274573599152
+    },
+    {
+      "id": "way/1000963807",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.25,
+      "area_m2": 505.7916456765053
+    },
+    {
+      "id": "way/1000972258",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.087500762939452,
+      "area_m2": 531.1374585514633
+    },
+    {
+      "id": "way/1004642604",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 586.9812375881938
+    },
+    {
+      "id": "way/1004643154",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 4981.841401381721
+    },
+    {
+      "id": "way/1007207100",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.580001831054688,
+      "area_m2": 305.4893801357953
+    },
+    {
+      "id": "way/1010631796",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 9743.893332663178
+    },
+    {
+      "id": "way/103379598",
+      "name": "Университетское",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 23.80649757385254,
+      "area_m2": 9176.359643153006
+    },
+    {
+      "id": "way/1042720562",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 311.7845998633618
+    },
+    {
+      "id": "way/1052396240",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 98.71199798583984,
+      "area_m2": 1360.7210338909474
+    },
+    {
+      "id": "way/1052396241",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 100.50799865722657,
+      "area_m2": 633.8200064213207
+    },
+    {
+      "id": "way/1052396242",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 98.47999572753906,
+      "area_m2": 429.75537116240946
+    },
+    {
+      "id": "way/107668495",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 26.087501525878906,
+      "area_m2": 1789.275019247612
+    },
+    {
+      "id": "way/1085133751",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 39.68250274658203,
+      "area_m2": 1755.2537287068396
+    },
+    {
+      "id": "way/1086234839",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 33.76700096130371,
+      "area_m2": 275.23281997656005
+    },
+    {
+      "id": "way/1086734284",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 22.840002059936523,
+      "area_m2": 1322.9785999062483
+    },
+    {
+      "id": "way/1086950991",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 24.669998931884766,
+      "area_m2": 476.69641653110364
+    },
+    {
+      "id": "way/109078217",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.852999114990233,
+      "area_m2": 24917.166141059653
+    },
+    {
+      "id": "way/1092650140",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.004998779296876,
+      "area_m2": 4071.2255488248084
+    },
+    {
+      "id": "way/1095624532",
+      "name": "Мотыльковый пруд",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 44.589996337890625,
+      "area_m2": 393.248675832263
+    },
+    {
+      "id": "way/109763409",
+      "name": "Кухтеринское озеро",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 91.12249526977538,
+      "area_m2": 998.9056956383569
+    },
+    {
+      "id": "way/110269363",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 109.01600036621093,
+      "area_m2": 12982.126869260701
+    },
+    {
+      "id": "way/1110963424",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 21.99599838256836,
+      "area_m2": 713.9374116625951
+    },
+    {
+      "id": "way/1163005941",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 37.14049797058105,
+      "area_m2": 562.9129115994767
+    },
+    {
+      "id": "way/1164983711",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 25.480003356933594,
+      "area_m2": 146.2306733915693
+    },
+    {
+      "id": "way/1180913828",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.880002975463867,
+      "area_m2": 1327.31222427872
+    },
+    {
+      "id": "way/1180913829",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.7739990234375,
+      "area_m2": 6536.559993064006
+    },
+    {
+      "id": "way/118684563",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.484998321533205,
+      "area_m2": 3173.209945946347
+    },
+    {
+      "id": "way/118684659",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.862001800537108,
+      "area_m2": 1024.1182500070408
+    },
+    {
+      "id": "way/118684702",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.315998077392578,
+      "area_m2": 714.3125844870484
+    },
+    {
+      "id": "way/118684949",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.128498077392578,
+      "area_m2": 2658.861521453133
+    },
+    {
+      "id": "way/118684950",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.659997940063477,
+      "area_m2": 6215.062040961507
+    },
+    {
+      "id": "way/118684952",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.099998474121094,
+      "area_m2": 3264.997293752591
+    },
+    {
+      "id": "way/118685025",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 9.370002746582031,
+      "area_m2": 53766.4602302352
+    },
+    {
+      "id": "way/118785547",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.410003662109375,
+      "area_m2": 15183.816057193466
+    },
+    {
+      "id": "way/118785568",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.279998779296875,
+      "area_m2": 4652.92003138287
+    },
+    {
+      "id": "way/118791699",
+      "name": "озеро Керепеть",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.8174991607666,
+      "area_m2": 25431.608169674255
+    },
+    {
+      "id": "way/120951791",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.35300216674805,
+      "area_m2": 465.48529723093253
+    },
+    {
+      "id": "way/120954164",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.48999786376953,
+      "area_m2": 1565.8861731372922
+    },
+    {
+      "id": "way/120960019",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.402001953125,
+      "area_m2": 1489.9088970122139
+    },
+    {
+      "id": "way/121009526",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.424000549316407,
+      "area_m2": 1201.0827604873557
+    },
+    {
+      "id": "way/121014331",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.27349739074707,
+      "area_m2": 544.5739402343476
+    },
+    {
+      "id": "way/121017237",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.75599822998047,
+      "area_m2": 1505.4337527092262
+    },
+    {
+      "id": "way/121017239",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.919998168945312,
+      "area_m2": 197.16470249298777
+    },
+    {
+      "id": "way/121308385",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.52799835205078,
+      "area_m2": 1353.928135030867
+    },
+    {
+      "id": "way/121308390",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.07699966430664,
+      "area_m2": 1848.8003812208945
+    },
+    {
+      "id": "way/121418732",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.954998016357422,
+      "area_m2": 2614.0448783342754
+    },
+    {
+      "id": "way/121418745",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.203999328613282,
+      "area_m2": 1604.7029853601537
+    },
+    {
+      "id": "way/122629592",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 57.988499069213866,
+      "area_m2": 696.1538770873516
+    },
+    {
+      "id": "way/122630055",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 61.9219970703125,
+      "area_m2": 1504.1469721407154
+    },
+    {
+      "id": "way/122630206",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 48.326498413085936,
+      "area_m2": 2300.544649787974
+    },
+    {
+      "id": "way/122934162",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 32.64750099182129,
+      "area_m2": 1248.1823617105506
+    },
+    {
+      "id": "way/1230803238",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 90.02480467343722
+    },
+    {
+      "id": "way/1230803240",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 29.97323657758031
+    },
+    {
+      "id": "way/1230804672",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 42.19600219726563,
+      "area_m2": 908.1252559507107
+    },
+    {
+      "id": "way/1230804674",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 44.32549896240234,
+      "area_m2": 488.53570885377
+    },
+    {
+      "id": "way/123156040",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 82.68750534057617,
+      "area_m2": 3410.25513897334
+    },
+    {
+      "id": "way/123156043",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 82.52200622558594,
+      "area_m2": 2818.045547521639
+    },
+    {
+      "id": "way/123201301",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 106.76399536132813,
+      "area_m2": 1019.1244474569772
+    },
+    {
+      "id": "way/123304415",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 136.3030029296875,
+      "area_m2": 6567.907064415462
+    },
+    {
+      "id": "way/123763167",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.684501266479494,
+      "area_m2": 2317.1961461985366
+    },
+    {
+      "id": "way/123769767",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.23999786376953,
+      "area_m2": 757.8550429231385
+    },
+    {
+      "id": "way/124697232",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 123.91749725341796,
+      "area_m2": 1809.0859395501438
+    },
+    {
+      "id": "way/124697436",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 123.50750503540038,
+      "area_m2": 568.9483845422436
+    },
+    {
+      "id": "way/124697447",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 133.77499771118164,
+      "area_m2": 1578.5779585909015
+    },
+    {
+      "id": "way/124709176",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.68599853515625,
+      "area_m2": 623.4671467314547
+    },
+    {
+      "id": "way/124718277",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 46.290000915527344,
+      "area_m2": 10756.619765529273
+    },
+    {
+      "id": "way/124810358",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 53.516739957454966,
+      "area_m2": 80.69302978547712
+    },
+    {
+      "id": "way/124969108",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 79.34300308227539,
+      "area_m2": 587.3493078156591
+    },
+    {
+      "id": "way/125131063",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 51.05999755859375,
+      "area_m2": 189.01154458579535
+    },
+    {
+      "id": "way/125131064",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 55.11700056749951,
+      "area_m2": 109.11437452317514
+    },
+    {
+      "id": "way/125131065",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 55.14171238638705,
+      "area_m2": 124.01810200555421
+    },
+    {
+      "id": "way/125131066",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 52.62999725341797,
+      "area_m2": 250.87551127419732
+    },
+    {
+      "id": "way/125131068",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 48.650001525878906,
+      "area_m2": 255.9309702950854
+    },
+    {
+      "id": "way/125131069",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 49.91999816894531,
+      "area_m2": 199.11188748291892
+    },
+    {
+      "id": "way/125295606",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 107.11750411987305,
+      "area_m2": 1709.2912252962137
+    },
+    {
+      "id": "way/125295607",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 96.8604965209961,
+      "area_m2": 850.1623165495771
+    },
+    {
+      "id": "way/125295608",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 105.931494140625,
+      "area_m2": 2388.477401849916
+    },
+    {
+      "id": "way/125296060",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 97.02499389648438,
+      "area_m2": 2572.445159162767
+    },
+    {
+      "id": "way/125297763",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 98.77099914550782,
+      "area_m2": 2066.310848577591
+    },
+    {
+      "id": "way/125298130",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 102.37400360107422,
+      "area_m2": 2862.0989572970225
+    },
+    {
+      "id": "way/125298548",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 118.30849838256836,
+      "area_m2": 2927.4622370460775
+    },
+    {
+      "id": "way/125490477",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 105.55949935913085,
+      "area_m2": 538.9025704339947
+    },
+    {
+      "id": "way/125492832",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 103.1969985961914,
+      "area_m2": 5843.624359497007
+    },
+    {
+      "id": "way/126028894",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 88.04249572753906,
+      "area_m2": 3799.596000819082
+    },
+    {
+      "id": "way/126029698",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 85.05999755859375,
+      "area_m2": 82398.63541391083
+    },
+    {
+      "id": "way/126031176",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 88.55,
+      "area_m2": 2010.2278333579009
+    },
+    {
+      "id": "way/128163611",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.116001892089844,
+      "area_m2": 3234.1881004442935
+    },
+    {
+      "id": "way/128163703",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.368002319335936,
+      "area_m2": 2292.541167347273
+    },
+    {
+      "id": "way/128164490",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.344497299194336,
+      "area_m2": 1811.1551368522305
+    },
+    {
+      "id": "way/128164495",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.96119035974604,
+      "area_m2": 4.132300238256235
+    },
+    {
+      "id": "way/128164561",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.28599853515625,
+      "area_m2": 21596.958664557584
+    },
+    {
+      "id": "way/128164590",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.718000793457032,
+      "area_m2": 4592.939132287955
+    },
+    {
+      "id": "way/1292784736",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.811179775519037,
+      "area_m2": 48.74683144963537
+    },
+    {
+      "id": "way/1334685672",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 93.13099975585938,
+      "area_m2": 802.1085157185108
+    },
+    {
+      "id": "way/1354365270",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 37.752001953125,
+      "area_m2": 2378.6198425302277
+    },
+    {
+      "id": "way/1354392152",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 92.95149688720703,
+      "area_m2": 885.0436407953454
+    },
+    {
+      "id": "way/1354666543",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.862999725341798,
+      "area_m2": 679.8356717501
+    },
+    {
+      "id": "way/1354666544",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.780000686645508,
+      "area_m2": 752.265363825605
+    },
+    {
+      "id": "way/1354666545",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.075502014160158,
+      "area_m2": 2601.7890343461477
+    },
+    {
+      "id": "way/1354666546",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.12200012207031,
+      "area_m2": 697.7739146488952
+    },
+    {
+      "id": "way/1354666547",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.860500717163085,
+      "area_m2": 1386.5670315859174
+    },
+    {
+      "id": "way/135773764",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 81.20999755859376,
+      "area_m2": 2988.2427136790075
+    },
+    {
+      "id": "way/136572578",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 85.70999755859376,
+      "area_m2": 33212.32802806813
+    },
+    {
+      "id": "way/1447330223",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 31.91749687194824,
+      "area_m2": 584.5620290051015
+    },
+    {
+      "id": "way/1447330224",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 31.592998886108397,
+      "area_m2": 558.9406565796239
+    },
+    {
+      "id": "way/1449274335",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 61.349998474121094,
+      "area_m2": 4928.027291423146
+    },
+    {
+      "id": "way/145142777",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.045001983642578,
+      "area_m2": 21640.154995736462
+    },
+    {
+      "id": "way/1453048881",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 25.87349967956543,
+      "area_m2": 668.0371489503069
+    },
+    {
+      "id": "way/1453353427",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 101.14627735983777
+    },
+    {
+      "id": "way/1453353429",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 68.91436674598003
+    },
+    {
+      "id": "way/1454409728",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 69.64749666328865
+    },
+    {
+      "id": "way/1454409731",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 112.52832852604178
+    },
+    {
+      "id": "way/1454409734",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 68.43731872664324
+    },
+    {
+      "id": "way/1459468507",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 100.02999420166016,
+      "area_m2": 3674.830370230826
+    },
+    {
+      "id": "way/1463849039",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 93.82000122070312,
+      "area_m2": 808.4428001734653
+    },
+    {
+      "id": "way/1470187402",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.529998779296875,
+      "area_m2": 401.79507874562563
+    },
+    {
+      "id": "way/1470187403",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.676999664306642,
+      "area_m2": 648.8896363927795
+    },
+    {
+      "id": "way/1478543430",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 78.14999389648438,
+      "area_m2": 1932.5308957079603
+    },
+    {
+      "id": "way/1491977700",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 35.66524134670621
+    },
+    {
+      "id": "way/151466903",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 78.36999816894532,
+      "area_m2": 984.3350147956404
+    },
+    {
+      "id": "way/1515389765",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 106.2729995727539,
+      "area_m2": 661.1220296852122
+    },
+    {
+      "id": "way/1527163113",
+      "name": "Шламоотстойник ТЭЦ-1",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 61.4925033569336,
+      "area_m2": 1082.9756222187
+    },
+    {
+      "id": "way/1530421617",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 62.237551708629894,
+      "area_m2": 94.34753281855023
+    },
+    {
+      "id": "way/1537617086",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 94.92999267578125,
+      "area_m2": 484.5077068613742
+    },
+    {
+      "id": "way/156418033",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 49.18600158691406,
+      "area_m2": 511.85799475825286
+    },
+    {
+      "id": "way/156418287",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 40.62999725341797,
+      "area_m2": 285.5876734975136
+    },
+    {
+      "id": "way/156418288",
+      "name": "Сельхозвыставка",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 42.64800109863281,
+      "area_m2": 3985.2353013389275
+    },
+    {
+      "id": "way/156966922",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.678499984741212,
+      "area_m2": 2669.5171001956883
+    },
+    {
+      "id": "way/1574340897",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 98.58000183105469,
+      "area_m2": 270.843065395028
+    },
+    {
+      "id": "way/159651479",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.790000915527344,
+      "area_m2": 6038.709345114628
+    },
+    {
+      "id": "way/159651492",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.76750030517578,
+      "area_m2": 487.3055474531157
+    },
+    {
+      "id": "way/160709680",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 74.36600494384766,
+      "area_m2": 1077.072642355277
+    },
+    {
+      "id": "way/162530716",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.713999938964843,
+      "area_m2": 1418.3090863426437
+    },
+    {
+      "id": "way/166091748",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 91.01599807739258,
+      "area_m2": 704.031922898978
+    },
+    {
+      "id": "way/166091749",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 98.44999694824219,
+      "area_m2": 498.38323754643227
+    },
+    {
+      "id": "way/168092423",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.176998901367188,
+      "area_m2": 610.9558378744676
+    },
+    {
+      "id": "way/168092424",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.369998931884766,
+      "area_m2": 7235.742003878354
+    },
+    {
+      "id": "way/168946565",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 61.349998474121094,
+      "area_m2": 4697.245301790483
+    },
+    {
+      "id": "way/168946706",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 56.64900245666504,
+      "area_m2": 599.2974966351903
+    },
+    {
+      "id": "way/168946875",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 84.75599670410156,
+      "area_m2": 2367.0593169936637
+    },
+    {
+      "id": "way/17296037",
+      "name": "Тояново",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.129997253417969,
+      "area_m2": 109495.2925764832
+    },
+    {
+      "id": "way/17915142",
+      "name": "Сенная Курья",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 10.650001525878906,
+      "area_m2": 213821.99684404858
+    },
+    {
+      "id": "way/182957007",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 22.71499710083008,
+      "area_m2": 1772.7240738401156
+    },
+    {
+      "id": "way/19717211",
+      "name": "Боярское",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.339996337890625,
+      "area_m2": 21420.11560395527
+    },
+    {
+      "id": "way/20095200",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 36.33000183105469,
+      "area_m2": 38366.478143177315
+    },
+    {
+      "id": "way/21259435",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 62.328501510620114,
+      "area_m2": 16969.989080962943
+    },
+    {
+      "id": "way/218056556",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.847998046875,
+      "area_m2": 2058.3161546277
+    },
+    {
+      "id": "way/219186653",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.519996643066406,
+      "area_m2": 444.99267104632554
+    },
+    {
+      "id": "way/219186654",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.098001098632814,
+      "area_m2": 4284.693829692649
+    },
+    {
+      "id": "way/219186655",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.96750259399414,
+      "area_m2": 1668.7334197265693
+    },
+    {
+      "id": "way/220346902",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.46199722290039,
+      "area_m2": 9759.665766413678
+    },
+    {
+      "id": "way/220346907",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.001000213623048,
+      "area_m2": 1821.0175639073916
+    },
+    {
+      "id": "way/220346911",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.40500259399414,
+      "area_m2": 1187.4631368429878
+    },
+    {
+      "id": "way/220346915",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.930000305175781,
+      "area_m2": 56732.13875098405
+    },
+    {
+      "id": "way/220351007",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.017502212524413,
+      "area_m2": 757.6708534608676
+    },
+    {
+      "id": "way/220351011",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.664002990722656,
+      "area_m2": 2019.8255731350532
+    },
+    {
+      "id": "way/220351547",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.029998779296875,
+      "area_m2": 392.82341379235635
+    },
+    {
+      "id": "way/220351549",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.449996948242188,
+      "area_m2": 292.18297258472916
+    },
+    {
+      "id": "way/220354513",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.978503036499024,
+      "area_m2": 13709.940964239086
+    },
+    {
+      "id": "way/220709424",
+      "name": "Кривое озеро",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.419998168945312,
+      "area_m2": 106875.13883733915
+    },
+    {
+      "id": "way/220709426",
+      "name": "Кривое озеро",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.748000335693359,
+      "area_m2": 23727.60761906093
+    },
+    {
+      "id": "way/220710766",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.980998229980468,
+      "area_m2": 1283.17040695861
+    },
+    {
+      "id": "way/220710771",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.846997833251953,
+      "area_m2": 1038.2953784241793
+    },
+    {
+      "id": "way/220711928",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.485000610351562,
+      "area_m2": 2187.181908114959
+    },
+    {
+      "id": "way/220711930",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.392999267578125,
+      "area_m2": 6342.674392907936
+    },
+    {
+      "id": "way/220716962",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.696998596191406,
+      "area_m2": 950.8590884105025
+    },
+    {
+      "id": "way/220716971",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.150001525878906,
+      "area_m2": 162.16707029603816
+    },
+    {
+      "id": "way/220735306",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.064998626708984,
+      "area_m2": 42802.96862516047
+    },
+    {
+      "id": "way/222341139",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 31.639999389648438,
+      "area_m2": 4720.261141386939
+    },
+    {
+      "id": "way/224128111",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 38.788997650146484,
+      "area_m2": 511.0953662436497
+    },
+    {
+      "id": "way/230690942",
+      "name": "Большая киргизка",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 14204.063588902667
+    },
+    {
+      "id": "way/230691760",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.845997619628907,
+      "area_m2": 4754.3985274635725
+    },
+    {
+      "id": "way/230691766",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 10.82199935913086,
+      "area_m2": 31746.34677869336
+    },
+    {
+      "id": "way/230694414",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.172003173828124,
+      "area_m2": 1293.2821234229693
+    },
+    {
+      "id": "way/232123275",
+      "name": "Черёмуховое",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 28.85099945068359,
+      "area_m2": 4154.914271512663
+    },
+    {
+      "id": "way/23748867",
+      "name": "Зыряновское озеро",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.364500427246092,
+      "area_m2": 11992.267270343267
+    },
+    {
+      "id": "way/23748881",
+      "name": "Цимлянское озеро",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.801502227783203,
+      "area_m2": 12102.453799106153
+    },
+    {
+      "id": "way/237784168",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 21642.537210131948
+    },
+    {
+      "id": "way/242931924",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 82.30399780273437,
+      "area_m2": 1660.7299134313268
+    },
+    {
+      "id": "way/30795507",
+      "name": "Тухлое",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.019996643066406,
+      "area_m2": 22240.44545153574
+    },
+    {
+      "id": "way/318692255",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 11.509999084472657,
+      "area_m2": 5942.657665583483
+    },
+    {
+      "id": "way/321611562",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 19.08849639892578,
+      "area_m2": 4313.086567491735
+    },
+    {
+      "id": "way/32697681",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.155003356933594,
+      "area_m2": 13571.507166530831
+    },
+    {
+      "id": "way/327901484",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 7737.894261019554
+    },
+    {
+      "id": "way/34544116",
+      "name": "Беленькое",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.004219587524945,
+      "area_m2": 51.377060633285595
+    },
+    {
+      "id": "way/34544218",
+      "name": "озеро Линёво",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.290000915527344,
+      "area_m2": 12572.567558265633
+    },
+    {
+      "id": "way/375969594",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 108.69511094025893,
+      "area_m2": 17.953628751059465
+    },
+    {
+      "id": "way/384199133",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 741.8640149564505
+    },
+    {
+      "id": "way/384199134",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 245.13833802141187
+    },
+    {
+      "id": "way/384199136",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 441.0716889481316
+    },
+    {
+      "id": "way/384199137",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 94.99698753066802
+    },
+    {
+      "id": "way/405979238",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 22.384942968448765,
+      "area_m2": 22.546493375473023
+    },
+    {
+      "id": "way/405984192",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.468304812309427,
+      "area_m2": 161.71970817032278
+    },
+    {
+      "id": "way/46109728",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.06999969482422,
+      "area_m2": 5247.674210063441
+    },
+    {
+      "id": "way/48410337",
+      "name": "озеро Кудаутки",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 65.5515022277832,
+      "area_m2": 7599.866901343109
+    },
+    {
+      "id": "way/485510500",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.582001876831054,
+      "area_m2": 497.20104679050456
+    },
+    {
+      "id": "way/508469263",
+      "name": "озеро Линёво",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.56499786376953,
+      "area_m2": 11196.953245379209
+    },
+    {
+      "id": "way/51079714",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 38.31999969482422,
+      "area_m2": 421.63014379229924
+    },
+    {
+      "id": "way/553678652",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 75.7979949951172,
+      "area_m2": 1222.0786912321441
+    },
+    {
+      "id": "way/56184638",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.900001525878906,
+      "area_m2": 4098.486416037779
+    },
+    {
+      "id": "way/621702844",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 4009.408268059099
+    },
+    {
+      "id": "way/700878253",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 12.685000991821289,
+      "area_m2": 660.8916215201272
+    },
+    {
+      "id": "way/73812142",
+      "name": "Солнечный пруд",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 71.44450225830079,
+      "area_m2": 7510.377177257423
+    },
+    {
+      "id": "way/814543969",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.006000137329103,
+      "area_m2": 1291.3155783041773
+    },
+    {
+      "id": "way/816166627",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 102.91817910238754,
+      "area_m2": 177.70690750213757
+    },
+    {
+      "id": "way/824454977",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 12.03400115966797,
+      "area_m2": 1256.3515031554714
+    },
+    {
+      "id": "way/831785517",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 96.04249954223633,
+      "area_m2": 26032.626800036996
+    },
+    {
+      "id": "way/88005409",
+      "name": "озеро Щучка",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.560001373291016,
+      "area_m2": 12314.874127054361
+    },
+    {
+      "id": "way/88020308",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.363998794555663,
+      "area_m2": 614.2090825798726
+    },
+    {
+      "id": "way/88041706",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.189998626708984,
+      "area_m2": 7380.077538135359
+    },
+    {
+      "id": "way/88163232",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.94000244140625,
+      "area_m2": 2190.7004248058734
+    },
+    {
+      "id": "way/88163240",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.860000610351562,
+      "area_m2": 492.22968497516484
+    },
+    {
+      "id": "way/88166716",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 19.482498168945312,
+      "area_m2": 1518.1848778953934
+    },
+    {
+      "id": "way/88391287",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.809999465942383,
+      "area_m2": 1257.695393453608
+    },
+    {
+      "id": "way/885747113",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 108.39099731445313,
+      "area_m2": 14269.429985826415
+    },
+    {
+      "id": "way/88799911",
+      "name": "",
+      "kind": "river",
+      "width_estimate": false,
+      "area_m2": 92604.36775232479
+    },
+    {
+      "id": "way/89042373",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 16.388001251220704,
+      "area_m2": 416.5630531882171
+    },
+    {
+      "id": "way/89045521",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.379997253417969,
+      "area_m2": 198.9947115618114
+    },
+    {
+      "id": "way/89701142",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.234996795654297,
+      "area_m2": 1632.9672564084156
+    },
+    {
+      "id": "way/899979486",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 53.709999084472656,
+      "area_m2": 415.23462241972254
+    },
+    {
+      "id": "way/93702464",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 14.55000114440918,
+      "area_m2": 4679.375901959711
+    },
+    {
+      "id": "way/93702472",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.119497680664063,
+      "area_m2": 4765.841648687485
+    },
+    {
+      "id": "way/93702473",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.519996643066406,
+      "area_m2": 3329.302319494063
+    },
+    {
+      "id": "way/93726409",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 13.010002136230469,
+      "area_m2": 2415.4527261832436
+    },
+    {
+      "id": "way/93726433",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 11.97950325012207,
+      "area_m2": 8304.926543973048
+    },
+    {
+      "id": "way/93746271",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 11.867999267578124,
+      "area_m2": 1273.1391050398313
+    },
+    {
+      "id": "way/949374390",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 53.14262276102039,
+      "area_m2": 5.4119805199180675
+    },
+    {
+      "id": "way/95541029",
+      "name": "Мавлюкеевское",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.064002990722656,
+      "area_m2": 22637.614605320032
+    },
+    {
+      "id": "way/96693098",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 56.949000930786134,
+      "area_m2": 1549.903713617516
+    },
+    {
+      "id": "way/990075573",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 46.68000030517578,
+      "area_m2": 288.2711394794453
+    },
+    {
+      "id": "way/993684212",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.44000244140625,
+      "area_m2": 3275.5754853252693
+    },
+    {
+      "id": "way/993684213",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.311000061035156,
+      "area_m2": 699.0595497584256
+    },
+    {
+      "id": "way/993684214",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 15.386998748779297,
+      "area_m2": 741.8542070874876
+    },
+    {
+      "id": "way/998761251",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 18.37000274658203,
+      "area_m2": 147.88996411308975
+    },
+    {
+      "id": "way/998977394",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.037000274658205,
+      "area_m2": 754.8163069217073
+    },
+    {
+      "id": "way/998977405",
+      "name": "",
+      "kind": "still",
+      "width_estimate": false,
+      "level": 17.029998779296875,
+      "area_m2": 205.87380619460734
+    }
+  ],
+  "runtime_triangle_filter": {
+    "dry": {
+      "before": 520700,
+      "after": 520698
+    },
+    "coast": {
+      "before": 238250,
+      "after": 238238
+    },
+    "water": {
+      "before": 31408,
+      "after": 31408
+    },
+    "bank": {
+      "before": 74837,
+      "after": 74835
+    }
+  },
+  "coast_metrics": {
+    "horizontal_area_m2": 16581102.23933251,
+    "area_grade_p50_p90_p95_p99": [
+      0.24391517895701068,
+      0.6539591494684484,
+      0.6579622991691112,
+      0.6691253204413379
+    ],
+    "area_fraction_grade_over_1": 7.238637809207338e-05,
+    "max_outward_displacement_m": 299.9902892966111,
+    "max_reverse_boundary_distance_m": 469.3696772621339
+  },
+  "osm_endpoint": "https://overpass-api.de/api/interpreter",
+  "osm_query": "[out:json][timeout:120];(way[\"natural\"=\"water\"](56.37,84.82,56.58,85.16);relation[\"natural\"=\"water\"](56.37,84.82,56.58,85.16);way[\"waterway\"=\"riverbank\"](56.37,84.82,56.58,85.16);relation[\"waterway\"=\"riverbank\"](56.37,84.82,56.58,85.16);way[\"waterway\"~\"^(river|stream|canal)$\"](56.37,84.82,56.58,85.16););out geom;",
+  "osm_license_url": "https://www.openstreetmap.org/copyright"
+}

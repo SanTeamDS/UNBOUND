@@ -4,6 +4,7 @@ shader_type sky;
 // the moving directional light can supply the only disk, including at dawn.
 uniform sampler2D hemisphere : filter_linear_mipmap, repeat_enable;
 uniform sampler2D ridges : filter_linear, repeat_enable;
+uniform bool use_ridges = true;
 global uniform float riverside_wind;
 uniform bool night = false;
 uniform bool morning = false;
@@ -121,7 +122,7 @@ void sky() {
 	}
 	vec3 ground = mix(vec3(0.135,0.145,0.16),vec3(0.015,0.021,0.04),dark);
 	// The skyline is fixed in world space, including in IBL and mirrors.
-	if (v.y < 0.13) {
+	if (use_ridges && v.y < 0.13) {
 		float azimuth = atan(v.z,v.x+1e-7) / TAU;
 		vec2 profile = textureLod(ridges,vec2(azimuth,0.5),0.0).rg;
 		float far_h = 0.009 + 0.11*profile.r;
@@ -134,6 +135,14 @@ void sky() {
 		vec3 mist = min(result,vec3(1.4,0.85,0.6));
 		result = mix(result,mix(rock,mist,0.58+0.22*storm),far_mask);
 		result = mix(result,mix(rock,mist,0.26+0.32*storm),near_mask);
+	}
+	if (!use_ridges) {
+		// In the geographically mapped Tomsk level, actual DEM geometry owns the
+		// horizon. Do not surround it with the synthetic Riverside mountain range.
+		vec3 haze=mix(vec3(0.58,0.67,0.78),vec3(0.021,0.034,0.06),dark);
+		haze=mix(haze,vec3(0.24,0.28,0.34),storm*0.72);
+		result=mix(result,haze,(1.0-smoothstep(0.005,0.055,h))*0.72);
+		ground=mix(ground,haze,0.35);
 	}
 	COLOR = mix(ground,result,smoothstep(-0.07,-0.01,v.y));
 }

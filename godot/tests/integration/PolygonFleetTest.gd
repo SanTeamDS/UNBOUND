@@ -65,5 +65,12 @@ func run():
 	await ticks(30)
 	check(w.car==original and w.session.state=="foot" and w.player.is_inside_tree(),"return city")
 	w.vehicle_audio.bind_vehicle(null)
+	# AudioServer playback stops asynchronously. Let _exit_tree clear streams
+	# and the audio thread release its references before ending this SceneTree,
+	# just as the map-switch/character integration tests do.
+	w.queue_free()
+	for i in 40:
+		OS.delay_msec(9)
+		await process_frame
 	quit(int(failures!=0))
 

@@ -1,0 +1,29 @@
+{
+  "asset": "Brown Mud Dry",
+  "author": "Rob Tuytel / Poly Haven",
+  "license": "CC0 1.0",
+  "asset_url": "https://polyhaven.com/a/brown_mud_dry",
+  "license_url": "https://polyhaven.com/license",
+  "nominal_width_m": 1.3,
+  "maps": [
+    {
+      "file": "SoilColor.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_dry/brown_mud_dry_diff_1k.jpg",
+      "sha256": "a56281b644de614787340f3db45e28d2f72ec32fc19a442f99002bae0ab11398",
+      "source_md5": "0c0ad82fec60f091690c69c23657cb74"
+    },
+    {
+      "file": "SoilNormal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_mud_dry/brown_mud_dry_nor_gl_1k.png",
+      "sha256": "725f8a314d112c0581bdd88d2ef990f6e0821cc072860bd207ff7fa2879411c8",
+      "source_md5": "9db228ea7ef6cd633a848250aab38676"
+    },
+    {
+      "file": "SoilARM.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_dry/brown_mud_dry_arm_1k.jpg",
+      "sha256": "4521708cf2976046be3c8f968c5e64e32aa269f5fb9d04b2360269f9f49b9861",
+      "source_md5": "937b4aa85665324b811deb7a2b787ffd"
+    }
+  ],
+  "use": "Generic reference soil, not a local classification or elevation measurement."
+}

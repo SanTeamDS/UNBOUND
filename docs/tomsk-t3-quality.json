@@ -1,0 +1,203 @@
+{
+  "purpose": "T3 quality, geometry/physics only",
+  "source_water_sha256": "6bd0aa7935c23f6487cfdf1645ac8235cb640745c08703b9cd546573c4850082",
+  "before": {
+    "water": {
+      "0.001": {
+        "unique_xz": 28073,
+        "over_0_05m": 2935,
+        "over_0_25m": 1300,
+        "over_2m": 78,
+        "max_m": 4.971327781677246,
+        "max_xz_m": [
+          -1767.199,
+          3666.853
+        ],
+        "min_max_world_y_at_max": [
+          8.806050300598145,
+          13.77737808227539
+        ]
+      },
+      "0.01": {
+        "unique_xz": 28047,
+        "over_0_05m": 2933,
+        "over_0_25m": 1299,
+        "over_2m": 78,
+        "max_m": 4.971327781677246,
+        "max_xz_m": [
+          -1767.2,
+          3666.85
+        ],
+        "min_max_world_y_at_max": [
+          8.806050300598145,
+          13.77737808227539
+        ]
+      }
+    },
+    "bank": {
+      "0.001": {
+        "unique_xz": 75787,
+        "over_0_05m": 31,
+        "over_0_25m": 6,
+        "over_2m": 0,
+        "max_m": 0.46775245666503906,
+        "max_xz_m": [
+          -512.963,
+          -1254.726
+        ],
+        "min_max_world_y_at_max": [
+          24.143043518066406,
+          24.610795974731445
+        ]
+      },
+      "0.01": {
+        "unique_xz": 75582,
+        "over_0_05m": 31,
+        "over_0_25m": 6,
+        "over_2m": 0,
+        "max_m": 0.46775245666503906,
+        "max_xz_m": [
+          -512.96,
+          -1254.73
+        ],
+        "min_max_world_y_at_max": [
+          24.143043518066406,
+          24.610795974731445
+        ]
+      }
+    }
+  },
+  "after": {
+    "water": {
+      "0.001": {
+        "unique_xz": 54621,
+        "over_0_05m": 4,
+        "over_0_25m": 4,
+        "over_2m": 0,
+        "max_m": 1.3260135650634766,
+        "max_xz_m": [
+          -4046.3650000000002,
+          -8514.169
+        ],
+        "min_max_world_y_at_max": [
+          8.043989181518555,
+          9.370002746582031
+        ]
+      },
+      "0.01": {
+        "unique_xz": 54282,
+        "over_0_05m": 27,
+        "over_0_25m": 27,
+        "over_2m": 0,
+        "max_m": 1.32958984375,
+        "max_xz_m": [
+          -4075.88,
+          -8571.33
+        ],
+        "min_max_world_y_at_max": [
+          8.040412902832031,
+          9.370002746582031
+        ]
+      }
+    },
+    "bank": {
+      "0.001": {
+        "unique_xz": 196184,
+        "over_0_05m": 0,
+        "over_0_25m": 0,
+        "over_2m": 0,
+        "max_m": 0.001194000244140625,
+        "max_xz_m": [
+          4063.42,
+          1239.768
+        ],
+        "min_max_world_y_at_max": [
+          35.45149612426758,
+          35.45269012451172
+        ]
+      },
+      "0.01": {
+        "unique_xz": 191335,
+        "over_0_05m": 0,
+        "over_0_25m": 0,
+        "over_2m": 0,
+        "max_m": 0.002166748046875,
+        "max_xz_m": [
+          5756.27,
+          -7150.610000000001
+        ],
+        "min_max_world_y_at_max": [
+          71.58100891113281,
+          71.58317565917969
+        ]
+      }
+    }
+  },
+  "network": {
+    "expected_area_m2": 11286833.957648613,
+    "noded_area_m2": 11286833.957648626,
+    "noded_edges": 28006,
+    "dry_edge_samples": 39844,
+    "inserted_dry_edge_nodes": 32477,
+    "max_projection_m": 0.0024623828271126626,
+    "discarded_hole_area_m2": 139432.97116109508
+  },
+  "connected_interface_pairs": 29,
+  "connected_seam_nodes": 4455,
+  "point_only_contacts": 2,
+  "connected_initial_max_gap_m": 4.971327476668799,
+  "max_vertex_correction_m": 4.971327476668799,
+  "still_components_unified": [],
+  "index_cell_m": 62.5,
+  "index_grid": [
+    336,
+    360
+  ],
+  "index": {
+    "coast": {
+      "triangles": 238238,
+      "references": 426627,
+      "grid_offsets": 120961,
+      "max_candidates": 245,
+      "index_bytes": 2190352
+    },
+    "water": {
+      "triangles": 59716,
+      "references": 199686,
+      "grid_offsets": 120961,
+      "max_candidates": 258,
+      "index_bytes": 1282588
+    },
+    "bank": {
+      "triangles": 202059,
+      "references": 225070,
+      "grid_offsets": 120961,
+      "max_candidates": 488,
+      "index_bytes": 1384124
+    }
+  },
+  "water_triangles": 59716,
+  "bank_triangles": 202059,
+  "runtime_connected_welds": [
+    {
+      "xz_m": [
+        -4778.7431640625,
+        -1570.586669921875
+      ],
+      "delta_m": 0.04941082000732422,
+      "reason": "exact float32 collision of double nodes on true shared edge: way/17296037 / way/88799911. Lower candidate chosen; no new submerged bank."
+    }
+  ],
+  "residual_near_touch": {
+    "rounded_1cm_conflict_groups": 27,
+    "exact_float32_over_0_05m_groups": 1,
+    "objects": [
+      "relation/149426",
+      "way/118685025"
+    ],
+    "shared_boundary_length_m": 0.0,
+    "overlap_area_m2": 0.0,
+    "source_distance_m": 0.0,
+    "explanation": "Distinct source polygons touch at a point and run within millimetres. No shared open edge, so no fabricated hydrological link or equalized level."
+  }
+}

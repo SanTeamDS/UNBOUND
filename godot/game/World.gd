@@ -4,6 +4,7 @@ const MAPS := ["Город", "Пустая карта", "Полигон", "То�
 const TomskFlat = preload("res://game/world/TomskFlat.gd")
 var tomsk: TomskFlat
 var map_index := 0
+var _map_camera_far := -1.0
 const Gallery = preload("res://game/world/PolygonGallery.gd")
 var gallery: Gallery
 var _car_lights := {}
@@ -138,11 +139,17 @@ func _smoke() -> void:
 	get_tree().quit(0 if player.grounded and session.can_board() else 1)
 
 func _vehicle_spawn() -> Transform3D:
+	if tomsk:
+		var spawn := SPAWN
+		spawn.origin.y += tomsk.height_at(spawn.origin)
+		return spawn
 	if _bay_spawns.has(car): return _bay_spawns[car]
 	return super()
 
 func _foot_spawn() -> Vector3:
-	return _vehicle_spawn() * Vector3(-2.2,0,1.10)
+	var point := _vehicle_spawn() * Vector3(-2.2,0,1.10)
+	if tomsk: point.y = tomsk.height_at(point) + 0.15
+	return point
 
 func apply_quality(ceiling: float, fps: int) -> void:
 	player.camera_base_fov = base_fov
@@ -156,6 +163,7 @@ func _sync_surface() -> void:
 	if not presentation.is_inside_tree() or not is_instance_valid(city.district):return
 	city.district.water_map.gradual = true
 	presentation.sync_driving_stage(self)
+	if tomsk: tomsk.set_water_weather(presentation.rain_rate,night_active)
 	for adapter in parking.cars.values():
 		adapter.body.water_map = city.district.water_map
 	presentation.sync_city_rt(self)
@@ -366,7 +374,9 @@ func _retry_polygon_profile(source: Gallery) -> void:
 		return
 
 func _leave_polygon() -> void:
-	if session.state == "drive":
+	# Keep ownership of the persistent Sport when changing maps; only release
+	# a temporary gallery body or removable static-cabin profile.
+	if session.state == "drive" and (session.car != session.primary or session.primary.uses_static_transfer()):
 		session.car.release_driver(session)
 		session.reset_session()
 	session.select_vehicle(session.primary,-1)
@@ -649,7 +659,7 @@ func open_maps() -> void:
 func toggle_course() -> void:
 	open_maps()
 
-func select_map(index:int) -> void:
+func select_map(index:int, flat_tomsk := false, dry_tomsk := false) -> void:
 	if index == MAPS.size() and not resetting:
 		get_tree().change_scene_to_file("res://game/stress/CityStress.tscn")
 		return
@@ -673,12 +683,16 @@ func select_map(index:int) -> void:
 		remove_child(tomsk)
 		tomsk.queue_free()
 		tomsk = null
+		if _map_camera_far > 0.0: camera.far = _map_camera_far
+		_map_camera_far = -1.0
 	map_index=index
 	in_city=index==0
 	$Floor.visible = index in [1, 2]
 	$Floor.collision_layer = 33 if $Floor.visible else 0
 	if index == 3:
-		tomsk = TomskFlat.new()
+		_map_camera_far = camera.far
+		camera.far = 7000.0 if OS.has_feature("mobile") else 24000.0
+		tomsk = TomskFlat.new(flat_tomsk) if flat_tomsk or dry_tomsk else load("res://game/world/TomskIsland.gd").new()
 		add_child(tomsk)
 	if in_city:
 		add_child(city)
@@ -697,6 +711,7 @@ func select_map(index:int) -> void:
 		track.add_child(gallery)
 		gallery.setup(self)
 		_setup_polygon_fleet()
+	presentation.set_geographic_horizon(index==3)
 	hud.map_button.text=MAPS[index]
 	session.spawn=_vehicle_spawn()
 	apply_weather()
@@ -705,6 +720,7 @@ func select_map(index:int) -> void:
 func reset() -> void:
 	if resetting:return
 	resetting=true
+	if tomsk: tomsk.prepare_focus(_foot_spawn(), _vehicle_spawn().origin)
 	if gallery:
 		gallery.reset_street()
 		_sync_surface()
@@ -779,9 +795,10 @@ func _physics_process(dt: float) -> void:
 		super(dt)
 		return
 	# DrivingLab's 988 m limit belongs to the small test floor.
-	if TomskFlat.outside(car.position) or car.position.y < -3:
+	tomsk.prepare_focus(player.position, car.position)
+	if tomsk.unsafe_position(car.position) or car.position.y < tomsk.fall_reference(car.position) - 4.0:
 		reset()
-	elif session.state == "foot" and TomskFlat.outside(player.position):
+	elif session.state == "foot" and (tomsk.unsafe_position(player.position) or player.position.y < tomsk.fall_reference(player.position) - 4.0):
 		reset()
 
 func _tick_exit_hold() -> void:

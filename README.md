@@ -35,6 +35,10 @@ GitHub Actions workflow: `.github/workflows/build.yml`.
 
 The Android export uses package id `org.teamds.unbound` and arm64/x86_64 targets. For a signed production package, configure the Android keystore locally or in GitHub Actions secrets; the repository does not contain signing keys.
 
+## Tomsk map: T3 water and coast
+
+Select **Томск** in the map menu for the 1:1 offline city terrain, artificial external coast and mapped OSM river/lake surfaces. [T3 implementation, verified views and water limitations](docs/Tomsk-T3.md). [Archived T1/T2 quality revision](docs/Tomsk-Revision.md). Elevations use adapted Copernicus GLO-30 data; city outline © OpenStreetMap contributors (ODbL). [Data attribution and licence notices](godot/game/world/tomsk/NOTICE.txt).
+
 ## Credits and licenses
 
 Third-party assets and attribution requirements are documented in `godot/game/player/provenance/credits.txt`, `CHARACTER_CREDITS.md` and the asset-specific files. Keep those notices with every redistribution.

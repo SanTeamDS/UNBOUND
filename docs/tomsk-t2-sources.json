@@ -1,0 +1,49 @@
+{
+  "dataset": "Copernicus DEM GLO-30 Public (2021 AWS release)",
+  "tiles": [
+    {
+      "name": "Copernicus_DSM_COG_10_N56_00_E084_00_DEM",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N56_00_E084_00_DEM/Copernicus_DSM_COG_10_N56_00_E084_00_DEM.tif",
+      "sha256": "efaa71928d2dd910c07fba54c8051c62a5e4cbdbd08ab0122225b5730e65aebe"
+    },
+    {
+      "name": "Copernicus_DSM_COG_10_N56_00_E085_00_DEM",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N56_00_E085_00_DEM/Copernicus_DSM_COG_10_N56_00_E085_00_DEM.tif",
+      "sha256": "2fb24e36889a9b96e816510bf4f6882c51507944409dda05bd3553f7bd58cc20"
+    }
+  ],
+  "horizontal": "T1 local Transverse Mercator, WGS84; east +X, north -Z",
+  "vertical": "EGM2008 orthometric metres; world Y = EGM2008 - 60 m; no vertical exaggeration",
+  "size_m": [
+    19827.137455,
+    21293.931121
+  ],
+  "center_en_m": [
+    -695.647442169,
+    0.156517623
+  ],
+  "dimensions_x_z": [
+    641,
+    689
+  ],
+  "bounds_lon_lat_with_padding": [
+    84.82333225110294,
+    56.37793949275181,
+    85.15262684032854,
+    56.57286253451047
+  ],
+  "source_min_max_m": [
+    68.0,
+    217.7384033203125
+  ],
+  "game_min_max_m": [
+    68.0,
+    207.39999389648438
+  ],
+  "delta_abs_m_p50_p95_p99": [
+    0.478,
+    4.115,
+    8.116
+  ],
+  "data_sha256": "2b23fdc43570547c4289739236a29ba9d799d03045069b7fea3e2729fe22eb69"
+}

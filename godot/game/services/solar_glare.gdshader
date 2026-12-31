@@ -6,6 +6,7 @@ uniform sampler2D depth_map : hint_depth_texture, filter_nearest, repeat_disable
 global uniform float riverside_wind;
 uniform sampler2D hemisphere : filter_linear_mipmap, repeat_enable;
 uniform sampler2D ridges : filter_linear, repeat_enable;
+uniform bool use_ridges = true;
 uniform vec3 direction;
 varying flat float transmission;
 uniform vec3 eye;
@@ -23,7 +24,7 @@ void vertex() {
 		min(textureLod(hemisphere,b,0.0).rgb,vec3(1.55)),blend);
 	float cloud = smoothstep(0.28,0.90,photo.r/max(photo.b,0.001));
 	float azimuth = atan(direction.z,direction.x+1e-7)/TAU;
-	float ridge = 0.009 + 0.11*textureLod(ridges,vec2(azimuth,0.5),0.0).r;
+	float ridge = use_ridges ? 0.009 + 0.11*textureLod(ridges,vec2(azimuth,0.5),0.0).r : 0.0;
 	transmission = (1.0-0.965*cloud*smoothstep(0.14,0.83,photo.r))
 		* smoothstep(ridge-0.009,ridge+0.009,direction.y);
 	vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(direction, 0.0);

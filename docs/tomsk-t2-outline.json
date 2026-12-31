@@ -1,0 +1,22 @@
+{
+  "source": "tomsk-7261645.geojson",
+  "source_sha256": "1e240621c149ab4654c5f181ead3060119ec5cb8eb4990743d75de03e27a7486",
+  "osm_relation": 7261645,
+  "geometry": "valid single Polygon; no holes; unmodified outline",
+  "source_ring_entries": 769,
+  "unique_ring_vertices": 768,
+  "outline_area_m2": 176801455.4717901,
+  "meshed_area_m2": 176801455.47178972,
+  "perimeter_m": 113484.90936794496,
+  "terrain_min_max_egm2008_m": [
+    68.0,
+    207.4
+  ],
+  "sectors": {
+    "outside": 881,
+    "interior": 579,
+    "clipped": 260
+  },
+  "rim_triangle_count": 75314,
+  "inside_outside_probe_pairs": 13
+}

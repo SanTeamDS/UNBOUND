@@ -50,7 +50,7 @@ func _ready() -> void:
 	_button(home, "Выход", func(): navigator.push_screen(confirm_exit))
 	credits = _page()
 	_label(credits, "Авторы", 36)
-	_label(credits, "TeamDS   /   Разработка UNBOUND\nGodot Engine   /   Jolt Physics\n\nПерсонаж   /   MakeHuman\nАнимации   /   Kevin Iglesias\nQuaternius   /   KinemIQ\n\nШрифты   /   Golos Text\nRoboto Condensed   ·   SIL OFL", 20)
+	_label(credits, "TeamDS   /   Разработка UNBOUND\nGodot Engine   /   Jolt Physics\n\nПерсонаж   /   MakeHuman\nАнимации   /   Kevin Iglesias\nQuaternius   /   KinemIQ\n\nШрифты   /   Golos Text\nRoboto Condensed   ·   SIL OFL\n\nТомск   /   © OpenStreetMap · Copernicus GLO-30", 20)
 	_button(credits, "Назад", _back)
 	confirm_exit = _page()
 	_label(confirm_exit, "Выйти из игры?", 34)
