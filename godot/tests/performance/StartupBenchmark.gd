@@ -36,14 +36,14 @@ func run() -> void:
 		print("BENCH_PHASE run=", index + 1, " world_ready_ms=", snappedf(world_ready, 0.01))
 		var settings_start := Time.get_ticks_usec()
 		world.menu.open()
-		get_tree().paused = false
+		paused = false
 		await process_frame
 		var settings_open := _ms(settings_start)
 		print("BENCH_PHASE run=", index + 1, " settings_open_ms=", snappedf(settings_open, 0.01))
 		world.menu._cancel()
 		var tuning_start := Time.get_ticks_usec()
 		world.open_tuning()
-		get_tree().paused = false
+		paused = false
 		await process_frame
 		var tuning_open := _ms(tuning_start)
 		print("BENCH_PHASE run=", index + 1, " tuning_open_ms=", snappedf(tuning_open, 0.01))
