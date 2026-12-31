@@ -19,6 +19,7 @@ var enabled := true
 var command_sink: Callable
 var focused := true
 var touches: Dictionary[int, int] = {}
+const BLOCKED_TOUCH := -2
 var held_mask := 0
 var pad := -1
 const LABELS := ["‹", "›", "ГАЗ", "СТОП", "РУЧН."]
@@ -95,7 +96,7 @@ func _layout() -> void:
 	analog = 0.0
 	held_mask = 0
 	for id in touches:
-		touches[id] = -1
+		touches[id] = BLOCKED_TOUCH
 	var area := buttons.get_rect()
 	if OS.has_feature("mobile"):
 		var safe := DisplayServer.get_display_safe_area()
@@ -140,34 +141,54 @@ func _draw_buttons() -> void:
 		var baseline := rect.get_center().y + (font.get_ascent(px) - font.get_descent(px)) * 0.5
 		buttons.draw_string(font, Vector2(rect.position.x, baseline), LABELS[i], HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, px)
 
+func hit_region(point: Vector2) -> bool:
+	if not is_node_ready() or not buttons.is_visible_in_tree():
+		return false
+	var p := buttons.get_global_transform_with_canvas().affine_inverse() * point
+	if steering_mode == 1 and slider.has_point(p):
+		return true
+	for i in range(2 if steering_mode == 1 else 0, regions.size()):
+		if regions[i].has_point(p):
+			return true
+	return false
+
 func _input(event: InputEvent) -> void:
 	if not buttons.visible or not (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		return
+	var p: Vector2 = buttons.get_global_transform_with_canvas().affine_inverse() * event.position
 	var captured := touches.has(event.index)
-	if steering_mode == 1:
-		if event is InputEventScreenTouch and event.pressed and not event.canceled and slider.has_point(event.position):
-			if steering_finger >= 0 and event.index != steering_finger:
-				get_viewport().set_input_as_handled()
-				return
+	var ending: bool = event is InputEventScreenTouch and (not event.pressed or event.canceled)
+	if event.index == steering_finger:
+		if ending:
+			steering_finger = -1
+			analog = 0.0
+			touches.erase(event.index)
+		else:
+			var axis: float = (p.x - slider.get_center().x) / (slider.size.x * SLIDER_SPAN)
+			analog = _axis_value(axis, 0.055)
+		buttons.queue_redraw()
+		get_viewport().set_input_as_handled()
+		return
+	if captured and touches[event.index] == BLOCKED_TOUCH:
+		if ending: touches.erase(event.index)
+		get_viewport().set_input_as_handled()
+		return
+	if steering_mode == 1 and event is InputEventScreenTouch and event.pressed and not event.canceled and not captured and slider.has_point(p):
+		if steering_finger >= 0:
+			touches[event.index] = BLOCKED_TOUCH
+		else:
 			steering_finger = event.index
-		if event.index == steering_finger:
-			if event is InputEventScreenTouch and (not event.pressed or event.canceled):
-				steering_finger = -1
-				analog = 0.0
-			else:
-				var axis: float = (event.position.x - slider.get_center().x) / (slider.size.x * SLIDER_SPAN)
-				analog = _axis_value(axis, 0.055)
+			touches[event.index] = -1
+			analog = _axis_value((p.x - slider.get_center().x) / (slider.size.x * SLIDER_SPAN), 0.055)
 			buttons.queue_redraw()
-			get_viewport().set_input_as_handled()
-			return
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventScreenDrag and not captured:
 		return
-	if event is InputEventScreenDrag or (event.pressed and not event.canceled):
-		# Keep ownership in the gaps, but release the action until re-entry.
-		if captured:
-			touches[event.index] = -1
+	if not ending:
+		if captured: touches[event.index] = -1
 		for i in range(2 if steering_mode == 1 else 0, regions.size()):
-			if regions[i].has_point(event.position):
+			if regions[i].has_point(p):
 				touches[event.index] = i
 				captured = true
 				break
@@ -229,7 +250,16 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 		current = 0.0
 	# Soften taps near centre, then restore the normal rate on a sustained press.
 	var gain := 1.0 - 0.5 * blend * (1.0 - smoothstep(0.0, 0.45, absf(current)))
-	return move_toward(current, target, dt * steer_rate * 1.25 * gain)
+	var rate := 1.25
+	if is_instance_valid(vehicle) and &"drive_mode" in vehicle and vehicle.drive_mode in [0,3] and vehicle.speed_enabled:
+		# Digital steering takes a finite time to wind on. Sharpen parking
+		# and urban turn-in without speeding tiny high-speed taps.
+		var v: Vector3 = vehicle.linear_velocity
+		var speed := Vector2(v.x,v.z).length()
+		rate = lerpf(1.65 if vehicle.drive_mode == 0 else 1.75, 1.25, smoothstep(8.0, 20.0, speed))
+		if vehicle.spec.offroad and vehicle.drive_mode == 3:
+			rate = lerpf(rate,1.25,smoothstep(5.5,8.5,speed))
+	return move_toward(current, target, dt * steer_rate * rate * gain)
 
 func _physics_process(dt: float) -> void:
 	if not enabled or not focused or not is_instance_valid(vehicle):

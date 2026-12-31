@@ -289,6 +289,12 @@ func _bind_indicator_group(group: Node, shell: MeshInstance3D, surfaces: Array[i
 		for surface in surfaces:
 			shell.set_surface_override_material(surface, lens)
 	var parameter := &"left_on" if group.name == &"SignalLeft" else &"right_on"
+	# A native car can leave/re-enter the map tree without being recreated.
+	# Restore the lamp state but never attach duplicate signal listeners.
+	if group.has_meta("unbound_indicator_bound"):
+		_sync_indicator(group, parameter)
+		return
+	group.set_meta("unbound_indicator_bound",true)
 	group.visibility_changed.connect(_sync_indicator.bind(group, parameter))
 	_sync_indicator(group, parameter)
 	# Suppress the generic floating strips on models with authored lenses.

@@ -47,6 +47,10 @@ var touch_origin:=Vector2.ZERO
 var joy_value:=Vector2.ZERO
 var look_sum:=Vector2.ZERO
 var jump_edge:=false
+# Separate held intent from the historic one-shot edge; only a verified
+# owned input can remain held, and the controller may use it while hanging.
+var _jump_keys:Dictionary={}
+var _jump_pad_held:=false
 var attack_edge:=false
 var aim_toggle:=false
 var weapon_mode:=0
@@ -188,6 +192,7 @@ func _clear_gameplay()->void:
 	joy_value=Vector2.ZERO;look_sum=Vector2.ZERO
 	joy_origin=_default_joy();touch_origin=Vector2.ZERO
 	jump_edge=false;attack_edge=false;vehicle_edge=false;aim_toggle=false;mouse_look=false
+	_jump_keys.clear();_jump_pad_held=false
 	gear_pointer=NO_POINTER;gear_press_time=0.0;gear_canceled=false
 	keyboard_blocked=true
 
@@ -292,8 +297,7 @@ func handle_drag(index:int,p:Vector2,relative:Vector2)->bool:
 			queue_redraw()
 		"look":look_sum+=relative
 		"attack","jump":
-			# The action thumb can still turn the camera if no separate look finger is active.
-			if look_id==NO_POINTER:look_sum+=relative
+			pass # An action finger never becomes a camera finger.
 		"weapon":
 			if not hit_rects.weapon.has_point(p) or p.distance_to(gear_press_pos)>25.0:gear_canceled=true
 	return true
@@ -313,8 +317,10 @@ func _pad_event(event:InputEvent)->void:
 			menu_index=posmod(menu_index+int(signf(event.axis_value)),modal_rects.size())
 			queue_redraw()
 		return
-	if not event.pressed:return
 	var button:int=event.button_index
+	if not event.pressed:
+		if button==JOY_BUTTON_A:_jump_pad_held=false
+		return
 	if button==JOY_BUTTON_START or (button==JOY_BUTTON_B and is_modal_open()):
 		if picker_open:_set_picker(false)
 		else:_set_menu(not menu_open)
@@ -336,8 +342,10 @@ func _pad_event(event:InputEvent)->void:
 			JOY_BUTTON_DPAD_RIGHT:vehicle_tool.emit("MODE")
 	elif vehicle_state in ["foot","approach"] and button==JOY_BUTTON_A:
 		jump_edge=true
+		_jump_pad_held=true
 
 func _input(event:InputEvent)->void:
+	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:return
 	if driving_host:
 		if driving_host.modal:return
 		if not visible:
@@ -366,8 +374,12 @@ func _input(event:InputEvent)->void:
 	elif event is InputEventMouseMotion:
 		if mouse_look and not is_modal_open():look_sum+=event.relative;get_viewport().set_input_as_handled()
 		elif visible and handle_drag(-100,event.position,event.relative):get_viewport().set_input_as_handled()
-	elif event is InputEventKey and event.pressed and not event.echo:
+	elif event is InputEventKey:
 		var key:int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
+		if not event.pressed:
+			_jump_keys.erase(key)
+			return
+		if event.echo:return
 		if key==KEY_ESCAPE:
 			if picker_open:_set_picker(false)
 			else:_set_menu(not menu_open)
@@ -383,7 +395,9 @@ func _input(event:InputEvent)->void:
 				if key==KEY_M:vehicle_tool.emit("MODE")
 			return
 		match key:
-			KEY_SPACE,KEY_E:jump_edge=true
+			KEY_SPACE,KEY_E:
+				jump_edge=true
+				_jump_keys[key]=true
 			KEY_F:
 				attack_edge=true
 			KEY_Q:set_weapon_mode((weapon_mode+1)%WEAPON_NAMES.size())
@@ -400,7 +414,7 @@ func sample_controls()->Dictionary:
 	# Desktop shift accelerates keyboard only. Touch speed comes from magnitude,
 	# so it never applies the same speed multiplier twice in the controller.
 	if is_modal_open():
-		return {"move":Vector2.ZERO,"look_delta":Vector2.ZERO,"sprint":false,"jump_pressed":false,"parkour_pressed":false,"aim":false,"attack_pressed":false,"weapon_mode":weapon_mode}
+		return {"move":Vector2.ZERO,"look_delta":Vector2.ZERO,"sprint":false,"jump_pressed":false,"jump_held":false,"parkour_pressed":false,"aim":false,"attack_pressed":false,"weapon_mode":weapon_mode}
 	# Keep programmatic direct weapon changes compatible and reconcile stale aim.
 	if weapon_mode!=_previous_weapon:
 		weapon_mode=clampi(weapon_mode,0,WEAPON_NAMES.size()-1)
@@ -413,7 +427,7 @@ func sample_controls()->Dictionary:
 	var sprint_key:=keyboard and Input.is_physical_key_pressed(KEY_SHIFT)
 	# WASD walks without Shift on desktop, full run on Shift. Mobile uses exact stick.
 	var v:Vector2=k.normalized()*(1.0 if sprint_key else 0.68) if keyboard else joy_value
-	var data:Dictionary={"move":v,"look_delta":look_sum.limit_length(500.0),"sprint":sprint_key,"jump_pressed":jump_edge,"parkour_pressed":false,"aim":aim_toggle and weapon_mode in [1,2],"attack_pressed":attack_edge,"weapon_mode":weapon_mode}
+	var data:Dictionary={"move":v,"look_delta":look_sum.limit_length(500.0),"sprint":sprint_key,"jump_pressed":jump_edge,"jump_held":vehicle_state in ["foot","approach"] and (roles.values().has("jump") or not _jump_keys.is_empty() or (_jump_pad_held and not pad_blocked)),"parkour_pressed":false,"aim":aim_toggle and weapon_mode in [1,2],"attack_pressed":attack_edge,"weapon_mode":weapon_mode}
 	data.vehicle_press=vehicle_edge
 	data.steer=clampf(k.x+float(roles.values().has("RIGHT"))-float(roles.values().has("LEFT")),-1.,1.)
 	data.gas=maxf(-k.y,float(roles.values().has("GAS")));data.brake=maxf(k.y,float(roles.values().has("BRAKE")))

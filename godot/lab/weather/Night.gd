@@ -22,6 +22,7 @@ var marker_quality := -1
 var fill := Node3D.new()
 var cabin := OmniLight3D.new()
 var rear_emission: Color
+var _vehicle_visuals:Dictionary={}
 var street_lights: StreetLights
 var _mode := DAY
 var _phase := 0.0
@@ -47,7 +48,25 @@ func bind(lab: Node) -> void:
 	_bind_fill(lab.car.get_node("VisualBody/Shell"))
 	_bind_cabin(lab)
 	rear_emission = host.view.rear.emission
+	_vehicle_visuals[lab.car]=[fill,cabin,rear_emission]
 	set_process(false)
+
+func rebind_vehicle(lab:Node)->void:
+	# Leave each original vehicle material/mesh untouched; retain each set
+	# of presentation lights once, with only the active set enabled.
+	fill.hide();cabin.hide()
+	if not _vehicle_visuals.has(lab.car):
+		fill=Node3D.new();cabin=OmniLight3D.new()
+		_bind_fill(lab.car.get_node("VisualBody/Shell"))
+		_bind_cabin(lab)
+		rear_emission=lab.view.rear.emission
+		_vehicle_visuals[lab.car]=[fill,cabin,rear_emission]
+	else:
+		var record:Array=_vehicle_visuals[lab.car]
+		fill=record[0];cabin=record[1];rear_emission=record[2]
+	cabin.show()
+	fill.visible=_dark
+	_update_light()
 
 func set_time_mode(mode: int) -> void:
 	mode = clampi(mode, DAY, CYCLE)

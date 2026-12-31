@@ -102,6 +102,7 @@ var _wet := false
 func bind_vehicle(car: RigidBody3D) -> void:
 	_car = car
 	clear_tracks()
+	if _plumes: _sync_plume_profile()
 	set_physics_process(_level > 0 and is_instance_valid(car))
 
 func clear_tracks() -> void:
@@ -133,6 +134,31 @@ func _ready() -> void:
 	if world: _environment = world.environment
 	set_physics_process(_level > 0 and is_instance_valid(_car))
 
+# Called by Settings after applying the selected effects quality, at startup
+# and while the settings sheet is open. Godot sees the real meshes/materials
+# even while hidden. No instances are visible and the simulation clock is
+# untouched until an actual slip submits the first trail or puff.
+func prewarm_selected() -> void:
+	if not is_inside_tree() or _level == 0: return
+	if not _trails: _create_trails()
+	if _level == FULL and not _plumes: _create_plumes()
+
+func _create_trails() -> void:
+	var capacity := (1024 if _mobile else 2048) if _level == FULL else (512 if _mobile else 768)
+	_trails = Batch.new(TRAIL, capacity, 12.0 if _level == FULL else 8.0)
+	_trails.material.set_shader_parameter("lifetime", _trails.lifetime)
+	_trails.material.set_shader_parameter("capacity", capacity)
+	add_child(_trails)
+
+func _create_plumes() -> void:
+	_plumes = Batch.new(PLUME, 64 if _mobile else 96, 0.96)
+	_prepare_volume()
+	add_child(_plumes)
+
+func _sync_plume_profile() -> void:
+	_plumes.material.set_shader_parameter("tall", "offroad" in get_parent() and get_parent().offroad)
+	_plumes.material.set_shader_parameter("compact", "hatch" in get_parent() and get_parent().hatch)
+
 func _prepare_volume() -> void:
 	# One small periodic density field shared by all puffs and quality switches.
 	if not _noise:
@@ -144,8 +170,7 @@ func _prepare_volume() -> void:
 		_noise.create(Image.FORMAT_L8, 32, 32, 32, false, slices)
 	_plumes.material.set_shader_parameter("turbulence", _noise)
 	_plumes.material.set_shader_parameter("economy", _mobile)
-	_plumes.material.set_shader_parameter("tall", "offroad" in get_parent() and get_parent().offroad)
-	_plumes.material.set_shader_parameter("compact", "hatch" in get_parent() and get_parent().hatch)
+	_sync_plume_profile()
 	_plumes.material.render_priority = 2
 
 func _process(_dt: float) -> void:
@@ -266,12 +291,7 @@ func _sample(wheel: RefCounted, c: Contact, dt: float) -> void:
 	if c.surface == surface and not c.span.is_zero_approx():
 		if length < step:
 			return
-		if not _trails:
-			var capacity := (1024 if _mobile else 2048) if _level == FULL else (512 if _mobile else 768)
-			_trails = Batch.new(TRAIL, capacity, 12.0 if _level == FULL else 8.0)
-			_trails.material.set_shader_parameter("lifetime", _trails.lifetime)
-			_trails.material.set_shader_parameter("capacity", capacity)
-			add_child(_trails)
+		if not _trails: _create_trails()
 		var start := c.point + c.normal * 0.006
 		var motion := point + normal * 0.006 - start
 		_trails.push(Transform3D(Basis(c.span, span, motion), start),
@@ -286,10 +306,7 @@ func _sample(wheel: RefCounted, c: Contact, dt: float) -> void:
 
 func _emit(c: Contact, point: Vector3, normal: Vector3, velocity: Vector3,
 		patch: Vector3, surface: int, density: float) -> void:
-	if not _plumes:
-		_plumes = Batch.new(PLUME, 64 if _mobile else 96, 0.96)
-		_prepare_volume()
-		add_child(_plumes)
+	if not _plumes: _create_plumes()
 	var speed := velocity.length()
 	var interval := lerpf(0.115, 0.046, maxf(density, smoothstep(4.0, 28.0, speed)))
 	interval = maxf(interval, 0.063 if _mobile else 0.046)

@@ -4,7 +4,7 @@ static func _capsule(parent:Node3D,p:Vector3,r:float,h:float,axis_x:bool,c:Color
 	var mi:=MeshInstance3D.new();var shape:=CapsuleMesh.new();shape.radius=r;shape.height=h;shape.radial_segments=12;shape.rings=4;mi.mesh=shape;mi.position=p
 	if axis_x:mi.rotation.z=PI*.5
 	var mat:=StandardMaterial3D.new();mat.albedo_color=c;mat.roughness=.68;mi.material_override=mat;parent.add_child(mi)
-static func build(_rig:Node3D,sk:Skeleton3D)->Dictionary:
+static func build(rig:Node3D,sk:Skeleton3D)->Dictionary:
 	var props:Array[Node3D]=[Node3D.new(),Node3D.new(),Node3D.new(),Node3D.new()]
 	var sockets:Dictionary={}
 	var anchor:=BoneAttachment3D.new();anchor.name="NativeVisualItemRight";sk.add_child(anchor);anchor.bone_name="B-handProp.R";anchor.bone_idx=sk.find_bone("B-handProp.R")
@@ -18,7 +18,10 @@ static func build(_rig:Node3D,sk:Skeleton3D)->Dictionary:
 	# No real-world operating parts or functional details.
 	var cosmetics=preload("res://game/player/cosmetic_field_props.gd").new()
 	for mode in range(1,4):cosmetics.build(props[mode],mode)
-	return {"props":props,"sockets":sockets}
+	var gesture:=preload("res://game/player/native_equipment_gesture.gd").new()
+	gesture.name="EquipmentDisplayGesture";rig.add_child(gesture)
+	gesture.setup(rig,sk,props,anchor)
+	return {"props":props,"sockets":sockets,"gesture":gesture}
 
 # Cosmetic display composition. The reference is a fixed point in the center of the
 # camera's image; this code never queries the world, samples collisions, or emits events.

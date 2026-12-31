@@ -51,6 +51,11 @@ var _rain_ratio := 0.0
 var _local_rain := true
 var target_nodes: Array[PracticeTarget] = []
 var _cells: Dictionary = {}
+# This fixed district has only nine actual road slabs. Keep the exact outer slab
+# collision alive across visual cell culling so a struck prop never loses its floor.
+# No architecture/visual instances are retained, and the central training cell
+# is intentionally excluded from this cache.
+var _retained_road_support: Dictionary = {}
 var _desired: Dictionary = {}
 var _pending: Array[Vector2i] = []
 var _cell := Vector2i(999,999)
@@ -149,6 +154,11 @@ func _request_cells(center: Vector2i, forecast: Vector2i) -> void:
 			var item: Dictionary = _cells[id]
 			var node: Node3D = item.node
 			for t in item.targets: target_nodes.erase(t)
+			if id != Vector2i.ZERO:
+				var slab := node.get_node("RoadSupport") as StaticBody3D
+				slab.reparent(self,true)
+				slab.name = "RetainedRoadSupport_%d_%d" % [id.x,id.y]
+				_retained_road_support[id] = slab
 			remove_child(node)
 			node.queue_free()
 			_cells.erase(id)
@@ -172,6 +182,7 @@ func get_stats() -> Dictionary:
 	return {
 		"level": _level_name, "district_batches":district.batches, "district_instances":district.pieces, "district_shapes":district.touches, "loose_props":district.props, "resident_cells": _cells.size(),
 		"registered_cells": (GRID_RADIUS * 2 + 1) * (GRID_RADIUS * 2 + 1),
+		"retained_road_slabs":_retained_road_support.size(),"physical_road_slabs":_cells.size()+_retained_road_support.size(),
 		"pending_cells": _pending.size(), "peak_resident_cells": _peak_cells,
 		"geometry_nodes": geometry, "logical_mesh_instances": mesh_instances,
 		"collision_shapes": collisions, "shared_meshes": _meshes.size()+1,
@@ -301,14 +312,22 @@ func _build_cell(id: Vector2i) -> void:
 	var body := StaticBody3D.new()
 	body.name = "StaticCollisions"; body.collision_layer = 1; body.collision_mask = 0
 	cell.add_child(body)
-	var road := StaticBody3D.new()
-	road.name = "RoadSupport";road.collision_layer = STATIC_MASK|ROAD_SUPPORT_MASK;road.collision_mask=0
-	road.set_meta("surface","dry")
-	cell.add_child(road)
+	var road: StaticBody3D
+	var reuse_slab := _retained_road_support.has(id)
+	if reuse_slab:
+		road = _retained_road_support[id]
+		_retained_road_support.erase(id)
+		road.reparent(cell,true)
+		road.name = "RoadSupport"
+	else:
+		road = StaticBody3D.new()
+		road.name = "RoadSupport";road.collision_layer = STATIC_MASK|ROAD_SUPPORT_MASK;road.collision_mask=0
+		road.set_meta("surface","dry")
+		cell.add_child(road)
 	var batch: Dictionary = {}
 	var targets: Array = []
 	# Shared unit box, exactly abutting floor slabs. Collision top y=0.
-	_box(batch,road,"plaza" if id == Vector2i.ZERO else "road",Vector3(0,-0.2,0),Vector3(CELL_SIZE,0.4,CELL_SIZE),true)
+	_box(batch,road,"plaza" if id == Vector2i.ZERO else "road",Vector3(0,-0.2,0),Vector3(CELL_SIZE,0.4,CELL_SIZE),not reuse_slab)
 	if id == Vector2i.ZERO:
 		_training(batch,body,cell,targets,road)
 	var logical := 0
@@ -491,30 +510,32 @@ func _training(batch: Dictionary, body: StaticBody3D, cell: Node3D, targets: Arr
 	# Source-aligned real geometry for publisher SafetyVault / 1m / 2m.
 	_obstacle(batch,body,cell,"vault",Vector2(0,-1.7),Vector3(3.2,1.10,0.64),"01   /   VAULT")
 	_obstacle(batch,body,cell,"mantle",Vector2(0,-6.8),Vector3(3.7,1.0,2.0),"02   /   DECK")
-	_obstacle(batch,body,cell,"climb",Vector2(0,-13.7),Vector3(4.4,2.0,3.2),"03   /   LOADING")
+	_obstacle(batch,road,cell,"climb",Vector2(0,-13.7),Vector3(4.4,2.0,3.2),"03   /   LOADING")
 	# Preserve the original real 2.5m-return staircase as a rear practice deck,
 	# reached by two 25cm steps from the native 2m landing.
-	_box(batch,body,"concrete",Vector3(0,1.125,-13.925),Vector3(4.4,2.25,0.35),true)
-	_box(batch,body,"concrete",Vector3(0,1.25,-14.70),Vector3(4.4,2.5,1.20),true)
+	_box(batch,road,"concrete",Vector3(0,1.125,-13.925),Vector3(4.4,2.25,0.35),true)
+	_box(batch,road,"concrete",Vector3(0,1.25,-14.70),Vector3(4.4,2.5,1.20),true)
 	# Low-profile descent on the right, attached to the platform's rear half.
 	# Every tread has its own real collider, and remains clear above and in front.
 	for i in range(9):
 		var h:=2.25-float(i)*0.25
 		var sx:=2.2+0.225+float(i)*0.45
-		_box(batch,body,"concrete",Vector3(sx,h*0.5,-14.45),Vector3(0.45,h,1.60),true)
+		_box(batch,road,"concrete",Vector3(sx,h*0.5,-14.45),Vector3(0.45,h,1.60),true)
 		_box(batch,body,"white",Vector3(sx+0.16,h+0.005,-14.45),Vector3(0.055,0.012,1.55))
 	_sign(cell,"EXIT",Vector3(6.8,0.035,-14.45),0.009,true)
 	_sign(cell,"03",Vector3(0,0.034,-10.65),0.014,true)
 	_sign(cell,"02",Vector3(0,0.034,-4.85),0.014,true)
 	_sign(cell,"01",Vector3(0,0.034,1.0),0.014,true)
 	# Left-side practice terrain; genuine free approach to steps/ramp.
+	# Treads/attached landings use RoadSupport (static bit 1 plus wheel bit 32).
+	# Retain the same boxes; do not make unrelated parkour or wall colliders road.
 	for i in range(4):
 		var h := (i+1)*0.25
-		_box(batch,body,"concrete",Vector3(-10,h/2,-1-i*0.68),Vector3(3,h,0.68),true)
+		_box(batch,road,"concrete",Vector3(-10,h/2,-1-i*0.68),Vector3(3,h,0.68),true)
 		_box(batch,body,"white",Vector3(-10,h+0.006,-0.72-i*0.68),Vector3(2.95,0.012,0.065))
 	# Flat landing has space to stop and turn without stepping off the back.
 	# Visible and physical tread surfaces remain identical.
-	_box(batch,body,"concrete",Vector3(-10,0.5,-4.115),Vector3(3,1.0,1.47),true)
+	_box(batch,road,"concrete",Vector3(-10,0.5,-4.115),Vector3(3,1.0,1.47),true)
 	_box(batch,body,"stripe",Vector3(-10,1.006,-4.81),Vector3(2.94,0.012,0.055))
 	_sign(cell,"TURN",Vector3(-10,1.034,-4.10),0.008,true)
 	_sign(cell,"STEPS",Vector3(-10,0.035,0.15),0.009,true)
@@ -524,12 +545,12 @@ func _training(batch: Dictionary, body: StaticBody3D, cell: Node3D, targets: Arr
 	var ramp_collision:=CollisionShape3D.new()
 	ramp_collision.shape=_wedge_shape; ramp_collision.position=ramp.position
 	road.add_child(ramp_collision)
-	_box(batch,body,"concrete",Vector3(-10,0.6,-11.5),Vector3(4,1.2,3.0),true)
+	_box(batch,road,"concrete",Vector3(-10,0.6,-11.5),Vector3(4,1.2,3.0),true)
 	_box(batch,body,"stripe",Vector3(-10,1.21,-11.5),Vector3(4.0,0.02,0.12))
 	_sign(cell,"RAMP",Vector3(-10,0.035,-5.15),0.009,true)
 	# Airborne catch branch, beyond a standing reach but within jump-assisted
 	# reach. Its broad landing is independent of the adjacent walking route.
-	_obstacle(batch,body,cell,"climb",Vector2(-5.8,-5.9),Vector3(2.8,3.0,2.0),"04   /   HIGH BAY")
+	_obstacle(batch,road,cell,"climb",Vector2(-5.8,-5.9),Vector3(2.8,3.0,2.0),"04   /   HIGH BAY")
 	_box(batch,body,"track",Vector3(-5.8,0.014,-2.8),Vector3(3.0,0.022,4.0))
 	for x in [-7.25,-4.35]:
 		_box(batch,body,"white",Vector3(x,0.028,-2.8),Vector3(0.07,0.013,4.0))
@@ -540,16 +561,16 @@ func _training(batch: Dictionary, body: StaticBody3D, cell: Node3D, targets: Arr
 	# accepted obstacle. The 3 m jump-grab remains on the opposite side.
 	_obstacle(batch,body,cell,"climb",Vector2(5.6,-.3),Vector3(2.8,2.50,2.0),"05  CLIMB 2.5m")
 	_obstacle(batch,body,cell,"climb",Vector2(10.4,-3.0),Vector3(2.8,2.60,2.0),"06  CLIMB 2.6m")
-	_obstacle(batch,body,cell,"climb",Vector2(5.6,-5.7),Vector3(2.8,2.0,2.0),"04  2m JUMP + CLIMB")
+	_obstacle(batch,road,cell,"climb",Vector2(5.6,-5.7),Vector3(2.8,2.0,2.0),"04  2m JUMP + CLIMB")
 	for i in range(7):
 		var h2:=1.75-float(i)*0.25
-		_box(batch,body,"concrete",Vector3(5.6,h2*.5,-6.9-float(i)*.40),Vector3(2.2,h2,.40),true)
+		_box(batch,road,"concrete",Vector3(5.6,h2*.5,-6.9-float(i)*.40),Vector3(2.2,h2,.40),true)
 	_sign(cell,"04",Vector3(5.6,.04,-2.5),.013,true)
 	# Full real steps down at the rear (no ramp hidden below the artwork).
 	for i in range(11):
 		var h:=2.75-float(i)*0.25
 		var sz:=-7.10-float(i)*0.40
-		_box(batch,body,"concrete",Vector3(-5.8,h*0.5,sz),Vector3(2.2,h,0.40),true)
+		_box(batch,road,"concrete",Vector3(-5.8,h*0.5,sz),Vector3(2.2,h,0.40),true)
 		_box(batch,body,"white",Vector3(-5.8,h+0.006,sz-0.155),Vector3(2.14,0.012,0.055))
 	# EXIT marking on the actual lowest tread; the adjacent blocked approach stays clear.
 	_sign(cell,"EXIT",Vector3(-5.8,0.285,-11.08),0.0045,true)

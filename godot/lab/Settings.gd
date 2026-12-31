@@ -856,6 +856,7 @@ func _apply() -> void:
 	lab.apply_quality(scale_3d, _value("fps"))
 	if lab.tire_effects:
 		lab.tire_effects.call("set_quality", state.tracks)
+		lab.tire_effects.call("prewarm_selected")
 	var driver: Node = lab.driver
 	if lab.car.has_method("set_manual"):
 		lab.car.set_manual(state.manual == 1)

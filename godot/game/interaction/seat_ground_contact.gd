@@ -14,10 +14,12 @@ var calls:=0
 var contacts:=0
 
 func setup(rig:Node3D)->void:
+	setup_mesh(rig.skeleton,rig.character_mesh)
+
+func setup_mesh(skeleton:Skeleton3D,mesh:MeshInstance3D)->void:
 	var started:=Time.get_ticks_usec()
 	points=[[],[]]
-	sk=rig.skeleton
-	var mesh:MeshInstance3D=rig.character_mesh
+	sk=skeleton
 	var skin:Skin=mesh.skin
 	var bones:=PackedInt32Array()
 	for i in skin.get_bind_count():

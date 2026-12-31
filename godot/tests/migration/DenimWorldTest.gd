@@ -60,8 +60,23 @@ func run() -> void:
 		quit(1)
 		return
 	target = display.skeleton
-	var meshes = display.find_children("*","MeshInstance3D",true,false)
+	# RC11 binds inert equipment to the visible hand, so descendants include
+	# deliberately hidden, unskinned cosmetic objects. Keep the original
+	# nine bound skin/visibility checks and independently check the bounded
+	# neutral cosmetic pool instead of treating these as extra characters.
+	var meshes:Array[MeshInstance3D]=[]
+	var decorative:Array[MeshInstance3D]=[]
+	for n:MeshInstance3D in display.find_children("*","MeshInstance3D",true,false):
+		if n.skin!=null:meshes.append(n)
+		else:decorative.append(n)
 	check(meshes.size()==9 and target.get_bone_count()==55 and not rig.character_mesh.visible,"single dressed player")
+	var role_counts:Dictionary={"FieldPropMesh":0,"AccentStar":0,"DecorativeStripe":0}
+	var neutral_hidden:=true
+	for n in decorative:
+		role_counts[String(n.name)]=int(role_counts.get(String(n.name),0))+1
+		neutral_hidden=neutral_hidden and not n.is_visible_in_tree() and n.skin==null
+	check(decorative.size()==7 and role_counts=={"FieldPropMesh":3,"AccentStar":2,"DecorativeStripe":2},"exact three inert props and four cosmetic pool meshes")
+	check(neutral_hidden,"all seven decorative meshes hidden in neutral; no duplicate bound skin")
 	for mesh in meshes:
 		check(mesh.is_visible_in_tree() and mesh.get_node(mesh.skeleton)==target,mesh.name)
 		if mesh.name == "Boots":
@@ -81,14 +96,18 @@ func run() -> void:
 			visited[state] = true
 			check_pose(state)
 		if state=="drive": break
-	check(visited.has("approach") and visited.has("enter") and visited.has("drive") and moved>.1,"animated approach and boarding")
+	var approach_label := "actual approach and fade transfer" if host.session.car.uses_static_transfer() else "animated approach and boarding"
+	check(visited.has("approach") and visited.has("enter") and visited.has("drive") and moved>.1,approach_label)
 	if host.session.state=="drive":
 		await frames(12)
 		check_pose("seated")
 		host.set_view(host.rig.CABIN)
 		check(not display.is_visible_in_tree(),"hidden in cabin")
 		host.set_view(0)
-		check(display.is_visible_in_tree() and not rig.character_mesh.visible,"external view restored")
+		if host.session.car.uses_static_transfer():
+			check(not display.is_visible_in_tree() and not rig.character_mesh.visible,"static transfer stays hidden in external view")
+		else:
+			check(display.is_visible_in_tree() and not rig.character_mesh.visible,"animated external view restored")
 		host.session.try_exit()
 		for i in 330:
 			await process_frame

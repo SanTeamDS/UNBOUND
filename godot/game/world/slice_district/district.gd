@@ -3,6 +3,7 @@ extends Node3D
 ## Unit-scale solids & actual contact shapes share exactly the same transforms.
 const Palette=preload("res://game/world/slice_district/palette.gd")
 const PROP=preload("res://game/world/slice_district/loose_prop.gd")
+const LAMP=preload("res://game/world/slice_district/breakaway_lamp.gd")
 # Main cameras include layer 15. Rear-view cameras only see layer 1.
 const FINE_DETAIL := 1 << 14
 var mat:Dictionary={};var geometry:Dictionary={};var batch:Dictionary={};var shape_cache:Dictionary={}
@@ -28,6 +29,11 @@ var watcher:Node3D
 var road_paint: ShaderMaterial
 var batches:=0;var pieces:=0;var touches:=0;var props:=0
 var rng:=RandomNumberGenerator.new()
+# The same original geometry is emitted once, in body-local batches for movable props.
+var _captured:RigidBody3D
+var _captured_batch:Dictionary={}
+var _captured_tints:Dictionary={}
+var _bike_count:=0;var _crate_count:=0;var _lamp_count:=0;var _pallet_count:=0
 func _flat(key:String,color:String,rough:float=.75,metal:float=.0)->StandardMaterial3D:
 	var m:=StandardMaterial3D.new();m.resource_name=key;m.albedo_color=Color(color);m.roughness=rough;m.metallic=metal;mat[key]=m;return m
 func _palette()->void:
@@ -47,6 +53,9 @@ func _palette()->void:
 		["paint","#c8b680",.81,0],["stripe","#d8d2ba",.82,0],["light","#f1dfb8",.45,.09],
 		["room","#b49e75",.48,.1],["maroon","#89594b",.65,.18]]:
 		_flat(a[0],a[1],a[2],a[3])
+	# A break changes a prepared material reference, never allocates a new
+	# material or searches children during the collision callback.
+	var dead_bulb:StandardMaterial3D=mat.light.duplicate();dead_bulb.resource_name="light_extinguished";dead_bulb.emission_enabled=false;mat.light_extinguished=dead_bulb
 	var leaf:=_flat("leaf","#ffffff");leaf.albedo_texture=load(Palette.TEX+"ash_spray.png");leaf.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR;leaf.alpha_scissor_threshold=.43;leaf.cull_mode=BaseMaterial3D.CULL_DISABLED;leaf.backlight_enabled=true;leaf.backlight=Color(.10,.12,.06)
 	var glass:=_flat("tint","#91b7bb",.22,.08);glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;glass.albedo_color=Color(.49,.65,.66,.23)
 	var atlas:Texture2D=load(Palette.TEX+"enamel_signs.jpg")
@@ -105,6 +114,14 @@ func _geom(kind:String,m:String,pos:Vector3,size:Vector3,angle:Basis,rank:int=0)
 	var gx:=floori((w.origin.x+52)/34.0);var gz:=floori((w.origin.z+44)/30.0)
 	var sm:String=palette_lookup.get(m,m)
 	var k:="%s/%s/%d/%d/%d"%[sm,kind,gx,gz,rank]
+	if _captured:
+		k="%s/%s/%d"%[sm,kind,rank]
+		if not _captured_batch.has(k):_captured_batch[k]=[]
+		_captured_batch[k].append(t)
+		if sm!=m:
+			if not _captured_tints.has(k):_captured_tints[k]=[]
+			_captured_tints[k].append(mat[m].albedo_color)
+		pieces+=1;return w
 	if sm!=m:
 		if not vertex_tints.has(k):vertex_tints[k]=[]
 		var tint: Color = mat[m].albedo_color
@@ -119,7 +136,26 @@ func _shape(kind:String,w:Transform3D,size:Vector3,support:bool=false)->void:
 			var c:=CylinderShape3D.new();c.height=size.y;c.radius=size.x*.5;shape_cache[key]=c
 		else:
 			var b:=BoxShape3D.new();b.size=size;shape_cache[key]=b
-	var cs:=CollisionShape3D.new();cs.shape=shape_cache[key];cs.transform=w;(curb_support if support else static_world).add_child(cs);touches+=1
+	var cs:=CollisionShape3D.new();cs.shape=shape_cache[key];cs.transform=w;(_captured if _captured else (curb_support if support else static_world)).add_child(cs);touches+=1
+func _capture_begin(body:RigidBody3D)->void:
+	_captured=body;base_transform=Transform3D.IDENTITY
+func _capture_finish()->void:
+	for k:String in _captured_batch:
+		var p:=k.split("/");var material:=p[0];var kind:=p[1];var rank:=int(p[2])
+		var transforms:Array=_captured_batch[k];var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=geometry[kind]
+		mm.use_colors=_captured_tints.has(k);mm.instance_count=transforms.size()
+		for i in transforms.size():
+			mm.set_instance_transform(i,transforms[i])
+			if mm.use_colors:mm.set_instance_color(i,_captured_tints[k][i])
+		var n:=MultiMeshInstance3D.new();n.name="%s_%s_%d"%[material,kind,rank];n.multimesh=mm;n.material_override=mat[material];n.set_meta("rank",rank)
+		if "--capture-layout" in OS.get_cmdline_user_args():
+			n.set_meta("qa_cpu_layout",transforms)
+			if mm.use_colors:n.set_meta("qa_cpu_color",_captured_tints[k])
+		if rank>0:
+			n.layers=FINE_DETAIL;n.visibility_range_end=44. if rank==1 else 26.;n.visibility_range_end_margin=3.0
+			n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;detail_nodes.append(n)
+		_captured.add_child(n);batches+=1
+	_captured_batch.clear();_captured_tints.clear();_captured=null
 func box(m:String,p:Vector3,s:Vector3,solid:bool=false,rot:Vector3=Vector3.ZERO,rank:int=0)->void:
 	if road_paint and not solid and m in ["paint","stripe"]:
 		_geom("marking",m,p,Vector3(s.x,1.0,s.z),Basis.from_euler(rot),rank)
@@ -264,13 +300,18 @@ func bench(x:float,z:float,yaw:float)->void:
 		box("iron",Vector3(side,.59,-.19),Vector3(.075,.57,.07),true,Vector3(-.12,0,0))
 	for j in range(5):box("oak",Vector3(0,.47,-.20+.101*j),Vector3(1.78,.07,.092),true)
 	for j in range(3):box("oak",Vector3(0,.65+.11*j,-.23-.014*j),Vector3(1.78,.083,.045),true)
-func lamp(x:float,z:float,dir:float,real_light:bool)->void:
-	_local(x,z);tube("base",Vector3(0,.17,0),.31,.34,true);tube("iron",Vector3(0,2.4,0),.13,4.52,true)
+func lamp(x:float,z:float,dir:float,real_light:bool,floor_y:float=0.)->void:
+	_local(x,z);base_transform.origin.y=floor_y
+	var post:=LAMP.new();post.name="lamp_%02d"%_lamp_count;_lamp_count+=1;add_child(post);post.initialize(base_transform)
+	_capture_begin(post)
+	tube("base",Vector3(0,.17,0),.31,.34,true);tube("iron",Vector3(0,2.4,0),.13,4.52,true)
 	rod("iron",Vector3(0,4.42,0),Vector3(dir*.86,4.78,0),.084,true)
 	box("iron",Vector3(dir*.94,4.78,0),Vector3(.59,.15,.29),true)
 	box("light",Vector3(dir*.94,4.692,0),Vector3(.48,.036,.214))
+	_capture_finish()
+	post.bulb=get_node(str(post.name)+"/light_box_0") as MultiMeshInstance3D;post.dead_bulb=mat.light_extinguished
 	if real_light:
-		var l:=OmniLight3D.new();l.position=Vector3(x+dir,4.4,z);l.light_color=Color("#ffd3a0");l.omni_range=9;l.light_energy=1.65;l.shadow_enabled=false;l.distance_fade_enabled=true;l.distance_fade_begin=22;l.distance_fade_length=8;add_child(l);lanterns.append(l)
+		var l:=OmniLight3D.new();l.position=Vector3(dir,4.4,0);l.light_color=Color("#ffd3a0");l.omni_range=9;l.light_energy=1.65;l.shadow_enabled=false;l.distance_fade_enabled=true;l.distance_fade_begin=22;l.distance_fade_length=8;post.add_child(l);post.lantern=l;lanterns.append(l)
 func rail(x:float,z:float,w:float,yaw:float)->void:
 	_local(x,z,yaw);var n:=maxi(1,ceili(w/2.1))
 	for i in range(n+1):tube("iron",Vector3(-w/2+w*i/n,.54,0),.088,1.08,true)
@@ -326,6 +367,8 @@ func shelter(x:float,z:float,yaw:float)->void:
 	sign_panel(9,Vector3(1.48,1.61,-.65),1.)
 func cycle(x:float,z:float,yaw:float,paint:String)->void:
 	_local(x,z,yaw)
+	var bicycle:=PROP.new();bicycle.name="bike_%02d"%_bike_count;_bike_count+=1;add_child(bicycle);bicycle.initialize_capture("bike",base_transform,15.)
+	_capture_begin(bicycle)
 	# Actual 3D rims around open centres, not an opaque wheel plane.
 	for side in [-1,1]:
 		var c:=Vector3(0,.345,side*.54)
@@ -337,17 +380,34 @@ func cycle(x:float,z:float,yaw:float,paint:String)->void:
 	for seg in [[Vector3(0,.34,-.53),Vector3(0,.66,-.42)],[Vector3(0,.66,-.42),Vector3(0,.79,.16)],[Vector3(0,.79,.16),Vector3(0,.32,0)],[Vector3(0,.32,0),Vector3(0,.66,-.42)],[Vector3(0,.32,0),Vector3(0,.34,.54)],[Vector3(0,.34,.54),Vector3(0,.79,.16)]]:rod(paint,seg[0],seg[1],.043,true)
 	rod("iron",Vector3(0,.66,-.42),Vector3(0,1.02,-.52),.038,true);rod("iron",Vector3(-.22,1.04,-.52),Vector3(.22,1.04,-.52),.035,true)
 	box("base",Vector3(0,.88,.17),Vector3(.15,.077,.27),true)
-func crate_stack(x:float,z:float,yaw:float)->void:
-	_local(x,z,yaw)
+	# Visible double-leg centre stand keeps the parked cycle near upright without locks.
+	for side in [-1,1]:rod("iron",Vector3(side*.035,.32,.08),Vector3(side*.14,.015,.11),.024,true)
+	_capture_finish();bicycle.sleeping=true
+func crate_stack(x:float,z:float,yaw:float,floor_y:float)->void:
+	_local(x,z,yaw);base_transform.origin.y=floor_y
+	var pallet_pose:=base_transform
+	var pallet:=PROP.new();pallet.name="pallet_%02d"%_pallet_count;_pallet_count+=1;add_child(pallet)
+	pallet.initialize_capture("pallet",pallet_pose,18.)
+	_capture_begin(pallet)
 	for side in [-1,1]:
 		box("oak",Vector3(side*.39,.057,0),Vector3(.14,.11,1.02),true)
-	for i in range(6):box("oak",Vector3(0,.14,-.43+i*.17),Vector3(1.33,.07,.155),true)
+	# Six *visible* contiguous deck slats, with 15 mm gaps. Their same-height
+	# bearing surface is one contact manifold, not six parallel box contacts.
+	# Outer dimensions, height and both open fork channels are unchanged.
+	for i in range(6):box("oak",Vector3(0,.14,-.43+i*.17),Vector3(1.33,.07,.155))
+	_shape("box",Transform3D(Basis.IDENTITY,Vector3(0,.14,-.005)),Vector3(1.33,.07,1.005))
+	_capture_finish()
 	for i in range(3):
 		var cx:float=-.34+i%2*.67;var cy:float=.37+floori(i/2.)*.40
-		box("oak",Vector3(cx,cy,0),Vector3(.65,.39,.73),true)
+		var crate:=PROP.new();crate.name="pallet_crate_%02d"%_crate_count;_crate_count+=1;add_child(crate)
+		crate.initialize_capture("crate",pallet_pose*Transform3D(Basis.IDENTITY,Vector3(cx,cy,0)),7.8)
+		_capture_begin(crate)
+		box("oak",Vector3.ZERO,Vector3(.65,.39,.73),true)
 		for zside in [-1,1]:
-			for j in range(3):box("base",Vector3(cx,cy-.12+j*.111,zside*.37),Vector3(.59,.015,.018))
-			for j in [-1,1]:box("canvas",Vector3(cx+j*.26,cy,zside*.38),Vector3(.065,.38,.025))
+			for j in range(3):box("base",Vector3(0,-.12+j*.111,zside*.37),Vector3(.59,.015,.018))
+			for j in [-1,1]:box("canvas",Vector3(j*.26,0,zside*.38),Vector3(.065,.38,.025))
+		_capture_finish()
+	base_transform=pallet_pose
 func _city()->void:
 	# Two-block service loop: east/west Quay Street at z=12; side streets x=+/-23;
 	# former goods lane behind the public court at z=-20. No invisible obstruction.
@@ -384,8 +444,8 @@ func _city()->void:
 	for a in [[-15.9,-8.4,5.5],[16.65,4.12,5.33],[-16.7,3.02,5.91],[15.65,-9.9,5.79],[-22.4,21.2,6.34],[22.8,21.2,5.71],[2.5,21.37,5.66],[-27.,-26.1,5.93],[31.3,-19.8,6.31]]:
 		tree(a[0],a[1],a[2],absi(roundi(a[0]*137+a[1]*97)))
 	for a in [[-14.9,1.7,-PI/2],[15.93,1.74,PI/2],[-16.0,20.56,PI],[12.68,20.51,PI]]:bench(a[0],a[1],a[2])
-	for a in [[-15.87,8.1,1,true],[16.45,8.0,-1,true],[-16.4,-16.0,1,true],[16.85,-16.01,-1,true],[-25.56,19.7,1,false],[26.4,-24.99,-1,false]]:lamp(a[0],a[1],a[2],a[3])
-	shelter(-8.67,6.8,0);cycle(-13.31,7.33,-.28,"quay");cycle(-14.18,7.1,-.38,"red");crate_stack(12.86,-22.87,.05);crate_stack(-29.5,-19.0,.37);rail(13.45,7.63,4.2,0);rail(17.18,-10.9,7.0,PI/2)
+	for a in [[-15.87,8.1,1,true,0.],[16.45,8.0,-1,true,0.],[-16.4,-16.0,1,true,0.],[16.85,-16.01,-1,true,0.],[-25.56,19.7,1,false,.116],[26.4,-24.99,-1,false,.116]]:lamp(a[0],a[1],a[2],a[3],a[4])
+	shelter(-8.67,6.8,0);cycle(-13.31,7.33,-.28,"quay");cycle(-14.18,7.1,-.38,"red");crate_stack(12.86,-22.87,.05,0.);crate_stack(-29.5,-19.0,.37,.116);rail(13.45,7.63,4.2,0);rail(17.18,-10.9,7.0,PI/2)
 	# Non-playable painted riverbank wraps the skyline beyond the brick floodwall.
 	for side in [-1,1]:
 		_local(0,side*76.5,PI if side>0 else 0)
@@ -419,7 +479,7 @@ func setup(actor:Node3D)->void:
 	watcher=actor;name="RiversideDockworks";rng.seed=5402;static_world.name="ArchitectureCollisions";static_world.collision_layer=1;static_world.collision_mask=0;add_child(static_world)
 	curb_support.name="CurbSupport";curb_support.collision_layer=1|32;curb_support.collision_mask=0
 	curb_support.set_meta("surface","dry");add_child(curb_support)
-	_palette();_city()
+	_palette();_city();props+=_bike_count+_crate_count+_pallet_count
 	for k:String in batch:
 		var p:=k.split("/");var kind:String=p[1];var material:String=p[0];var rank:=int(p[4])
 		var transforms:Array=batch[k];var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=geometry.spray if material=="leaf" else geometry[kind];mm.use_colors=vertex_tints.has(k);mm.instance_count=transforms.size()
@@ -498,7 +558,7 @@ func apply_modes()->void:
 		mat[key].emission=Color("#edc28b");mat[key].emission_enabled=night_active and enable_lamps;mat[key].emission_energy_multiplier=1.6 if key=="light" else .45
 	for idx in range(8):
 		var room:StandardMaterial3D=mat["shop%d"%idx];room.emission_enabled=night_active and enable_lamps;room.emission_texture=room.albedo_texture;room.emission=Color("#efd6aa");room.emission_energy_multiplier=.29
-	for l in lanterns:l.visible=night_active and enable_lamps
+	for l in lanterns:l.visible=night_active and enable_lamps and not l.get_parent().broken
 	if is_instance_valid(rain):
 		rain.amount_ratio=[.42,.67,1.0][detail]*rainfall;rain.emitting=rainfall>0.0 and local_rain and enable_effects;rain.visible=rain.emitting
 		set_process(rain.emitting)

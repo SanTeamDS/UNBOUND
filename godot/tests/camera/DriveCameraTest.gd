@@ -71,7 +71,9 @@ func run() -> void:
 	key.physical_keycode = KEY_C
 	key.pressed = true
 	lab._input(key)
-	check(lab.camera_mode == 1 and cam.global_position.z > 7.6, "C distant")
+	check(lab.camera_mode == 1 and cam.global_position.distance_to(start)<0.04, "C distant blends without jumping")
+	for i in 100:lab._follow(1./60.)
+	check(cam.global_position.z > 7.6,"Distant blend reaches full framing")
 	var button := InputEventJoypadButton.new()
 	button.button_index = JOY_BUTTON_Y
 	button.pressed = true
@@ -83,15 +85,20 @@ func run() -> void:
 	var touch := InputEventScreenTouch.new()
 	touch.index = 3
 	touch.pressed = true
+	# A blank viewport point owns this look; HUD fingers are intentionally excluded.
+	touch.position=lab.get_viewport().get_visible_rect().size*Vector2(.5,.3)
 	lab._unhandled_input(touch)
 	var drag := InputEventScreenDrag.new()
 	drag.relative = Vector2(90, 50)
 	drag.index = 4
-	lab._unhandled_input(drag)
+	lab._input(drag)
 	check(lab.orbit == Vector2.ZERO, "Ignore other fingers")
 	drag.index = 3
-	lab._unhandled_input(drag)
+	lab._input(drag)
 	check(lab.orbit.x < 0.0, "Drag")
+	touch.pressed=false
+	lab._input(touch)
+	check(lab.finger==-1,"Look release clears the owner")
 	lab.reset()
 	check(lab.camera_mode == 3 and lab.orbit == Vector2.ZERO and lab.finger == -1, "Reset keeps view")
 	lab.change_view()
@@ -134,6 +141,10 @@ func run() -> void:
 	lab.reset()
 	check(cam.global_position.distance_to(start + lab.SPAWN.origin) < 0.02, "Immediate reset from teleport")
 	test_head()
+	test_chase_controls()
+	test_turn_follow()
+	test_idle_return()
+	test_road_preview()
 	print("Camera checks: ", checks, ", failures: ", failures)
 	lab.vehicle_audio.bind_vehicle(null)
 	lab.queue_free()
@@ -143,3 +154,121 @@ func run() -> void:
 		await process_frame
 	quit(int(failures > 0))
 
+
+func test_chase_controls() -> void:
+	var r=lab.rig
+	for hz in [20,30,60,120]:
+		var dt:=1./float(hz)
+		r.reverse_gear = true
+		r.manual_look = false
+		r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.ZERO,0.,0,false,Vector2.ZERO,47.,1.,dt,true)
+		for j in 3:
+			for i in roundi(.24*hz):r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.BACK*3.,0.,0,false,Vector2.ZERO,47.,1.,dt,false)
+			for i in roundi(.16*hz):r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.ZERO,0.,0,false,Vector2.ZERO,47.,1.,dt,false)
+		check(absf(lab.arm.global_rotation.y)<.01,"Short parking reversals do not flip view @%d"%hz)
+		r.manual_look=true
+		for i in 3*hz:r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.BACK*5.,0.,0,false,Vector2(.6,0),47.,1.,dt,false)
+		check(absf(angle_difference(lab.arm.global_rotation.y,.6))<.08,"Manual look owns reversing @%d"%hz)
+		r.manual_look=false
+		var prev:float=lab.arm.global_rotation.y
+		var peak:=0.
+		for i in 3*hz:
+			r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.BACK*6.,0.,0,false,Vector2.ZERO,47.,1.,dt,false)
+			if i>1:peak=maxf(peak,absf(angle_difference(prev,lab.arm.global_rotation.y))/dt)
+			prev=lab.arm.global_rotation.y
+		check(absf(angle_difference(lab.arm.global_rotation.y,PI))<.035 and peak<2.1,"Sustained R faces travel; bounded angular speed @%d"%hz)
+		for i in 2*hz:r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.ZERO,0.,0,false,Vector2.ZERO,47.,1.,dt,false)
+		check(absf(angle_difference(lab.arm.global_rotation.y,PI))<.035,"Standstill does not rotate away from R @%d"%hz)
+		r.reverse_gear=false
+		for i in 3*hz:r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.FORWARD*4.,0.,0,false,Vector2.ZERO,47.,1.,dt,false)
+		check(absf(lab.arm.global_rotation.y)<.03,"After sustained forward, recenter @%d"%hz)
+		r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.ZERO,0.,r.CLOSE,false,Vector2.ZERO,47.,1.,dt,true)
+		var prevz:float=lab.arm.position.z
+		var z0:float=prevz
+		var monotonic:=true
+		var peak_speed:=0.
+		for i in 2*hz:
+			r.update(lab.camera,lab.arm,Transform3D.IDENTITY,Vector3.ZERO,0.,r.DISTANT,false,Vector2.ZERO,47.,1.,dt,false)
+			monotonic=monotonic and lab.arm.position.z>=prevz-.0001
+			peak_speed=maxf(peak_speed,(lab.arm.position.z-prevz)/dt)
+			prevz=lab.arm.position.z
+		check(monotonic and prevz>z0+1.40 and prevz<z0+1.52 and peak_speed<5.2,"C→D is monotonic, bounded, and settled at 2 s @%d"%hz)
+	r.manual_look=false
+	r.reverse_gear=false
+
+
+# Additional tests for the rear-first chase contract. They complement the
+# unmodified mounted-motion, reverse, sweep and mode-transition checks.
+func test_turn_follow() -> void:
+	var r=lab.rig
+	for hz in [20,30,60,120]:
+		var dt:=1./float(hz)
+		var pm:=Transform3D.IDENTITY
+		r.update(lab.camera,lab.arm,pm,Vector3.FORWARD*12.,0.,0,false,Vector2.ZERO,47.,1.,dt,true)
+		var peak:=0.0
+		for i in hz*2:
+			var h:=float(i+1)*dt*PI/4.
+			pm=Transform3D(Basis(Vector3.UP,h),Vector3.ZERO)
+			var v:=pm.basis*Vector3.FORWARD*12.
+			r.update(lab.camera,lab.arm,pm,v,PI/4.,0,false,Vector2.ZERO,47.,1.,dt,false)
+			peak=maxf(peak,absf(angle_difference(h,r.yaw)))
+		var lag:=angle_difference(r.yaw,PI/2.)
+		check(lag>.07 and lag<.21 and peak<.24,"Comfortable rearward turn lag at %s Hz"%hz)
+		for i in hz:
+			r.update(lab.camera,lab.arm,pm,pm.basis*Vector3.FORWARD*12.,0.,0,false,Vector2.ZERO,47.,1.,dt,false)
+		check(absf(angle_difference(r.yaw,PI/2.))<.002,"Return after exit from turn at %s Hz"%hz)
+		# 85deg slip: no side view or front-view latch.
+		var v:=pm.basis*Vector3.FORWARD.rotated(Vector3.UP,1.48)*20.
+		for i in hz*2:
+			r.update(lab.camera,lab.arm,pm,v,0.,0,true,Vector2.ZERO,47.,1.,dt,false)
+		check(absf(angle_difference(r.yaw,PI/2.))<.09,"Large slip never swings into front-quarter at %s Hz"%hz)
+		# Actual 180 deg / 0.65 s chassis spin: never exceed angular rate
+		# budget, then return to the new orientation without latch.
+		var old:float=r.yaw
+		var max_rate:=0.0
+		for i in roundi(hz*.65):
+			var h:=PI/2.+float(i+1)*dt*PI/.65
+			pm=Transform3D(Basis(Vector3.UP,h),Vector3.ZERO)
+			r.update(lab.camera,lab.arm,pm,Vector3.FORWARD*10.,PI/.65,0,true,Vector2.ZERO,47.,1.,dt,false)
+			max_rate=maxf(max_rate,absf(angle_difference(old,r.yaw))/dt)
+			old=r.yaw
+		check(max_rate<2.63,"Bounded camera yaw at %s Hz"%hz)
+		for i in 2*hz:r.update(lab.camera,lab.arm,pm,pm.basis*Vector3.FORWARD*10.,0.,0,true,Vector2.ZERO,47.,1.,dt,false)
+		check(absf(angle_difference(pm.basis.get_euler().y,r.yaw))<.01,"Recover to rear after high-rate spin @%s Hz"%hz)
+
+func test_idle_return() -> void:
+	var r=lab.rig
+	for hz in [20,30,60,120]:
+		var dt:=1./float(hz)
+		var orbit:=Vector2(-1.80,.4)
+		r.recenter_orbit(orbit,dt,false)
+		var peak:=0.0
+		for i in hz*3:
+			var next:Vector2=r.recenter_orbit(orbit,dt,true)
+			peak=maxf(peak,absf(angle_difference(orbit.x,next.x))/dt)
+			orbit=next
+		check(orbit.length()<.006 and peak<1.66,"Smooth 103-degree idle return @%s Hz"%hz)
+		check(r.recenter_orbit(Vector2(.8,.3),dt,false)==Vector2(.8,.3),"Owned look never auto-recentres @%s Hz"%hz)
+
+# New RC7 optical/lag contract: at urban speed show a little more road, keep
+# a straight car centred laterally and allow a deliberate turn to trail.
+func test_road_preview() -> void:
+	var r=lab.rig
+	for hz in [20,30,60,120]:
+		var dt:=1./float(hz)
+		var pm:=Transform3D.IDENTITY
+		var focus:=Vector3(0.,.62,0.)
+		r.update(lab.camera,lab.arm,pm,Vector3.ZERO,0.,0,false,Vector2.ZERO,47.,1.,dt,true)
+		var prev:Vector3=lab.camera.to_local(focus)
+		var y0:float=prev.y/maxf(.001,-prev.z)/tan(deg_to_rad(lab.camera.fov)*.5)
+		for i in hz*2:r.update(lab.camera,lab.arm,pm,Vector3.FORWARD*6.,0.,0,false,Vector2.ZERO,47.,1.,dt,false)
+		var v:Vector3=lab.camera.to_local(focus)
+		var y1:float=v.y/maxf(.001,-v.z)/tan(deg_to_rad(lab.camera.fov)*.5)
+		check(y0-y1>.02 and y0-y1<.20,"Road headroom appears at urban speed @%s Hz"%hz)
+		check(absf(v.x)<.001,"No lateral shift on a straight @%s Hz"%hz)
+		for i in hz*2:
+			var h:=float(i+1)*dt*deg_to_rad(40.)
+			pm=Transform3D(Basis(Vector3.UP,h),Vector3.ZERO)
+			r.update(lab.camera,lab.arm,pm,pm.basis*Vector3.FORWARD*6.,deg_to_rad(40.),0,false,Vector2.ZERO,47.,1.,dt,false)
+		var lag:=angle_difference(r.yaw,deg_to_rad(80.))
+		check(lag>.105 and lag<.18,"Natural trailing angle in a low-speed turn @%s Hz"%hz)

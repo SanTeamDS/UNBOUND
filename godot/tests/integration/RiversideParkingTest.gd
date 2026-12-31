@@ -39,7 +39,7 @@ func run() -> void:
 		check(is_equal_approx(body.road_wetness, 0.7) and is_equal_approx(adapter.view.paint.get_shader_parameter("wetness"), 0.7), model + " wet tires and paint")
 		var wrong_profile := SPORT_PROFILE.new()
 		wrong_profile.allow_unvalidated = true
-		check(not adapter.install_profile(wrong_profile) and not adapter.has_seat(), model + " rejects Sport profile")
+		check(not adapter.install_profile(wrong_profile) and adapter.has_seat() and adapter.uses_static_transfer(), model + " rejects Sport profile")
 		check(not adapter.is_occupied() and not adapter.submit_drive_command(actor, 0, 1, 0), model + " no input owner")
 		body.apply_central_impulse(Vector3.RIGHT * body.mass * 3.0)
 	for i in 20:

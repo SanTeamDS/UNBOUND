@@ -2,3 +2,4 @@
 [ext_resource type="Script" path="res://vehicles/unbound/core/VehicleSpec.gd" id="1"]
 [resource]
 script = ExtResource("1")
+front_roll_share = 0.57

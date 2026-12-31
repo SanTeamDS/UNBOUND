@@ -87,6 +87,111 @@ func _button(title: String, width: int, hint: String, action: Callable) -> Butto
 	_toolbar.append(btn)
 	return btn
 
+# Raw touch owns a toolbar button until release/cancel. Mouse emulation must
+# never create a second GUI click from the same raw screen event.
+var _touch_buttons: Dictionary = {}
+var _touch_inside: Dictionary = {}
+# Exit uses a single intentional hold gesture. A second pointer on the
+# same button is captured but cannot start a second request.
+const EXIT_NONE := -10001
+const EXIT_MOUSE := -10002
+const EXIT_HOLD_SECONDS := 0.30
+var _exit_pointer := EXIT_NONE
+var _exit_elapsed := 0.0
+var _exit_held := false
+var _exit_canceled := false
+
+func button_at(point: Vector2) -> Button:
+	if not is_visible_in_tree(): return null
+	for btn in _toolbar + _shifts:
+		if btn.is_visible_in_tree() and Rect2(Vector2.ZERO,btn.size).has_point(btn.get_global_transform_with_canvas().affine_inverse()*point):
+			return btn
+	return null
+
+func _clear_exit_pointer(cancel: bool) -> void:
+	if _exit_held and is_instance_valid(lab) and lab.has_method("end_exit_hold"):
+		lab.end_exit_hold(cancel)
+	_exit_pointer = EXIT_NONE
+	_exit_elapsed = 0.0
+	_exit_held = false
+	_exit_canceled = false
+
+func clear_touch_buttons() -> void:
+	_clear_exit_pointer(true)
+	_touch_buttons.clear()
+	_touch_inside.clear()
+
+func reset_touch_held() -> bool:
+	for id in _touch_buttons:
+		if _touch_buttons[id] == reset_button and _touch_inside.get(id,false): return true
+	return false
+
+func _physics_process(dt: float) -> void:
+	if _exit_pointer == EXIT_NONE or _exit_held or _exit_canceled: return
+	if not _touch_inside.get(_exit_pointer,false) or not is_visible_in_tree():
+		_exit_canceled = true
+		return
+	_exit_elapsed += dt
+	if _exit_elapsed >= EXIT_HOLD_SECONDS:
+		_exit_held = lab.begin_exit_hold()
+		_exit_canceled = not _exit_held
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree(): return
+	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
+		get_viewport().set_input_as_handled()
+		return
+	var id: int
+	var point: Vector2
+	var down := false
+	var ending := false
+	var canceled := false
+	if event is InputEventScreenTouch:
+		id=event.index;point=event.position
+		down=event.pressed and not event.canceled
+		canceled=event.canceled
+		ending=not down
+	elif event is InputEventScreenDrag:
+		id=event.index;point=event.position
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		# Only the exit interaction is explicitly mouse-owned. All other
+		# ordinary desktop Buttons retain their native GUI input behavior.
+		id=EXIT_MOUSE;point=event.position;down=event.pressed;ending=not down
+		if not _touch_buttons.has(id) and (not down or button_at(point)!=interaction): return
+	elif event is InputEventMouseMotion and _touch_buttons.has(EXIT_MOUSE):
+		id=EXIT_MOUSE;point=event.position
+	else:
+		return
+	if not _touch_buttons.has(id):
+		if not down: return
+		var btn := button_at(point)
+		if not btn: return
+		_touch_buttons[id] = null if btn.disabled or _touch_buttons.values().has(btn) else btn
+		_touch_inside[id] = true
+		if _touch_buttons[id] == interaction and _exit_pointer == EXIT_NONE and lab.has_method("begin_exit_hold") and lab._driving():
+			_exit_pointer=id;_exit_elapsed=0.0;_exit_held=false;_exit_canceled=false
+		get_viewport().set_input_as_handled()
+		return
+	var btn: Button = _touch_buttons[id]
+	var inside: bool = btn != null and btn.is_visible_in_tree() and not btn.disabled and Rect2(Vector2.ZERO,btn.size).has_point(btn.get_global_transform_with_canvas().affine_inverse()*point)
+	if ending:
+		var exit_gesture := id == _exit_pointer
+		var short_exit := exit_gesture and not _exit_held and not _exit_canceled and inside and not canceled
+		_touch_buttons.erase(id)
+		_touch_inside.erase(id)
+		get_viewport().set_input_as_handled()
+		if exit_gesture:
+			_clear_exit_pointer(canceled or not inside)
+			if short_exit: btn.pressed.emit()
+		elif not canceled and inside and btn != reset_button:
+			btn.pressed.emit()
+	else:
+		_touch_inside[id] = inside
+		if id == _exit_pointer and not inside and not _exit_canceled:
+			if _exit_held: lab.end_exit_hold(true)
+			_exit_canceled=true
+		get_viewport().set_input_as_handled()
+
 var interaction: Button
 var map_button: Button
 var view_button: Button

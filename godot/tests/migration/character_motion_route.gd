@@ -139,8 +139,20 @@ func run() -> void:
 		input(Vector2(.32,0),false,true,false,mode);await ticks(55)
 	section("brace");reset(Vector3(0,2.4,15));input(Vector2.ZERO);await ticks(120)
 	ck(actor.grounded and actor._landing_variant=="brace","measured drop selects brace")
-	section("roll");reset(Vector3(-2,3.8,15));input(Vector2.UP);await ticks(155)
-	ck(actor.grounded and actor._landing_variant=="roll","running drop selects roll")
+	# A high airborne reset with full stick is not a running takeoff.
+	# Verify measured impact momentum instead of classifying button strength.
+	section("low_momentum_drop");reset(Vector3(-2,3.8,15));input(Vector2.UP);await ticks(155)
+	ck(actor.grounded and actor._last_drop>=3.65 and actor._jump_impact<=-10.0 and actor._impact_entry_speed<3.0 and actor._landing_variant=="moving", "high low-momentum drop chooses moving recovery, not roll")
+	# Real elevated runway gives a physically reached forward velocity before
+	# an actual supported fall. No injected velocity, impact or animation state.
+	box(Vector3(-10,2.1,30),Vector3(3.2,4.2,8.0))
+	section("roll");reset(Vector3(-10,4.2,33.5));input(Vector2.ZERO);await ticks(24);input(Vector2.UP);await ticks(220)
+	ck(actor.grounded and actor._last_drop>=3.65 and actor._jump_impact<=-10.0 and actor._impact_entry_speed>=3.0 and actor._landing_variant=="roll", "genuine supported running fall selects roll")
+	# Repeat the exact runway with a low side wall outside the .32m upright
+	# capsule but inside the checked visible rolling-body swept envelope.
+	box(Vector3(-9.42,.65,20.0),Vector3(.12,1.30,7.0))
+	section("blocked_roll");reset(Vector3(-10,4.2,33.5));input(Vector2.ZERO);await ticks(24);input(Vector2.UP);await ticks(220)
+	ck(actor.grounded and actor._last_drop>=3.65 and actor._jump_impact<=-10.0 and actor._impact_entry_speed>=3.0 and actor._landing_variant!="roll", "actual narrow side-wall corridor denies otherwise eligible roll")
 	section("stairs_up");reset(Vector3(12,0,2));await ticks(18);input(Vector2.UP);await ticks(90)
 	ck(metrics.stairs_up.max_y>1.16 and actor._step_up_count>=4,"real tread ascent reaches top")
 	section("stairs_down");reset(Vector3(12,1.28,-4.1));await ticks(15);input(Vector2.DOWN);await ticks(72)

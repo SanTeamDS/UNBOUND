@@ -5,10 +5,9 @@ const CHASSIS = preload("res://vehicles/unbound/core/Sport.tscn")
 const ADAPTER = preload("res://game/interaction/VehicleAdapter.gd")
 const VIEW = preload("res://vehicles/unbound/view/VehicleView.gd")
 
-## Parking profiles only. Steering positions are from the respective GLB nodes,
-## in vehicle-local metres. Neither shell has an articulated door or validated
-## driver markers. No Sport seat, pose solver or player input is assigned here.
+## Every model is represented exactly once; non-primary cars retain their body.
 const PROFILES := {
+	"Sport": {"spec": preload("res://vehicles/unbound/core/VehicleSpec.tres"), "bay": Vector3(1.5, 0.12, 16.2)},
 	"Hatch": {
 		"spec": preload("res://vehicles/unbound/core/Hatch.tres"),
 		"bay": Vector3(5.5, 0.12, 16.2),
@@ -23,8 +22,9 @@ const PROFILES := {
 var cars: Dictionary = {}
 var _wetness := -1.0
 
-func setup() -> void:
+func setup(primary: String = "Sport") -> void:
 	for model: String in PROFILES:
+		if model == primary: continue
 		var body: RigidBody3D = CHASSIS.instantiate()
 		body.name = model
 		body.spec = PROFILES[model].spec
@@ -49,8 +49,25 @@ func setup() -> void:
 		var adapter := ADAPTER.new()
 		adapter.name = "VehicleAdapter"
 		body.add_child(adapter)
-		adapter.bind(body, null, view)
+		adapter.bind(body, profile_for(body), view)
 		cars[model] = adapter
+
+func update_presentation(adapter:Node3D, active:bool)->void:
+	var shell:=adapter.body.get_node_or_null("VisualBody/Shell") as MeshInstance3D
+	if shell==null:return
+	var mobile:=RenderingServer.get_current_rendering_method()!="forward_plus"
+	shell.lod_bias=(.32 if mobile else 3.) if active else (.24 if mobile else 1.)
+	var proxy:=shell.get_node_or_null("ShellShadow") as MeshInstance3D
+	if not active and proxy==null:
+		_use_shadow_lod(shell,mobile)
+		proxy=shell.get_node_or_null("ShellShadow") as MeshInstance3D
+	if proxy:
+		proxy.visible=not active
+		shell.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if active else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for hub in adapter.view.hubs:
+		for part in hub.get_children():
+			if part is MeshInstance3D and part.name.begins_with("Rim"):
+				part.lod_bias=(.42 if mobile else 2.) if active else (.30 if mobile else .85)
 
 func _use_shadow_lod(shell: MeshInstance3D, mobile: bool) -> void:
 	# Cascade passes need the silhouette, not full panel tessellation.
@@ -69,9 +86,18 @@ func _use_shadow_lod(shell: MeshInstance3D, mobile: bool) -> void:
 func _bay(model: String) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, PROFILES[model].bay)
 
-func reset_cars() -> void:
+static func profile_for(body:RigidBody3D)->RefCounted:
+	if body.spec.hatch or body.spec.offroad:
+		return preload("res://game/interaction/StaticCabinProfile.gd").new()
+	var profile=preload("res://game/interaction/SportFadeProfile.gd").new()
+	profile.allow_unvalidated=true
+	return profile
+
+func reset_cars(active:Node3D=null) -> void:
 	for model: String in cars:
-		cars[model].reset_at(global_transform * _bay(model))
+		if cars[model]!=active and cars[model].body.is_inside_tree():
+			cars[model].reset_at(global_transform * _bay(model))
+
 
 func set_wetness(value: float) -> void:
 	if is_equal_approx(value, _wetness):

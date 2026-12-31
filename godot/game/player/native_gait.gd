@@ -27,6 +27,12 @@ var _spine_parent_rest := Quaternion.IDENTITY
 var _last_speed := 0.0
 var _motion_ready := false
 var _lean := Vector3.ZERO
+# Actual contact only: preserve the last displayed gait mix, not a second
+# displacement/cadence velocity. Outside this transient the original choice
+# dictionary is returned unchanged.
+var _prop_previous:Dictionary={}
+var _prop_blending:=false
+var _ordinary_blending:=false
 
 func contact_weights() -> Array[float]:
  return _contact.contacts()
@@ -77,6 +83,7 @@ func configure(skeleton:Skeleton3D,library:AnimationLibrary)->void:
 func reset()->void:
  phase=0.0;idle_time=0.0;turn_phase=0.0;direction_ready=false;walk_activation=0.0
  _last_speed=0.0;_motion_ready=false;_lean=Vector3.ZERO;idle_relaxation=0.;_contact.reset()
+ _prop_previous={};_prop_blending=false;_ordinary_blending=false
 
 func _add(weights:Dictionary,name:String,weight:float)->void:
  if weight<=.00001:return
@@ -135,10 +142,56 @@ func _time_for(name:String,a:Animation)->float:
  if name.begins_with('turn'):return turn_phase*a.length
  return phase*a.length
 
-func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.0,idle_allowed:bool=false)->Dictionary:
+func _fast_weight(weights:Dictionary)->float:
+ var q:=0.
+ for key in weights:
+  if String(key).begins_with("run_") or String(key).begins_with("sprint_"):q+=float(weights[key])
+ return q
+
+# 0 = special/terrain/gear context (clear), 1 = ordinary grounded gait,
+# 2 = ordinary gait with recent real eligible prop contact. No extra ray,
+# physical displacement or phase changes. Do not start a blend on a swing
+# foot or merely on clip chatter between two high-speed clips.
+func _prop_pose_weights(goal:Dictionary,dt:float,context:int,hard_stop:bool=false)->Dictionary:
+ if context==0:
+  _prop_blending=false;_prop_previous={};_ordinary_blending=false
+  return goal
+ if _prop_previous.is_empty():
+  _prop_previous=goal;return goal
+ var keys:=_prop_previous.keys()
+ for key in goal:
+  if not keys.has(key):keys.append(key)
+ var raw_difference:=0.
+ for key in keys:raw_difference+=absf(float(_prop_previous.get(key,0.))-float(goal.get(key,0.)))
+ if raw_difference>.58 and absf(_fast_weight(_prop_previous)-_fast_weight(goal))>.25:
+  if context==2:
+   for foot in _contact.feet:
+    if foot.confidence>=.55:_prop_blending=true;_ordinary_blending=false;break
+  elif context==1 and hard_stop and not _prop_blending:
+   # Ordinary acceleration/deceleration can instantaneously change speed
+   # families at a collision or input boundary. Keep phase tied to actual
+   # travel while decaying only the displayed clip weights.
+   _prop_blending=true;_ordinary_blending=true
+ if not _prop_blending or raw_difference<.035:
+  _prop_blending=false;_ordinary_blending=false;_prop_previous=goal;return goal
+ var alpha:=1.-exp(-dt*(21. if context==2 else (16. if _ordinary_blending else 34.)))
+ var mix:Dictionary={};var total:=0.
+ for key in keys:
+  var target:=float(goal.get(key,0.))
+  var now:=lerpf(float(_prop_previous.get(key,0.)),target,alpha)
+  if now>.00005:mix[key]=now;total+=now
+ if total>0.00001:
+  for key in mix:mix[key]=float(mix[key])/total
+  _prop_previous=mix
+  return mix
+ _prop_previous=goal
+ return goal
+
+func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.0,idle_allowed:bool=false,prop_context:int=0)->Dictionary:
  if sk==null:return {}
  var velocity:=local_velocity
  var speed:=Vector2(velocity.x,velocity.z).length()
+ var hard_stop:=_motion_ready and _last_speed>4.0 and speed<3.2 and _last_speed-speed>2.5
  # Phase matching and seat-pose queries sample candidate times with dt=0.
  # They must not reset direction/turn state or inject artificial acceleration.
  if dt>0.0:
@@ -170,7 +223,9 @@ func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.
   velocity.x=sin(dir_angle)*speed;velocity.z=-cos(dir_angle)*speed
  var choice:=choose_ground(velocity,aiming,turn_rate,walk_activation)
  var weights:Dictionary=choice.weights
- if dt>0.:phase=fposmod(phase+float(choice.rate)*dt,1.0)
+ if dt>0.:
+  weights=_prop_pose_weights(weights,dt,prop_context,hard_stop)
+  phase=fposmod(phase+float(choice.rate)*dt,1.0)
  var positions:Array[Vector3]=rest_p.duplicate();var rotations:Array[Quaternion]=rest_q.duplicate();var scales:Array[Vector3]=rest_s.duplicate()
  var done:=0.0;var max_weight:=0.0;var dominant:=idle_clip
  for name in weights:

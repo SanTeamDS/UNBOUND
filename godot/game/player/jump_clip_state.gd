@@ -173,7 +173,7 @@ func _sole_at(table:Array,t:float)->float:
 	var a:=floori(frame)
 	return lerpf(float(table[a]),float(table[mini(a+1,table.size()-1)]),frame-float(a))
 
-func choose(action:String,kind:String,phase:float,vy:float,takeoff_speed:float,grounded:bool,dt:float=1.0/60.0,variant:String="normal")->Dictionary:
+func choose(action:String,kind:String,phase:float,vy:float,takeoff_speed:float,grounded:bool,dt:float=1.0/60.0,variant:String="normal",impact_elapsed:float=-1.,impact_duration:float=0.)->Dictionary:
 	var delta:=clampf(dt,0.,.10)
 	var p:=clampf(phase,0.,1.)
 	if action in ["climb","mantle","vault"]:
@@ -212,10 +212,11 @@ func choose(action:String,kind:String,phase:float,vy:float,takeoff_speed:float,g
 		_fall_elapsed+=delta
 		_last_action=action
 		return {"clip":"fall","time":fposmod(_fall_elapsed,FALL_LEN),"root_offset_y":0.0}
-	if grounded and ((action=="land" and _mode in ["jump_full","fall","land"]) or (_mode=="land" and _land_elapsed<_land_duration)):
-		if _mode=="land" and _land_variant=="roll" and variant!="roll":
+	var synced:=impact_elapsed>=0. and impact_duration>0. and variant in ["brace","moving","settle","roll"]
+	if grounded and (synced or (action=="land" and _mode in ["jump_full","fall","land"]) or (_mode=="land" and _land_elapsed<_land_duration)):
+		if not synced and _mode=="land" and _land_variant=="roll" and variant!="roll":
 			reset();return {}
-		if _mode!="land":
+		if _mode!="land" or (synced and _land_variant!=variant):
 			_land_variant=variant
 			_land_from_full=_mode=="jump_full"
 			# A raised platform may interrupt the source early. Give the
@@ -230,6 +231,9 @@ func choose(action:String,kind:String,phase:float,vy:float,takeoff_speed:float,g
 			if variant=="brace":_land_duration=lerpf(.78,.93,smoothstep(6.25,10.5,absf(vy)))
 			elif variant=="roll":_land_duration=1.08
 		else:_land_elapsed+=delta
+		if synced:
+			_land_elapsed=impact_elapsed
+			_land_duration=impact_duration
 		_mode="land"
 		var w:=clampf(_land_elapsed/maxf(_land_duration,.001),0.,1.)
 		if _land_variant in ["brace","roll"]:
@@ -239,6 +243,9 @@ func choose(action:String,kind:String,phase:float,vy:float,takeoff_speed:float,g
 				# rise after contact relaxes more slowly on a harder impact.
 				t+=(.82-_land_duration)*smoothstep(.34,_land_duration,t)
 			return {"clip":"land_"+_land_variant,"time":t,"root_offset_y":0.0,"recovery_progress":w,"impact_variant":_land_variant}
+		if _land_variant in ["moving","settle"]:
+			var t:=lerpf(LAND_CONTACT,LAND_END,w)
+			return {"clip":"jump_land","time":t,"root_offset_y":maxf(0.,-_sole_at(LAND_SOLE,t)+.002),"recovery_progress":w,"impact_variant":_land_variant}
 		var clip:="jump_full" if _land_from_full else "jump_land"
 		var t:=lerpf(SOURCE_CONTACT,SOURCE_END,w) if _land_from_full else lerpf(LAND_CONTACT,LAND_END,w)
 		var offset:=maxf(0.0,-_sole_at(FULL_SOLE if _land_from_full else LAND_SOLE,t)+.002)

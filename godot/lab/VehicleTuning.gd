@@ -308,3 +308,9 @@ func _input(event: InputEvent) -> void:
 		close()
 	else: return
 	get_viewport().set_input_as_handled()
+
+func _exit_tree()->void:
+	# These controls are allocated lazily by _build; unopened per-car
+	# panels must clean up their unparented nodes.
+	for item:Control in [status,tires,done]:
+		if is_instance_valid(item) and item.get_parent()==null:item.free()

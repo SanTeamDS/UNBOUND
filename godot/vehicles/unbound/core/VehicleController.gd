@@ -679,6 +679,12 @@ func _normal_speed_relief(dt: float, speed: float, beta: float) -> float:
 
 func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float) -> void:
 	var lock := deg_to_rad(spec.steering_deg)
+	# Sport's checked low-speed wheel envelope permits three more degrees
+	# of intentional parking lock. Fade before 20 km/h; preserve all other
+	# chassis, unassisted/drift response, small corrections and road-speed lock.
+	if speed_enabled and drive_mode in [0,3] and not spec.hatch and not spec.offroad:
+		var parking := (1.0 - smoothstep(2.8, 5.5, Vector2(speed, side_speed).length())) * smoothstep(0.55, 1.0, absf(steer))
+		lock += deg_to_rad(3.0) * parking
 	var max_angle := lock
 	var speed_relief := _normal_speed_relief(dt, speed, beta)
 	# Use last tick's front contacts so the grip estimate precedes this
@@ -712,6 +718,47 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 		if normal_corner_revision and _normal_corner_gain > 0.0 and drive > 0.4 and steer * steering > 0.0 and steer * beta <= 0.0:
 			var front_slip := minf(absf(wheels[0].slip_angle), absf(wheels[1].slip_angle))
 			falloff *= 1.0 + 0.15 * _normal_corner_gain * smoothstep(0.08, 0.16, front_slip)
+		# In Comfort/Normal, give a deliberate cornering command a little more rack
+		# authority at urban speeds. Preserve the mechanical lock, tiny
+		# corrections, wet calibration, countersteer and motorway limit.
+		if drive_mode in [0,3] and wheels[0].grounded and wheels[1].grounded:
+			var v := absf(speed)
+			var urban := smoothstep(2.8, 6.0, v) * (1.0 - smoothstep(15.0, 22.5, v))
+			# Normal low-speed geometric sideslip is not a drift. Fade the
+			# extra authority only when the car has speed and meaningful slide.
+			var counter := smoothstep(7.0, 12.0, v) * smoothstep(0.02, 0.10, absf(beta)) if steer * beta > 0.0 else 0.0
+			var deliberate := smoothstep(0.25, 0.75, absf(steer))
+			var alpha := minf(absf(wheels[0].slip_angle), absf(wheels[1].slip_angle))
+			var reserve := 1.0 - 0.65 * smoothstep(0.10, 0.20, alpha)
+			var dry := 1.0 - 0.75 * smoothstep(0.0, 0.75, road_wetness)
+			var boost := 0.16 if spec.hatch else (0.13 if spec.offroad else 0.12)
+			# Preserve the stock powered-corner rack when the driver asks
+			# for sustained high longitudinal demand. Adding extra angle
+			# then consumes the same grip the drive axle needs to accelerate.
+			var power_reserve := 1.0 - smoothstep(0.50, 0.90, drive) * smoothstep(5.0, 9.0, v)
+			var extra := boost * (0.8 if drive_mode == 0 else 1.0) * urban * reserve * dry
+			# Parking/turning at crossroads: allow a bit more of the existing
+			# physical lock before front scrub builds. Do not increase lock.
+			var parking := smoothstep(2.8, 4.2, v) * (1.0 - smoothstep(7.5, 12.5, v))
+			var front_scrub := maxf(absf(wheels[0].slip_angle),absf(wheels[1].slip_angle))
+			var low_boost := 0.34 if spec.offroad else 0.42
+			extra += low_boost * parking * (1.0-smoothstep(0.075,0.15,front_scrub)) * (1.0-smoothstep(0.0,0.35,road_wetness))
+			# RC7: a small progressive mid-travel gain for ordinary bends.
+			# It vanishes at full lock and keeps RC6's powered/slip/fast fades.
+			var partial := smoothstep(0.28,0.55,absf(steer)) * (1.0-smoothstep(0.72,0.93,absf(steer)))
+			extra += 0.045 * urban * partial * reserve * dry
+			# Only the added authority fades under meaningful high-speed
+			# body slide or a saturated front axle at full lock. The stock
+			# rack/countersteer and tire forces continue without retuning.
+			var slide_reserve := 1.0 - smoothstep(0.045,0.11,absf(beta)) * smoothstep(8.0,15.0,v)
+			var scrub_reserve := 1.0 - smoothstep(0.65,0.97,absf(steer)) * smoothstep(0.10,0.18,front_scrub)
+			# The tall AWD Normal profile is sensitive to full-lock turn-in
+			# above parking speed; preserve its original full-lock envelope
+			# while keeping a progressive partial-input gain.
+			var awd_reserve := 1.0
+			if spec.offroad and drive_mode == 3:
+				awd_reserve = 1.0 - smoothstep(0.55,0.82,absf(steer)) * smoothstep(6.5,9.0,v)
+			falloff *= 1.0 - extra * deliberate * power_reserve * (1.0 - counter) * slide_reserve * scrub_reserve * awd_reserve
 		max_angle = steering_grip.update(dt, speed, steer, beta, lock, falloff, wheels[0], wheels[1])
 	# Retain countersteering authority when the tail steps out at speed.
 	var slide := smoothstep(0.04, 0.30, absf(beta)) * smoothstep(3, 10, speed)
@@ -752,6 +799,17 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 		target = steering_rack.update(dt, speed, steering, target, steer, slide, wheels[0], wheels[1])
 	var return_gain := lerpf(1.0, steering_rack.return_gain, get_assist_strength("speed"))
 	var rate := 2.8 * return_gain if is_zero_approx(steer) else 1.65 + (0.65 * slide if speed_enabled else 0.0)
+	# A road rack unloading at speed should not erase a several-degree angle
+	# in one/two physics steps. Use a short settling time only for a neutral
+	# command on supported front tires. A reversal, assists correcting a slide,
+	# and the unassisted/drift profiles keep the full existing steering rate.
+	if speed_enabled and drive_mode in [0,3] and is_zero_approx(steer) and absf(target)<0.002 \
+			and wheels[0].grounded and wheels[1].grounded and absf(speed)>3.0:
+		var steady:=smoothstep(3.0,12.0,absf(speed))*(1.0-smoothstep(0.055,0.15,absf(beta)))
+		if steady>0.001:
+			var settle:=lerpf(0.005,0.080 if drive_mode==0 else 0.065,steady)
+			var neutral_rate:=0.060+absf(steering-target)*(1.0-exp(-dt/settle))/maxf(dt,.00001)
+			rate=minf(rate,neutral_rate*return_gain)
 	# Slow small rack motions at speed but allow fast countersteering.
 	var fast := smoothstep(18.0, 40.0, absf(speed))
 	var response := lerpf(0.020, 0.085, fast) * smoothstep(12.0, 18.0, absf(speed)) * (1.0 - slide)
@@ -801,8 +859,13 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	# the extra lateral load when the driver releases the wheel.
 	var front_falloff := lerpf(0.083, 0.60, smoothstep(20.0, 30.0, road_speed))
 	var rear_falloff := lerpf(0.045, 0.104, response)
+	# The revised initial front carcass gradient is calibrated on curb
+	# weight. Fade the additional gradient as static axle load increases.
+	var static_front_ratio := mass * loaded_front_share / maxf(spec.mass_kg * spec.front_share, 1.0)
+	var front_elastic_load_scale := 1.0 - smoothstep(1.0, 1.14, static_front_ratio)
 	for i in 4:
 		var wheel := wheels[i]
+		wheel.front_elastic_load_scale = front_elastic_load_scale if i < 2 else 1.0
 		var dry := street and wheel.surface == "dry"
 		var gain := response if dry else 0.0
 		wheel.slide_falloff = (front_falloff if i < 2 else rear_falloff) if dry else 1.0
@@ -868,6 +931,17 @@ func _apply_contact(state: PhysicsDirectBodyState3D, wheel: Wheel) -> void:
 		state.apply_force(wheel.normal * wheel.load_n + tangent + wheel.water_drag, wheel.offset)
 	wheel.animate(state.step)
 
+# Gameplay-only actual chassis contact; Lab has no contact reports enabled.
+# No tire force or velocity is added to the car by environmental breakage.
+func _street_impacts(state: PhysicsDirectBodyState3D) -> void:
+	for i in state.get_contact_count():
+		var other := state.get_contact_collider_object(i) as RigidBody3D
+		if other == null or not other.has_method("receive_vehicle_impact"):
+			continue
+		var impulse := -state.get_contact_impulse(i)
+		var incoming := state.get_contact_local_velocity_at_position(i) - state.get_contact_collider_velocity_at_position(i)
+		other.receive_vehicle_impact(mass, impulse, incoming, state.get_contact_collider_position(i))
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if wheels.is_empty():
 		return
@@ -877,6 +951,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		state.linear_velocity = Vector3.ZERO
 		state.angular_velocity = Vector3.ZERO
 		pending_reset = null
+	elif max_contacts_reported > 0:
+		_street_impacts(state)
 	var dt := state.step
 	var basis_world := state.transform.basis
 	var v := state.linear_velocity

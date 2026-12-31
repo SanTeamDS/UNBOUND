@@ -18,10 +18,10 @@ var model_scale: Vector3:
 @export var rear_track := 1.65
 @export var front_radius := 0.34
 @export var rear_radius := 0.34
-@export var frequency := Vector2(1.8, 1.9)
+@export var frequency := Vector2(1.62, 1.73)
 @export var damping := 0.7
 @export var travel := 0.09 # Each direction from static height
-@export var anti_roll := 13000.0
+@export var anti_roll := 10800.0
 @export_range(0.0, 1.0) var front_roll_share := 0.54
 @export var grip := 1.16
 @export_range(0.0, 0.25) var load_sensitivity := 0.11

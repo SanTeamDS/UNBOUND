@@ -2,11 +2,17 @@ extends Node3D
 ## World-only visual. The native mesh remains the contact solver's reference.
 const MODEL = preload("res://native_assets/denim/Denim.glb")
 const SCATTERING = preload("res://game/services/SkinScattering.gd")
+const DOOR_CONTACT = preload("res://game/player/denim_door_contact.gd")
 var retarget := preload("res://game/player/denim_retarget.gd").new()
 var skeleton: Skeleton3D
+var _door_contact: RefCounted
+var _door_rig: Node3D
+var _door_session: Node
+var contact_router := preload("res://game/player/denim_contact_router.gd").new()
 
-func attach(rig: Node3D) -> void:
+func attach(rig: Node3D, session = null) -> void:
 	name = "DenimDisplay"
+	_door_rig=rig;_door_session=session
 	# Inherit the authored facing, terrain correction and ledge displacement once.
 	rig.body.add_child(self)
 	var model := MODEL.instantiate()
@@ -28,6 +34,19 @@ func attach(rig: Node3D) -> void:
 	process_priority = 50
 	retarget.apply()
 	rig.character_mesh.hide()
+	contact_router.configure(self, rig, rig.get_parent(), session,
+		preload("res://game/player/denim_ground_support.gd").new(),
+		preload("res://game/player/denim_jump_contact.gd").new(),
+		preload("res://game/player/denim_ledge_contact.gd").new(),
+		preload("res://game/player/denim_seat_contact.gd").new())
 
 func _process(_delta: float) -> void:
 	retarget.apply()
+	contact_router.apply(_delta)
+	# No display solver allocations or pose writes on ordinary/no-door maps.
+	# Lazily bind exact skin probes only when an actual live door exists.
+	if get_tree().has_group("push_door_leaf") and is_instance_valid(_door_rig):
+		if _door_contact==null:
+			_door_contact=DOOR_CONTACT.new()
+			_door_contact.configure(skeleton,_door_rig.get_parent(),_door_rig,_door_session)
+		_door_contact.apply()
