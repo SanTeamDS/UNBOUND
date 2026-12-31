@@ -68,7 +68,7 @@ func _refresh() -> void:
         var title:=Label.new(); title.text="НАЗНАЧЕНИЯ УСТРОЙСТВ"; title.add_theme_font_size_override("font_size",24); body.add_child(title)
         var hint:=Label.new(); hint.text="Выберите отдельный раздел. Настройки сохраняются независимо для каждого типа устройства."; hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; body.add_child(hint)
         for i in 4:
-            var card:=Button.new(); card.text=["Клавиатура","Мышь","Геймпад","Сенсорное управление"][i]; card.custom_minimum_size.y=64; card.focus_mode=Control.FOCUS_ALL; card.pressed.connect(_set_mode.bind(i)); body.add_child(card); catalog_buttons.append(card)
+            var card:=Button.new(); card.text=["Клавиатура","Мышь","Геймпад","Сенсорное управление"][i]; card.custom_minimum_size.y=64; card.focus_mode=Control.FOCUS_ALL; card.pressed.connect(_set_mode.bind([1,3,2,0][i])); body.add_child(card); catalog_buttons.append(card)
         if not catalog_buttons.is_empty(): catalog_buttons[0].grab_focus()
         return
     tabs.show()
@@ -79,8 +79,12 @@ func _refresh() -> void:
             if not profile.touch.has(action): continue
             var data:Dictionary=profile.touch[action]; var row:=_row(profile.LABELS[action]); var edit:=Button.new(); edit.text="Открыть редактор"; edit.pressed.connect(_edit_touch.bind(action)); row.add_child(edit)
         _slider_row("Общая чувствительность взгляда",profile.look_sensitivity,.2,3.0,func(v): profile.look_sensitivity=v; profile.save_profile())
+    elif mode==3:
+        _heading("Мышь")
+        _slider_row("Чувствительность мыши",profile.mouse_sensitivity,.1,4.0,func(v): profile.mouse_sensitivity=v; profile.save_profile())
+        _slider_row("Чувствительность взгляда",profile.look_sensitivity,.1,4.0,func(v): profile.look_sensitivity=v; profile.save_profile())
     elif mode==1:
-        _heading("Клавиатура и мышь")
+        _heading("Клавиатура")
         _slider_row("Чувствительность мыши",profile.mouse_sensitivity,.1,4.0,func(v): profile.mouse_sensitivity=v; profile.save_profile())
         _slider_row("Чувствительность взгляда",profile.look_sensitivity,.1,4.0,func(v): profile.look_sensitivity=v; profile.save_profile())
         for action in profile.ACTIONS:
