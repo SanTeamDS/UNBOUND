@@ -103,8 +103,6 @@ var stack: VBoxContainer
 var content_scroll: ScrollContainer
 var content: VBoxContainer
 var backdrop: ColorRect
-var poster: Control
-var frame: HBoxContainer
 
 func setup(host: Node) -> void:
 	lab = host
@@ -252,7 +250,7 @@ func _button(parent: Control, title: String, action: Callable) -> Button:
 func _panel_rect(viewport: Vector2) -> Rect2:
 	var margin_x := clampf(viewport.x * 0.045, 24.0, 72.0)
 	var margin_y := clampf(viewport.y * 0.04, 18.0, 40.0)
-	var width := minf(1540.0, maxf(320.0, viewport.x - margin_x * 2.0))
+	var width := minf(920.0, maxf(320.0, viewport.x - margin_x * 2.0))
 	var height := minf(760.0, maxf(300.0, viewport.y - margin_y * 2.0))
 	return Rect2((viewport - Vector2(width,height)) * 0.5, Vector2(width,height))
 
@@ -265,53 +263,33 @@ func _layout_panel(for_size := Vector2.ZERO) -> void:
 	panel.offset_right = rect.size.x * 0.5
 	panel.offset_top = -rect.size.y * 0.5
 	panel.offset_bottom = rect.size.y * 0.5
-	if is_instance_valid(poster):
-		poster.visible = viewport.x >= 1140.0
-		poster.custom_minimum_size.x = minf(440.0, viewport.x * 0.29)
 
 func _build() -> void:
 	status = Label.new()
 	tires = Label.new()
 	done = Button.new()
 	backdrop = ColorRect.new()
-	backdrop.color = PAPER
+	backdrop.color = Color(INK,0.72)
 	backdrop.mouse_filter = MOUSE_FILTER_IGNORE
-	backdrop.draw.connect(Print.grain.bind(backdrop))
 	add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	panel = PanelContainer.new()
 	add_child(panel)
 	_layout_panel()
 	resized.connect(_layout_panel)
-	panel.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
-	frame = HBoxContainer.new()
-	frame.add_theme_constant_override("separation",18)
-	panel.add_child(frame)
+	var box := _paper_box(PAPER,20)
+	box.border_width_top = 5
+	box.border_color = ORANGE
+	box.shadow_color = Color(INK,0.48)
+	box.shadow_offset = Vector2(7,7)
+	box.shadow_size = 3
+	box.set_content_margin_all(24)
+	panel.add_theme_stylebox_override("panel",box)
 	stack = VBoxContainer.new()
 	stack.size_flags_horizontal = SIZE_EXPAND_FILL
 	stack.size_flags_vertical = SIZE_EXPAND_FILL
-	frame.add_child(stack)
+	panel.add_child(stack)
 	stack.add_theme_constant_override("separation",10)
-	poster = Control.new()
-	poster.custom_minimum_size = Vector2(280, 0)
-	poster.size_flags_vertical = SIZE_EXPAND_FILL
-	poster.mouse_filter = MOUSE_FILTER_IGNORE
-	poster.draw.connect(Print.plate.bind(poster))
-	frame.add_child(poster)
-	var heading := HBoxContainer.new()
-	stack.add_child(heading)
-	heading.add_child(Print.brand())
-	var title := Label.new()
-	title.text = "НАСТРОЙКА ФИЗИКИ    /    " + model
-	title.add_theme_font_size_override("font_size",42)
-	title.add_theme_color_override("font_color",INK)
-	title.size_flags_horizontal = SIZE_EXPAND_FILL
-	heading.add_child(title)
-	var profile := Label.new()
-	profile.text = model
-	profile.add_theme_color_override("font_color",INK)
-	profile.add_theme_font_size_override("font_size",15)
-	heading.add_child(profile)
 	var bar := GridContainer.new()
 	bar.columns = GROUPS.size()
 	stack.add_child(bar)
