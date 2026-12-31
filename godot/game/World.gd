@@ -28,6 +28,7 @@ var _seat_start := Transform3D.IDENTITY
 var _seat_fov := 0.0
 
 func _ready() -> void:
+	control_profile = get_node_or_null("/root/ControlProfile")
 	var benchmark_start := Time.get_ticks_usec() if OS.get_cmdline_user_args().has("--startup-benchmark") else 0
 	presentation.bind_atmosphere($World, $Sun)
 	super()
