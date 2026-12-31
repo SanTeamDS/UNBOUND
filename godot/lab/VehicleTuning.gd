@@ -1,6 +1,10 @@
 extends ColorRect
 
 const Hud = preload("res://lab/Hud.gd")
+const INK := Color("141310")
+const PAPER := Color("fff0df")
+const ORANGE := Color("ff4815")
+const PAPER_MID := Color("f3dcc8")
 const SAVE_PATH := "user://vehicle_tuning.cfg"
 const GROUPS := {
 	"ШИНЫ": [
@@ -96,7 +100,7 @@ func setup(host: Node) -> void:
 	name = "VehicleTuning"
 	process_mode = PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	color = Color("050b13b8")
+	color = Color(INK, 0.72)
 	hide()
 	for group in GROUPS.values():
 		for field in group:
@@ -196,15 +200,31 @@ func _tire_info() -> void:
 		text.append("%.0f °C   /   %.2f бар" % [(a.temperature_c + b.temperature_c)*0.5, (a.pressure_bar + b.pressure_bar)*0.5])
 	tires.text = "Перед   " + text[0] + "       Зад   " + text[1]
 
+func _paper_box(fill: Color, radius := 8) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.corner_radius_top_left = radius
+	style.corner_radius_top_right = radius
+	style.corner_radius_bottom_left = radius
+	style.corner_radius_bottom_right = radius
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	return style
+
 func _button(parent: Control, title: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = title
 	button.custom_minimum_size = Vector2(0,42)
 	button.add_theme_font_size_override("font_size",16)
-	button.add_theme_stylebox_override("normal",Hud.box(Color("243446"),8))
-	button.add_theme_stylebox_override("hover",Hud.box(Color("344b62"),8))
-	button.add_theme_stylebox_override("pressed",Hud.box(Color("4a3728"),8))
-	button.add_theme_color_override("font_pressed_color",Hud.ORANGE)
+	button.add_theme_color_override("font_color",PAPER)
+	button.add_theme_color_override("font_hover_color",INK)
+	button.add_theme_color_override("font_pressed_color",INK)
+	button.add_theme_stylebox_override("normal",_paper_box(INK,6))
+	button.add_theme_stylebox_override("hover",_paper_box(Color("ff9767"),6))
+	button.add_theme_stylebox_override("pressed",_paper_box(ORANGE,6))
+	button.add_theme_stylebox_override("focus",_paper_box(ORANGE,6))
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
@@ -220,7 +240,12 @@ func _build() -> void:
 	panel.offset_right = 420
 	panel.offset_top = -300
 	panel.offset_bottom = 300
-	var box := Hud.box(Color("101923fc"),20)
+	var box := _paper_box(PAPER,20)
+	box.border_width_top = 5
+	box.border_color = ORANGE
+	box.shadow_color = Color(INK,0.48)
+	box.shadow_offset = Vector2(7,7)
+	box.shadow_size = 3
 	box.set_content_margin_all(24)
 	panel.add_theme_stylebox_override("panel",box)
 	var stack := VBoxContainer.new()
@@ -229,6 +254,7 @@ func _build() -> void:
 	var title := Label.new()
 	title.text = "НАСТРОЙКА ФИЗИКИ    /    " + model
 	title.add_theme_font_size_override("font_size",26)
+	title.add_theme_color_override("font_color",INK)
 	stack.add_child(title)
 	var bar := HBoxContainer.new()
 	stack.add_child(bar)
@@ -246,12 +272,16 @@ func _build() -> void:
 			_row(page,field)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.custom_minimum_size.y = 48
-	status.modulate = Color("b0c1d4")
+	status.modulate = PAPER
+	var status_box := _paper_box(INK,6)
+	status_box.content_margin_left = 16
+	status_box.content_margin_right = 16
+	status.add_theme_stylebox_override("normal",status_box)
 	stack.add_child(status)
 	var info := HBoxContainer.new()
 	stack.add_child(info)
 	tires.size_flags_horizontal = SIZE_EXPAND_FILL
-	tires.modulate = Hud.BLUE
+	tires.modulate = ORANGE
 	info.add_child(tires)
 	_button(info,"Сбросить износ шин",_renew).custom_minimum_size.x = 174
 	var actions := HBoxContainer.new()
@@ -265,8 +295,9 @@ func _build() -> void:
 	actions.add_child(spacer)
 	actions.add_child(done)
 	done.custom_minimum_size = Vector2(210,46)
-	done.add_theme_stylebox_override("normal",Hud.box(Hud.ORANGE,9))
-	done.add_theme_color_override("font_color",Hud.INK)
+	done.add_theme_stylebox_override("normal",_paper_box(ORANGE,6))
+	done.add_theme_stylebox_override("hover",_paper_box(Color("ff9767"),6))
+	done.add_theme_color_override("font_color",INK)
 	done.pressed.connect(close)
 
 
@@ -279,6 +310,7 @@ func _row(page: Control, field: Array) -> void:
 	var title := Label.new()
 	title.text = field[1]
 	title.custom_minimum_size.x = 240
+	title.add_theme_color_override("font_color",INK)
 	row.add_child(title)
 	var slider := HSlider.new()
 	slider.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -287,14 +319,16 @@ func _row(page: Control, field: Array) -> void:
 	slider.min_value = field[2]
 	slider.max_value = field[3]
 	slider.step = field[4]
-	slider.add_theme_stylebox_override("grabber_area",Hud.box(Hud.ORANGE,4))
-	slider.add_theme_stylebox_override("grabber_area_highlight",Hud.box(Hud.ORANGE,4))
+	slider.add_theme_stylebox_override("slider",_paper_box(PAPER_MID,3))
+	slider.add_theme_stylebox_override("grabber_area",_paper_box(ORANGE,3))
+	slider.add_theme_stylebox_override("grabber_area_highlight",_paper_box(ORANGE,3))
 	slider.value_changed.connect(_change.bind(key))
 	row.add_child(slider)
 	sliders[key] = slider
 	var value := Label.new()
 	value.custom_minimum_size.x = 118
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value.add_theme_color_override("font_color",INK)
 	row.add_child(value)
 	readouts[key] = value
 	var undo := _button(row,"↺",_change.bind(defaults[key],key))
