@@ -9,6 +9,7 @@ var clips:Dictionary={}
 var rest_p:Array[Vector3]=[]
 var rest_q:Array[Quaternion]=[]
 var rest_s:Array[Vector3]=[]
+var _all_bones:Array[int]=[]
 var phase:=0.0
 var idle_time:=0.0
 var turn_phase:=0.0
@@ -50,6 +51,7 @@ func refine_support(skeleton:Skeleton3D,dt:float,v:Vector3,turn_rate:float,allow
 func configure(skeleton:Skeleton3D,library:AnimationLibrary)->void:
  sk=skeleton;bank=library;motion_scale=sk.motion_scale
  clips.clear();rest_p.clear();rest_q.clear();rest_s.clear()
+ _all_bones.clear()
  _spine=sk.find_bone("Spine")
  if _spine>=0 and sk.get_bone_parent(_spine)>=0:
   _spine_parent_rest=sk.get_bone_global_rest(sk.get_bone_parent(_spine)).basis.orthonormalized().get_rotation_quaternion()
@@ -57,6 +59,7 @@ func configure(skeleton:Skeleton3D,library:AnimationLibrary)->void:
  _idle.configure(sk)
  reset()
  for i in range(sk.get_bone_count()):
+  _all_bones.append(i)
   var rest:=sk.get_bone_rest(i)
   rest_p.append(rest.origin);rest_q.append(rest.basis.get_rotation_quaternion());rest_s.append(rest.basis.get_scale())
  for name in bank.get_animation_list():
@@ -135,7 +138,17 @@ func _time_for(name:String,a:Animation)->float:
  if name.begins_with('turn'):return turn_phase*a.length
  return phase*a.length
 
+const FULL_POSE:Array[int]=[]
+
 func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.0,idle_allowed:bool=false)->Dictionary:
+ return _sample(dt,local_velocity,aiming,turn_rate,idle_allowed,FULL_POSE)
+
+# Candidate search reads only local leg rotations. Never publish this partial
+# pose to the skeleton. The winning phase goes through sample() as usual.
+func match_rotations(velocity:Vector3,aiming:bool,turn_rate:float,bones:Array[int])->Array[Quaternion]:
+ return _sample(0.0,velocity,aiming,turn_rate,false,bones).rotations
+
+func _sample(dt:float,local_velocity:Vector3,aiming:bool,turn_rate:float,idle_allowed:bool,bones:Array[int])->Dictionary:
  if sk==null:return {}
  var velocity:=local_velocity
  var speed:=Vector2(velocity.x,velocity.z).length()
@@ -171,7 +184,17 @@ func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.
  var choice:=choose_ground(velocity,aiming,turn_rate,walk_activation)
  var weights:Dictionary=choice.weights
  if dt>0.:phase=fposmod(phase+float(choice.rate)*dt,1.0)
- var positions:Array[Vector3]=rest_p.duplicate();var rotations:Array[Quaternion]=rest_q.duplicate();var scales:Array[Vector3]=rest_s.duplicate()
+ var idle_weight:=float(weights.get(idle_clip,0.0))*idle_relaxation
+ # Relaxed idle also requires positions and scales up to the pelvis.
+ var matching:=not bones.is_empty()
+ var rotations_only:=matching and idle_weight<=.00001
+ var joints:Array[int]=_idle.leg_bones if matching else _all_bones
+ var positions:Array[Vector3]
+ var scales:Array[Vector3]
+ var rotations:Array[Quaternion]=rest_q.duplicate()
+ if not rotations_only:
+  positions=rest_p.duplicate()
+  scales=rest_s.duplicate()
  var done:=0.0;var max_weight:=0.0;var dominant:=idle_clip
  for name in weights:
   var w:float=weights[name];if w<=0.0:continue
@@ -179,14 +202,20 @@ func sample(dt:float,local_velocity:Vector3,aiming:bool=false,turn_rate:float=0.
   var c:Dictionary=clips[name];var a:Animation=c.animation;var time:=_time_for(name,a)
   var p:PackedInt32Array=c.p;var q:PackedInt32Array=c.q;var s:PackedInt32Array=c.s
   var t:=w/(done+w)
-  for i in range(rest_p.size()):
+  if rotations_only:
+   for i in bones:
+    var joint:Quaternion=rest_q[i] if q[i]<0 else a.rotation_track_interpolate(q[i],time)
+    rotations[i]=rotations[i].slerp(joint,t).normalized()
+   done+=w
+   continue
+  for i in joints:
    var pp:Vector3=rest_p[i] if p[i]<0 else a.position_track_interpolate(p[i],time)*motion_scale
    var qq:Quaternion=rest_q[i] if q[i]<0 else a.rotation_track_interpolate(q[i],time)
    var ss:Vector3=rest_s[i] if s[i]<0 else a.scale_track_interpolate(s[i],time)
    positions[i]=positions[i].lerp(pp,t);rotations[i]=rotations[i].slerp(qq,t).normalized();scales[i]=scales[i].lerp(ss,t)
   done+=w
- var idle_weight:=float(weights.get(idle_clip,0.0))*idle_relaxation
- if idle_weight>.00001:_idle.apply(positions,rotations,scales,smoothstep(0.,1.,idle_weight))
+ if idle_weight>.00001:_idle.apply(positions,rotations,scales,smoothstep(0.,1.,idle_weight),matching)
+ if matching:return {"rotations":rotations}
  if _spine>=0 and _lean.length_squared()>.00000001:
   # Conjugate through the parent rest frame (no Euler assumptions about the
   # imported pelvis). Skin bind data and leg articulation remain unchanged.

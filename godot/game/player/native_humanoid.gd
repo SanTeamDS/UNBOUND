@@ -234,10 +234,10 @@ func _phase_matched_ground(reference:Dictionary,velocity:Vector3,aiming:bool,tur
 	for n in range(13):
 		var p:=old if n==12 else float(n)/12.0
 		_gait.phase=p
-		var candidate:Dictionary=_gait.sample(0.0,velocity,aiming,turn_rate)
+		var candidate:Array[Quaternion]=_gait.match_rotations(velocity,aiming,turn_rate,_leg_match)
 		var cost:=.012*absf(wrapf(p-old,-.5,.5))
 		for i in _leg_match:
-			var a:Quaternion=reference.rotations[i];var b:Quaternion=candidate.rotations[i]
+			var a:Quaternion=reference.rotations[i];var b:Quaternion=candidate[i]
 			cost+=1.0-absf(a.dot(b))
 		if cost<best_cost:best_phase=p;best_cost=cost
 	_gait.phase=best_phase

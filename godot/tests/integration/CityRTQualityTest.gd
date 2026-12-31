@@ -11,7 +11,25 @@ func read_frame(effect) -> void:
 	var data: PackedByteArray = effect._rd.buffer_get_data(effect._frame)
 	frame_read.emit.call_deferred(data.to_float32_array())
 
+func check_bounce_geometry() -> void:
+	var effect = preload("res://game/services/WetRoadRT.gd").new()
+	effect._meshes.append(PackedVector3Array([Vector3.ZERO,Vector3.RIGHT,Vector3.UP]))
+	effect._meshes.append(PackedVector3Array([Vector3.ZERO,Vector3.UP,Vector3.BACK]))
+	effect._static_mesh_count = 2
+	for slot in [1,0,1]:
+		effect._add_caster(slot,Transform3D.IDENTITY)
+	effect._colors.append(Color.RED) # Actor IDs also precede the static offsets.
+	var data: PackedFloat32Array = effect._pack_hit_data().to_float32_array()
+	assert(data[0] == 4 and data[16] == 1)
+	assert(data[20] == data[28])
+	for i in 3:
+		var start := 4 * (1 + int(data[20 + 4*i]))
+		var n := Vector3(data[start],data[start+1],data[start+2])
+		assert(n == (Vector3.BACK if i == 1 else Vector3.RIGHT))
+	print("PASS RTGI shared normals")
+
 func run() -> void:
+	check_bounce_geometry()
 	var world = load("res://game/World.tscn").instantiate()
 	root.add_child(world)
 	var menu = world.menu

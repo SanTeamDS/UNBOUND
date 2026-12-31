@@ -8,6 +8,7 @@ var spine := -1
 var neck := -1
 var head := -1
 var legs: Array[PackedInt32Array] = []
+var leg_bones: Array[int] = []
 var arms: Array[PackedInt32Array] = []
 var fingers := PackedInt32Array()
 var finger_weights := PackedFloat32Array()
@@ -52,6 +53,16 @@ func configure(sk: Skeleton3D) -> void:
 					# Relax the claw-like spread of the authored distal and
 					# middle joints, without a fully straight "T" hand.
 					finger_weights.append(.19 if digit=="Thumb" else (.24 if part=="Proximal" else .48))
+	# Only the two leg chains and their ancestors enter the pelvis solve.
+	# Keep the driver's original parent-first order.
+	leg_bones.clear()
+	for leg in legs:
+		for joint in leg:
+			var bone := joint
+			while bone >= 0 and not leg_bones.has(bone):
+				leg_bones.append(bone)
+				bone = parents[bone]
+	leg_bones.sort()
 
 func _fk(i:int,p:Array[Vector3],q:Array[Quaternion],s:Array[Vector3])->void:
 	var local:=Transform3D(Basis(q[i]).scaled(s[i]),p[i])
@@ -73,12 +84,15 @@ func _aim(i:int,old_axis:Vector3,new_axis:Vector3,p:Array[Vector3],q:Array[Quate
 	if old_axis.length_squared()<.000001 or new_axis.length_squared()<.000001:return
 	_set_global(i,Quaternion(old_axis.normalized(),new_axis.normalized())*_quat(i),p,q,s)
 
-func apply(p:Array[Vector3],q:Array[Quaternion],s:Array[Vector3],strength:float)->void:
+func apply(p:Array[Vector3],q:Array[Quaternion],s:Array[Vector3],strength:float,legs_only:=false)->void:
 	var w:=clampf(strength,0.,1.)
 	if hips<0 or w<=.00001:return
 	for leg in legs:
 		if leg.has(-1):return
-	for i in p.size():_fk(i,p,q,s)
+	if legs_only:
+		for i in leg_bones:_fk(i,p,q,s)
+	else:
+		for i in p.size():_fk(i,p,q,s)
 	# Capture original contacts and bend planes before lifting the pelvis.
 	var foot_targets:Array[Transform3D]=[]
 	var knee_poles:Array[Vector3]=[]
@@ -137,7 +151,10 @@ func apply(p:Array[Vector3],q:Array[Quaternion],s:Array[Vector3],strength:float)
 	var shift:=horizontal+Vector3.UP*(maxf(0.,rise)*w)
 	var parent_basis:=globals[parents[hips]].basis if parents[hips]>=0 else Basis.IDENTITY
 	p[hips]+=parent_basis.inverse()*shift
-	_branch(hips,p,q,s)
+	if legs_only:
+		for i in leg_bones:_fk(i,p,q,s)
+	else:
+		_branch(hips,p,q,s)
 	for i in 2:
 		var leg:=legs[i]
 		var a:=globals[leg[0]].origin
@@ -159,6 +176,7 @@ func apply(p:Array[Vector3],q:Array[Quaternion],s:Array[Vector3],strength:float)
 		# A neutral knee must not take away the source heel/toe roll.
 		_set_global(leg[2],target.basis.orthonormalized().get_rotation_quaternion(),p,q,s)
 
+	if legs_only:return
 	# Keep the tiny source shoulder and breathing movements. Relax just
 	# enough elbow flexion to remove a permanent ready stance.
 	for arm in arms:

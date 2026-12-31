@@ -72,5 +72,10 @@ func run() -> void:
 	w.vehicle_audio.bind_vehicle(null)
 	w.queue_free()
 	await process_frame
+	# Fixed simulation frames can finish before the audio mixer releases stopped voices.
+	var deadline := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < deadline:
+		OS.delay_msec(4)
+		await process_frame
 	print("G6 failures ", failures)
 	quit(int(failures > 0))

@@ -5,6 +5,10 @@ var _angle := 0.0
 func reset() -> void:
 	_angle = 0.0
 
+# Gentle intervention on entry, full recovery authority for a large slide.
+func recovery_gain(beta: float, strength: float) -> float:
+	return lerpf(strength, 1.0, smoothstep(0.13, 0.31, absf(beta))) if strength > 0 else 0.0
+
 # A held turn button requests a sustained slide. Anticipate its growth
 # from yaw in excess of the turn rate the road can support.
 func catch_amount(speed: float, beta: float, yaw: float, steer: float, strength: float) -> float:
@@ -14,6 +18,10 @@ func catch_amount(speed: float, beta: float, yaw: float, steer: float, strength:
 	var predicted := absf(beta) + 0.30 * growth
 	var slow := 1.0 - smoothstep(6.0, 10.0, speed)
 	predicted += 0.12 * slow * maxf(0.0, signf(beta) * yaw) * smoothstep(0.0, 0.12, absf(beta))
+	# Give a sustained deep input more angle at road speed. Keep full
+	# recovery once rotation outruns the supported yaw rate.
+	var intent := smoothstep(0.45, 1.0, absf(steer)) * smoothstep(10.0, 16.0, speed)
+	predicted -= 0.245 * intent * (1.0 - smoothstep(0.20, 0.65, growth))
 	return smoothstep(0.06, 0.32, predicted) * smoothstep(3.0, 5.0, speed) * strength
 
 # Reserve some lateral grip once the rear wheels spin. The engine ramp
@@ -48,3 +56,42 @@ func align(dt: float, speed: float, front_speed: float, beta: float,
 	var response := 0.008 if drive == 0.0 else lerpf(0.024, 0.040, drive)
 	_angle = lerpf(_angle, target, 1.0 - exp(-maxf(dt, 0.0) / response))
 	return _angle
+
+# Let a brief pull initiate rotation before easing into the catch.
+# A slow car has less time to spare before its forward speed collapses.
+func release_lock(speed: float, beta: float, yaw: float, steer: float,
+		strength: float, hand: float, drive: float, wet: float) -> float:
+	var release := catch_amount(speed, beta, yaw, steer, 1.0)
+	var rolling := smoothstep(10.0, 15.0, speed)
+	if hand > 0.1:
+		# Let the driver initiate rotation. Anticipate a fast spin earlier,
+		# especially when forward speed is already falling.
+		var turning := maxf(0.0, signf(beta) * yaw)
+		var onset := smoothstep(0.06, 0.24, absf(beta) + 0.06 * turning)
+		var deep := smoothstep(0.85, 1.0, absf(steer)) * smoothstep(10.0, 15.0, speed)
+		var entry := smoothstep(0.055, 0.12, absf(beta)) * (1.0 - smoothstep(0.13, 0.23, absf(beta)))
+		onset *= 1.0 - deep * lerpf(0.28, 0.10, smoothstep(16.0, 20.0, speed)) * entry
+		# Keep more yaw reserve on wet pavement at low speed.
+		var delay := smoothstep(4.0 + 4.0 * wet, 10.0 + 3.0 * wet, speed)
+		return release * lerpf(1.0, onset, delay)
+	# On dry, slow entries leave room for power to develop the slide.
+	var low := smoothstep(7.0, 10.0, speed) * (1.0 - rolling) * (1.0 - wet)
+	var opening := smoothstep(0.7, 1.0, absf(steer)) * (1.0 - smoothstep(0.14, 0.27, absf(beta)))
+	release *= 1.0 - 0.45 * low * opening
+	return release * lerpf(1.0, strength, rolling) * smoothstep(0.0, 0.08, drive)
+
+# Follow the velocity at the front axle. Ease out when yaw reverses,
+# and give opposite lock back to the driver as soon as they take over.
+func slide_align(dt: float, speed: float, front_speed: float, beta: float, yaw: float,
+		steer: float, release: float, slide: float, front_drive: float, drive: float, wet: float) -> float:
+	var intent := steer * (1.0 - release)
+	var angle := align(dt, speed, front_speed, beta, intent, slide, front_drive)
+	if front_drive == 0.0:
+		var damping := clampf(yaw * 0.12 - signf(beta) * 0.11, -0.22, 0.22) + (intent - steer) * 0.13
+		var bias := damping * slide * drive * (1.0 - absf(intent)) * smoothstep(0.10, 0.25, absf(beta))
+		angle = signf(angle) * maxf(0.0, absf(angle) + signf(angle) * bias)
+	var unwind := maxf(0.0, -signf(beta) * yaw)
+	angle *= 1.0 - 0.65 * smoothstep(0.35, 1.1, unwind) * wet
+	if intent * beta > 0.0:
+		angle *= 1.0 - smoothstep(0.0, 0.35, absf(intent))
+	return angle

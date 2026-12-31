@@ -2,11 +2,13 @@ extends RefCounted
 
 const Wheel = preload("Wheel.gd")
 const OFFROAD_TIRE := 2
+var _road_gain := 0.0
 var _reserve := 1.0
 var _scrub := 0.0
 var _transfer := 0.0
 
 func reset() -> void:
+	_road_gain = 0.0
 	_reserve = 1.0
 	_scrub = 0.0
 	_transfer = 0.0
@@ -96,3 +98,29 @@ func update(dt: float, speed: float, steer: float, beta: float, lock: float,
 	if steer * beta > 0.0:
 		blend *= 1.0 - smoothstep(0.04, 0.30, absf(beta)) * smoothstep(0.0, 0.15, absf(steer))
 	return base * (1.0 - 0.45 * blend * (1.0 - _reserve))
+
+
+# At speed the geometric steering angle shrinks faster than tire slip
+# needed for cornering. Add lock only on a loaded, dry road with margin.
+func road_angle(dt: float, speed: float, steer: float, beta: float, yaw: float,
+		base: float, comfort: bool, wheels: Array[Wheel], wetness: float) -> float:
+	var onset := 28.0 if wheels[0].tire_kind == OFFROAD_TIRE else 24.0
+	var demand := smoothstep(0.18, 0.90, absf(steer)) * smoothstep(onset, 40.0, speed)
+	if demand <= 0.0 or wetness > 0.0 or steer * yaw > 0.0 or steer * beta > 0.0:
+		_road_gain = 0.0
+		return base
+	for wheel in wheels:
+		if not wheel.grounded or wheel.surface != "dry" or wheel.limit_n <= 0.0 or wheel.load_n <= 0.0:
+			_road_gain = 0.0
+			return base
+	var left := wheels[0]
+	var right := wheels[1]
+	var usage := (left.force.length() + right.force.length()) / (left.limit_n + right.limit_n)
+	var slip := maxf(absf(left.slip_angle), absf(right.slip_angle))
+	var reserve := (1.0 - smoothstep(0.68, 0.92, usage)) * (1.0 - smoothstep(0.085, 0.14, slip))
+	var worst := maxf(left.force.length() / left.limit_n, right.force.length() / right.limit_n)
+	reserve *= 1.0 - smoothstep(0.85, 0.98, worst)
+	reserve *= 1.0 - smoothstep(0.035, 0.075, absf(beta))
+	# Filter measured feedback, never the driver's release or change of sign.
+	_road_gain = lerpf(_road_gain, reserve, 1.0 - exp(-dt / 0.09))
+	return base * (1.0 + (0.62 if comfort else 0.44) * demand * _road_gain)

@@ -7,7 +7,7 @@ const SPORT := {
 }
 
 const DRIFT := {
-	"falloff": 0.0112, "countersteer": 0.0, "rack_rate": 1.30,
+	"falloff": 0.0112, "countersteer": 0.35, "rack_rate": 1.30,
 	"throttle_rate": 2.65, "esc_threshold": 0.36, "tcs_onset": 0.16,
 	"up_margin": 240.0, "down_rpm": 2700.0,
 }

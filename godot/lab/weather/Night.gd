@@ -31,12 +31,16 @@ var _clouds := 0.0
 var _wet := 0.0
 var _level := 1
 var _dark := false
+var _sky_weather := Vector3.INF
+var _sky_light := Vector3.INF
 
 func bind(lab: Node) -> void:
 	host = lab
 	sun = lab.get_node("Sun")
 	env = lab.get_node("World").environment
 	sky = env.sky.sky_material
+	_sky_weather = Vector3.INF
+	_sky_light = Vector3.INF
 	day_rotation = sun.rotation
 	day_color = sun.light_color
 	day_energy = sun.light_energy
@@ -94,9 +98,14 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	_wet = clampf(wet, 0.0, 1.0)
 	_level = clampi(quality, 0, 2)
 	_dark = _cycle_dark if _mode == CYCLE else night
-	sky.set_shader_parameter("night", _dark)
-	sky.set_shader_parameter("cloud_cover", _clouds)
-	sky.set_shader_parameter("detail", _level)
+	# Reapplying vehicle or view settings must not invalidate sky radiance.
+	# Keep the dynamic light and weather inputs independent.
+	var weather := Vector3(float(_dark), _clouds, _level)
+	if _sky_weather != weather:
+		sky.set_shader_parameter("night", _dark)
+		sky.set_shader_parameter("cloud_cover", _clouds)
+		sky.set_shader_parameter("detail", _level)
+		_sky_weather = weather
 	# VehicleView owns visibility, including the manual L override.
 	for beam: SpotLight3D in host.view.beams:
 		beam.light_color = Color("fff3dc")
@@ -136,9 +145,12 @@ func _update_light() -> void:
 	if env.volumetric_fog_enabled:
 		env.volumetric_fog_density = 0.00022 + 0.00055 * evening + 0.0032 * _clouds
 		env.volumetric_fog_albedo = Color("e4edff").lerp(twilight, 0.24 * evening)
-	sky.set_shader_parameter("twilight", evening * (1.0 - moon))
-	sky.set_shader_parameter("morning", morning)
-	sky.set_shader_parameter("moon_weight", moon)
+	var lighting := Vector3(evening * (1.0 - moon), float(morning), moon)
+	if _sky_light != lighting:
+		sky.set_shader_parameter("twilight", evening * (1.0 - moon))
+		sky.set_shader_parameter("morning", morning)
+		sky.set_shader_parameter("moon_weight", moon)
+		_sky_light = lighting
 	for beam: SpotLight3D in host.view.beams:
 		beam.light_energy = lerpf(5.0, 11.0, lamps) * (1.0 + 0.04 * _wet)
 	host.view.rear.emission = rear_emission.lerp(Color(1.65, 0.10, 0.035), lamps)

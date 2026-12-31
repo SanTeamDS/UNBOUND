@@ -10,6 +10,7 @@ uniform vec3 direction;
 varying flat float transmission;
 uniform vec3 eye;
 uniform vec3 tint;
+uniform bool shafts;
 varying flat vec2 disk;
 
 void vertex() {
@@ -50,6 +51,18 @@ void fragment() {
 	float veil = exp(-7.5*r) * (1.0-smoothstep(0.33,0.5,r));
 	float streak = exp(-abs(p.y)*165.0) * exp(-abs(p.x)*9.0);
 	float edge = min(min(disk.x,disk.y),min(1.0-disk.x,1.0-disk.y));
-	ALBEDO = tint * (0.32*veil + 0.20*streak);
-	ALPHA = transmission * open * smoothstep(0.0,0.07,edge);
+	float rays = 0.0;
+	if (shafts && edge > 0.0 && r < 0.49) {
+		// Integrate visible sky towards the disk. Partial occlusion by
+		// trees and roof edges breaks the veil into light shafts.
+		vec2 step_uv = (SCREEN_UV-disk)/12.0;
+		float jitter = fract(52.982 * fract(dot(FRAGCOORD.xy,vec2(0.06711,0.00584))));
+		for (int i=0; i<12; i++) {
+			rays += sky_at(disk + step_uv*(float(i)+jitter));
+		}
+		rays *= 1.0/12.0;
+		rays *= (1.0-smoothstep(0.10,0.49,r)) * (0.45+0.55*open);
+	}
+	ALBEDO = tint * ((0.30*veil + 0.15*streak)*open + 0.15*rays);
+	ALPHA = transmission * smoothstep(0.0,0.07,edge);
 }

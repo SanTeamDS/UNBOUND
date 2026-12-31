@@ -81,7 +81,9 @@ func run() -> void:
 						if mode=="rt" and night:
 							var count: int = w.presentation.road_rt._local_lights.size()/12
 							print(angle," RT sources ",count)
-							assert(count==(6 if angle=="night" else 4) and not w.view.beams[0].shadow_enabled)
+							assert(count==(6 if angle=="night" else 4))
+							for beam in w.view.beams:
+								assert(beam.shadow_enabled, "Direct lighting still needs spot maps")
 						print(angle," beam ",w.view.beams[0].is_visible_in_tree()," map ",w.view.beams[0].shadow_enabled)
 						root.get_texture().get_image().save_png(out.path_join(mode+"-"+angle+".png"))
 	menu._change(0,"night")

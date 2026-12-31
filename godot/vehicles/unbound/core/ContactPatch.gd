@@ -24,6 +24,9 @@ static func _curve_scale(demand: float, curve: Vector4) -> float:
 		var extension := demand - linear
 		return 1.0 - extension * extension / (2.0 * (curve.x - linear) * demand)
 	var excess := demand - curve.x
+	# Progressive tread breakaway. Flatten the initial drop but retain
+	# the calibrated fully sliding coefficient and peak location.
+	excess *= 1.0 - 0.30 / (1.0 + excess * excess)
 	return (curve.y + (1.0 - curve.y) / (1.0 + excess * excess * curve.z)) / demand
 
 # Beyond peak driving slip, tread renewal is set by the faster belt.
@@ -39,6 +42,14 @@ func solve(ratio: float, side: float, stiffness: float, limit: float,
 	var scale := _curve_scale(magnitude, curve)
 	var ceiling := magnitude * scale if magnitude > curve.x else 1.0
 	available = minf(ceiling, lerpf(available, ceiling, recovery))
-	if magnitude * scale > available:
-		scale = available / magnitude
+	# Round the crossover between the recovering limit and elastic force.
+	# Shrink the blend to zero at equilibrium to preserve the static curve.
+	if available < ceiling:
+		var width := minf(0.055, ceiling - available)
+		var over := magnitude * scale - available
+		if over >= width:
+			scale = available / magnitude
+		elif over > -width:
+			var delta := width + over
+			scale -= delta * delta / (4.0 * width * magnitude)
 	return demand * (limit * scale)

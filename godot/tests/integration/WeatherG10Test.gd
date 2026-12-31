@@ -21,8 +21,23 @@ func run() -> void:
 	w.menu.state.merge({"weather":0,"night":0,"city_detail":2,"weather_fx":2},true)
 	w.menu._apply()
 	check(pools.level == 0.0 and d.road_finish.next_pass == null, "Dry World")
+	rain.prepare_effects()
+	var batches := [rain._fall, rain._glass, rain._spray, rain._wipers]
+	var prepared: AudioStream = rain._prepared_sound
+	var prepared_shader: Shader = rain._fall.material_override.shader
+	var rng_state: int = rain._rng.state
+	rain.prepare_effects()
+	check(batches == [rain._fall, rain._glass, rain._spray, rain._wipers] and
+			rain._rng.state == rng_state, "Repeated preparation keeps batches and random sequence")
+	check(not rain._fall.visible and not rain._glass.visible and not rain._spray.visible and
+			not rain._sound.playing and rain._sound.stream == null, "Dry preparation has no rain or audio")
+	check(prepared == rain._prepared_sound and (w.menu.state.road_volume == 0 or prepared != null),
+			"Prepared rain clip reused without starting playback")
 	w.menu.state.weather = 3
 	w.menu._apply()
+	check(rain._fall == batches[0] and rain._glass == batches[1] and rain._spray == batches[2] and
+			rain._fall.multimesh.visible_instance_count == 6800, "Full rain reuses prepared effects")
+	check(rain._fall.material_override.shader == prepared_shader, "No shader switch on first storm")
 	check(w.car.road_wetness == 1.0 and pools.depth_mm(center,1.0) == 0.0, "Surface film precedes pools")
 	w._dry_road(2.7)
 	var low: float = pools.depth_mm(center,1.0)
@@ -93,8 +108,17 @@ func run() -> void:
 	check(pools.level == 0.0 and d.cover.plaza.material == d.cover.dry_plaza and not rain._spray.visible, "Dry reset")
 	w.select_map(1)
 	check(rain._cover == null, "Empty map releases cover")
+	var clip: WeakRef = weakref(prepared) if prepared else null
+	prepared = null
 	w.vehicle_audio.bind_vehicle(null)
 	w.queue_free()
 	await process_frame
+	# Dummy audio runs on wall time even when fixed FPS advances the scene
+	# faster. Let the mixer retire stopped vehicle and rain playbacks.
+	var deadline := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < deadline:
+		OS.delay_msec(4)
+		await process_frame
+	check(clip == null or clip.get_ref() == null, "Rain clip released after world teardown")
 	print("G10 failures ",failures)
 	quit(int(failures>0))

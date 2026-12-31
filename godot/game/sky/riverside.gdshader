@@ -44,7 +44,8 @@ void sky() {
 			sun = normalize(vec3(morning ? -0.326 : 0.326, 0.087 - 0.48 * dark, -0.946));
 		}
 		float facing = clamp(dot(v, sun), 0.0, 1.0);
-		day = photo * vec3(0.87, 0.96, 1.08);
+		day = photo * mix(vec3(0.87,0.96,1.08),vec3(0.56,0.81,1.14),
+			(1.0-cloud)*smoothstep(0.04,0.55,h));
 		float halo = pow(facing, 8.0);
 		// WorldPresentation already fades twilight by the lunar weight.
 		// Keep the remaining daylight warm until mix(day, lunar, dark).
@@ -53,13 +54,22 @@ void sky() {
 		float rim = 4.0 * density * (1.0 - density);
 		if (evening > 0.0) {
 			// A broad rose band above a thin, sun-facing layer of gold.
-			vec3 zenith = morning ? vec3(0.045,0.12,0.28) : vec3(0.026,0.066,0.18);
-			vec3 rose = morning ? vec3(0.78,0.41,0.39) : vec3(0.70,0.215,0.215);
-			float haze = exp(-5.3*h);
+			vec3 zenith = morning ? vec3(0.042,0.14,0.34) : vec3(0.016,0.045,0.165);
+			vec3 rose = morning ? vec3(0.86,0.37,0.32) : vec3(0.84,0.135,0.115);
+			float haze = exp(-6.8*h);
 			vec3 dusk = mix(zenith, rose, haze * (0.72 + 0.28*facing));
 			dusk += amber * low * (0.20 + 2.35*halo);
 			vec3 shade = zenith + rose * (0.12 + 0.48*haze);
-			shade += amber * min(photo.r, 1.2) * (0.16 + 0.75*halo);
+			shade += amber * min(photo.r, 1.2) * (0.12 + 0.42*halo);
+			// Sample towards the sun to distinguish lit edges from dense cores.
+			if (detail > 0) {
+				vec2 shift = vec2(0.0,0.012);
+				float above = textureLod(hemisphere,b+shift,1.0).r;
+				if (!AT_CUBEMAP_PASS) above = mix(textureLod(hemisphere,a+shift,1.0).r,above,blend);
+				float edge = smoothstep(0.02,0.38,photo.r-above);
+				shade *= 1.0-0.44*density;
+				shade += amber * edge * (0.28+1.3*halo);
+			}
 			dusk = mix(dusk, shade, cloud * (0.9 - 0.48*low));
 			day = mix(day, dusk, evening);
 		}
@@ -86,9 +96,20 @@ void sky() {
 		if (!AT_CUBEMAP_PASS) {
 			thickness = mix(smoothstep(0.12,0.95,textureLod(hemisphere,a+offset,1.0).r), thickness, blend);
 		}
-		float opacity = mix(0.20*thickness, 1.0, storm);
+		float opacity = mix(0.14*thickness, 1.0, storm);
+		if (detail > 0 && !AT_CUBEMAP_PASS) {
+			// Higher cirrus traverse the sky more slowly than the low deck.
+			vec2 cirrus_a = cloud_uv(v,(phase-0.5)*0.88) + vec2(0.26,0.0);
+			vec2 cirrus_b = cloud_uv(v,(fract(phase+0.5)-0.5)*0.88) + vec2(0.26,0.0);
+			float wisp = smoothstep(0.22,0.95,mix(textureLod(hemisphere,cirrus_a,2.0).r,
+				textureLod(hemisphere,cirrus_b,2.0).r,blend));
+			float gap = 1.0 - smoothstep(0.15,0.82,thickness);
+			vec3 silk = mix(vec3(0.88,0.93,1.0),amber,twilight);
+			result = mix(result,silk,0.18*wisp*gap*(1.0-cloud)*(1.0-dark)*smoothstep(0.06,0.4,h));
+		}
 		vec3 overcast = mix(vec3(0.61,0.70,0.82),vec3(0.14,0.18,0.24),storm);
 		overcast *= 0.72 + 0.58*thickness + 0.34*min(photo.r,1.0);
+		overcast *= mix(1.0,0.68+0.52*thickness+0.45*low,storm);
 		// The storm deck stays blue-grey overhead, with residual warmth below.
 		vec3 rain_tint = mix(vec3(0.43,0.49,0.68), vec3(1.04,0.59,0.40), low);
 		overcast *= mix(mix(vec3(1.0),rain_tint,twilight),vec3(0.065,0.092,0.15),dark);

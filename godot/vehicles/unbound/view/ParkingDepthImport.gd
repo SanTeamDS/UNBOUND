@@ -2,6 +2,7 @@
 extends EditorScenePostImport
 ## Bake position-only casters once, leaving the GLB and visible surfaces intact.
 ## Never combine glass with opaque geometry or different winding modes.
+const SHADOW_LOD_ERROR := 0.016
 
 func _post_import(scene: Node) -> Object:
 	var shell := scene.get_node_or_null("Shell") as MeshInstance3D
@@ -45,6 +46,7 @@ func _post_import(scene: Node) -> Object:
 func _merge(result: ArrayMesh, depth: ArrayMesh, raw: Array, ids: Array) -> void:
 	var vertices := PackedVector3Array()
 	var base := PackedInt32Array()
+	var reduced := PackedInt32Array()
 	for i in ids:
 		var arrays := depth.surface_get_arrays(i)
 		var offset := vertices.size()
@@ -52,11 +54,49 @@ func _merge(result: ArrayMesh, depth: ArrayMesh, raw: Array, ids: Array) -> void
 		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 		for k in indices.size(): indices[k] += offset
 		base.append_array(indices)
+		# Use at most one authored LOD per piece. Keep the original indices
+		# if the mesh has no level within the allowed geometric error.
+		var lods: Array = raw[i].get("lods",[])
+		var best := -1
+		for j in range(0,lods.size(),2):
+			if lods[j] <= SHADOW_LOD_ERROR and (best < 0 or lods[j] > lods[best]):
+				best = j
+		if best < 0:
+			reduced.append_array(indices)
+			continue
+		var bytes: PackedByteArray = lods[best+1]
+		var wide: bool = raw[i].vertex_count > 65536
+		var count := bytes.size() >> (2 if wide else 1)
+		for k in count:
+			reduced.append(offset + (bytes.decode_u32(4*k) if wide else bytes.decode_u16(2*k)))
+	# Pack the vertices referenced by the distant shadow level first.
+	# Both levels retain their original triangle order, winding and positions.
+	var remap := PackedInt32Array()
+	remap.resize(vertices.size())
+	remap.fill(-1)
+	var packed := PackedVector3Array()
+	var positions := {}
+	if reduced.size() < base.size():
+		_reindex(reduced, vertices, remap, packed, positions)
+	_reindex(base, vertices, remap, packed, positions)
+	print("Parking shadow vertices ",vertices.size()," -> ",packed.size())
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_VERTEX] = packed
 	arrays[Mesh.ARRAY_INDEX] = base
-	# The imported shadow mesh already carries authored LOD data on the visible
-	# asset. Rebuilding those LOD index buffers here duplicates the caster's
-	# memory and adds no useful silhouette quality for these distant vehicles.
-	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	var levels := {}
+	if reduced.size() < base.size():
+		levels[SHADOW_LOD_ERROR] = reduced
+	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],levels)
+
+func _reindex(indices: PackedInt32Array, vertices: PackedVector3Array,
+		remap: PackedInt32Array, packed: PackedVector3Array, positions: Dictionary) -> void:
+	for i in indices.size():
+		var old := indices[i]
+		if remap[old] < 0:
+			var point := vertices[old]
+			if not positions.has(point):
+				positions[point] = packed.size()
+				packed.append(point)
+			remap[old] = positions[point]
+		indices[i] = remap[old]

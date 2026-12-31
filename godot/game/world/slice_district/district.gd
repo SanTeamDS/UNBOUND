@@ -5,6 +5,12 @@ const Palette=preload("res://game/world/slice_district/palette.gd")
 const PROP=preload("res://game/world/slice_district/loose_prop.gd")
 # Main cameras include layer 15. Rear-view cameras only see layer 1.
 const FINE_DETAIL := 1 << 14
+# Only fixed, opaque finishes with back-face culling and no vertex motion.
+# Wet roads, alpha masks, foliage and distance-limited details stay separate.
+const SHARED_DEPTH := [
+	"painted_matte", "painted_satin", "metalwork", "glazing", "cast",
+	"brick", "bricklit", "whitewash", "light",
+]
 var mat:Dictionary={};var geometry:Dictionary={};var batch:Dictionary={};var shape_cache:Dictionary={}
 var palette_lookup:Dictionary={}
 var vertex_tints:Dictionary={}
@@ -133,11 +139,22 @@ func _geom(kind:String,m:String,pos:Vector3,size:Vector3,angle:Basis,rank:int=0,
 	var t:=Transform3D(w.basis.scaled_local(size),w.origin)
 	var gx:=floori((w.origin.x+52)/34.0);var gz:=floori((w.origin.z+44)/30.0)
 	var sm:String=palette_lookup.get(m,m)
-	# These opaque, shadow-free cards have only two triangles each. Submit
-	# each atlas once. Keep LOD groups, foliage and blended panes spatial.
-	if rank == 0 and kind == "quad" and sm in ["storefront","signage"]:
+	# Keep each permanent crown and trunk together at its planted origin.
+	# A sector boundary could split one tree while grouping distant trees
+	# across the entire courtyard. Keep the existing LOD origins for rank 1.
+	if rank == 0 and sm in ["leaf", "bark"]:
+		gx = roundi(base_transform.origin.x * 100.0)
+		gz = roundi(base_transform.origin.z * 100.0)
+	# Sparse permanent surfaces cost more as one draw per sector. Keep
+	# distance-limited groups spatial so their visibility origins stay intact.
+	if rank == 0 and sm in ["storefront","signage","marking","setts","asphalt","brick","bricklit","whitewash","light"]:
 		gx = 0
 		gz = 0
+	# Group permanent opaque fittings by quadrant. Never move a distance
+	# cutoff by changing the bounds of rank 1/2 detail or moving foliage.
+	elif rank == 0 and sm in ["painted_matte","painted_satin","metalwork","glazing","cast"]:
+		gx = int(w.origin.x >= 0.0)
+		gz = int(w.origin.z >= 0.0)
 	var k:="%s/%s/%d/%d/%d"%[sm,kind,gx,gz,rank]
 	if tile >= 0:
 		# Stable across sector rebuilds, independent of the district decoration RNG.
@@ -333,6 +350,10 @@ func lamp(x:float,z:float,dir:float,real_light:bool)->void:
 		l.light_color = Color("#ffd3a0")
 		l.omni_range = 9
 		l.light_energy = 1.35
+		if RenderingServer.get_current_rendering_method() == "forward_plus":
+			l.omni_range = 10.5
+			l.omni_attenuation = 1.65
+			l.light_specular = 0.72
 		l.shadow_enabled = false
 		l.distance_fade_enabled = true
 		l.distance_fade_begin = 22
@@ -490,6 +511,9 @@ func setup(actor:Node3D)->void:
 	batches += 1
 	cover.finish(mat.setts)
 	street.finish(self, road_finish, mat.setts, road_paint)
+	# Opaque static boxes and cylinders have identical depth passes
+	# regardless of albedo. Keep their visible materials and RT inputs.
+	var casters: Dictionary = {}
 	for k:String in batch:
 		var p:=k.split("/");var kind:String=p[1];var material:String=p[0];var rank:=int(p[4])
 		var transforms: Array = batch[k]
@@ -524,8 +548,37 @@ func setup(actor:Node3D)->void:
 		if kind == "box" and material in ["brick","bricklit","cast","whitewash"]:
 			surface_batches[node] = material
 		if kind in ["quad","marking"] or rank>0:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if rank == 0 and kind in ["box","tube"] and material in SHARED_DEPTH:
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			for pose: Transform3D in transforms:
+				# Tighter bounds than the color batches for light frusta.
+				# The middle key selects the original unit mesh.
+				var cell := Vector3i(floori((pose.origin.x + 48.0) / 32.0),
+						int(kind == "tube"), floori((pose.origin.z + 42.0) / 28.0))
+				if not casters.has(cell):
+					casters[cell] = []
+				casters[cell].append(pose)
 		add_child(node);batches+=1;if rank>0:detail_nodes.append(node)
+	for cell: Vector3i in casters:
+		_add_shadow_batch(geometry.box if cell.y == 0 else geometry.tube, casters[cell])
 	batch.clear();vertex_tints.clear();facade_data.clear();_rain_setup();_select_surfaces();apply_modes()
+
+func _add_shadow_batch(mesh: Mesh, poses: Array) -> void:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = poses.size()
+	for i in poses.size():
+		mm.set_instance_transform(i, poses[i])
+	var caster := MultiMeshInstance3D.new()
+	caster.name = "DistrictShadow_%d" % batches
+	caster.multimesh = mm
+	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	caster.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	if "--capture-layout" in OS.get_cmdline_user_args():
+		caster.set_meta("qa_cpu_layout", poses)
+	add_child(caster)
+	batches += 1
 
 func _select_surfaces() -> void:
 	var forward := RenderingServer.get_current_rendering_method() == "forward_plus"
@@ -587,29 +640,36 @@ func apply_modes()->void:
 	foliage.set_shader_parameter("flutter",detail > 0)
 	if road_paint:
 		road_paint.set_shader_parameter("detailed",detail == 2)
-	_update_wet_materials()
 	for n in detail_nodes:n.visible=int(n.get_meta("rank"))<=density
 	for key in ["brick","bricklit","cast","whitewash","setts","asphalt"]:
 		Palette.set_detail(mat[key], detail)
-	for key in ["light","room"]:
-		mat[key].emission=Color("#edc28b");mat[key].emission_enabled=night_active and enable_lamps;mat[key].emission_energy_multiplier=1.6 if key=="light" else .45
-	mat.storefront.set_shader_parameter("night",night_active)
-	mat.storefront.set_shader_parameter("lights_on",night_active and enable_lamps)
-	mat.signage.set_shader_parameter("lights_on",night_active and enable_lamps)
 	mat.storefront.set_shader_parameter("detail",detail)
-	skyline.material.set_shader_parameter("lamps",enable_lamps)
+	_apply_conditions(true)
+
+func _apply_conditions(update_lights: bool) -> void:
+	_update_wet_materials()
 	var lit := night_active and enable_lamps
+	if update_lights:
+		for key in ["light","room"]:
+			mat[key].emission = Color("#edc28b")
+			mat[key].emission_enabled = lit
+			mat[key].emission_energy_multiplier = 1.6 if key == "light" else 0.45
+		mat.storefront.set_shader_parameter("night",night_active)
+		mat.storefront.set_shader_parameter("lights_on",lit)
+		mat.signage.set_shader_parameter("lights_on",lit)
+		skyline.material.set_shader_parameter("lamps",enable_lamps)
 	street.apply(road_finish,mat.setts,lit,enable_effects and detail > 0,rainfall)
 	if cover.tiles.next_pass != mat.setts.next_pass:
 		cover.tiles.next_pass = mat.setts.next_pass
-	if road_paint:
-		road_paint.set_shader_parameter("street_lit",lit)
-	else:
-		# Mobile batches road paint separately from the other tinted solids.
-		mat.road_lines.emission_enabled = lit
-		mat.road_lines.emission = Color("#d8c59d")
-		mat.road_lines.emission_energy_multiplier = 0.075
-	for l in lanterns:l.visible=night_active and enable_lamps
+	if update_lights:
+		if road_paint:
+			road_paint.set_shader_parameter("street_lit",lit)
+		else:
+			# Mobile batches road paint separately from the other tinted solids.
+			mat.road_lines.emission_enabled = lit
+			mat.road_lines.emission = Color("#d8c59d")
+			mat.road_lines.emission_energy_multiplier = 0.075
+		for l in lanterns: l.visible = lit
 	if is_instance_valid(rain):
 		rain.amount_ratio=[.42,.67,1.0][detail]*rainfall;rain.emitting=rainfall>0.0 and local_rain and enable_effects;rain.visible=rain.emitting
 		set_process(rain.emitting)
@@ -626,20 +686,22 @@ func apply_weather_state(night:bool,wet:float,rate:float,use_local_rain:bool=fal
 	# window emission, street lights, foliage visibility and texture filters.
 	var next_rate := clampf(rate, 0.0, 1.0)
 	var next_wet := clampf(wet, 0.0, 1.0)
-	if night == night_active and next_rate == rainfall and use_local_rain == local_rain:
-		if next_wet != wetness:
-			var transition := (wetness > 0.0) != (next_wet > 0.0)
-			wetness = next_wet
-			if transition:
-				_select_surfaces()
-			_update_wet_materials()
+	var changed_light := night != night_active
+	var changed_rain := next_rate != rainfall or use_local_rain != local_rain
+	if not changed_light and not changed_rain and next_wet == wetness:
 		return
+	var transition := (wetness > 0.0) != (next_wet > 0.0)
 	night_active = night
 	wetness = next_wet
 	rainfall = next_rate
 	local_rain = use_local_rain
-	_select_surfaces()
-	apply_modes()
+	# Only high-detail non-Forward+ facades change material when getting wet.
+	if transition and detail == 2 and RenderingServer.get_current_rendering_method() != "forward_plus":
+		_select_surfaces()
+	if changed_light or changed_rain:
+		_apply_conditions(changed_light)
+	else:
+		_update_wet_materials()
 func set_lamps_enabled(v:bool)->void:enable_lamps=v;apply_modes()
 func set_effects_enabled(v:bool)->void:enable_effects=v;apply_modes()
 

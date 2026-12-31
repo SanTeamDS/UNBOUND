@@ -23,17 +23,29 @@ func run() -> void:
 	p._wind = 0.999
 	p._gust = 0.0
 	p._update_atmosphere(1.0)
+	check(p._sent_gust == 0.0 and p._sent_sun != Vector4.INF, "First frame initializes global weather")
+	var sunlight: Vector4 = p._sent_sun
+	p._update_atmosphere(0.0)
+	check(p._sent_sun == sunlight, "Static sun remains stable")
 	check(is_equal_approx(p._wind,0.0005), "Wind wraps without resetting the gust")
 	check(p.env.fog_enabled and p.env.fog_depth_begin >= 10 and p.env.fog_sky_affect == 0, "Clear foreground and sky")
 	var dry: float = p.env.fog_density
 	var leaves := 0
 	var wood := 0
+	var crowns := 0
+	var trunks := 0
 	for node in d.plant_nodes:
+		if node.get_meta("rank") == 0:
+			if node.material_override == d.foliage and node.multimesh.instance_count == 90:
+				crowns += 1
+			elif node.material_override == d.mat.bark and node.multimesh.instance_count == 21:
+				trunks += 1
 		if node.material_override == d.foliage:
 			leaves += node.multimesh.instance_count
 		elif node.material_override == d.mat.bark:
 			wood += node.multimesh.instance_count
 	check(leaves == 1260 and wood == 189, "Nine trees, full leaf and branch batches")
+	check(crowns == 9 and trunks == 9, "Independent culling for each permanent crown and trunk")
 	check(d.foliage.get_shader_parameter("spray") == d.mat.leaf.albedo_texture, "Original alpha texture")
 	if forward:
 		var sky_map = p.sky.get_shader_parameter("hemisphere")
@@ -45,6 +57,7 @@ func run() -> void:
 	w.menu._apply()
 	p._update_atmosphere(0.5)
 	check(is_equal_approx(p._gust,0.2) and p.env.fog_density > dry, "Storm ramps wind and haze")
+	check(p._sent_gust == p._gust and p._sent_sun.w == 0.0, "Storm updates gust and extinguishes cloud shadows")
 	d.set_detail_level(0)
 	check(not d.foliage.get_shader_parameter("flutter"), "Economy skips leaf flutter")
 	d.set_detail_level(2)
@@ -67,4 +80,9 @@ func run() -> void:
 	w.vehicle_audio.bind_vehicle(null)
 	w.queue_free()
 	await process_frame
+	# Fixed simulation frames can finish before the audio mixer releases stopped voices.
+	var deadline := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < deadline:
+		OS.delay_msec(4)
+		await process_frame
 	quit(int(failures > 0))

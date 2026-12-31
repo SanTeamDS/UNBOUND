@@ -72,7 +72,7 @@ const GROUPS := {
 		"Автомобили и зеркала":["finish","coat","dirt","mirrors"],
 		"Освещение и отражения":["night","gi","ssil","ao","probe","ssr"],
 		"Тени":["shadow","distance","split","soft","contact"],
-		"Погода и эффекты":["weather","wipers","weather_fx","fog","tracks"],
+		"Погода и эффекты":["weather","weather_cycle","wipers","weather_fx","fog","tracks"],
 		"Постобработка":["exposure","auto_exposure","glow","color_grade","motion_blur"],
 	},
 	"Управление":{
@@ -185,6 +185,7 @@ const ROWS := {
 	"af":["Анизотропная фильтрация",["Выкл.","2×","4×","8×","16×"]],
 	"night":["Время суток",["День","Ночь","Рассвет","Закат","Цикл"]],
 	"weather":["Погода",["Сухо","После дождя","Дождь","Ливень"]],
+	"weather_cycle":["Смена погоды в городе",["Выкл.","Авто"]],
 	"wipers":["Дворники",["Авто","Выкл.","Медленно","Быстро"]],
 	"weather_fx":["Эффекты погоды",["Минимум","Средние","Высокие"]],
 	"fps":["Лимит FPS",[30,45,60,90,120,0]],
@@ -227,7 +228,7 @@ const ROWS := {
 	"aid_esc":["ESC · стабилизация",AID],
 	"aid_counter":["Контрруление",AID],
 	"aid_speed":["Адаптивный руль",AID],
-	"aid_drift":["Самовыравнивание в заносе",AID],
+	"aid_drift":["Помощь при заносе",AID],
 	"aid_parking":["Ослабление ручника",AID],
 	"aid_shift":["Удержание передачи в заносе · АКПП",AID],
 	"aid_start":["Смягчение старта",AID],
@@ -269,7 +270,7 @@ const DEFAULTS := {
 	"finish":1,"surface_detail":1,"dirt":0,"af":2,
 	"aid_abs":0,"aid_tcs":0,"aid_esc":0,"aid_counter":0,"aid_speed":0,"aid_drift":0,"aid_parking":0,"aid_shift":0,"aid_start":0,"aid_split":0,
 	"wipers":0,"adaptive":0,"mirrors":1,
-	"night":0,"weather":0,"weather_fx":1,
+	"night":0,"weather":0,"weather_cycle":0,"weather_fx":1,
 	"motion":10,"engine_volume":8,"road_volume":7,"effects_volume":8,
 	"vehicle":0,"passengers":0,"cargo":0,"drive":0,"telemetry":0,"manual":0,"steering":0,"tracks":2,"stats":0,"filter":1,"sharpness":2,
 	"vsync":1,"contact":1,"exposure":2,"fov":2,"sens":2,"pad_sens":2,"touch_sens":2,"touch":0,
@@ -282,6 +283,7 @@ var previous_water := 0.0
 var previous_pool := 0.0
 var previous_cycle_night := false
 var previous_phase := 0.0
+var previous_weather := []
 var previous_high := false
 var controls := {}
 var rt_fold: Control
@@ -805,6 +807,7 @@ func _sync_rt() -> void:
 
 func _build_rows(list: VBoxContainer, order: Array) -> void:
 	for key in order:
+		if key == "weather_cycle" and not lab.has_method("_advance_weather_cycle"): continue
 		if key == "sens" and OS.has_feature("mobile"): continue
 		if not forward and key in FORWARD_ONLY: continue
 		if key in RT_PARENT and not controls.has(RT_PARENT[key]): continue
@@ -1164,7 +1167,10 @@ func _change(index: int,key: String) -> void:
 		lab.car.set_manual(index == 1)
 		lab._read()
 		return
-	if key in ["night","weather","wipers"]:
+	if key in ["night","weather","weather_cycle","wipers"]:
+		if key == "weather" and controls.has("weather_cycle"):
+			state.weather_cycle = 0
+			controls.weather_cycle.select(0)
 		controls[key].select(index)
 		lab.apply_weather()
 		return
@@ -1316,6 +1322,7 @@ func open() -> void:
 	previous_cycle_night = lab.cycle_night
 	previous_high = lab.road_lights.high
 	previous_phase = lab.get_node("Night").get_cycle_phase()
+	if lab.has_method("weather_snapshot"): previous_weather = lab.weather_snapshot()
 	lab.pause_game(true)
 	show()
 	Motion.fade(sheet,0.2,0.32)
@@ -1677,6 +1684,7 @@ func _cancel() -> void:
 	lab.road_water = previous_water
 	lab.last_weather = state.weather
 	lab.cycle_night = previous_cycle_night
+	if not previous_weather.is_empty(): lab.restore_weather_snapshot(previous_weather)
 	_apply()
 	if lab.has_method("restore_pool_level"):
 		lab.restore_pool_level(previous_pool)

@@ -41,6 +41,26 @@ func run() -> void:
 			shell.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "Single grouped shadow caster " + adapter.body.name)
 		var count := 0
 		var glass := false
+		var simplified := false
+		for surface in caster.mesh.call("_get_surfaces"):
+			var lods: Array = surface.get("lods",[])
+			check(lods.size() <= 2, "At most one shadow LOD per surface")
+			if lods.size() == 2:
+				simplified = true
+				check(lods[1].size() < surface.index_data.size(), "Reduced shadow index buffer")
+				var indices: PackedByteArray = lods[1]
+				var wide: bool = surface.vertex_count > 65536
+				var next := 0
+				var compact := true
+				for byte_offset in range(0, indices.size(), 4 if wide else 2):
+					var index := indices.decode_u32(byte_offset) if wide else indices.decode_u16(byte_offset)
+					if index > next:
+						compact = false
+						break
+					if index == next:
+						next += 1
+				check(compact and next <= surface.vertex_count, "Shadow LOD uses a dense prefix")
+		check(simplified, "Imported shadow LOD " + adapter.body.name)
 		for i in shell.mesh.get_surface_count():
 			count += shell.mesh.surface_get_array_index_len(i)
 		for i in caster.mesh.get_surface_count():

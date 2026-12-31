@@ -14,6 +14,7 @@ var _lock := Mutex.new()
 var _poses: Array[Transform3D] = []
 var _visible := PackedByteArray()
 var _bones := PackedByteArray()
+var _built_bones := PackedByteArray()
 var _skin_pipeline: RID
 var _skin_set: RID
 var _palette: RID
@@ -109,6 +110,7 @@ func snapshot() -> void:
 	_lock.unlock()
 
 func prepare(rd: RenderingDevice, shapes: Array[RID], own: Callable) -> bool:
+	_built_bones = PackedByteArray()
 	for i in parts.size(): instances[i].blas = shapes[first_shape + i]
 	if corner_count:
 		var source := RDShaderSource.new()
@@ -154,7 +156,8 @@ func update(rd: RenderingDevice) -> bool:
 	for i in instances.size():
 		instances[i].transform = poses[i]
 		instances[i].mask = visibility[i]
-	if corner_count:
+	# Rigid motion still updates the TLAS below. Skin only on a pose change.
+	if corner_count and (_built_bones.is_empty() or bones != _built_bones):
 		rd.buffer_update(_palette, 0, bones.size(), bones)
 		var cmd := rd.compute_list_begin()
 		rd.compute_list_bind_compute_pipeline(cmd, _skin_pipeline)
@@ -163,6 +166,7 @@ func update(rd: RenderingDevice) -> bool:
 		rd.compute_list_dispatch(cmd, ceili(corner_count / 64.0), 1, 1)
 		rd.compute_list_end()
 		if rd.blas_build(_human) != OK: return false
+		_built_bones = bones
 	return rd.tlas_build(tlas, instances) == OK
 
 const SKIN := """

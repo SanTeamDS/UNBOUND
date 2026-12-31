@@ -16,6 +16,7 @@ var reverse_beams: Array[SpotLight3D] = []
 var cockpit: Cockpit
 var _lamp_state := -1
 var steering_wheel: Node3D
+var _rest_pose_synced := false
 var chassis: RigidBody3D
 var _finishes: Array[ShaderMaterial] = []
 var _amber_pass: ShaderMaterial
@@ -483,6 +484,11 @@ func _physics_process(_delta: float) -> void:
 				paint.set_shader_parameter("vehicle_speed", speed)
 				_paint_speed = speed
 			update_contamination(_delta, speed, _water)
+	# Keep the first stationary pose and refresh immediately on wake.
+	# Weather and paint above remain live while Jolt sleeps.
+	if chassis.sleeping and _rest_pose_synced:
+		return
+	_rest_pose_synced = chassis.sleeping
 	if steering_wheel:
 		steering_wheel.basis = Basis(Vector3(0,0.36,0.933).normalized(),-chassis.steering*5.0)
 	# Hub X survives wheel spin, so the caliper follows steering alone.

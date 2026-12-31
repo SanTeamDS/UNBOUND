@@ -38,6 +38,9 @@ func run() -> void:
 			check(menu.ROWS.has(key) and not seen.has(key), "Unique setting " + key)
 			seen[key] = true
 			var requires_rt: bool = key=="rt_master" or key in menu.RT_PARENT.values() or key in menu.RT_PARENT
+			if key == "weather_cycle" and not lab.has_method("_advance_weather_cycle"):
+				check(not menu.controls.has(key), "Weather cycle is city-only")
+				continue
 			if (not menu.forward and key in menu.FORWARD_ONLY) or (not city_rt and requires_rt):
 				check(not menu.controls.has(key), "Hidden unsupported setting " + key)
 				continue

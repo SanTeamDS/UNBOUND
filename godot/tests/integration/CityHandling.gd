@@ -47,6 +47,12 @@ func run() -> void:
 	world.restore_pool_level(0.0 if dry else 1.0)
 	for mode in [3, 1, 2]:
 		world.menu._change(mode, "drive")
+		if mode == 2 and args.has("soft"):
+			world.menu._change(3, "aid_counter")
+			world.menu._change(3, "aid_drift")
+			if world.car.get_assist_strength("counter") != 0.5 or world.car.get_assist_strength("drift") != 0.5:
+				push_error("Soft assists were not applied")
+				failures += 1
 		if not capture.is_empty():
 			await drive(mode, "hand" if mode == 2 else "pool", 7 if mode == 2 else 24)
 			continue
@@ -60,6 +66,8 @@ func run() -> void:
 			for speed in [7, 10]:
 				for scenario in ["hold", "hand", "pull"]:
 					await drive(mode, scenario, speed)
+				if args.has("partial"):
+					await drive(mode, "partial", speed)
 	out.flush()
 	if out.get_error() != OK:
 		failures += 1
@@ -105,10 +113,18 @@ func drive(mode: int, scenario: String, speed: int) -> void:
 	var deepest := 0.0
 	var held := 0
 	var input_seen := false
+	var sink: Callable = world.driver.command_sink
+	var pedal := 0.25 if scenario == "partial" else 1.0
+	if scenario == "partial":
+		# Keep the real steering filter and ownership checks. Simulate a
+		# quarter trigger at the boundary between DriverInput and World.
+		world.driver.command_sink = func(turn, gas, brake, hand):
+			sink.call(turn, gas * pedal, brake, hand)
 	var valid: bool = car.drive_mode == mode and is_equal_approx(car.road_wetness, 0.0 if dry else 1.0)
 	for tick in (90 if straight else 120):
 		var turn := (tick >= 30 and tick < 36) if straight else true
-		var hand := scenario in ["hand", "pull"] and tick >= 15 and tick < (24 if scenario == "hand" else 33)
+		var release := 24 if scenario == "hand" else (30 if scenario == "partial" else 33)
+		var hand := scenario in ["hand", "pull", "partial"] and tick >= 15 and tick < release
 		world.driver.held_mask = 4 | ((1 if straight else 2) if turn else 0) | (16 if hand else 0)
 		await physics_frame
 		if not touched and car.get_contact_count() > 0:
@@ -125,8 +141,8 @@ func drive(mode: int, scenario: String, speed: int) -> void:
 			depth = maxf(depth, wheel.depth_mm)
 			ground += int(wheel.grounded)
 		var w = car.wheels
-		input_seen = input_seen or (absf(car.steer) > 0.1 and car.throttle > 0.9)
-		valid = valid and car.throttle > 0.9
+		input_seen = input_seen or absf(car.steer) > 0.1
+		valid = valid and is_equal_approx(car.throttle, pedal)
 		valid = valid and ground == 4 and v.is_finite() and is_finite(yaw)
 		peak = maxf(peak, absf(beta))
 		lift = maxf(lift, car.hydro)
@@ -138,6 +154,7 @@ func drive(mode: int, scenario: String, speed: int) -> void:
 		out.store_csv_line(PackedStringArray([model,mode,scenario,speed,tick,car.position.x,car.position.z,v.length()*3.6,beta,yaw,heading,
 			rad_to_deg(car.steering),car.steer,car.throttle,car.engine_demand,rad_to_deg(w[0].slip_angle+w[1].slip_angle)/2,
 			rad_to_deg(w[2].slip_angle+w[3].slip_angle)/2,depth,car.hydro,car.get_contact_count(),ground,car.gear]))
+	world.driver.command_sink = sink
 	print(model, " ", mode, " ", scenario, " ", speed, " wet ", car.road_wetness, " heading ", heading)
 	if straight:
 		valid = valid and peak < 5 and absf(car.position.z - origin.z) < 1 and car.position.x < -10

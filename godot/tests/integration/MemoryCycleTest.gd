@@ -141,6 +141,13 @@ func run() -> void:
 		stress.queue_free()
 		await settle(30)
 		sample("finish")
+	# AudioServer releases stopped WAV playbacks on the mixer clock. Fixed
+	# simulation frames can all finish before even one dummy audio callback.
+	var deadline := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < deadline:
+		OS.delay_msec(4)
+		await process_frame
+	sample("drained")
 	check(int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)) == orphans, "no orphan nodes")
 	print("MEMORY_END failures=",failures)
 	quit(0 if failures == 0 else 1)

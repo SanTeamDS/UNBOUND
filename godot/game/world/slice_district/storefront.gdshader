@@ -55,5 +55,9 @@ void fragment() {
 	float distant = smoothstep(5.0, 17.0, ray.z);
 	ROUGHNESS = mix(0.18, 0.40, distant) + dust * 0.38 - 0.045 * wetness;
 	SPECULAR = mix(0.52, 0.36, distant) + 0.04 * wetness;
-	EMISSION = interior * transmission * (lamp + (night ? vec3(0.025) : vec3(0.37 - 0.16 * wetness)));
+	// A strip below the ceiling and softer falloff toward the sill.
+	float strip = 1.0 - smoothstep(0.0, 0.24, abs(sample_uv.y - 0.23));
+	float pool = 1.0 - smoothstep(0.18, 0.51, abs(p.x));
+	float gain = 1.05 + pool * (0.52 + 0.85 * strip - 0.38 * UV.y);
+	EMISSION = interior * transmission * (lamp * gain + (night ? vec3(0.025) : vec3(0.37 - 0.16 * wetness)));
 }

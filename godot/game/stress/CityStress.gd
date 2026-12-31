@@ -145,21 +145,59 @@ func _capture(index: int) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(capture_dir.path_join("lap%d.png" % (index+1)))
 
+# Hand off a complete lap. No scene objects or live buffers are shared.
+class Lap:
+	var samples: PackedFloat64Array
+	var index: int
+	var distance: float
+	var task := -1
+	var row: Dictionary
+
+	func calculate() -> void:
+		samples.sort()
+		var count := samples.size()
+		var total := 0.0
+		for value in samples: total += value
+		row = {"frames":count, "fps":count*1000.0/maxf(0.001,total),
+				"p50_ms":samples[ceili(count*0.50)-1], "p95_ms":samples[ceili(count*0.95)-1],
+				"p99_ms":samples[ceili(count*0.99)-1], "max_ms":samples[-1],
+				"over_33_ms":count-samples.bsearch(1000.0/30.0,false)}
+		samples = PackedFloat64Array()
+
+var _pending_laps: Array[Lap] = []
+
 func _record() -> void:
 	if samples.is_empty(): return
-	samples.sort()
-	var count := samples.size()
-	var total := 0.0
-	for value in samples: total += value
-	var avg := count*1000.0 / maxf(0.001,total)
-	var p50 := samples[ceili(count*0.50)-1]
-	var p95 := samples[ceili(count*0.95)-1]
-	var p99 := samples[ceili(count*0.99)-1]
-	rows.append({"stage":STAGES[stage],"frames":count,"fps":avg,"p50_ms":p50,"p95_ms":p95,"p99_ms":p99,"max_ms":samples[-1],"over_33_ms":count-samples.bsearch(1000.0/30.0,false)})
-	results.append("%d   %5.1f     %.1f  /  %.1f  /  %.1f" % [stage+1,avg,p50,p95,p99])
-	print("CITY_STAGE ",stage+1," frames=",count," fps=",avg," p50=",p50," p95=",p95," p99=",p99," max=",samples[-1]," over_33=",rows[-1].over_33_ms," distance=",pilot.distance)
+	var lap := Lap.new()
+	lap.samples = samples
+	samples = PackedFloat64Array()
+	lap.index = stage
+	lap.distance = pilot.distance
+	if stage + 1 == STAGES.size() or OS.get_processor_count() <= 2:
+		# The final screen consumes the last row immediately.
+		lap.calculate()
+	else:
+		lap.task = WorkerThreadPool.add_task(lap.calculate, false, "City lap statistics")
+	_pending_laps.append(lap)
+
+func _collect_laps() -> void:
+	for lap in _pending_laps:
+		if lap.task != -1:
+			WorkerThreadPool.wait_for_task_completion(lap.task)
+		var row := lap.row
+		row.stage = STAGES[lap.index]
+		rows.append(row)
+		results.append("%d   %5.1f     %.1f  /  %.1f  /  %.1f" % [lap.index+1,row.fps,row.p50_ms,row.p95_ms,row.p99_ms])
+		print("CITY_STAGE ",lap.index+1," frames=",row.frames," fps=",row.fps," p50=",row.p50_ms,
+				" p95=",row.p95_ms," p99=",row.p99_ms," max=",row.max_ms," over_33=",row.over_33_ms," distance=",lap.distance)
+	_pending_laps.clear()
+
+func _exit_tree() -> void:
+	_collect_laps()
+	super()
 
 func _finish(message: String) -> void:
+	_collect_laps()
 	finished = true
 	if remote:
 		session.car.release_driver(self)

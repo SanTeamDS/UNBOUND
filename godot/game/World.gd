@@ -77,6 +77,11 @@ func _ready() -> void:
 	rig.sweep.exclude = [car.get_rid(),player.get_rid()]
 	_ownership("foot")
 	_sync_surface()
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		$Rain.prepare_effects()
+		mirrors.prepare_target()
+		if DisplayServer.get_name() != "headless":
+			preload("res://game/services/CityPipelineWarmup.gd").new().prepare(self)
 	var first := int(get_tree().get_meta("resume_map",0))
 	get_tree().remove_meta("resume_map")
 	if first != 0: select_map(first)
@@ -123,8 +128,65 @@ func restore_pool_level(value: float) -> void:
 	var pools = city.district.water_map
 	pools.level = value
 
+var _weather_clock := -1.0
+var _weather_elapsed := 0.0
+var _cycle_rain := 0.0
+const WEATHER_START := [0.0,180.0,75.0,125.0]
+
+func weather_snapshot() -> Array:
+	return [_weather_clock,_weather_elapsed,_cycle_rain]
+
+func restore_weather_snapshot(values: Array) -> void:
+	_weather_clock = values[0]
+	_weather_elapsed = values[1]
+	_cycle_rain = values[2]
+
+func current_rain() -> float:
+	if in_city and menu.state.weather_cycle and _weather_clock >= 0.0:
+		return _cycle_rain
+	return RAIN_RATE[menu.state.weather]
+
+func apply_weather() -> void:
+	# Manual selection restores the preset even if it matches the cycle start.
+	var cycling: bool = in_city and menu.state.weather_cycle
+	if not cycling and _weather_clock >= 0.0:
+		last_weather = -1
+		_weather_clock = -1.0
+	super()
+	if cycling:
+		if _weather_clock < 0.0:
+			_weather_clock = WEATHER_START[menu.state.weather]
+			_weather_elapsed = 0.0
+			_cycle_rain = RAIN_RATE[menu.state.weather]
+		else:
+			_apply_cycle_weather()
+
+func _apply_cycle_weather() -> void:
+	_apply_water()
+	for module in weather_modules:
+		module.apply_weather(night_active,_cycle_rain,road_water,menu.state.weather_fx)
+	_sync_surface()
+
+func _advance_weather_cycle(dt: float) -> void:
+	# Update the existing weather modules at 4 Hz, independently of time of day.
+	_weather_elapsed += dt
+	if _weather_elapsed < 0.25: return
+	_weather_clock = fposmod(_weather_clock + _weather_elapsed,300.0)
+	_weather_elapsed = 0.0
+	var t := _weather_clock
+	var rain := 0.48*smoothstep(45.0,75.0,t) + 0.52*smoothstep(95.0,125.0,t) - smoothstep(145.0,180.0,t)
+	var water := 0.65*smoothstep(45.0,75.0,t) + 0.35*smoothstep(95.0,125.0,t)
+	water -= 0.15*smoothstep(155.0,180.0,t) + 0.85*smoothstep(180.0,300.0,t)
+	if is_equal_approx(rain,_cycle_rain) and is_equal_approx(water,road_water): return
+	_cycle_rain = clampf(rain,0.0,1.0)
+	road_water = clampf(water,0.0,1.0)
+	_apply_cycle_weather()
+
 func _dry_road(dt: float) -> void:
-	super(dt)
+	if in_city and menu.state.weather_cycle:
+		if not modal: _advance_weather_cycle(dt)
+	else:
+		super(dt)
 	if in_city and road_water > 0.0:
 		city.district.water_map.advance(dt,road_water,presentation.rain_rate,car,
 				menu.state.weather_fx > 0 and city.district.enable_effects)

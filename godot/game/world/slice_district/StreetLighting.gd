@@ -9,6 +9,7 @@ var halos := MultiMeshInstance3D.new()
 var pavement := ShaderMaterial.new()
 var texture: ImageTexture
 var lit_windows := 0
+var shop_lights: Array[OmniLight3D] = []
 
 func _pixel(p: Vector3) -> Vector2:
 	return Vector2(p.x, p.z) * SCALE + Vector2(SIZE) * 0.5 - Vector2(0.5, 0.5)
@@ -39,7 +40,10 @@ func window(pose: Transform3D, seed_value: float) -> void:
 	var axis := Vector2(pose.basis.z.x,pose.basis.z.z)
 	var origin := Vector2i((center + axis * 10.0).round())
 	var hue := Color(1.0,0.57,0.26).lerp(Color(0.73,0.86,1.0), fposmod(seed_value*7.3,1.0))
-	hue *= (1.1 + fposmod(seed_value*13.7,1.0)) * 0.42
+	var power := 1.1 + fposmod(seed_value*13.7,1.0)
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		_shop_fill(pose, hue, power)
+	hue *= power * 0.42
 	for y in range(maxi(0,origin.y-11),mini(SIZE.y,origin.y+12)):
 		for x in range(maxi(0,origin.x-11),mini(SIZE.x,origin.x+12)):
 			var offset := (Vector2(x,y)-center)/SCALE
@@ -56,7 +60,31 @@ func window(pose: Transform3D, seed_value: float) -> void:
 			var mullion := lerpf(0.45,1.0,smoothstep(0.0,0.26+z*0.12,u))
 			image.set_pixel(x,y,image.get_pixel(x,y) + hue * falloff * penumbra * mullion)
 
+func _shop_fill(pose: Transform3D, hue: Color, power: float) -> void:
+	# Share a diffuse source across adjacent panes. The pavement atlas retains
+	# the individual mullion shadows. Keep the source outside the recess.
+	var p := pose.origin + pose.basis.z * 0.72 + Vector3.UP * 0.24
+	for light in shop_lights:
+		if light.position.distance_squared_to(p) < 16.0:
+			return
+	var light := OmniLight3D.new()
+	light.position = p
+	light.light_color = hue.linear_to_srgb()
+	light.light_energy = power * 1.35
+	light.light_specular = 0.12
+	light.light_volumetric_fog_energy = 0.2
+	light.light_indirect_energy = 0.0
+	light.omni_range = 4.6
+	light.omni_attenuation = 1.35
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = 13.0
+	light.distance_fade_length = 8.0
+	light.visible = false
+	shop_lights.append(light)
+
 func finish(parent: Node3D, road: ShaderMaterial, stone: StandardMaterial3D, paint: ShaderMaterial) -> void:
+	for light in shop_lights:
+		parent.add_child(light)
 	texture = ImageTexture.create_from_image(image)
 	image = null
 	pavement.shader = preload("pavement_light.gdshader")
@@ -84,6 +112,8 @@ func finish(parent: Node3D, road: ShaderMaterial, stone: StandardMaterial3D, pai
 	parent.add_child(halos)
 
 func apply(road: ShaderMaterial, stone: StandardMaterial3D, enabled: bool, effects: bool, rain: float) -> void:
+	for light in shop_lights:
+		light.visible = enabled and effects
 	road.set_shader_parameter("street_lit",enabled)
 	stone.next_pass = pavement if enabled else null
 	halos.visible = enabled and effects

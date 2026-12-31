@@ -22,11 +22,47 @@ const PROFILES := {
 }
 var cars: Dictionary = {}
 var _wetness := -1.0
+var _settled: Dictionary[String, int] = {}
+
+# The suspension applies forces every tick, preventing automatic sleep.
+# Only rest on the permanent, level parking slab after a full quiet second.
+# Keep the dynamic collider in Jolt so any contact impulse can wake it.
+func _physics_process(_dt: float) -> void:
+	for model: String in cars:
+		var adapter = cars[model]
+		var body: RigidBody3D = adapter.body
+		if adapter.is_occupied():
+			if body.sleeping: body.sleeping = false
+			_settled[model] = 0
+			continue
+		if body.sleeping:
+			continue
+		if not _at_rest(body, PROFILES[model].bay):
+			_settled[model] = 0
+			continue
+		var ticks: int = _settled.get(model, 0) + 1
+		_settled[model] = ticks
+		if ticks >= 60:
+			_settled[model] = 0
+			body.sleeping = true
+
+func _at_rest(body: RigidBody3D, bay: Vector3) -> bool:
+	if body.position.distance_squared_to(bay) > 0.09 or body.global_basis.y.y < 0.999:
+		return false
+	if body.linear_velocity.length_squared() > 0.000001 or body.angular_velocity.length_squared() > 0.000001:
+		return false
+	if body.wheels.size() != 4:
+		return false
+	for wheel in body.wheels:
+		if not wheel.grounded or wheel.normal.y < 0.999 or wheel.load_n <= 0.0:
+			return false
+	return true
 
 func setup() -> void:
 	for model: String in PROFILES:
 		var body: RigidBody3D = CHASSIS.instantiate()
 		body.name = model
+		body.can_sleep = true
 		body.spec = PROFILES[model].spec
 		ADAPTER.configure_body(body)
 		body.transform = _bay(model)
@@ -76,7 +112,9 @@ func _bay(model: String) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, PROFILES[model].bay)
 
 func reset_cars() -> void:
+	_settled.clear()
 	for model: String in cars:
+		cars[model].body.sleeping = false
 		cars[model].reset_at(global_transform * _bay(model))
 
 func set_wetness(value: float) -> void:

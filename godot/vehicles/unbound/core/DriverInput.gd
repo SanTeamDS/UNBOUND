@@ -222,6 +222,12 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 	var current := steer
 	if current * target < 0.0:
 		var reversal := maxf(center_rate, steer_rate * 2.0)
+		if is_instance_valid(vehicle) and &"drive_mode" in vehicle and vehicle.drive_mode == 2:
+			reversal *= 1.0 + 1.5 * (1.0 - smoothstep(10.0, 15.0, vehicle.linear_velocity.length()))
+		else:
+			# Shorten only the trip to neutral. Keep the first tap on the
+			# new side and the player's configured turn rate unchanged.
+			reversal *= 1.0 + 0.45 * blend
 		var crossing := absf(current) / reversal
 		if dt <= crossing:
 			return move_toward(current, 0.0, dt * reversal)
@@ -235,6 +241,8 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 	if is_instance_valid(vehicle):
 		var speed := vehicle.linear_velocity.length()
 		gain += 0.52 * (1.0 - smoothstep(10.0, 16.0, speed)) * smoothstep(0.15, 0.35, absf(current))
+		if &"drive_mode" in vehicle and vehicle.drive_mode in [1, 3]:
+			gain += 0.55 * smoothstep(0.13, 0.30, absf(current))
 	return move_toward(current, target, dt * steer_rate * 1.25 * gain)
 
 func _physics_process(dt: float) -> void:

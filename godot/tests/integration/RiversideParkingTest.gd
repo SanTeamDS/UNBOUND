@@ -24,13 +24,15 @@ func run() -> void:
 	var parking := PARKING.new()
 	scene.add_child(parking)
 	parking.setup()
-	for i in 120:
+	for i in 180:
 		await physics_frame
 	check(parking.cars.size() == 2, "Two parked models")
 	parking.set_wetness(0.7)
 	for model: String in ["Hatch", "Offroad"]:
 		var adapter: Node3D = parking.cars[model]
 		var body: RigidBody3D = adapter.body
+		check(body.sleeping and not body.freeze, model + " sleeps dynamically in its bay")
+		check(adapter.view._rest_pose_synced, model + " final wheel pose cached")
 		check(body.spec.hatch == (model == "Hatch") and body.spec.offroad == (model == "Offroad"), model + " spec")
 		check(body.collision_layer == 16 and body.collision_mask == 27, model + " layers")
 		check(body.wheels.size() == 4 and body.wheels.all(func(w): return w.grounded and w.ray.collision_mask == 32 and w.surface == "dry"), model + " wheel support")
@@ -44,12 +46,38 @@ func run() -> void:
 		body.apply_central_impulse(Vector3.RIGHT * body.mass * 3.0)
 	for i in 20:
 		await physics_frame
+	for model: String in parking.cars:
+		var body: RigidBody3D = parking.cars[model].body
+		check(not body.sleeping and body.position.x > PARKING.PROFILES[model].bay.x + 0.1, model + " responds to impulse")
+		check(not parking.cars[model].view._rest_pose_synced, model + " wheel animation resumed")
 	parking.reset_cars()
-	for i in 120:
+	for i in 180:
 		await physics_frame
 	for model: String in parking.cars:
 		var adapter: Node3D = parking.cars[model]
 		check(adapter.can_transition() and adapter.body.position.distance_to(PARKING.PROFILES[model].bay) < 0.3, model + " reset after impact")
+		check(adapter.body.sleeping, model + " returns to sleep")
+	# Hit the side of the sleeping chassis with a loose prop, without
+	# calling any method on the vehicle to wake it.
+	var prop := RigidBody3D.new()
+	prop.collision_layer = 8
+	prop.collision_mask = 16
+	prop.mass = 100
+	prop.gravity_scale = 0.0
+	var shape := CollisionShape3D.new()
+	shape.shape = SphereShape3D.new()
+	prop.add_child(shape)
+	prop.position = parking.cars.Hatch.body.position + Vector3(-2.2, 0.8, 0)
+	scene.add_child(prop)
+	prop.linear_velocity = Vector3.RIGHT * 8.0
+	for i in 18:
+		await physics_frame
+	check(not parking.cars.Hatch.body.sleeping, "Contact wakes Hatch")
+	check(parking.cars.Offroad.body.sleeping, "Unhit Offroad stays asleep")
+	parking.reset_cars()
+	for i in 3:
+		await physics_frame
+	check(not parking.cars.Offroad.body.sleeping and parking.cars.Offroad.body.pending_reset == null, "Reset wakes sleeping chassis")
 	print("RIVERSIDE PARKING ", checks - failures, "/", checks)
 	scene.queue_free()
 	await process_frame

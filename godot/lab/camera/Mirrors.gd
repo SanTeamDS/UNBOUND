@@ -49,6 +49,23 @@ func set_quality(level: int) -> void:
 		_sync_samples()
 	set_process(level > 0 and is_instance_valid(_car))
 
+# Allocate each enabled Forward+ target at load. Pipeline reuse alone
+# doesn't allocate the depth, MSAA and reflection buffers of the side views.
+func prepare_target() -> void:
+	if not _quality or _mirrors.is_empty() or _active:
+		return
+	if RenderingServer.frame_post_draw.is_connected(_finish_preparation):
+		return
+	for mirror in _mirrors:
+		mirror.camera.global_transform = _lab.camera.global_transform
+		mirror.viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	RenderingServer.frame_post_draw.connect(_finish_preparation, CONNECT_ONE_SHOT)
+
+func _finish_preparation() -> void:
+	if not _active:
+		for mirror in _mirrors:
+			mirror.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
 func _sync_samples() -> void:
 	# Forward+ can reuse the main view's multisample pipeline variants.
 	# Keep Mobile's offscreen targets single-sampled.

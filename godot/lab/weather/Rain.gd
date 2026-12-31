@@ -1,6 +1,7 @@
 extends Node3D
 
 const FALL := preload("res://lab/weather/rain/fall.gdshader")
+const FALL_LIT := preload("res://lab/weather/rain/fall_lit.gdshader")
 const GLASS := preload("res://lab/weather/rain/glass.gdshader")
 const WIPERS := preload("res://lab/weather/rain/wipers.gdshader")
 const SPRAY := preload("res://lab/weather/rain/spray.gdshader")
@@ -17,6 +18,7 @@ var _glass: MultiMeshInstance3D
 var _wipers: MultiMeshInstance3D
 var _spray: MultiMeshInstance3D
 var _sound: AudioStreamPlayer
+var _prepared_sound: AudioStream
 var _rain := 0.0
 var _wet := 0.0
 var _night := false
@@ -32,19 +34,72 @@ var _last := -1.0
 var _emit := 0.0
 var _rng := RandomNumberGenerator.new()
 
+# Worker owns numeric data only. Scene nodes and GPU uploads stay on the main thread.
+class DropBuffer:
+	var buffer: PackedFloat32Array
+	var start_state: int
+	var end_state: int
+
+	func build(seed_value: int, count: int) -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = seed_value
+		start_state = rng.state
+		buffer = make_buffer(rng, count)
+		end_state = rng.state
+
+	static func make_buffer(rng: RandomNumberGenerator, count: int) -> PackedFloat32Array:
+		# 3 rows of affine transform followed by INSTANCE_CUSTOM. Keep the RNG
+		# sequence identical and submit one buffer instead of 2 calls per drop.
+		var buffer := PackedFloat32Array()
+		buffer.resize(count * 16)
+		for offset in range(0, buffer.size(), 16):
+			buffer[offset] = 1.0
+			buffer[offset + 5] = 1.0
+			buffer[offset + 10] = 1.0
+			buffer[offset + 12] = rng.randf()
+			buffer[offset + 13] = rng.randf()
+			buffer[offset + 14] = rng.randf()
+			buffer[offset + 15] = rng.randf()
+		return buffer
+
+const FALL_COUNT := 6800
+var _drop_job: DropBuffer
+var _task := -1
+
+func _join_drops() -> void:
+	if _task != -1:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+
 func set_city_cover(texture: Texture2D) -> void:
 	if _cover == texture:
 		return
 	_cover = texture
 	if _fall:
-		_fall.material_override.set_shader_parameter("roofs",_cover)
+		_sync_fall()
 	if _spray:
 		_spray.material_override.set_shader_parameter("plume",_cover != null)
 
+func _sync_fall() -> void:
+	var lit := _cover != null and _quality > 0 and RenderingServer.get_current_rendering_method() == "forward_plus"
+	var mat := _fall.material_override as ShaderMaterial
+	var target := FALL_LIT if lit else FALL
+	if mat.shader != target:
+		mat.shader = target
+	mat.set_shader_parameter("roofs",_cover)
+	mat.set_shader_parameter("strength",(0.34 if _night else 0.58)*sqrt(_rain))
+	if lit:
+		mat.set_shader_parameter("night_weight",float(_night))
+
 func bind(lab: Node) -> void:
+	_join_drops()
+	_drop_job = null
 	_lab = lab
 	_car = lab.car
 	_rng.seed = 23948
+	if not _fall and "city" in lab and RenderingServer.get_current_rendering_method() == "forward_plus" and OS.get_processor_count() > 2:
+		_drop_job = DropBuffer.new()
+		_task = WorkerThreadPool.add_task(_drop_job.build.bind(_rng.seed, FALL_COUNT), false, "City rain buffer")
 	top_level = true
 	global_transform = Transform3D.IDENTITY
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -62,39 +117,75 @@ func _batch(shader: Shader, count: int) -> MultiMeshInstance3D:
 	node.multimesh.mesh = QuadMesh.new()
 	node.multimesh.instance_count = count
 	node.custom_aabb = AABB(Vector3.ONE*-20, Vector3.ONE*40)
-	# 3 rows of affine transform followed by INSTANCE_CUSTOM. Keep the RNG
-	# sequence identical and submit one buffer instead of 2 calls per drop.
-	var buffer := PackedFloat32Array()
-	buffer.resize(count * 16)
-	for offset in range(0, buffer.size(), 16):
-		buffer[offset] = 1.0
-		buffer[offset + 5] = 1.0
-		buffer[offset + 10] = 1.0
-		buffer[offset + 12] = _rng.randf()
-		buffer[offset + 13] = _rng.randf()
-		buffer[offset + 14] = _rng.randf()
-		buffer[offset + 15] = _rng.randf()
-	node.multimesh.buffer = buffer
+	if _drop_job and shader == FALL:
+		_join_drops()
+		# A wet-only preset can seed spray before rain. Never skip or
+		# reorder random numbers if a different batch consumed them first.
+		if _rng.state == _drop_job.start_state:
+			node.multimesh.buffer = _drop_job.buffer
+			_rng.state = _drop_job.end_state
+		else:
+			node.multimesh.buffer = DropBuffer.make_buffer(_rng, count)
+		_drop_job = null
+	else:
+		node.multimesh.buffer = DropBuffer.make_buffer(_rng, count)
 	node.hide()
 	add_child(node)
 	return node
+
+# Allocate hidden batches after the district has supplied its roof map.
+# Do not advance the weather, start audio or expose drops in the dry scene.
+func prepare_effects() -> void:
+	_prepare_drops()
+	# Stage the lit variant and audio asset at city load. Keep the player
+	# detached from the stream until the first audible frame.
+	_sync_fall()
+	if not _prepared_sound and _lab.menu.state.get("road_volume", 7) > 0:
+		_prepared_sound = load(SOUND)
+	_prepare_spray()
+	_prepare_wipers()
+
+func _prepare_drops() -> void:
+	if not _fall:
+		_fall = _batch(FALL,FALL_COUNT)
+		_fall.material_override.set_shader_parameter("roofs",_cover)
+		_glass = _batch(GLASS,DROP_COUNTS.back())
+		_glass.layers = WINDSHIELD_LAYER
+		_glass.material_override.render_priority = 100
+		_sound = AudioStreamPlayer.new()
+		add_child(_sound)
+
+func _prepare_spray() -> void:
+	if not _spray:
+		_spray = _batch(SPRAY,192 if _cover else 112)
+		_spray.material_override.set_shader_parameter("plume",_cover != null)
+		_spray.custom_aabb = AABB(_car.global_position-Vector3.ONE*44,Vector3.ONE*88)
+		_spray.multimesh.visible_instance_count = 0
+
+func _prepare_wipers() -> void:
+	if not _wipers:
+		# Two flexible blades and their arms, all in one draw.
+		# The four records are fully overwritten below. Preparing blades
+		# early must not shift the random sequence for tire spray.
+		var state := _rng.state
+		_wipers = _batch(WIPERS,4)
+		_rng.state = state
+		_wipers.layers = WINDSHIELD_LAYER
+		_wipers.multimesh.mesh.subdivide_width = 39
+		_wipers.multimesh.mesh.subdivide_depth = 5
+		for i in 4:
+			_wipers.multimesh.set_instance_custom_data(i, Color(i%2, int(i>=2), 0, 1))
+		_wipers.material_override.set_shader_parameter("night", _night)
 
 func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	_night = night
 	_rain = clampf(rain,0,1)
 	_quality = clampi(quality,0,2)
 	if _rain > 0:
-		if not _fall:
-			_fall = _batch(FALL,6800)
-			_fall.material_override.set_shader_parameter("roofs",_cover)
-			_glass = _batch(GLASS,DROP_COUNTS.back())
-			_glass.layers = WINDSHIELD_LAYER
-			_glass.material_override.render_priority = 100
-			_sound = AudioStreamPlayer.new()
-			add_child(_sound)
+		_prepare_drops()
 		_fall.multimesh.visible_instance_count = ceili([2100,4200,6800][_quality]*sqrt(_rain))
 		_glass.multimesh.visible_instance_count = ceili(DROP_COUNTS[_quality]*sqrt(_rain))
-		_fall.material_override.set_shader_parameter("strength",(0.34 if night else 0.58)*sqrt(_rain))
+		_sync_fall()
 		_glass.material_override.set_shader_parameter("strength",(0.81 if night else 0.97)*pow(_rain,0.22))
 		_fall.show()
 	elif _fall:
@@ -119,11 +210,7 @@ func set_wetness(value: float) -> void:
 func _set_water(water: float) -> void:
 	_wet = water
 	if _wet > 0:
-		if not _spray:
-			_spray = _batch(SPRAY,192 if _cover else 112)
-			_spray.material_override.set_shader_parameter("plume",_cover != null)
-			_spray.custom_aabb = AABB(_car.global_position-Vector3.ONE*44,Vector3.ONE*88)
-			_spray.multimesh.visible_instance_count = 0
+		_prepare_spray()
 		_spray.material_override.set_shader_parameter("strength",(0.16 if _night else 0.33)*_wet)
 	elif _spray:
 		_clear()
@@ -179,15 +266,7 @@ func _update_windshield(dt: float, cabin: bool) -> void:
 		if _wipers:
 			_wipers.hide()
 		return
-	if not _wipers:
-		# Two flexible blades and their arms, all in one draw.
-		_wipers = _batch(WIPERS,4)
-		_wipers.layers = WINDSHIELD_LAYER
-		_wipers.multimesh.mesh.subdivide_width = 39
-		_wipers.multimesh.mesh.subdivide_depth = 5
-		for i in 4:
-			_wipers.multimesh.set_instance_custom_data(i, Color(i%2, int(i>=2), 0, 1))
-		_wipers.material_override.set_shader_parameter("night", _night)
+	_prepare_wipers()
 	_wipers.show()
 	_wipers.global_transform = pose
 	_wipers.material_override.set_shader_parameter("wipe", wipe)
@@ -221,7 +300,8 @@ func _process(dt: float) -> void:
 		if gain > 0:
 			_sound.volume_linear = gain*_rain*(0.23 if cabin else 0.37)
 			if not _sound.playing:
-				if not _sound.stream: _sound.stream = load(SOUND)
+				if not _sound.stream:
+					_sound.stream = _prepared_sound if _prepared_sound else load(SOUND)
 				_sound.play()
 		elif _sound.playing:
 			_sound.stop()
@@ -254,7 +334,8 @@ func _update_spray(dt: float) -> void:
 			var batch := _spray.multimesh
 			batch.set_instance_transform(_next,Transform3D(basis_data,point))
 			batch.set_instance_custom_data(_next,Color(_clock,sqrt(force)*(1.0+0.65*splash),force,splash))
-			batch.visible_instance_count = maxi(batch.visible_instance_count,_next+1)
+			if batch.visible_instance_count < _next + 1:
+				batch.visible_instance_count = _next + 1
 			_next = (_next+1)%batch.instance_count
 			_last = _clock
 	if _spray.visible:
@@ -264,6 +345,9 @@ func _update_spray(dt: float) -> void:
 			_spray.material_override.set_shader_parameter("clock",_clock)
 
 func _exit_tree() -> void:
+	_join_drops()
+	_drop_job = null
+	_prepared_sound = null
 	if _sound:
 		_sound.stop()
 		_sound.stream = null

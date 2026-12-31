@@ -162,9 +162,30 @@ func capture(stage: Node) -> void:
 			elif node is MeshInstance3D and node.name == "PracticeRamp":
 				_add_caster(_meshes.size(), node.global_transform)
 				_meshes.append(node.mesh.get_faces())
+	# Only static geometry can be an intermediate diffuse vertex.
+	_static_mesh_count = _meshes.size()
 	actors.capture(stage, _meshes, _colors)
 	actors.snapshot()
 	failed = heights.size() != 4 or _instances.is_empty()
+
+var _static_mesh_count := 0
+
+func _pack_hit_data() -> PackedByteArray:
+	# SSBO header, original TLAS tints, static instance offsets, shared BLAS normals.
+	var data := PackedColorArray([Color(_colors.size(),0,0,0)])
+	data.append_array(_colors)
+	var first := data.size()
+	data.resize(first + _instances.size())
+	var offsets := PackedInt32Array()
+	for slot in _static_mesh_count:
+		var faces := _meshes[slot]
+		offsets.append(data.size()-1)
+		for i in range(0, faces.size(), 3):
+			var n := (faces[i+1]-faces[i]).cross(faces[i+2]-faces[i]).normalized()
+			data.append(Color(n.x,n.y,n.z,0))
+	for i in _instances.size():
+		data[first + _instances[i].id] = Color(offsets[_mesh_slots[i]],0,0,0)
+	return data.to_byte_array()
 
 func _add_caster(slot: int, pose: Transform3D, tint := Color(0.3,0.28,0.25,0)) -> void:
 	var item := RDAccelerationStructureInstance.new()
@@ -218,7 +239,8 @@ func _prepare() -> bool:
 	_tlas = _own(_rd.tlas_create(_instances.size(), RenderingDevice.ACCELERATION_STRUCTURE_PREFER_FAST_TRACE_BIT))
 	if not _tlas.is_valid() or _rd.tlas_build(_tlas, _instances) != OK: return false
 	if not actors.prepare(_rd, shapes, _own): return false
-	_materials = _own(_rd.storage_buffer_create(_colors.size() * 16, _colors.to_byte_array()))
+	var hit_data := _pack_hit_data()
+	_materials = _own(_rd.storage_buffer_create(hit_data.size(), hit_data))
 	_frame = _own(_rd.uniform_buffer_create(FRAME_BYTES))
 	_sampler = _own(_rd.sampler_create(RDSamplerState.new()))
 	var linear := RDSamplerState.new()
@@ -354,13 +376,16 @@ func _render(data: RenderData, before_transparency: bool) -> void:
 	_rd.compute_list_bind_uniform_set(cmd, bindings, 0)
 	var passes := [0, 5, 1]
 	if before_transparency:
-		passes = [2] if shadows else []
+		passes = []
+		if shadows:
+			# Reuse hits before GI and AO. Highest quality retains native sampling.
+			passes = [2] if shadow_quality >= 2 else [9, 10]
 		if gi: passes.append_array([3, 6, 4])
 		if rtao: passes.append_array([7, 8])
 	for i in passes.size():
 		var stage: int = passes[i]
 		if i > 0: _rd.compute_list_add_barrier(cmd)
-		var extent := half_size if stage in [0, 3, 5, 6, 7] else size
+		var extent := half_size if stage in [0, 3, 5, 6, 7, 9] else size
 		var params := PackedFloat32Array([previous.x,previous.y,previous.z,float(valid)]).to_byte_array()
 		params.append_array(PackedInt32Array([stage, ao_quality if rtao else -1]).to_byte_array())
 		_rd.compute_list_set_push_constant(cmd, params, params.size())
@@ -376,7 +401,7 @@ layout(set = 0, binding = 0, rgba16f) uniform image2D scene_color;
 layout(set = 0, binding = 1, rgba16f) uniform image2D reflection;
 layout(set = 0, binding = 2) uniform sampler2D scene_depth;
 layout(set = 0, binding = 3) uniform accelerationStructureEXT district;
-layout(set = 0, binding = 4, std430) readonly buffer HitMaterials { vec4 materials[]; };
+layout(set = 0, binding = 4, std430) readonly buffer HitMaterials { vec4 hit_header; vec4 materials[]; };
 layout(set = 0, binding = 5, std140) uniform Frame {
 	mat4 view_projection;
 	mat4 inv_view_projection;
@@ -423,7 +448,7 @@ float road_film(vec2 xz) {
 	return smoothstep(0.0, 0.10, basin) * smoothstep(-1.6, 2.4, depth_mm);
 }
 
-vec3 facade(vec4 material, vec2 uv, bool diffuse) {
+vec3 facade(vec4 material, vec2 uv, bool diffuse, vec3 pane_ray) {
 	float id = material.x;
 	float seed = material.y;
 	// Use the same emission as the raster pane, even for an off-screen hit.
@@ -436,7 +461,20 @@ vec3 facade(vec4 material, vec2 uv, bool diffuse) {
 			(0.65 + 0.25 * seed) * (1.0 - 0.65 * uv.y) * lit);
 	}
 	vec2 tile = vec2(mod(id, 4.0), floor(id * 0.25));
-	vec3 room = textureLod(shops, (tile + clamp(uv, 0.01, 0.99)) * vec2(0.25, 0.5), 1.0).rgb;
+	vec2 sample_uv = uv;
+	float transmission = 1.0;
+	if (!diffuse) {
+		// Follow the reflected ray into the same box as the visible pane.
+		vec2 p = uv - 0.5;
+		vec2 slope = pane_ray.xy / max(pane_ray.z, 0.02);
+		vec2 wall = (0.5 - sign(slope)*p) / max(abs(slope),vec2(0.0001));
+		float depth = 1.35 + seed * 0.65;
+		float t = min(depth,min(wall.x,wall.y));
+		vec2 room_uv = (p+slope*t)/(1.0+vec2(0.28,0.46)*(t/depth));
+		sample_uv = 0.5 + mix(p,room_uv,1.0-smoothstep(13.0,36.0,pane_ray.z));
+		transmission -= 0.23*smoothstep(0.40,0.50,max(abs(p.x),abs(p.y)));
+	}
+	vec3 room = textureLod(shops, (tile + clamp(sample_uv, 0.01, 0.99)) * vec2(0.25, 0.5), 1.0).rgb;
 	vec3 bulb = mix(vec3(1.0, 0.57, 0.26), vec3(0.73, 0.86, 1.0), fract(seed * 7.3));
 	float occupied = step(id < 5.0 ? 0.12 : 0.46, seed);
 	// Average a small patch of the shop interior for diffuse transport only.
@@ -446,18 +484,23 @@ vec3 facade(vec4 material, vec2 uv, bool diffuse) {
 		room = mix(room,fill,0.32);
 		return room * (0.025 + bulb * (1.1 + fract(seed*13.7)) * (id < 5.0 ? 2.8 : 1.4));
 	}
-	return room * (mix(0.28, 0.025, lighting.x) + bulb * occupied * lamp * (1.1 + fract(seed * 13.7)));
+	float strip = 1.0-smoothstep(0.0,0.24,abs(sample_uv.y-0.23));
+	float pool = 1.0-smoothstep(0.18,0.51,abs(uv.x-0.5));
+	float gain = 1.05+pool*(0.52+0.85*strip-0.38*uv.y);
+	return room * transmission * (mix(0.28, 0.025, lighting.x) + bulb * occupied * lamp * gain * (1.1 + fract(seed * 13.7)));
 }
 
 bool blocked(vec3 origin, vec3 direction);
 
-vec3 hit_color(vec3 point, vec4 material, vec2 local_uv, bool diffuse, vec3 incoming) {
+vec3 hit_color(vec3 point, vec4 material, vec2 local_uv, bool diffuse, vec3 incoming, vec3 pane_ray) {
 	// Visible hits borrow the fully shaded raster color. Off-screen or hidden
 	// hits use the district instance's diffuse tint and night emission.
 	vec3 radiance = material.rgb * mix(0.47, 0.075, lighting.x);
 	radiance += material.rgb * material.a * lighting.y;
 	if (material.a < 0.0) {
-		radiance = facade(material, local_uv, diffuse);
+		radiance = facade(material, local_uv, diffuse, pane_ray);
+		// Camera-space parallax is wrong for a ray arriving from the road.
+		if (!diffuse && material.a == -2.0) return radiance;
 		// Use emitter intensity independently of on-screen exposure.
 		if (diffuse && lighting.y > 0.0) return radiance;
 	}
@@ -533,7 +576,9 @@ bool blocked(vec3 origin, vec3 direction) {
 }
 
 // Reflection rays see the district. Diffuse rays also see the ground and yard.
-vec3 trace_surface(vec3 origin, vec3 direction, bool diffuse, out float distance_to_hit, out bool moving) {
+vec3 trace_surface(vec3 origin, vec3 direction, bool diffuse, out float distance_to_hit, out bool moving,
+		bool extend_path, out vec3 normal, out vec3 pigment) {
+	normal = pigment = vec3(0);
 	float reach = diffuse ? 15.0 : 55.0;
 	rayQueryEXT query;
 	float bias = diffuse ? 0.012 : 0.06;
@@ -552,18 +597,43 @@ vec3 trace_surface(vec3 origin, vec3 direction, bool diffuse, out float distance
 		: rayQueryGetIntersectionInstanceCustomIndexEXT(query, true);
 	vec3 hit = origin + direction * distance_to_hit;
 	vec2 uv = vec2(0.0);
+	vec3 pane_ray = vec3(0.0);
 	if (materials[index].a < 0.0) {
+		pane_ray = rayQueryGetIntersectionObjectRayDirectionEXT(query,true) * vec3(1,-1,-1) * distance_to_hit;
 		vec3 local = rayQueryGetIntersectionWorldToObjectEXT(query, true) * vec4(hit, 1.0);
 		uv = local.xy * vec2(1.0, -1.0) + 0.5;
 	}
 	vec4 mat = materials[index];
+	if (extend_path && !moving && mat.a == 0.0 && distance_to_hit < 12.0) {
+		int first = int(materials[int(hit_header.x)+index].x);
+		vec3 local_n = materials[first+rayQueryGetIntersectionPrimitiveIndexEXT(query,true)].xyz;
+		vec3 n = transpose(mat3(rayQueryGetIntersectionWorldToObjectEXT(query,true))) * local_n;
+		n *= inversesqrt(max(dot(n,n),1e-18));
+		normal = faceforward(n,direction,n);
+		pigment = clamp(mat.rgb,vec3(0),vec3(0.85));
+	}
 	// The actor TLAS has one diffuse tint per part. Sampling the camera's
 	// glossy paint and tiny lamp pixels here creates isolated red fireflies.
 	if (moving && diffuse) {
 		float sun = blocked(hit - direction * 0.014, sunlight.xyz) ? 0.0 : sunlight.w;
 		return mat.rgb * (mix(0.17, 0.015, lighting.x) + 0.22 * sun);
 	}
-	return hit_color(hit, mat, uv, diffuse, direction);
+	return hit_color(hit, mat, uv, diffuse, direction, pane_ray);
+}
+
+vec3 trace_surface(vec3 origin, vec3 direction, bool diffuse, out float travel, out bool moving) {
+	vec3 unused_n, unused_rgb;
+	return trace_surface(origin,direction,diffuse,travel,moving,false,unused_n,unused_rgb);
+}
+
+vec3 secondary_light(vec3 hit, vec3 n, vec2 seed) {
+	vec3 t = normalize(cross(abs(n.y)<0.95 ? vec3(0,1,0) : vec3(1,0,0),n));
+	float a = 6.2831853 * seed.x;
+	vec3 d = sqrt(1.0-seed.y)*n + sqrt(seed.y)*(cos(a)*t + sin(a)*cross(n,t));
+	float travel;
+	bool actor;
+	vec3 light = trace_surface(hit+n*0.018,d,true,travel,actor);
+	return min(light,vec3(1.35)) * (1.0-smoothstep(4.0,12.0,travel));
 }
 
 vec3 surface_normal(vec3 point, ivec2 pixel, ivec2 size) {
@@ -594,12 +664,23 @@ void gather_gi(ivec2 cell, ivec2 pixel, ivec2 size, vec3 point) {
 		vec3 direction = sqrt(1.0-r2)*n + sqrt(r2)*(cos(angle)*tangent + sin(angle)*bitangent);
 		float travel;
 		bool actor;
-		vec3 bounce = trace_surface(origin, direction, true, travel, actor);
+		// Stratify over primary rays and compensate for the sampling probability.
+		int stride = rt_quality.x > 1.5 ? 2 : 3;
+		bool extend_path = rt_quality.x > 0.5 && (i+cell.x+cell.y+int(rt_quality.w))%stride == 0;
+		vec3 hit_n, pigment;
+		vec3 bounce = trace_surface(origin,direction,true,travel,actor,extend_path,hit_n,pigment);
 		float near_hit = 1.0 / (1.0 + travel * travel * 0.38);
 		enclosure += near_hit * (1.0 - smoothstep(5.0, 15.0, travel));
 		// A cosine-weighted hit already accounts for projected solid angle.
 		float gain = 0.68 + 0.42 * near_hit;
-		sum += min(bounce, vec3(1.35)) * gain * (1.0 - smoothstep(5.0, 15.0, travel));
+		float weight = gain * (1.0 - smoothstep(5.0, 15.0, travel));
+		sum += min(bounce, vec3(1.35)) * weight;
+		if (dot(hit_n,hit_n)>0.5) {
+			vec2 seed = fract(vec2(cell)*mat2(0.754878,0.56984,0.43861,0.32817)
+				+ float(i)*vec2(0.41421,0.73205) + rt_quality.w*vec2(0.32472,0.61803));
+			vec3 incoming = secondary_light(origin+direction*travel,hit_n,seed);
+			sum += pigment * incoming * (float(stride)*weight);
+		}
 	}
 	vec3 base = max(imageLoad(scene_color,pixel).rgb, vec3(0));
 	vec3 albedo = clamp(sqrt(base)*mix(1.34,3.2,lighting.x),vec3(0.14),vec3(0.82));
@@ -683,7 +764,10 @@ void apply_gi(ivec2 pixel, ivec2 size, vec3 point) {
 
 // Probe the perimeter first. Only the penumbra needs extra rays.
 float disc_shadow(vec3 origin, vec3 axis, float reach, float spread, int probes, int budget) {
-	vec3 u = normalize(cross(axis, abs(axis.z)<0.95 ? vec3(0,0,1) : vec3(1,0,0)));
+	// Rotate +Y to the light direction without switching axes as a headlight
+	// crosses the old |z|=0.95 seam. Only the downward pole is singular.
+	vec3 u = axis.y < -0.9999 ? normalize(cross(axis,vec3(0,0,1))) :
+		vec3(1,0,0) - (axis+vec3(0,1,0))*(axis.x/(1.0+axis.y));
 	vec3 v = cross(axis,u);
 	float hits = 0.0;
 	for (int i=0; i<budget; ++i) {
@@ -696,30 +780,23 @@ float disc_shadow(vec3 origin, vec3 axis, float reach, float spread, int probes,
 	return hits/float(budget);
 }
 
-// Only the interpolated vehicle and skinned player occlude this short sky cone.
-float actor_contact(vec3 origin, vec3 n, float dist) {
-	if (dist>=14.0 || n.y<0.85 || abs(origin.y)>0.08) return 0.0;
+// Both the district and interpolated actors occlude this short sky cone.
+float ground_contact(vec3 origin, vec3 n, float dist) {
+	if (dist>=14.0 || n.y<0.85 || abs(origin.y)>0.16) return 0.0;
 	float cover = 0.0;
 	for (int i=0; i<5; ++i) {
 		float angle = float(i)*1.57079633;
 		vec3 ray = normalize(vec3(cos(angle),1.25,sin(angle)));
-		rayQueryEXT q;
-		rayQueryInitializeEXT(q, actors, gl_RayFlagsOpaqueEXT, 1, origin, 0.001,
-			i==4 ? vec3(0,1,0) : ray, 0.55);
-		while (rayQueryProceedEXT(q)) {}
-		if (rayQueryGetIntersectionTypeEXT(q,true)==gl_RayQueryCommittedIntersectionTriangleEXT)
-		{
-			// A tight contact core and a weaker skirt reaching the underbody.
-			float hit = rayQueryGetIntersectionTEXT(q,true);
-			cover += 1.0 - 0.56*smoothstep(0.018,0.19,hit) - 0.44*smoothstep(0.06,0.55,hit);
-		}
+		// Include static street furniture and loose props on raised sidewalks.
+		float hit = occluder_distance(origin,i==4 ? vec3(0,1,0) : ray,0.55,false);
+		cover += 1.0 - 0.48*smoothstep(0.018,0.19,hit) - 0.52*smoothstep(0.06,0.55,hit);
 	}
 	return cover*0.2*(1.0-smoothstep(8.0,14.0,dist));
 }
 
-void shade_shadows(ivec2 pixel, ivec2 size, vec3 point) {
+vec3 shadow_visibility(ivec2 pixel, ivec2 size, vec3 point) {
 	float dist = distance(point,camera_wetness.xyz);
-	if (dist>=lighting.z) return;
+	if (dist>=lighting.z) return vec3(1);
 	vec3 n = surface_normal(point,pixel,size);
 	vec3 origin = point + n*clamp(dist*0.00055,0.003,0.035);
 	int quality = int(rt_quality.y);
@@ -743,16 +820,43 @@ void shade_shadows(ivec2 pixel, ivec2 size, vec3 point) {
 		float falloff = 1.0-d/source.w;
 		gain *= power.w*falloff*falloff/(1.0+0.12*d*d);
 		if (gain<0.002) continue;
+		gain *= smoothstep(0.002,0.006,gain);
 		vec3 weight = gain*power.rgb;
 		total += weight;
 		// Native spots already occlude direct light. Bound the residual
 		// contact term so it cannot erase ambient fill behind a vehicle.
 		loss += weight*(spot ? 0.12 : 1.0)*disc_shadow(origin,axis,d-(spot ? 0.19 : 0.09),
-			(spot ? 0.065 : 0.15)/d,3,4+2*quality);
+			(spot ? 0.105 : 0.24)/d,3,4+2*quality);
 	}
 	// Approximate the direct fraction in combined HDR. Preserve sky and GI fill.
-	vec3 visibility = (1.0-min(loss/total,vec3(0.84)))*(1.0-(ao_quality<0 ? 0.56*actor_contact(origin,n,dist) : 0.0));
-	visibility = mix(visibility,vec3(1),smoothstep(lighting.z*0.83,lighting.z,dist));
+	vec3 visibility = (1.0-min(loss/total,vec3(0.84)))*(1.0-(ao_quality<0 ? 0.68*ground_contact(origin,n,dist) : 0.0));
+	return mix(visibility,vec3(1),smoothstep(lighting.z*0.83,lighting.z,dist));
+}
+
+// Reconstruct from the four surrounding samples on the same depth layer.
+// Re-trace thin foreground details when all four samples missed them.
+vec3 resolve_shadow(ivec2 pixel, ivec2 size, vec3 point) {
+	float dist = distance(point,camera_wetness.xyz);
+	if (dist>=lighting.z) return vec3(1);
+	vec2 at = (vec2(pixel)-1.0)*0.5;
+	ivec2 lo = ivec2(floor(at));
+	vec2 f = fract(at);
+	vec3 sum = vec3(0);
+	float total = 0.0;
+	for (int i=0;i<4;i++) {
+		ivec2 offset = ivec2(i&1,i>>1);
+		vec4 tap = imageLoad(reflection,clamp(lo+offset,ivec2(0),imageSize(reflection)-1));
+		vec2 b = mix(1.0-f,f,vec2(offset));
+		float w = b.x*b.y*(1.0-smoothstep(0.006,0.025,abs(tap.a-dist)/max(dist,1.0)));
+		sum += tap.rgb*w;
+		total += w;
+	}
+	if (total<0.05) return shadow_visibility(pixel,size,point);
+	return sum/total;
+}
+
+void shade_shadows(ivec2 pixel, ivec2 size, vec3 point) {
+	vec3 visibility = composite==10 ? resolve_shadow(pixel,size,point) : shadow_visibility(pixel,size,point);
 	if (all(equal(visibility,vec3(1)))) return;
 	vec4 base = imageLoad(scene_color,pixel);
 	imageStore(scene_color,pixel,vec4(base.rgb*visibility,base.a));
@@ -891,7 +995,7 @@ void main() {
 		}
 		barrier();
 	}
-	bool half_pass = composite == 0 || composite == 3 || composite == 5 || composite == 6 || composite == 7;
+	bool half_pass = composite == 0 || composite == 3 || composite == 5 || composite == 6 || composite == 7 || composite == 9;
 	if (any(greaterThanEqual(pixel, half_pass ? ray_size : size))) return;
 	ivec2 source = half_pass ? min(pixel * 2 + 1, size - 1) : pixel;
 	if (composite == 6) {
@@ -923,7 +1027,11 @@ void main() {
 		apply_gi(pixel, size, point);
 		return;
 	}
-	if (composite == 2) {
+	if (composite == 9) {
+		imageStore(reflection,pixel,vec4(shadow_visibility(source,size,point),distance(point,camera_wetness.xyz)));
+		return;
+	}
+	if (composite == 2 || composite == 10) {
 		shade_shadows(pixel, size, point);
 		return;
 	}
