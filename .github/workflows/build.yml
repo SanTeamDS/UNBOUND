@@ -106,19 +106,50 @@ jobs:
           unzip -q /tmp/godot48.zip -d /tmp/godot48
           install -m 0755 /tmp/godot48/Godot_v4.8-stable_linux.x86_64 "$GODOT_BIN"
 
-      - name: Run startup/settings benchmark
+      - name: Prepare writable runtime data
         shell: bash
         run: |
-          set -o pipefail
           export HOME=/tmp/unbound-home
           export XDG_DATA_HOME=/tmp/unbound-data
           mkdir -p "$HOME" "$XDG_DATA_HOME" /tmp/unbound-user-data
+
+      - name: Runtime phase 1 - editor import scan
+        shell: bash
+        run: |
+          echo 'RUNTIME_PHASE editor_import_scan start'
+          set +e
           timeout 180s "$GODOT_BIN" --headless --path . --editor --quit \
-            --user-data-dir /tmp/unbound-user-data
+            --user-data-dir /tmp/unbound-user-data > /tmp/unbound-editor-scan.log 2>&1
+          status=$?
+          cat /tmp/unbound-editor-scan.log
+          echo "RUNTIME_PHASE editor_import_scan exit=$status"
+          if [ "$status" -eq 124 ]; then
+            echo 'Runtime editor import scan timed out after 180 seconds.' >&2
+            exit 124
+          fi
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+
+      - name: Runtime phase 2 - startup settings benchmark
+        shell: bash
+        run: |
+          echo 'RUNTIME_PHASE startup_benchmark start'
+          set +e
           timeout 180s "$GODOT_BIN" --headless --path . \
             --user-data-dir /tmp/unbound-user-data \
             --script tests/performance/StartupBenchmark.gd -- \
-            --startup-benchmark --runs=1 2>&1 | tee /tmp/unbound-startup-benchmark.log
+            --startup-benchmark --runs=1 > /tmp/unbound-startup-benchmark.log 2>&1
+          status=$?
+          cat /tmp/unbound-startup-benchmark.log
+          echo "RUNTIME_PHASE startup_benchmark exit=$status"
+          if [ "$status" -eq 124 ]; then
+            echo 'Runtime startup benchmark timed out after 180 seconds.' >&2
+            exit 124
+          fi
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
           if grep -Eq 'SCRIPT ERROR|Parse Error|Failed to load script|Project export .*failed' /tmp/unbound-startup-benchmark.log; then
             echo 'Godot runtime benchmark found script/resource errors.' >&2
             exit 1
@@ -129,4 +160,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unbound-runtime-logs
-          path: /tmp/unbound-startup-benchmark.log
+          path: |
+            /tmp/unbound-editor-scan.log
+            /tmp/unbound-startup-benchmark.log
