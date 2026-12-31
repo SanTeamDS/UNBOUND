@@ -1,0 +1,36 @@
+{
+  "release": "2026-12-16.0",
+  "source": "https://stac.overturemaps.org/2026-12-16.0/collections.parquet",
+  "index_sha256": "d333955d7b90285d76650e73e10a503bfba70f17850bcaaafbfc767c46528377",
+  "source_files": [
+    "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00447-e4d46fe8-1c08-55a7-a108-42293720b9b2-c000.zstd.parquet",
+    "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00479-6f86a48b-bff1-5067-b6db-41bcd59730bb-c000.zstd.parquet"
+  ],
+  "bbox": [
+    84.81,
+    56.372,
+    85.17,
+    56.577
+  ],
+  "source_schema": "v2.1.0",
+  "retrieved_utc": "2026-12-31T22:49:47.405219+00:00",
+  "selected_fields": [
+    "id",
+    "bbox",
+    "geometry",
+    "height",
+    "num_floors",
+    "sources",
+    "has_parts",
+    "min_height",
+    "min_floor",
+    "is_underground",
+    "class",
+    "subtype"
+  ],
+  "sha256": "7e02e7ff5d77a7952401eec867740b8f4425f55ec2353915ec944737135d44c2",
+  "stats": {
+    "bbox_features": 96964,
+    "bbox_height_or_floors": 10037
+  }
+}

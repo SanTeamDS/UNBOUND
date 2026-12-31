@@ -1,0 +1,12 @@
+{
+  "method": "Independent source DEM probes on every serialized wall at <=2.7 m plus one protected interior point per prism. Lower slab is supported when at/below ground (+.02m tolerance), or connected through another solid slab to ground. Deliberately mapped raised floor openings skipped. No Jolt simulation or facade/interior/phone performance claims.",
+  "feature_count": 36600,
+  "slabs": 36744,
+  "sample_locations": 1183960,
+  "unraised_samples_grounded_direct": 1178161,
+  "unraised_samples_grounded_through_other_solid": 4466,
+  "intentionally_raised_slabs": 44,
+  "unsupported_unraised_features": {},
+  "roof_penetration_features": {},
+  "anchors_below_ground_more_than_2mm": {}
+}

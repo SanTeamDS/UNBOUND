@@ -37,7 +37,7 @@ The Android export uses package id `org.teamds.unbound` and arm64/x86_64 targets
 
 ## Tomsk map: T3 water and coast
 
-Select **Томск** in the map menu for the 1:1 offline city terrain, artificial external coast and mapped OSM river/lake surfaces. [T3 implementation, verified views and water limitations](docs/Tomsk-T3.md). [Archived T1/T2 quality revision](docs/Tomsk-Revision.md). Elevations use adapted Copernicus GLO-30 data; city outline © OpenStreetMap contributors (ODbL). [Data attribution and licence notices](godot/game/world/tomsk/NOTICE.txt).
+Select **Томск** in the map menu for the 1:1 offline city terrain, artificial external coast and mapped OSM river/lake surfaces. [T3 implementation, verified views and water limitations](docs/Tomsk-T3.md). [T3 structural quality, physics and performance checks](docs/Tomsk-T3-Quality.md). [Archived T1/T2 quality revision](docs/Tomsk-Revision.md). Elevations use adapted Copernicus GLO-30 data; city outline © OpenStreetMap contributors (ODbL). [Data attribution and licence notices](godot/game/world/tomsk/NOTICE.txt).
 
 ## Credits and licenses
 

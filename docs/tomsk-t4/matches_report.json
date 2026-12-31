@@ -1,0 +1,119 @@
+{
+  "baseline_records": 36600,
+  "baseline_height_sources": {
+    "estimate_type_default": 23680,
+    "osm_levels": 8084,
+    "estimate_same_type_nearby": 1328,
+    "osm_height": 1067,
+    "estimate_similar_local_footprints": 2425,
+    "estimate_from_parent": 16
+  },
+  "hoith_input_candidates": 20860,
+  "globfp_input_candidates": 29856,
+  "overture_input_candidates": 10037,
+  "overture_source_providers": {
+    "('osm', 'OpenStreetMap', '')": 10037
+  },
+  "overture_independent_candidates": 0,
+  "hoith_matches": {
+    "no_strong_match": 1488,
+    "external_contour_ambiguous": 1,
+    "unique_mutual_matches": 19371
+  },
+  "globfp_matches": {
+    "no_strong_match": 27516,
+    "external_contour_ambiguous": 1,
+    "unique_mutual_matches": 2339
+  },
+  "hoith_floor_agreement_existing_osm_levels": {
+    "n": 6654,
+    "exact_floor_count": 6032,
+    "exact_fraction": 0.9065,
+    "within_one_floor": 6545,
+    "mae_floors": 0.141,
+    "p95_absolute_floor_difference": 1.0
+  },
+  "hoith_floor_agreement_holdout": {
+    "n": 1351,
+    "exact_floor_count": 1215,
+    "exact_fraction": 0.8993,
+    "within_one_floor": 1327,
+    "mae_floors": 0.195,
+    "p95_absolute_floor_difference": 1.0
+  },
+  "hoith_floor_conversion_vs_tagged_height": {
+    "calibration": {
+      "candidate": {
+        "n": 318,
+        "bias": -1.98,
+        "mae": 2.501,
+        "rmse": 3.864,
+        "p90_abs": 6.23
+      },
+      "existing_type_nearby_baseline": {
+        "n": 318,
+        "bias": -5.069,
+        "mae": 6.238,
+        "rmse": 10.247,
+        "p90_abs": 18.0
+      }
+    },
+    "holdout": {
+      "candidate": {
+        "n": 25,
+        "bias": -2.104,
+        "mae": 2.632,
+        "rmse": 4.135,
+        "p90_abs": 6.4
+      },
+      "existing_type_nearby_baseline": {
+        "n": 25,
+        "bias": -7.788,
+        "mae": 9.868,
+        "rmse": 15.363,
+        "p90_abs": 27.0
+      }
+    }
+  },
+  "glob_model_refs_count": 47,
+  "glob_quality_gates": {
+    "all": null,
+    "civic_commercial": null,
+    "other": null,
+    "residential": null,
+    "civic_commercial:large": null,
+    "other:large": null,
+    "civic_commercial:medium": null,
+    "other:small": null,
+    "residential:large": null,
+    "residential:medium": null,
+    "other:medium": null
+  },
+  "reasons": {
+    "no_usable_external_match": 14063,
+    "external_hoith_floors": 12522,
+    "glob_model_match_not_quality_accepted": 609,
+    "special_or_part_excluded": 254,
+    "kontiki_invalid_or_special_floor": 1
+  },
+  "proposals": 12522,
+  "proposals_by_source": {
+    "external_hoith_floors": 12522
+  },
+  "remaining_pure_previous_estimates": 14927,
+  "district_proposals": {
+    "Кировский район": {
+      "external_hoith_floors": 3417
+    },
+    "Ленинский район": {
+      "external_hoith_floors": 3844
+    },
+    "Советский район": {
+      "external_hoith_floors": 1502
+    },
+    "Октябрьский район": {
+      "external_hoith_floors": 3759
+    }
+  },
+  "matching_note": "Strict 1:1 polygon intersection on underlying OSM complete outlines before partitions. Source geometry never imported. User-visible confidence distinguishes spatial from vertical uncertainty. Validation against OSM tagged values is reference agreement, not independent instrument survey; GloBFP calibration/holdout separated geographically; sample hash-selected."
+}

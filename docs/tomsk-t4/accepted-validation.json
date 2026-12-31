@@ -1,0 +1,55 @@
+{
+  "source_sha256": {
+    "city": "063b3bc54247752af955c25300827df1f0fb8204ec327c1f18964aad720a8dfa",
+    "districts": "d39ab58c9037e5d2c8b912ef08510ab4ce8954254e802507a55df5e30597e11a",
+    "passages": "96be49c28b350a840c4e708ed6de34d8179df4b14990216029940386f684eeab",
+    "pilot": "75824b08db8e3c50b275bde58648e3eb67464a3223381419d9811a9e9db1ba15",
+    "pilot_roads": "746a68d976354365976f0d066d5abf0a24cf252635dd8a459dcae2fb1f8e92f1"
+  },
+  "verified_features": 36600,
+  "verified_slabs": 36744,
+  "roof_tessellation_max_area_error_m2": 7.275957614183426e-12,
+  "approx_full_building_triangles_excl_buried_bottom_faces": 553415,
+  "all_rings_valid": true,
+  "all_within_clip": true,
+  "duplicate_feature_ids": 0,
+  "broken_prefetch_references": 0,
+  "overlap_gate_area_m2": 0.003,
+  "overlap_gate_vertical_m": 0.002,
+  "overlap_gate_failures": [],
+  "rounding_or_sub_threshold_contacts": 94,
+  "max_residual_overlap_m2": 0.0014938640975117323,
+  "max_residual_overlap_m3": 0.008016074747247956,
+  "reference_t3_sha256": "6f1a7bd30296e94f98a0376a80696734b9db9c7fe8d14f71202685ab15fb8315",
+  "review_queue_counts": {
+    "steep_over_3m": 998,
+    "water_overlap_gt_1m2": 1,
+    "mapped_building_passage_review": 12
+  },
+  "streaming_upper_bound_include_owner_bboxes": {
+    "1x1": {
+      "p95_owner_tiles": 6,
+      "max_owner_tiles": 7,
+      "p95_mesh_triangles": 12042,
+      "max_mesh_triangles": 18712,
+      "p95_input_compressed_bytes": 75817,
+      "max_input_compressed_bytes": 116978
+    },
+    "3x3": {
+      "p95_owner_tiles": 21,
+      "max_owner_tiles": 22,
+      "p95_mesh_triangles": 41601,
+      "max_mesh_triangles": 58848,
+      "p95_input_compressed_bytes": 272491,
+      "max_input_compressed_bytes": 349299
+    },
+    "5x5": {
+      "p95_owner_tiles": 43,
+      "max_owner_tiles": 46,
+      "p95_mesh_triangles": 81652,
+      "max_mesh_triangles": 105009,
+      "p95_input_compressed_bytes": 542629,
+      "max_input_compressed_bytes": 628350
+    }
+  }
+}

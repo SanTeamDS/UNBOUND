@@ -1,0 +1,44 @@
+{
+  "preliminary_overrides": 12522,
+  "final_overrides": 12471,
+  "newly_quarantined": 51,
+  "previous_estimates_remaining": 14978,
+  "numerically_changed": 11699,
+  "same_numeric_height_with_new_provenance": 772,
+  "became_lower": 7289,
+  "became_higher": 4410,
+  "delta_percentiles": {
+    "min": -74.39999999999999,
+    "p5": -2.5,
+    "p50": -1.9,
+    "p95": 4.300000000000001,
+    "max": 53.9
+  },
+  "large_changes_retained": 199,
+  "district_final_counts": {
+    "Кировский район": 3405,
+    "Ленинский район": 3828,
+    "Советский район": 1499,
+    "Октябрьский район": 3739
+  },
+  "preliminary_sha256": "abe8295a1cb6c22999cdd405e5831a1f2b7267e86011e78c634b8fc86f4c0db4",
+  "final_sha256": "6e8a27785deece02e3d2b4e917645237b8bf6ba680434bf4f4dafd38c908362e",
+  "audited_public_web_references": {
+    "w108783183": {
+      "assessment": "7 floors corroborated despite wrong construction year",
+      "url": "https://tomsk.cian.ru/biznes-centr-sibirskie-afiny-tomsk-96822/",
+      "secondary_public_reference": "https://nsuada.ru/files/reg_arh_hud_shkoly/RAAS-2018-01.pdf"
+    },
+    "w69995180": {
+      "assessment": "9 floors corroborated despite wrong construction year",
+      "url": "https://jkhdom.com/dom/tomskaya-oblast/tomsk/7170812",
+      "secondary_public_reference": "https://openaddress.ru/70/70000001000083300"
+    },
+    "w126187987": {
+      "assessment": "19-floor max corroborated; complex has variable 12/16/19 sections; current whole-building slab remains whitebox approximation",
+      "url": "https://openaddress.ru/houses/9eb53fb7-924a-4746-8269-d63233dd937e",
+      "secondary_public_reference": "https://dompassport.ru/dom/tomsk/ivana-chernykh-66/"
+    }
+  },
+  "policy": "No closed-source numeric heights transferred. Clear contradictions and unresolved building identity/metadata outliers are quarantined. Large delta versus an older guess alone is not exclusion; confirmed high-rise HOITH values retained."
+}

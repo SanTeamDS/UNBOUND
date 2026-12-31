@@ -1,0 +1,30 @@
+{
+  "metadata_footer_valid": true,
+  "source_way_tags_verified": true,
+  "metadata_keys": [
+    "highway_areas",
+    "motorcar_turn_candidates",
+    "turn_restrictions"
+  ],
+  "graph_sha256": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+  "pack_bytes": 22615977,
+  "edges": 62897,
+  "unique_nodes": 46798,
+  "repeated_endpoint_node_rows_identical": 5793,
+  "owners": 771,
+  "references": 71389,
+  "descriptor_payload_ranges_valid": true,
+  "all_csr_refs_match_verified_source": true,
+  "all_owner_ids_match": true,
+  "unresolved_structure_has_no_candidate_surface": true,
+  "states": {
+    "vertical_unresolved": 506,
+    "provisional_clean_skin_only": 57770,
+    "width_clearance_review": 1045,
+    "excluded_reference": 509,
+    "model_or_cutfill_review": 2812,
+    "blocked_geometric": 255
+  },
+  "errors": [],
+  "note": "Graph records and source metadata, not a fully legal turn-by-turn runtime router; restrictions retained separately in source handoff. No navigation claim."
+}

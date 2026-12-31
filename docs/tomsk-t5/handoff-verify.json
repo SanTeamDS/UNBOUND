@@ -1,0 +1,12 @@
+{
+  "owner_chunks_verified": 771,
+  "cross_sector_edges_verified": 62897,
+  "sector_dependencies_verified": 803,
+  "closed_osm_highway_areas": 72,
+  "area_warnings_nonclosed": [],
+  "ordinary_motorcar_turn_restrictions_with_candidate_pairs": 1193,
+  "ordinary_motorcar_turn_pairs_count_before_dedup": 1401,
+  "conditional_or_mode_review": 14,
+  "errors": [],
+  "note": "No runtime routing deployed; barrier and conditional transit semantics remain explicit review. Explicit only/no traffic pairs are ordinary-motorcar proposals, not a fully validated route engine."
+}

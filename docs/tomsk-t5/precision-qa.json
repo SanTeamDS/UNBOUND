@@ -1,0 +1,10 @@
+{
+  "control_profiles": 60585,
+  "minimum_control_interval_m": 0.0493,
+  "worst_serialized_grade_excess_fraction": 1.2847058694642755e-09,
+  "node_shared_y_spread_m": 0.0,
+  "unique_sector_ownership_edges": 62897,
+  "junction_review_nodes": 34656,
+  "errors": [],
+  "note": "Use s_world_y for longitudinal height interpolation, NOT millimetre-rounded display samples at tiny shape vertices. Values are candidate profile only. Junction plan uses actual OSM nodes and incident headings, for future shared geometric patch and clearance validation. Distinct elevation layers never inferred."
+}

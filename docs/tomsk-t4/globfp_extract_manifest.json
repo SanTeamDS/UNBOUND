@@ -1,0 +1,43 @@
+{
+  "source": "3D-GloBFP v4, nominal year 2020",
+  "archive": "1957_80.0_50.0_90.0_60.0_KZ_RS.zip",
+  "sha256_archive": "08c2aa1450a3a62fc7754a3ddc7745d858436beebb113768ccc175ee0f3f90b9",
+  "sha256_subset": "7a9d4ed000d039568b7f2a15f2f9a27c33158406ccf19b48fa06d0dcf7a66c61",
+  "license": "CC BY 4.0 as parent Zenodo record; also preserve ODbL attribution for OSM-derived geometries; only height attribute transfers",
+  "height_field": "Height",
+  "source_date": "2020",
+  "reference": "https://doi.org/10.5281/zenodo.15487006; https://doi.org/10.5194/essd-16-5357-2024; Figshare DOI 10.6084/m9.figshare.28903853.v2",
+  "retrieved_utc": "2026-12-31T22:49:51.342707+00:00",
+  "fields": [
+    [
+      "DeletionFlag",
+      "C",
+      1,
+      0
+    ],
+    [
+      "FID_1",
+      "N",
+      18,
+      0
+    ],
+    [
+      "Height",
+      "N",
+      24,
+      15
+    ],
+    [
+      "Area",
+      "N",
+      24,
+      15
+    ]
+  ],
+  "stats": {
+    "bbox_records": 41153,
+    "outside": 11297,
+    "selected": 29856
+  },
+  "note": "Source elevations modeled relative building height, not orthometric terrain elevation. No source footprints imported into game."
+}

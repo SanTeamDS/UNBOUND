@@ -1,0 +1,27 @@
+{
+  "original_public_url": "https://disk.yandex.ru/d/6rI165UaOpvG0A",
+  "source_dataset": "HOITH_database_231118.gpkg",
+  "dataset_date": "2023-11-18",
+  "license": "ODbL 1.0; © how-old-is-this.house, 2024",
+  "publisher_metadata": "kontiki_yandex_meta.json",
+  "declared_source_sha256": "460eb74f35bb9be43ad095ca61738fd3402fad976949639e94563839e91f0fc8",
+  "full_archive_verified": false,
+  "access": "SQLite read-only; HTTP Range VFS if original still downloading, exact original page bytes; bounding RTree query then city field and footprint intersection; no source geometry used in game",
+  "sql": "select id from rtree_all_cities_181123_geom where minx<=? and maxx>=? and miny<=? and maxy>=?",
+  "columns": "fid,geom,r_floors,r_year_int,isApartmentBuilding,r_adress,r_copyrights,city,city_english",
+  "filter_bbox_epsg3857": [
+    9441006.014177531,
+    7632829.579313086,
+    9481081.03086311,
+    7674148.120436095
+  ],
+  "retrieved_utc": "2026-12-31T22:54:11.069886+00:00",
+  "sha256": "11f79891f4285216d53070ee7cba17f095a8de9741a2cca6cbd75b6be6ea8f8f",
+  "stats": {
+    "bbox_records": 39514,
+    "tomsk_records": 39514,
+    "missing_or_noninteger_floor": 17086,
+    "floor_records": 20860,
+    "outside_or_invalid": 1568
+  }
+}

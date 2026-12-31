@@ -1,0 +1,31 @@
+{
+  "baseline_records": 36600,
+  "revised_records": 36600,
+  "known_osm_height_or_levels_preserved": 9151,
+  "known_osm_altered": [],
+  "known_osm_lost": [],
+  "newly_referenced_heights": 12471,
+  "newly_referenced_height_by_source": {
+    "external_hoith_floors": 12471
+  },
+  "before_height_sources": {
+    "estimate_type_default": 23680,
+    "osm_levels": 8084,
+    "estimate_same_type_nearby": 1328,
+    "osm_height": 1067,
+    "estimate_similar_local_footprints": 2425,
+    "estimate_from_parent": 16
+  },
+  "after_height_sources": {
+    "estimate_type_default": 13585,
+    "external_hoith_floors": 12471,
+    "osm_levels": 8084,
+    "estimate_same_type_nearby": 398,
+    "osm_height": 1067,
+    "estimate_similar_local_footprints": 979,
+    "estimate_from_parent": 16
+  },
+  "lost_old_feature_ids": [],
+  "additional_features_from_repartition": [],
+  "override_set_sha256": "6e8a27785deece02e3d2b4e917645237b8bf6ba680434bf4f4dafd38c908362e"
+}

@@ -1,0 +1,37 @@
+{
+	"bridge": {
+		"deck_triangles": 1368,
+		"patch_sectors": 1,
+		"provisional": true,
+		"source_way": 28527500,
+		"surface": "one T5-specific replacement terrain support collider",
+		"surveyed": false
+	},
+	"checks": 7,
+	"failures": 0,
+	"max_end_step_m": 0.001922607421875,
+	"max_jolt_m": 0.0000596261299712353,
+	"max_skin_m": 0.0000266611112784872,
+	"minimum_observed_top_water_m": 0.977336615738448,
+	"runs": [
+		{
+			"all_wheels_airborne": false,
+			"crossed": true,
+			"crossed_mapped_water": true,
+			"max_body_ground_m": 0.0170299960282136,
+			"max_lateral_m": 0.131452560424805,
+			"pos": "(-1867.341, 23.49914, -1120.163)",
+			"reverse": false
+		},
+		{
+			"all_wheels_airborne": false,
+			"crossed": true,
+			"crossed_mapped_water": true,
+			"max_body_ground_m": 0.0217409821343608,
+			"max_lateral_m": 0.106511950492859,
+			"pos": "(-1823.452, 22.46148, -1136.837)",
+			"reverse": true
+		}
+	],
+	"wet_samples": 7
+}

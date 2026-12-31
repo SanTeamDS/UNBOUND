@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "331ff0a174bca6fa20f39a6b12e0e42eba3ccb972e01d099caac4f35bc756ef7",
+  "status": "external float32 geometry verification, not Jolt test",
+  "float32_water_top_min_m": 0.9268283435555098,
+  "float32_water_underside_min_m": 0.7268283435555098,
+  "float32_bank_top_min_m": 0.5785601242393419,
+  "float32_endpoint_cross_sections_max_original_T3_diff_m": 1.8556714032058608e-06,
+  "sectors": [
+    {
+      "id": 776,
+      "float32_dry_deck_horizontal_overlap_m2": 0.0006657480832625545,
+      "float32_deck_footprint_symdiff_m2": 0.002185213391798886
+    }
+  ]
+}

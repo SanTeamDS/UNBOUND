@@ -1,0 +1,2536 @@
+[
+  {
+    "osm_id": "w105471292",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "pre-1920 documented construction with >5 floors",
+      "pre-1960 documented construction with >9 floors"
+    ],
+    "source_record": {
+      "osm_id": "w105471292",
+      "source_id": "1509994",
+      "floor_count": 10,
+      "year": 1890.0,
+      "address": "Томск, улица Белинского, 20",
+      "osm_address": [
+        "улица Белинского",
+        "20"
+      ],
+      "type": "yes",
+      "area_m2": 475.52,
+      "old_m": 5.0,
+      "new_m": 31.0,
+      "delta_m": 26.0,
+      "iou": 0.99555,
+      "review_flags": [
+        "pre-1920 documented construction with >5 floors",
+        "pre-1960 documented construction with >9 floors"
+      ]
+    },
+    "verification": {
+      "assessment": "HOITH says 10 floors at Belinskogo 20, historic building is distinct from 20/1 modern 10-storey house. Retain prior estimate.",
+      "url": "https://vtomske.ru/news/209319-shestietajnyi-jiloi-dom-hotyat-postroit-okolo-stadiona-trud-v-tomske",
+      "secondary_public_reference": "https://tomsk1604.ru/catalog/bel-20/"
+    },
+    "candidate": {
+      "height_m": 31.0,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1509994",
+        "iou": 0.99555,
+        "osm_coverage": 0.99645,
+        "source_coverage": 0.9991,
+        "centroid_distance_m": 0.007,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 10,
+        "dataset_year": 1890.0,
+        "reference_id": "1509994",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 31.0,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w108782567",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "pre-1920 documented construction with >5 floors"
+    ],
+    "source_record": {
+      "osm_id": "w108782567",
+      "source_id": "1498622",
+      "floor_count": 6,
+      "year": 1912.0,
+      "address": "Томск, улица Карла Маркса, 26",
+      "osm_address": [
+        "улица Карла Маркса",
+        "26"
+      ],
+      "type": "yes",
+      "area_m2": 746.21,
+      "old_m": 5.0,
+      "new_m": 18.6,
+      "delta_m": 13.6,
+      "iou": 0.99679,
+      "review_flags": [
+        "pre-1920 documented construction with >5 floors"
+      ]
+    },
+    "verification": {
+      "assessment": "6 floors doubtful for 1911–1912 city pawnshop; heritage/Historical source describes third floor. Retain prior estimate, not importing web-derived floor value.",
+      "url": "https://heritage.tomsk.gov.ru/documents/front/view/id/12555",
+      "secondary_public_reference": "https://obzor.city/article/586145---udivitelnyj-lombard.-istorija-zdanija-na-karla-marksa-26"
+    },
+    "candidate": {
+      "height_m": 18.6,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1498622",
+        "iou": 0.99679,
+        "osm_coverage": 0.99907,
+        "source_coverage": 0.99772,
+        "centroid_distance_m": 0.008,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 6,
+        "dataset_year": 1912.0,
+        "reference_id": "1498622",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 18.6,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w108946456",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "pre-1920 documented construction with >5 floors"
+    ],
+    "source_record": {
+      "osm_id": "w108946456",
+      "source_id": "1493667",
+      "floor_count": 6,
+      "year": 1913.0,
+      "address": "Томск, Мельничная улица, 40",
+      "osm_address": [
+        null,
+        null
+      ],
+      "type": "yes",
+      "area_m2": 1461.85,
+      "old_m": 5.0,
+      "new_m": 18.6,
+      "delta_m": 13.6,
+      "iou": 0.99768,
+      "review_flags": [
+        "pre-1920 documented construction with >5 floors"
+      ]
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 18.6,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1493667",
+        "iou": 0.99768,
+        "osm_coverage": 0.99967,
+        "source_coverage": 0.99801,
+        "centroid_distance_m": 0.048,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 6,
+        "dataset_year": 1913.0,
+        "reference_id": "1493667",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 18.6,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w109087141",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w109087141",
+      "source_id": "1491198",
+      "floor_count": 1,
+      "year": 1978.0,
+      "address": "Томск, Бердская улица, 18Д",
+      "osm_address": [
+        "Бердская улица",
+        "16 с1"
+      ],
+      "type": "yes",
+      "area_m2": 3044.47,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99896
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1491198",
+        "iou": 0.99896,
+        "osm_coverage": 0.99956,
+        "source_coverage": 0.9994,
+        "centroid_distance_m": 0.013,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1978.0,
+        "reference_id": "1491198",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w109367936",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w109367936",
+      "source_id": "1497325",
+      "floor_count": 1,
+      "year": 1960.0,
+      "address": "Томск, Иркутский проезд, 1",
+      "osm_address": [
+        "Иркутский проезд",
+        "5"
+      ],
+      "type": "yes",
+      "area_m2": 2608.77,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99797
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1497325",
+        "iou": 0.99797,
+        "osm_coverage": 0.99833,
+        "source_coverage": 0.99965,
+        "centroid_distance_m": 0.026,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1960.0,
+        "reference_id": "1497325",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w109368318",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w109368318",
+      "source_id": "1497327",
+      "floor_count": 2,
+      "year": 1960.0,
+      "address": "Томск, Иркутский проезд, 5 строение 1",
+      "osm_address": [
+        "Иркутский проезд",
+        "1 с3"
+      ],
+      "type": "yes",
+      "area_m2": 1437.53,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99871
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1497327",
+        "iou": 0.99871,
+        "osm_coverage": 0.9991,
+        "source_coverage": 0.99961,
+        "centroid_distance_m": 0.023,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1960.0,
+        "reference_id": "1497327",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w109523774",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w109523774",
+      "source_id": "1499355",
+      "floor_count": 1,
+      "year": 1950.0,
+      "address": "Томск, Мариинский переулок, 12",
+      "osm_address": [
+        "Мариинский переулок",
+        "8Б с1"
+      ],
+      "type": "yes",
+      "area_m2": 1984.76,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99756
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1499355",
+        "iou": 0.99756,
+        "osm_coverage": 0.9987,
+        "source_coverage": 0.99887,
+        "centroid_distance_m": 0.045,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1950.0,
+        "reference_id": "1499355",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w110196955",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w110196955",
+      "source_id": "1497657",
+      "floor_count": 2,
+      "year": 1969.0,
+      "address": "Томск, Кирпичная улица, 1",
+      "osm_address": [
+        "Иркутский тракт",
+        "7"
+      ],
+      "type": "yes",
+      "area_m2": 164.79,
+      "old_m": 6.0,
+      "new_m": 6.2,
+      "delta_m": 0.2,
+      "iou": 0.99433
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1497657",
+        "iou": 0.99433,
+        "osm_coverage": 0.99625,
+        "source_coverage": 0.99807,
+        "centroid_distance_m": 0.015,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1969.0,
+        "reference_id": "1497657",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 6.0,
+        "old_estimate": "estimate_similar_local_footprints",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w110942808",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w110942808",
+      "source_id": "1512189",
+      "floor_count": 3,
+      "year": 1960.0,
+      "address": "Томск, улица Аркадия Иванова, 39А",
+      "osm_address": [
+        "Московский тракт",
+        "79"
+      ],
+      "type": "yes",
+      "area_m2": 95.5,
+      "old_m": 3.1,
+      "new_m": 9.3,
+      "delta_m": 6.2,
+      "iou": 0.99305
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 9.3,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1512189",
+        "iou": 0.99305,
+        "osm_coverage": 0.99511,
+        "source_coverage": 0.99792,
+        "centroid_distance_m": 0.01,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 3,
+        "dataset_year": 1960.0,
+        "reference_id": "1512189",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 9.3,
+        "old_height_m": 3.1,
+        "old_estimate": "estimate_similar_local_footprints",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w113422836",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w113422836",
+      "source_id": "1486936",
+      "floor_count": 4,
+      "year": 2002.0,
+      "address": "Томск, проспект Мира, 70",
+      "osm_address": [
+        "проспект Мира",
+        "72 с1"
+      ],
+      "type": "yes",
+      "area_m2": 1510.45,
+      "old_m": 5.0,
+      "new_m": 12.4,
+      "delta_m": 7.4,
+      "iou": 0.99847
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 12.4,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1486936",
+        "iou": 0.99847,
+        "osm_coverage": 0.99926,
+        "source_coverage": 0.99921,
+        "centroid_distance_m": 0.019,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 4,
+        "dataset_year": 2002.0,
+        "reference_id": "1486936",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 12.4,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w113576537",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w113576537",
+      "source_id": "1486392",
+      "floor_count": 2,
+      "year": 1962.0,
+      "address": "Томск, Шегарский переулок, 56",
+      "osm_address": [
+        "Шегарский переулок",
+        "54А с2"
+      ],
+      "type": "yes",
+      "area_m2": 1458.06,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99725
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1486392",
+        "iou": 0.99725,
+        "osm_coverage": 0.99842,
+        "source_coverage": 0.99883,
+        "centroid_distance_m": 0.024,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1962.0,
+        "reference_id": "1486392",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w113579819",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w113579819",
+      "source_id": "1488752",
+      "floor_count": 1,
+      "year": null,
+      "address": "Томск, Большая Подгорная улица, 204",
+      "osm_address": [
+        "улица Героев Чубаровцев",
+        "6 с1"
+      ],
+      "type": "yes",
+      "area_m2": 2171.28,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99809
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1488752",
+        "iou": 0.99809,
+        "osm_coverage": 0.99874,
+        "source_coverage": 0.99934,
+        "centroid_distance_m": 0.011,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": null,
+        "reference_id": "1488752",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w118565561",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "footprint <100m2 and >7 floors"
+    ],
+    "source_record": {
+      "osm_id": "w118565561",
+      "source_id": "1488769",
+      "floor_count": 9,
+      "year": 1997.0,
+      "address": "Томск, переулок Емельяна Пугачёва / Невская улица, 1/8",
+      "osm_address": [
+        "переулок Емельяна Пугачёва",
+        "1"
+      ],
+      "type": "yes",
+      "area_m2": 76.19,
+      "old_m": 5.0,
+      "new_m": 27.9,
+      "delta_m": 22.9,
+      "iou": 0.99451,
+      "review_flags": [
+        "footprint <100m2 and >7 floors"
+      ]
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 27.9,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1488769",
+        "iou": 0.99451,
+        "osm_coverage": 0.99657,
+        "source_coverage": 0.99793,
+        "centroid_distance_m": 0.005,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 9,
+        "dataset_year": 1997.0,
+        "reference_id": "1488769",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 27.9,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w118670395",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w118670395",
+      "source_id": "1486516",
+      "floor_count": 1,
+      "year": 1999.0,
+      "address": "Томск, Ижевская улица, 44/2",
+      "osm_address": [
+        "Блок-Пост",
+        "41 с3"
+      ],
+      "type": "yes",
+      "area_m2": 1045.89,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99706
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1486516",
+        "iou": 0.99706,
+        "osm_coverage": 0.99765,
+        "source_coverage": 0.99941,
+        "centroid_distance_m": 0.024,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1999.0,
+        "reference_id": "1486516",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w118671254",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w118671254",
+      "source_id": "1484705",
+      "floor_count": 2,
+      "year": 2015.0,
+      "address": "Томск, улица блок-Пост, 34",
+      "osm_address": [
+        "Блок-Пост",
+        "32"
+      ],
+      "type": "yes",
+      "area_m2": 127.82,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99267
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1484705",
+        "iou": 0.99267,
+        "osm_coverage": 0.99656,
+        "source_coverage": 0.99609,
+        "centroid_distance_m": 0.033,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 2015.0,
+        "reference_id": "1484705",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w122661643",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w122661643",
+      "source_id": "1517949",
+      "floor_count": 1,
+      "year": 1997.0,
+      "address": "Томск, Степная улица, 35",
+      "osm_address": [
+        "Степная улица",
+        "33А"
+      ],
+      "type": "detached",
+      "area_m2": 98.75,
+      "old_m": 3.0,
+      "new_m": 3.0,
+      "delta_m": 0.0,
+      "iou": 0.99418
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.0,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1517949",
+        "iou": 0.99418,
+        "osm_coverage": 0.99585,
+        "source_coverage": 0.99832,
+        "centroid_distance_m": 0.013,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1997.0,
+        "reference_id": "1517949",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.0,
+        "height_m": 3.0,
+        "old_height_m": 3.0,
+        "old_estimate": "estimate_same_type_nearby",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w123214039",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w123214039",
+      "source_id": "1521931",
+      "floor_count": 1,
+      "year": null,
+      "address": "Томск, посёлок Предтеченск / Мелиоративная улица, 11 строение 2",
+      "osm_address": [
+        "Мелиоративная улица",
+        "9/1 с1"
+      ],
+      "type": "yes",
+      "area_m2": 2308.98,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99764
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1521931",
+        "iou": 0.99764,
+        "osm_coverage": 0.99925,
+        "source_coverage": 0.99839,
+        "centroid_distance_m": 0.036,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": null,
+        "reference_id": "1521931",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w126223797",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "pre-1920 documented construction with >5 floors"
+    ],
+    "source_record": {
+      "osm_id": "w126223797",
+      "source_id": "1483689",
+      "floor_count": 6,
+      "year": 1908.0,
+      "address": "Томск, Алеутская улица, 4 строение 6",
+      "osm_address": [
+        "Алеутская улица",
+        "4 с3"
+      ],
+      "type": "yes",
+      "area_m2": 1559.44,
+      "old_m": 5.0,
+      "new_m": 18.6,
+      "delta_m": 13.6,
+      "iou": 0.99679,
+      "review_flags": [
+        "pre-1920 documented construction with >5 floors"
+      ]
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 18.6,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1483689",
+        "iou": 0.99679,
+        "osm_coverage": 0.99832,
+        "source_coverage": 0.99846,
+        "centroid_distance_m": 0.04,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 6,
+        "dataset_year": 1908.0,
+        "reference_id": "1483689",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 18.6,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w128972300",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w128972300",
+      "source_id": "1492652",
+      "floor_count": 2,
+      "year": 1979.0,
+      "address": "Томск, улица Мичурина, 20",
+      "osm_address": [
+        "Ракетная улица",
+        "1"
+      ],
+      "type": "yes",
+      "area_m2": 301.18,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99478
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1492652",
+        "iou": 0.99478,
+        "osm_coverage": 0.99727,
+        "source_coverage": 0.99749,
+        "centroid_distance_m": 0.028,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1979.0,
+        "reference_id": "1492652",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w146861461",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w146861461",
+      "source_id": "1514603",
+      "floor_count": 1,
+      "year": 1961.0,
+      "address": "Томск, Южный переулок, 14",
+      "osm_address": [
+        "Южный переулок",
+        "20"
+      ],
+      "type": "yes",
+      "area_m2": 117.11,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.9932
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1514603",
+        "iou": 0.9932,
+        "osm_coverage": 0.99611,
+        "source_coverage": 0.99707,
+        "centroid_distance_m": 0.021,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1961.0,
+        "reference_id": "1514603",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w148568895",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w148568895",
+      "source_id": "1484210",
+      "floor_count": 1,
+      "year": 1905.0,
+      "address": "Томск, улица Кутузова, 3",
+      "osm_address": [
+        "улица Кутузова",
+        "5"
+      ],
+      "type": "yes",
+      "area_m2": 123.33,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99129
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1484210",
+        "iou": 0.99129,
+        "osm_coverage": 0.9939,
+        "source_coverage": 0.99736,
+        "centroid_distance_m": 0.035,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1905.0,
+        "reference_id": "1484210",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w166499001",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w166499001",
+      "source_id": "1504783",
+      "floor_count": 2,
+      "year": 1897.0,
+      "address": "Томск, улица Войлочная Заимка, 15",
+      "osm_address": [
+        "Войлочная заимка",
+        "13"
+      ],
+      "type": "yes",
+      "area_m2": 134.38,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99389
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1504783",
+        "iou": 0.99389,
+        "osm_coverage": 0.99936,
+        "source_coverage": 0.99452,
+        "centroid_distance_m": 0.017,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1897.0,
+        "reference_id": "1504783",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w166499007",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w166499007",
+      "source_id": "1504785",
+      "floor_count": 1,
+      "year": 1917.0,
+      "address": "Томск, улица Войлочная Заимка, 17",
+      "osm_address": [
+        "Войлочная заимка",
+        "15"
+      ],
+      "type": "yes",
+      "area_m2": 67.69,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99524
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1504785",
+        "iou": 0.99524,
+        "osm_coverage": 0.99773,
+        "source_coverage": 0.99749,
+        "centroid_distance_m": 0.008,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1917.0,
+        "reference_id": "1504785",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w170989620",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "educational building floor count >6"
+    ],
+    "source_record": {
+      "osm_id": "w170989620",
+      "source_id": "1497917",
+      "floor_count": 14,
+      "year": 2010.0,
+      "address": "Томск, улица Герасименко, 1/7",
+      "osm_address": [
+        "улица Герасименко",
+        "1/7"
+      ],
+      "type": "kindergarten",
+      "area_m2": 2048.58,
+      "old_m": 7.0,
+      "new_m": 49.0,
+      "delta_m": 42.0,
+      "iou": 0.99742,
+      "review_flags": [
+        "educational building floor count >6"
+      ]
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 49.0,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1497917",
+        "iou": 0.99742,
+        "osm_coverage": 0.99907,
+        "source_coverage": 0.99834,
+        "centroid_distance_m": 0.017,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 14,
+        "dataset_year": 2010.0,
+        "reference_id": "1497917",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.5,
+        "height_m": 49.0,
+        "old_height_m": 7.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w219098327",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w219098327",
+      "source_id": "1484722",
+      "floor_count": 2,
+      "year": 2013.0,
+      "address": "Томск, Профсоюзная улица, 2/72",
+      "osm_address": [
+        "Первомайская улица",
+        "111"
+      ],
+      "type": "yes",
+      "area_m2": 505.83,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99791
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1484722",
+        "iou": 0.99791,
+        "osm_coverage": 0.99958,
+        "source_coverage": 0.99833,
+        "centroid_distance_m": 0.008,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 2013.0,
+        "reference_id": "1484722",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w306853808",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w306853808",
+      "source_id": "1519027",
+      "floor_count": 1,
+      "year": 2014.0,
+      "address": "Томск, С/Т Сирень, 1 строение 1",
+      "osm_address": [
+        "Богашёвский тракт",
+        "24"
+      ],
+      "type": "retail",
+      "area_m2": 1030.58,
+      "old_m": 7.0,
+      "new_m": 3.5,
+      "delta_m": -3.5,
+      "iou": 0.99765
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.5,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1519027",
+        "iou": 0.99765,
+        "osm_coverage": 0.99988,
+        "source_coverage": 0.99777,
+        "centroid_distance_m": 0.003,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 2014.0,
+        "reference_id": "1519027",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.5,
+        "height_m": 3.5,
+        "old_height_m": 7.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w338427267",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w338427267",
+      "source_id": "1502175",
+      "floor_count": 2,
+      "year": 1902.0,
+      "address": "Томск, Загорная улица, 56",
+      "osm_address": [
+        "Загорная улица",
+        "54"
+      ],
+      "type": "yes",
+      "area_m2": 189.39,
+      "old_m": 6.0,
+      "new_m": 6.2,
+      "delta_m": 0.2,
+      "iou": 0.99675
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502175",
+        "iou": 0.99675,
+        "osm_coverage": 0.99876,
+        "source_coverage": 0.99799,
+        "centroid_distance_m": 0.018,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1902.0,
+        "reference_id": "1502175",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 6.0,
+        "old_estimate": "estimate_similar_local_footprints",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w338427269",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w338427269",
+      "source_id": "1502176",
+      "floor_count": 2,
+      "year": 1907.0,
+      "address": "Томск, Загорная улица, 64",
+      "osm_address": [
+        "Загорная улица",
+        "60"
+      ],
+      "type": "yes",
+      "area_m2": 309.94,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99548
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502176",
+        "iou": 0.99548,
+        "osm_coverage": 0.99698,
+        "source_coverage": 0.9985,
+        "centroid_distance_m": 0.028,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1907.0,
+        "reference_id": "1502176",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w338427289",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w338427289",
+      "source_id": "1502190",
+      "floor_count": 2,
+      "year": 1900.0,
+      "address": "Томск, Загорная улица, 62",
+      "osm_address": [
+        "Загорная улица",
+        "58"
+      ],
+      "type": "yes",
+      "area_m2": 136.07,
+      "old_m": 3.1,
+      "new_m": 6.2,
+      "delta_m": 3.1,
+      "iou": 0.99387
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502190",
+        "iou": 0.99387,
+        "osm_coverage": 0.99804,
+        "source_coverage": 0.99581,
+        "centroid_distance_m": 0.018,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1900.0,
+        "reference_id": "1502190",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 3.1,
+        "old_estimate": "estimate_similar_local_footprints",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w338427292",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w338427292",
+      "source_id": "1502192",
+      "floor_count": 2,
+      "year": 1902.0,
+      "address": "Томск, Загорная улица, 54",
+      "osm_address": [
+        "Загорная улица",
+        "52"
+      ],
+      "type": "yes",
+      "area_m2": 181.9,
+      "old_m": 6.0,
+      "new_m": 6.2,
+      "delta_m": 0.2,
+      "iou": 0.99529
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502192",
+        "iou": 0.99529,
+        "osm_coverage": 0.99855,
+        "source_coverage": 0.99673,
+        "centroid_distance_m": 0.028,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1902.0,
+        "reference_id": "1502192",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 6.0,
+        "old_estimate": "estimate_similar_local_footprints",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w338427299",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w338427299",
+      "source_id": "1502196",
+      "floor_count": 2,
+      "year": 1907.0,
+      "address": "Томск, Загорная улица, 60",
+      "osm_address": [
+        "Загорная улица",
+        "56"
+      ],
+      "type": "yes",
+      "area_m2": 111.79,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99516
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502196",
+        "iou": 0.99516,
+        "osm_coverage": 0.9972,
+        "source_coverage": 0.99795,
+        "centroid_distance_m": 0.017,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1907.0,
+        "reference_id": "1502196",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w338427301",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w338427301",
+      "source_id": "1502197",
+      "floor_count": 2,
+      "year": 1902.0,
+      "address": "Томск, Загорная улица, 52",
+      "osm_address": [
+        "Загорная улица",
+        "50"
+      ],
+      "type": "yes",
+      "area_m2": 189.52,
+      "old_m": 6.0,
+      "new_m": 6.2,
+      "delta_m": 0.2,
+      "iou": 0.99361
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502197",
+        "iou": 0.99361,
+        "osm_coverage": 0.99571,
+        "source_coverage": 0.99788,
+        "centroid_distance_m": 0.038,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1902.0,
+        "reference_id": "1502197",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 6.0,
+        "old_estimate": "estimate_similar_local_footprints",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w338427327",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w338427327",
+      "source_id": "1502209",
+      "floor_count": 2,
+      "year": 1902.0,
+      "address": "Томск, Загорная улица, 50",
+      "osm_address": [
+        "Загорная улица",
+        "48"
+      ],
+      "type": "yes",
+      "area_m2": 128.4,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99307
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502209",
+        "iou": 0.99307,
+        "osm_coverage": 0.99627,
+        "source_coverage": 0.99678,
+        "centroid_distance_m": 0.033,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1902.0,
+        "reference_id": "1502209",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w346774735",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w346774735",
+      "source_id": "1512235",
+      "floor_count": 1,
+      "year": 1917.0,
+      "address": "Томск, 1-я улица Новокузнечный Ряд, 15",
+      "osm_address": [
+        "2-й Новокузнечный ряд",
+        "19"
+      ],
+      "type": "yes",
+      "area_m2": 102.79,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99224
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1512235",
+        "iou": 0.99224,
+        "osm_coverage": 0.99858,
+        "source_coverage": 0.99365,
+        "centroid_distance_m": 0.012,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1917.0,
+        "reference_id": "1512235",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w355522640",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w355522640",
+      "source_id": "1512245",
+      "floor_count": 1,
+      "year": 1964.0,
+      "address": "Томск, 2-я улица Новокузнечный Ряд, 9",
+      "osm_address": [
+        "2-й Новокузнечный ряд",
+        "13"
+      ],
+      "type": "yes",
+      "area_m2": 90.65,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99063
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1512245",
+        "iou": 0.99063,
+        "osm_coverage": 0.99303,
+        "source_coverage": 0.99756,
+        "centroid_distance_m": 0.016,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1964.0,
+        "reference_id": "1512245",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w355584465",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w355584465",
+      "source_id": "1512261",
+      "floor_count": 1,
+      "year": null,
+      "address": "Томск, 2-я улица Новокузнечный Ряд, 7А",
+      "osm_address": [
+        "2-й Новокузнечный ряд",
+        "5"
+      ],
+      "type": "yes",
+      "area_m2": 75.2,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99121
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1512261",
+        "iou": 0.99121,
+        "osm_coverage": 0.99293,
+        "source_coverage": 0.99826,
+        "centroid_distance_m": 0.024,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": null,
+        "reference_id": "1512261",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w355882512",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w355882512",
+      "source_id": "1509719",
+      "floor_count": 1,
+      "year": null,
+      "address": "Томск, проспект Ленина, 36",
+      "osm_address": [
+        "Московский тракт",
+        "8/1"
+      ],
+      "type": "yes",
+      "area_m2": 618.64,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99672
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1509719",
+        "iou": 0.99672,
+        "osm_coverage": 0.99703,
+        "source_coverage": 0.99969,
+        "centroid_distance_m": 0.009,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": null,
+        "reference_id": "1509719",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w356143285",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w356143285",
+      "source_id": "1512332",
+      "floor_count": 1,
+      "year": 2001.0,
+      "address": "Томск, 2-я улица Новокузнечный Ряд, 19",
+      "osm_address": [
+        "2-й Новокузнечный ряд",
+        "23А"
+      ],
+      "type": "yes",
+      "area_m2": 63.93,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.9924
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1512332",
+        "iou": 0.9924,
+        "osm_coverage": 0.99613,
+        "source_coverage": 0.99624,
+        "centroid_distance_m": 0.011,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 2001.0,
+        "reference_id": "1512332",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w356143306",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w356143306",
+      "source_id": "1512352",
+      "floor_count": 1,
+      "year": 1934.0,
+      "address": "Томск, 1-я улица Новокузнечный Ряд, 17",
+      "osm_address": [
+        "2-й Новокузнечный ряд",
+        "21"
+      ],
+      "type": "yes",
+      "area_m2": 92.14,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.98999
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1512352",
+        "iou": 0.98999,
+        "osm_coverage": 0.9955,
+        "source_coverage": 0.99444,
+        "centroid_distance_m": 0.038,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1934.0,
+        "reference_id": "1512352",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w356143313",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w356143313",
+      "source_id": "1512359",
+      "floor_count": 1,
+      "year": 1958.0,
+      "address": "Томск, 1-я улица Новокузнечный Ряд, 13",
+      "osm_address": [
+        "2-й Новокузнечный ряд",
+        "17"
+      ],
+      "type": "yes",
+      "area_m2": 103.21,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99251
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1512359",
+        "iou": 0.99251,
+        "osm_coverage": 0.99635,
+        "source_coverage": 0.99613,
+        "centroid_distance_m": 0.038,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1958.0,
+        "reference_id": "1512359",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w380018480",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w380018480",
+      "source_id": "1507485",
+      "floor_count": 2,
+      "year": 1917.0,
+      "address": "Томск, Юрточный переулок, 17",
+      "osm_address": [
+        "Юрточный переулок",
+        "19"
+      ],
+      "type": "yes",
+      "area_m2": 132.46,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99717
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1507485",
+        "iou": 0.99717,
+        "osm_coverage": 0.99968,
+        "source_coverage": 0.9975,
+        "centroid_distance_m": 0.007,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1917.0,
+        "reference_id": "1507485",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w380827877",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w380827877",
+      "source_id": "1489466",
+      "floor_count": 1,
+      "year": 1949.0,
+      "address": "Томск, Каменская улица, 3",
+      "osm_address": [
+        "Каменская улица",
+        "1 с1"
+      ],
+      "type": "yes",
+      "area_m2": 160.11,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.9953
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1489466",
+        "iou": 0.9953,
+        "osm_coverage": 0.99725,
+        "source_coverage": 0.99805,
+        "centroid_distance_m": 0.013,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1949.0,
+        "reference_id": "1489466",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w48462490",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "public FRT/GKH derivative record reports 2 floors, not 16"
+    ],
+    "source_record": {
+      "osm_id": "w48462490",
+      "source_id": "1486659",
+      "floor_count": 16,
+      "year": 1977.0,
+      "address": "Томск, Целинный переулок, 20",
+      "osm_address": [
+        "Целинный переулок",
+        "20"
+      ],
+      "type": "yes",
+      "area_m2": 357.52,
+      "old_m": 5.0,
+      "new_m": 49.6,
+      "delta_m": 44.6,
+      "iou": 0.99492,
+      "review_flags": [
+        "public FRT/GKH derivative record reports 2 floors, not 16"
+      ]
+    },
+    "verification": {
+      "assessment": "16-floor HOITH value contradicted by FRT/GKH-derived records reporting 2 floors. Retain prior estimate; review manually if source rights confirmed.",
+      "url": "https://ossdoc.ru/mkd/tomskaya-oblast/tomsk/per-celinnyy-20",
+      "secondary_public_reference": "https://dompassport.ru/dom/tomsk/tselinnyy-20/"
+    },
+    "candidate": {
+      "height_m": 49.6,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1486659",
+        "iou": 0.99492,
+        "osm_coverage": 0.99835,
+        "source_coverage": 0.99656,
+        "centroid_distance_m": 0.038,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 16,
+        "dataset_year": 1977.0,
+        "reference_id": "1486659",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 49.6,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w529323363",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w529323363",
+      "source_id": "1505880",
+      "floor_count": 1,
+      "year": 2015.0,
+      "address": "Томск, Академический проспект, 16/12",
+      "osm_address": [
+        "Академический проспект",
+        "10/2 с1"
+      ],
+      "type": "garages",
+      "area_m2": 2260.62,
+      "old_m": 3.0,
+      "new_m": 2.8,
+      "delta_m": -0.2,
+      "iou": 0.88665
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 2.8,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1505880",
+        "iou": 0.88665,
+        "osm_coverage": 0.92953,
+        "source_coverage": 0.95054,
+        "centroid_distance_m": 4.308,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 2015.0,
+        "reference_id": "1505880",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 2.8,
+        "height_m": 2.8,
+        "old_height_m": 3.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w580321945",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w580321945",
+      "source_id": "1496951",
+      "floor_count": 1,
+      "year": 2012.0,
+      "address": "Томск, улица Розы Люксембург, 72/2",
+      "osm_address": [
+        "проспект Ленина",
+        "181 с1"
+      ],
+      "type": "garages",
+      "area_m2": 1145.5,
+      "old_m": 3.0,
+      "new_m": 2.8,
+      "delta_m": -0.2,
+      "iou": 0.99671
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 2.8,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1496951",
+        "iou": 0.99671,
+        "osm_coverage": 0.99759,
+        "source_coverage": 0.99911,
+        "centroid_distance_m": 0.012,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 2012.0,
+        "reference_id": "1496951",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 2.8,
+        "height_m": 2.8,
+        "old_height_m": 3.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w628478675",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w628478675",
+      "source_id": "1503514",
+      "floor_count": 2,
+      "year": 2018.0,
+      "address": "Томск, С/Т Восток, 58",
+      "osm_address": [
+        "улица Демьяна Бедного",
+        "16В с1"
+      ],
+      "type": "yes",
+      "area_m2": 119.86,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99424
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1503514",
+        "iou": 0.99424,
+        "osm_coverage": 0.99781,
+        "source_coverage": 0.99641,
+        "centroid_distance_m": 0.008,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 2018.0,
+        "reference_id": "1503514",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w630470377",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w630470377",
+      "source_id": "1502575",
+      "floor_count": 1,
+      "year": 1910.0,
+      "address": "Томск, улица Войлочная Заимка, 11",
+      "osm_address": [
+        "Войлочная заимка",
+        "9/1"
+      ],
+      "type": "yes",
+      "area_m2": 79.86,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99214
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1502575",
+        "iou": 0.99214,
+        "osm_coverage": 0.99293,
+        "source_coverage": 0.9992,
+        "centroid_distance_m": 0.025,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1910.0,
+        "reference_id": "1502575",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w630470380",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w630470380",
+      "source_id": "1504815",
+      "floor_count": 2,
+      "year": 1897.0,
+      "address": "Томск, улица Войлочная Заимка, 13",
+      "osm_address": [
+        "Войлочная заимка",
+        "11"
+      ],
+      "type": "yes",
+      "area_m2": 101.37,
+      "old_m": 5.0,
+      "new_m": 6.2,
+      "delta_m": 1.2,
+      "iou": 0.99271
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 6.2,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1504815",
+        "iou": 0.99271,
+        "osm_coverage": 0.99475,
+        "source_coverage": 0.99795,
+        "centroid_distance_m": 0.003,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 2,
+        "dataset_year": 1897.0,
+        "reference_id": "1504815",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 6.2,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w632728667",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w632728667",
+      "source_id": "1486623",
+      "floor_count": 1,
+      "year": 1953.0,
+      "address": "Томск, улица Чепалова, 12",
+      "osm_address": [
+        "Стрелочный переулок",
+        "9 с1"
+      ],
+      "type": "yes",
+      "area_m2": 74.05,
+      "old_m": 3.0,
+      "new_m": 3.1,
+      "delta_m": 0.1,
+      "iou": 0.99228
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1486623",
+        "iou": 0.99228,
+        "osm_coverage": 0.99534,
+        "source_coverage": 0.9969,
+        "centroid_distance_m": 0.026,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1953.0,
+        "reference_id": "1486623",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 3.0,
+        "old_estimate": "estimate_similar_local_footprints",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w734695174",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w734695174",
+      "source_id": "1489889",
+      "floor_count": 1,
+      "year": 2001.0,
+      "address": "Томск, Сахалинский переулок, 7",
+      "osm_address": [
+        "улица Айвазовского",
+        "31"
+      ],
+      "type": "yes",
+      "area_m2": 437.37,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99693
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1489889",
+        "iou": 0.99693,
+        "osm_coverage": 0.99939,
+        "source_coverage": 0.99754,
+        "centroid_distance_m": 0.016,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 2001.0,
+        "reference_id": "1489889",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  },
+  {
+    "osm_id": "w99172818",
+    "decision": "quarantine_keep_prior_estimate",
+    "reasons": [
+      "different primary house number in OSM and HOITH; corner/re-numbering possible, no attribution without checking"
+    ],
+    "source_record": {
+      "osm_id": "w99172818",
+      "source_id": "1495590",
+      "floor_count": 1,
+      "year": 1990.0,
+      "address": "Томск, улица Суворова, 8",
+      "osm_address": [
+        "улица Суворова",
+        "10 с1"
+      ],
+      "type": "yes",
+      "area_m2": 147.02,
+      "old_m": 5.0,
+      "new_m": 3.1,
+      "delta_m": -1.9,
+      "iou": 0.99162
+    },
+    "verification": null,
+    "candidate": {
+      "height_m": 3.1,
+      "flag": "external_hoith_floors",
+      "provenance": {
+        "external_id": "1495590",
+        "iou": 0.99162,
+        "osm_coverage": 0.99403,
+        "source_coverage": 0.99757,
+        "centroid_distance_m": 0.031,
+        "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+        "version": "2023-11-18",
+        "license": "ODbL 1.0",
+        "floor_count": 1,
+        "dataset_year": 1990.0,
+        "reference_id": "1495590",
+        "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+        "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+        "floor_conversion_m": 3.1,
+        "height_m": 3.1,
+        "old_height_m": 5.0,
+        "old_estimate": "estimate_type_default",
+        "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+      }
+    }
+  }
+]

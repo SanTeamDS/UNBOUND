@@ -1,0 +1,16 @@
+[
+  {
+    "preset": "windows",
+    "bytes": 190400708,
+    "sha256": "c754afe3d54752f479685fce117dc495b932fc16948ef73b16ef498a178d7fac",
+    "mounted_and_resources": true,
+    "format": "Test PCK only, no APK/device installation"
+  },
+  {
+    "preset": "android",
+    "bytes": 190400708,
+    "sha256": "25919a4d273d7cd8a13d9e1c6953bdd2c9a129f231215ca60cd3a290c1dc8f7f",
+    "mounted_and_resources": true,
+    "format": "Test PCK only, no APK/device installation"
+  }
+]

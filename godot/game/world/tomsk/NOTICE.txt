@@ -32,3 +32,34 @@ Tom River multipolygon 149426, Ushaika mapped geometry and local width tag way 7
 raw archive and derived hydrology/provenance are supplied in docs/tomsk-t3-water.osm.json
 and docs/tomsk-t3-hydrology.json. Exterior water/shore are synthetic game geometry;
 local water heights approximated from DSM are not survey, gauge record, or bathymetry.
+
+Buildings (T4): © OpenStreetMap contributors (ODbL 1.0); © how-old-is-this.house, 2024 (ODbL 1.0).
+https://www.openstreetmap.org/copyright
+https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu
+https://disk.yandex.ru/d/6rI165UaOpvG0A
+https://opendatacommons.org/licenses/odbl/1-0/
+Building footprints, parts and passage axes: OSM snapshot 2026-12-31T21:11:20Z.
+Additional floor counts: How Old Is This House, GeoPackage version 2023-11-18;
+12,471 strict spatial matches after QA. Floor counts are not measured heights;
+14,978 remaining properties are clearly estimated from type/neighbors.
+All original tagged OSM height/levels values retained. Whitebox roofs are
+horizontal approximations. Twelve mapped passage axes have provisional,
+not surveyed clearance. Publicly available ODbL database and provenance are
+in docs/tomsk-t4 (source/derived database; code tools/tomsk_buildings.py).
+A small unsupported wet projection is clipped from visual and collision; source retained.
+No imagery, proprietary architecture models or non-commercial height datasets used.
+Road and pedestrian geometry (T5): © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+Overpass snapshot: 2026-12-31T21:11:20Z. Source query, raw OSM and provenance in docs/tomsk-t5/.
+Road widths derived from lanes/type and candidate profiles are explicitly estimates.
+At-grade road overlays use the measured-source T2/T3 terrain support, no duplicate collision.
+GEDTM30 (comparison only, CC BY 4.0), Ho & Hengl (2025),
+distributed by OpenTopography, DOI 10.5069/G9BV7DT1.
+NASA/NSIDC ICESat-2 ATL08 v007 and NASA OpenAltimetry used for terrain validation.
+No measured bridge-deck heights inferred from DSM or water levels.
+T5 Aptekarsky crossing, OpenStreetMap way 28527500: one explicitly provisional
+game-engineered top surface, tied to the current T3 dry approach elevations and
+checked against the approximate T3 water and actual bank geometry.
+No real-world deck datum, measured clearance, structural load or bridge width
+is claimed. No physical piers or true construction documentation inferred.
+See docs/tomsk-t5/bridge-candidate.json and source/evidence documents.

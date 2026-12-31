@@ -32,7 +32,18 @@ func pedal(request: float, spin: float, beta: float, speed: float, wetness: floa
 	# Don't restore full power as forward velocity falls during rotation.
 	var slide := smoothstep(0.15, 0.40, absf(beta)) * smoothstep(3.0, 5.0, speed) * (1.0 - smoothstep(10.0, 15.0, speed))
 	cap = lerpf(cap, 0.22 - 0.15 * smoothstep(0.4, 0.65, absf(beta)), slide)
-	return lerpf(request, minf(request, cap), maxf(blend, slide) * strength)
+	# A smooth pedal retains a positive slope all the way to full demand.
+	# Let a previously locked wheel roll up before managing wheelspin.
+	slide *= smoothstep(0.0, 0.12, spin)
+	var metered := request * cap / (cap + (1.0 - cap) * request)
+	return lerpf(request, metered, maxf(blend, slide) * strength)
+
+# The rear contact patches share longitudinal and lateral force. Scale
+# the torque budget with the pedal, independently of steering direction.
+func rear_torque(torque: float, capacity: float, lateral: float, speed: float, drive: float, strength: float) -> float:
+	var loaded := smoothstep(0.06, 0.20, lateral) * smoothstep(3.0, 6.0, speed)
+	var share := lerpf(0.56, 0.125, smoothstep(0.21, 0.52, lateral))
+	return lerpf(torque, minf(torque, capacity * share * drive), loaded * strength)
 
 # Return only the caster contribution in radians. The rack owns steering rate.
 func align(dt: float, speed: float, front_speed: float, beta: float,

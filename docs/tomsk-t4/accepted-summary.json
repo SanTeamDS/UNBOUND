@@ -1,0 +1,115 @@
+{
+  "source": "city",
+  "source_manifest": {
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "query": "[out:json][timeout:180][date:\"2026-12-31T21:11:20Z\"];(wr[\"building\"](56.372,84.810,56.577,85.170);wr[\"building:part\"](56.372,84.810,56.577,85.170););out geom;",
+    "snapshot_requested": "2026-12-31T21:11:20Z",
+    "osm_base": "2026-12-31T22:03:57Z",
+    "retrieved_utc": "2026-12-31T22:06:22.852708+00:00",
+    "license": "ODbL 1.0",
+    "credit": "© OpenStreetMap contributors",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "elements": 52183,
+    "raw_bytes": 37553643,
+    "sha256_json": "063b3bc54247752af955c25300827df1f0fb8204ec327c1f18964aad720a8dfa",
+    "sha256_gzip": "e2a2e5a5051cb11bc27f0e7c5cbe4503627f858a4789b5c7feb15b836845f10d"
+  },
+  "projection": "WGS84 local TM +proj=tmerc +lat_0=56.475 +lon_0=85 +k=1 +ellps=WGS84; x=east-(-695.647442169), z=0.156517623-north; y=metres EGM2008 minus 60",
+  "outline_tres_sha256": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+  "dem_tres_sha256": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+  "area_selected_km2": 176.8008553331688,
+  "input_elements": 52183,
+  "selected_valid_features": 36699,
+  "selected_footprint_union_km2": 13.330044595929783,
+  "mapped_land_coverage_pct": 7.539581508703818,
+  "emitted_features": 36600,
+  "parts": 558,
+  "emitted_outline_features": 36042,
+  "extrusion_slabs": 36744,
+  "retained_interiors_after_partition": 76,
+  "ring_points": 208775,
+  "input_source_interiors": 34,
+  "full_parent_count_including_consumed": 36137,
+  "height_sources": {
+    "osm_height": 1067,
+    "estimate_type_default": 13585,
+    "osm_levels": 8084,
+    "estimate_from_parent": 16,
+    "estimate_same_type_nearby": 398,
+    "external_hoith_floors": 12471,
+    "estimate_similar_local_footprints": 979
+  },
+  "district_sources": [
+    [
+      "Ленинский район",
+      "r269721"
+    ],
+    [
+      "Октябрьский район",
+      "r2688921"
+    ],
+    [
+      "Советский район",
+      "r2688922"
+    ],
+    [
+      "Кировский район",
+      "r3224247"
+    ]
+  ],
+  "districts": {
+    "Кировский район": {
+      "volume_features": 11657,
+      "parts": 276,
+      "outlines": 11381
+    },
+    "Ленинский район": {
+      "volume_features": 7539,
+      "parts": 105,
+      "outlines": 7434
+    },
+    "Октябрьский район": {
+      "volume_features": 9287,
+      "parts": 39,
+      "outlines": 9248
+    },
+    "Советский район": {
+      "volume_features": 8117,
+      "parts": 138,
+      "outlines": 7979
+    }
+  },
+  "geographic_quadrants_by_world_origin": {
+    "WS": 4805,
+    "WN": 13473,
+    "EN": 10672,
+    "ES": 7650
+  },
+  "occupied_tiles": 626,
+  "tile_compressed_bytes_total": 4026302,
+  "largest_tile_bytes": 26316,
+  "tile_bytes_p95": 17978.25,
+  "steep_footprints_over_3m": 998,
+  "footprint_relief_p50_p95_p99_max": [
+    0.45,
+    2.32,
+    4.39,
+    24.17
+  ],
+  "gates": {
+    "outside_selected_area": 15352,
+    "unparsed_or_invalid_levels": 16,
+    "invalid_repaired": 1,
+    "nonexisting_ruins_no": 105,
+    "clipped_at_city_or_pilot_perimeter": 19,
+    "underground": 27,
+    "external_height_overrides_applied": 12471,
+    "standalone_parts": 17,
+    "parents_with_parts": 130,
+    "resolved_overlapping_footprints": 130,
+    "fully_represented_by_parts": 91,
+    "fully_occluded_duplicate_volumes": 4
+  },
+  "quarantine_count": 4,
+  "terrain_sample": "T2 exact smooth DEM triangle/footprint intersection extrema (grid vertices, edges, diagonals); changes to T3 coast/banks require floor rebake; no collision or phone performance claims"
+}

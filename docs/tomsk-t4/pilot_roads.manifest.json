@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180][date:\"2026-12-31T21:11:20Z\"];way[\"highway\"~\"^(primary|secondary|tertiary|residential|unclassified|living_street)$\"](56.475,84.925,56.499,84.975);out geom;",
+  "snapshot_requested": "2026-12-31T21:11:20Z",
+  "osm_base": "2026-12-31T22:06:02Z",
+  "retrieved_utc": "2026-12-31T22:07:52.262335+00:00",
+  "license": "ODbL 1.0",
+  "credit": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "elements": 502,
+  "raw_bytes": 447156,
+  "sha256_json": "746a68d976354365976f0d066d5abf0a24cf252635dd8a459dcae2fb1f8e92f1",
+  "sha256_gzip": "746086549c7a13fbc6c7a8ab3f690f683778a5716df160ab0ba0c393ea602e26"
+}

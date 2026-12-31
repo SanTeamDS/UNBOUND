@@ -1,0 +1,224 @@
+{
+  "roof": [
+    "15-20",
+    "r9978203",
+    -1941.6729359220158,
+    49.039,
+    -597.2262149999999,
+    3187.1245834125043
+  ],
+  "courtyard": [
+    "15-20",
+    "r9978203",
+    -1971.0504661571263,
+    49.039,
+    -601.05599,
+    712.9614585033969
+  ],
+  "provisional_drive_passages": [
+    {
+      "osm_way": "w697605120",
+      "source_tags": {
+        "highway": "service",
+        "tunnel": "building_passage"
+      },
+      "width_m_provisional": 3.8,
+      "clearance_m_provisional": 3.4,
+      "ceiling_y": 97.086,
+      "straightness_ratio": 1.0,
+      "center_route_start": [
+        837.0657735767369,
+        -3326.6919656246882
+      ],
+      "center_route_end": [
+        854.5645590303749,
+        -3325.414254332357
+      ],
+      "grade_approx": 0.0005,
+      "center_route_unblocked": true,
+      "drive_candidate": true,
+      "affected": [
+        {
+          "osm_id": "r1736188",
+          "plan_m2": 30.4937,
+          "mapped_length_m": 7.834,
+          "ceiling_y": 97.086
+        }
+      ],
+      "uncapped_passage_slabs": 0,
+      "review": "No documented width or maxheight; provisional whitebox only. Access restrictions preserved in source metadata; T5 roads/QA must check."
+    },
+    {
+      "osm_way": "w182275119",
+      "source_tags": {
+        "highway": "service",
+        "service": "driveway",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "width_m_provisional": 3.8,
+      "clearance_m_provisional": 3.4,
+      "ceiling_y": 44.251,
+      "straightness_ratio": 1.0,
+      "center_route_start": [
+        -2347.0319623995833,
+        -123.8483367732266
+      ],
+      "center_route_end": [
+        -2346.716689862264,
+        -98.75427078774732
+      ],
+      "grade_approx": -0.0043,
+      "center_route_unblocked": true,
+      "drive_candidate": true,
+      "affected": [
+        {
+          "osm_id": "w45891964",
+          "plan_m2": 68.7632,
+          "mapped_length_m": 18.096,
+          "ceiling_y": 44.251
+        }
+      ],
+      "uncapped_passage_slabs": 0,
+      "review": "No documented width or maxheight; provisional whitebox only. Access restrictions preserved in source metadata; T5 roads/QA must check."
+    },
+    {
+      "osm_way": "w1198961289",
+      "source_tags": {
+        "highway": "service",
+        "living_street": "yes",
+        "service": "driveway",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "width_m_provisional": 3.8,
+      "clearance_m_provisional": 3.4,
+      "ceiling_y": 110.093,
+      "straightness_ratio": 1.0,
+      "center_route_start": [
+        3655.2413329209826,
+        200.99497813367196
+      ],
+      "center_route_end": [
+        3650.2559199497387,
+        209.68443160683384
+      ],
+      "grade_approx": -0.0128,
+      "center_route_unblocked": true,
+      "drive_candidate": true,
+      "affected": [
+        {
+          "osm_id": "r16214263",
+          "plan_m2": 11.4678,
+          "mapped_length_m": 3.018,
+          "ceiling_y": 110.093
+        }
+      ],
+      "uncapped_passage_slabs": 0,
+      "review": "No documented width or maxheight; provisional whitebox only. Access restrictions preserved in source metadata; T5 roads/QA must check."
+    },
+    {
+      "osm_way": "w876668658",
+      "source_tags": {
+        "access": "private",
+        "highway": "service",
+        "service": "driveway",
+        "tunnel": "building_passage"
+      },
+      "width_m_provisional": 3.8,
+      "clearance_m_provisional": 3.4,
+      "ceiling_y": 50.321,
+      "straightness_ratio": 1.0,
+      "center_route_start": [
+        -967.0036872611183,
+        -367.7476660163824
+      ],
+      "center_route_end": [
+        -967.5656132576619,
+        -357.1163376743828
+      ],
+      "grade_approx": 0.0148,
+      "center_route_unblocked": true,
+      "drive_candidate": true,
+      "affected": [
+        {
+          "osm_id": "w108864701",
+          "plan_m2": 13.8543,
+          "mapped_length_m": 3.646,
+          "ceiling_y": 50.321
+        }
+      ],
+      "uncapped_passage_slabs": 0,
+      "review": "No documented width or maxheight; provisional whitebox only. Access restrictions preserved in source metadata; T5 roads/QA must check."
+    },
+    {
+      "osm_way": "w1198961291",
+      "source_tags": {
+        "highway": "service",
+        "living_street": "yes",
+        "service": "driveway",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "width_m_provisional": 3.8,
+      "clearance_m_provisional": 3.4,
+      "ceiling_y": 109.958,
+      "straightness_ratio": 1.0,
+      "center_route_start": [
+        3611.641497432759,
+        187.67431372527255
+      ],
+      "center_route_end": [
+        3616.820139371675,
+        178.0840837028547
+      ],
+      "grade_approx": 0.0203,
+      "center_route_unblocked": true,
+      "drive_candidate": true,
+      "affected": [
+        {
+          "osm_id": "r16214263",
+          "plan_m2": 14.8161,
+          "mapped_length_m": 3.899,
+          "ceiling_y": 109.958
+        }
+      ],
+      "uncapped_passage_slabs": 0,
+      "review": "No documented width or maxheight; provisional whitebox only. Access restrictions preserved in source metadata; T5 roads/QA must check."
+    },
+    {
+      "osm_way": "w93568645",
+      "source_tags": {
+        "covered": "yes",
+        "highway": "service",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "width_m_provisional": 3.8,
+      "clearance_m_provisional": 3.4,
+      "ceiling_y": 29.643,
+      "straightness_ratio": 1.0,
+      "center_route_start": [
+        -2371.384989440514,
+        -1031.5290566714837
+      ],
+      "center_route_end": [
+        -2365.9761206678963,
+        -1062.562875315217
+      ],
+      "grade_approx": -0.0357,
+      "center_route_unblocked": true,
+      "drive_candidate": true,
+      "affected": [
+        {
+          "osm_id": "w93555429",
+          "plan_m2": 93.077,
+          "mapped_length_m": 24.502,
+          "ceiling_y": 29.643
+        }
+      ],
+      "uncapped_passage_slabs": 0,
+      "review": "No documented width or maxheight; provisional whitebox only. Access restrictions preserved in source metadata; T5 roads/QA must check."
+    }
+  ]
+}

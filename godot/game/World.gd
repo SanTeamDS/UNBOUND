@@ -139,6 +139,8 @@ func _smoke() -> void:
 	get_tree().quit(0 if player.grounded and session.can_board() else 1)
 
 func _vehicle_spawn() -> Transform3D:
+	if tomsk and tomsk.has_method("gameplay_spawn"):
+		return tomsk.call("gameplay_spawn")
 	if tomsk:
 		var spawn := SPAWN
 		spawn.origin.y += tomsk.height_at(spawn.origin)
@@ -692,7 +694,15 @@ func select_map(index:int, flat_tomsk := false, dry_tomsk := false) -> void:
 	if index == 3:
 		_map_camera_far = camera.far
 		camera.far = 7000.0 if OS.has_feature("mobile") else 24000.0
-		tomsk = TomskFlat.new(flat_tomsk) if flat_tomsk or dry_tomsk else load("res://game/world/TomskIsland.gd").new()
+		if flat_tomsk or dry_tomsk:
+			tomsk = TomskFlat.new(flat_tomsk)
+		elif OS.get_cmdline_user_args().has("--tomsk-t3-baseline"):
+			tomsk = load("res://game/world/TomskIsland.gd").new()
+		else:
+			if OS.get_cmdline_user_args().has("--tomsk-t4-baseline"):
+				tomsk = load("res://game/world/TomskBuilt.gd").new()
+			else:
+				tomsk = load("res://game/world/TomskRoaded.gd").new()
 		add_child(tomsk)
 	if in_city:
 		add_child(city)

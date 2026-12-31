@@ -1,0 +1,22 @@
+[
+  {
+    "test": "migration/character_smoke.gd",
+    "exit": 0
+  },
+  {
+    "test": "migration/WorldIntegrationTest.gd",
+    "exit": 0
+  },
+  {
+    "test": "integration/DrivingLabTest.gd",
+    "exit": 0
+  },
+  {
+    "test": "migration/LabSwitchTest.gd",
+    "exit": 0
+  },
+  {
+    "test": "integration/PolygonFleetTest.gd",
+    "exit": 0
+  }
+]

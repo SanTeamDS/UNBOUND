@@ -1,0 +1,40 @@
+{
+  "schema": "ODbL-derived geometry independent per-sector pack comparison",
+  "game_pack": "godot\\game\\world\\tomsk\\TomskBuildings.t4b",
+  "game_pack_sha256": "30031022a51e2f35b807cd8592b12452f97f6b2fe53acce10c25f0c3aed242c9",
+  "file": "buildings-integrated.odbl.json.gz",
+  "sha256_gzip": "8bdd042dca86000ac7a1f7120b3129354ceb81cda3593a150476481704ea8718",
+  "bytes": 3630879,
+  "building_count": 36600,
+  "prism_count": 36767,
+  "sector_count": 626,
+  "decoded_triangles": 554010,
+  "max_error_per_sector": {
+    "roof_area_err_m2": {
+      "error": 0.007080773386405781,
+      "owner": "19-10"
+    },
+    "cap_area_err_m2": {
+      "error": 0.0010627131332512363,
+      "owner": "14-18"
+    },
+    "roof_area_relative_err": {
+      "error": 5.814642737635305e-06,
+      "owner": "23-32"
+    },
+    "cap_area_relative_err": {
+      "error": 4.383650850252687e-06,
+      "owner": "14-19"
+    },
+    "roof_y_err_m": {
+      "error": 7.568359364995558e-06,
+      "owner": "35-07"
+    },
+    "cap_y_err_m": {
+      "error": 2.990722663298584e-06,
+      "owner": "17-16"
+    }
+  },
+  "status": "PASS",
+  "limitation": "Sector projected roof/cap area and face elevation consistency, not a byte-for-byte reconstruction proof. Reproducer is tools/tomsk_buildings.py."
+}

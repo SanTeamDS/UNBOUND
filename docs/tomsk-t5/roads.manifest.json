@@ -1,0 +1,13 @@
+{
+  "snapshot_requested": "2026-12-31T21:11:20Z",
+  "osm_base": "2026-12-31T23:01:43Z",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180][date:\"2026-12-31T21:11:20Z\"];way[\"highway\"](56.372,84.810,56.577,85.170)->.roads;(.roads;node(w.roads);rel(bw.roads)[\"type\"~\"^restriction\"];);out geom;",
+  "license": "ODbL 1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "credit": "© OpenStreetMap contributors",
+  "retrieved_utc": "2026-12-31T23:04:18.894452+00:00",
+  "elements": 187932,
+  "sha256_json": "67237efa9d2bbef8c7988bee05f2c126caebed27da2508cfb94274a4df1ab506",
+  "sha256_gzip": "991a66f5b92caf903989bc1f1ff8e8c77a6a3cd9648ee962a5e35e5885b3e2b8"
+}

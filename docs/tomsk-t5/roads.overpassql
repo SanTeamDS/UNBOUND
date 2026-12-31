@@ -1,0 +1,1 @@
+[out:json][timeout:180][date:"2026-12-31T21:11:20Z"];way["highway"](56.372,84.810,56.577,85.170)->.roads;(.roads;node(w.roads);rel(bw.roads)["type"~"^restriction"];);out geom;

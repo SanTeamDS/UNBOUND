@@ -515,11 +515,6 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 		var spin := maxf(wheels[2].slip, wheels[3].slip)
 		request = drift_control.pedal(request, spin, beta, speed, road_wetness,
 				drift_control.recovery_gain(beta, get_assist_strength("drift")) * _assist_mix)
-		# Let the rear regain lateral force when the driver asks to reverse a slide.
-		if steer * beta > 0.0:
-			var reverse := smoothstep(0.05, 0.4, absf(steer)) * smoothstep(0.08, 0.25, absf(beta))
-			var spinning := smoothstep(0.06, 0.22, spin) * (1.0 - smoothstep(10.0, 15.0, speed))
-			request *= 1.0 - 0.85 * reverse * spinning * get_assist_strength("drift") * _assist_mix
 	var response := float(mode_profile.throttle_rate)
 	engine_demand = move_toward(engine_demand, request, dt * (response if request > engine_demand else 9.0))
 	if not supported:
@@ -589,7 +584,13 @@ func _powertrain(dt: float, speed: float, beta: float) -> float:
 					_yaw_error, wheels[2], wheels[3])
 		torque *= 1.0 - esc_torque_cut
 	torque_trace.z = torque
-	if drive_mode == 2 and drift_enabled and torque > 0 and speed > 0:
+	if drive_mode == 2 and drift_enabled and torque > 0 and speed > 0 and _front_drive == 0.0:
+		if gear > 0 and wheels[2].grounded and wheels[3].grounded:
+			var lateral := absf(wheels[2].slip_angle + wheels[3].slip_angle) * 0.5
+			var rear_capacity := (wheels[2].limit_n + wheels[3].limit_n) * spec.rear_radius
+			torque = drift_control.rear_torque(torque, rear_capacity, lateral, speed, drive,
+					get_assist_strength("drift") * _assist_mix)
+	elif drive_mode == 2 and drift_enabled and torque > 0 and speed > 0:
 		# Reserve lateral force at driven front tires during turn-in.
 		var turn := smoothstep(0.25, 0.85, absf(steer)) * smoothstep(3.0, 7.0, speed) * (1.0 - smoothstep(12.0, 17.0, speed))
 		var front_limit := (wheels[0].limit_n + wheels[1].limit_n) * spec.front_radius
@@ -862,7 +863,7 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 		# Keep the same progressive ratio as the unassisted rack. A tap
 		# must never request more travel after the driver drops the lever.
 		var direct := steering_rack.direct(steer, lock)
-		if not manual_pull:
+		if not manual_pull and steer * steering > 0.0:
 			direct = clampf(direct, -absf(steering), absf(steering))
 		requested_angle = lerpf(direct, requested_angle, _assist_mix)
 	var priority := (normal_driver_authority_enabled and drive_mode == 3) or drive_mode == 2
@@ -894,7 +895,7 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 	var unwind_weight := 1.0 - smoothstep(DRIFT_RETURN_S, DRIFT_UNWIND_S, _release_time)
 	var align := 0.0
 	var front_contact := wheels[0].grounded and wheels[1].grounded
-	var auto_catch: bool = (drive_mode == 2 and not manual_pull and assist_choices.get("aid_counter", 0) != 1
+	var auto_catch: bool = (drive_mode == 2 and not manual_pull and counter_enabled
 			and gear > 0 and minf(wheels[0].load_n, wheels[1].load_n) > 0.0)
 	if drift_enabled and front_contact and (drive_mode != 2 or auto_catch):
 		var front_speed := side_speed - yaw * spec.wheelbase * (1.0 - loaded_front_share)
@@ -943,15 +944,20 @@ func _steer(dt: float, speed: float, side_speed: float, yaw: float, beta: float)
 		rate *= SteeringGrip.turn_in_rate(speed, steer, yaw, steering, target, wheels[0], wheels[1])
 	# With full travel available the driver needs to be able to unwind
 	# lock as quickly as they release or reverse their steering input.
-	if manual_pull and steering * (target - steering) < 0.0:
+	if _manual_handbrake and _release_time < DRIFT_UNWIND_S and steering * (target - steering) < 0.0 and steer * steering <= 0.0:
 		rate = maxf(rate, 4.8)
+	if drive_mode == 2 and steer * beta > 0.0 and (target - steering) * steer > 0.0:
+		rate = maxf(rate, 4.8 * smoothstep(0.0, 0.4, absf(steer)) * smoothstep(0.06, 0.20, absf(beta)))
 	if auto_catch and drift_enabled and _release_time < DRIFT_UNWIND_S and (target - steering) * beta > 0.0:
 		rate += 4.0 * _assist_mix * unwind_weight * get_assist_strength("drift") * smoothstep(0.06, 0.22, absf(beta))
 	steering = move_toward(steering, target, dt * rate * float(mode_profile.rack_rate) * rack_scale)
 
 func _normal_street_tires() -> bool:
+	return _street_compound() and road_wetness <= 0.001
+
+func _street_compound() -> bool:
 	return normal_axle_revision and spec.front_drive == 0.0 \
-			and not spec.offroad and not spec.hatch and road_wetness <= 0.001
+			and not spec.offroad and not spec.hatch
 
 func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	# Jolt resolves pitch and roll from the contact forces. The bar only
@@ -984,6 +990,9 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	# All Sport profiles share the dry compound. Fade steering stiffness and
 	# load sensitivity together above 72 km/h, independent of assists.
 	var street := _normal_street_tires()
+	# Keep the same carcass through rain onset. Water changes peak grip
+	# via the surface profile and hydro. Preserve the dedicated wet pad.
+	var drift_street := drive_mode == 2 and _street_compound()
 	var road_speed := state.linear_velocity.length()
 	var response := 1.0 - smoothstep(20.0, 32.0, road_speed)
 	# Retain a steeper front falloff on reversals, while the rear supports
@@ -992,11 +1001,18 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 	var rear_falloff := lerpf(0.045, 0.104, response)
 	for i in 4:
 		var wheel := wheels[i]
-		var dry := street and wheel.surface == "dry"
-		var gain := response if dry else 0.0
-		wheel.slide_falloff = (front_falloff if i < 2 else rear_falloff) if dry else 1.0
+		var street_tire := (street and wheel.surface == "dry") or (drift_street and wheel.paved)
+		var gain := response if street_tire else 0.0
+		wheel.slide_falloff = (front_falloff if i < 2 else rear_falloff) if street_tire else 1.0
+		# A wider rear shoulder lets rolling tires recover lateral force
+		# progressively. Locked hubs still consume the same friction circle.
+		if drive_mode == 2 and wheel.paved:
+			if street_tire:
+				wheel.slide_falloff = 1.0 if i < 2 else 0.030
+			elif i >= 2:
+				wheel.slide_falloff = lerpf(1.0, 0.30, road_wetness)
 		wheel.cornering_stiffness = lerpf(9.6, 12.2, gain) if i >= 2 else lerpf(8.0, 10.6, gain)
-		if dry:
+		if street_tire:
 			wheel.cornering_stiffness *= 1.0 + (0.13 if i < 2 else 0.21) * (1.0 - response)
 		# Cold pressure changes sidewall response independently of heat buildup.
 		var nominal_bar := spec.pressure_kpa / 100.0
@@ -1012,13 +1028,13 @@ func _suspension(state: PhysicsDirectBodyState3D, curvature: float) -> float:
 		wheel.water_contact(state.step, depth, spec.tread_mm * (1.0 - 0.75 * wheel.condition.wear), wheel.condition.pressure_bar * 100.0)
 		hydro = maxf(hydro, wheel.hydro)
 		var grip := wheel.profile.x * (1.0 - 0.92 * wheel.hydro)
-		if dry:
-			grip *= 1.03
+		if street_tire:
+			grip *= lerpf(1.03, 1.0, road_wetness)
 		var tire_limit := spec.tire_limit(wheel.load_n, grip)
 		# Reduce load sensitivity at low speed. An unloaded tire still produces zero force.
 		tire_limit = lerpf(tire_limit, spec.grip * grip * wheel.load_n, 0.75 * gain)
 		# Normal street compound tolerates sustained heat. Keep tread wear intact.
-		wheel.condition.street_compound = dry and normal_overrun_revision
+		wheel.condition.street_compound = street_tire and normal_overrun_revision
 		wheel.prepare_contact(state.step, tire_limit * axle_grip[0 if i < 2 else 1], spec.relaxation_length)
 		available += wheel.limit_n
 	return available

@@ -1,0 +1,43 @@
+{
+	"checks": 14,
+	"drive": [
+		{
+			"all_wheels_airborne": false,
+			"crossed": true,
+			"max_body_ground": 0.00105715440258791,
+			"pos": "(-5892.816, 17.99452, -3650.9)",
+			"reverse": false
+		},
+		{
+			"all_wheels_airborne": false,
+			"crossed": true,
+			"max_body_ground": 0.000811521711511887,
+			"pos": "(-5890.866, 17.99579, -3643.065)",
+			"reverse": true
+		}
+	],
+	"failures": 0,
+	"seam_max_m": 0.0000394790840800852,
+	"stats": {
+		"bridge_bodies": 0,
+		"bridge_builds": 0,
+		"cache_hits": 0,
+		"cached_inactive": 0,
+		"edge_count": 62897,
+		"errors": 0,
+		"graph_cached": 6,
+		"graph_reads": 29,
+		"graph_ready": true,
+		"mesh_builds": 0,
+		"mesh_reads": 7,
+		"overview": false,
+		"pending": 0,
+		"read_bytes": 169948,
+		"ready": true,
+		"resident_raw_bytes": 0,
+		"resident_sectors": 0,
+		"sector_refs": 71389,
+		"visual_sectors": 0,
+		"visual_triangles": 0
+	}
+}

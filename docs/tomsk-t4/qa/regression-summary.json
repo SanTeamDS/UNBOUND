@@ -1,0 +1,56 @@
+[
+  {
+    "test": "character_smoke",
+    "exit_code": 0,
+    "seconds": 0.8728868,
+    "args": ""
+  },
+  {
+    "test": "WorldIntegration",
+    "exit_code": 0,
+    "seconds": 4.8481716,
+    "args": ""
+  },
+  {
+    "test": "DrivingLab",
+    "exit_code": 0,
+    "seconds": 3.0865495,
+    "args": ""
+  },
+  {
+    "test": "LabSwitch",
+    "exit_code": 0,
+    "seconds": 11.8952591,
+    "args": ""
+  },
+  {
+    "test": "PolygonFleet",
+    "exit_code": 0,
+    "seconds": 18.7444834,
+    "args": ""
+  },
+  {
+    "test": "TomskFlat",
+    "exit_code": 0,
+    "seconds": 6.4208088,
+    "args": ""
+  },
+  {
+    "test": "TomskRefinement",
+    "exit_code": 0,
+    "seconds": 6.1358541,
+    "args": ""
+  },
+  {
+    "test": "TomskIslandBaseline",
+    "exit_code": 0,
+    "seconds": 8.5481398,
+    "args": "--tomsk-t3-baseline"
+  },
+  {
+    "test": "TomskStructuralBaseline",
+    "exit_code": 0,
+    "seconds": 8.7301534,
+    "args": "--tomsk-t3-baseline"
+  }
+]

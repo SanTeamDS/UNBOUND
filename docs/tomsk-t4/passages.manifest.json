@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180][date:\"2026-12-31T21:11:20Z\"];way[\"highway\"][\"tunnel\"=\"building_passage\"](56.372,84.810,56.577,85.170);out geom;",
+  "snapshot_requested": "2026-12-31T21:11:20Z",
+  "osm_base": "2026-12-31T22:08:04Z",
+  "retrieved_utc": "2026-12-31T22:09:55.036155+00:00",
+  "license": "ODbL 1.0",
+  "credit": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "elements": 12,
+  "raw_bytes": 5628,
+  "sha256_json": "96be49c28b350a840c4e708ed6de34d8179df4b14990216029940386f684eeab",
+  "sha256_gzip": "d8c5d92809c0da746ea0bfa9f0b759967f11ed2e9a23e1af782ca5dcffbb6ee2"
+}

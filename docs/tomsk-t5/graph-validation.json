@@ -1,0 +1,162 @@
+{
+  "source": {
+    "snapshot_requested": "2026-12-31T21:11:20Z",
+    "osm_base": "2026-12-31T23:01:43Z",
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "query": "[out:json][timeout:180][date:\"2026-12-31T21:11:20Z\"];way[\"highway\"](56.372,84.810,56.577,85.170)->.roads;(.roads;node(w.roads);rel(bw.roads)[\"type\"~\"^restriction\"];);out geom;",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "credit": "© OpenStreetMap contributors",
+    "retrieved_utc": "2026-12-31T23:04:18.894452+00:00",
+    "elements": 187932,
+    "sha256_json": "67237efa9d2bbef8c7988bee05f2c126caebed27da2508cfb94274a4df1ab506",
+    "sha256_gzip": "991a66f5b92caf903989bc1f1ff8e8c77a6a3cd9648ee962a5e35e5885b3e2b8"
+  },
+  "terrain_sha256": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+  "water_source_sha256": "6bd0aa7935c23f6487cfdf1645ac8235cb640745c08703b9cd546573c4850082",
+  "boundary_sha256": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+  "building_mask_index_sha256": "e30fbd2b3f69efa5b3bdd80094b815b27730b0c945fb1289a3c9115ab613d5ae",
+  "gedtm_source_sha256": "46f6cb4f03c998cc44950a6833bc88d37ef77dca50e83eeacdb3fe83f71221cf",
+  "edge_count": 62897,
+  "node_count": 46798,
+  "ways_with_clipped_edges": 27786,
+  "clip_terminal_nodes": 307,
+  "clipped_edge_count": 301,
+  "kinds": {
+    "motor": 39286,
+    "walk": 23423,
+    "inactive": 188
+  },
+  "length_m": {
+    "motor": 2174458.7231999873,
+    "walk": 852879.0073999957,
+    "inactive": 60377.30130000001
+  },
+  "structure_counts": {
+    "at_grade": 62048,
+    "bridge_unknown": 158,
+    "explicit_layer_unknown": 73,
+    "area_not_line": 321,
+    "covered_unknown": 206,
+    "tunnel_unknown": 57,
+    "building_passage_unknown": 12,
+    "ford_unknown": 13,
+    "elevator_unknown": 9
+  },
+  "width_sources": {
+    "estimated_from_osm_lanes": 6968,
+    "estimated_from_class": 54887,
+    "width": 1042
+  },
+  "flags": {
+    "model_delta_gt8m": 2948,
+    "endpoint_grade_infeasible": 122,
+    "building_footprint_overlap_review": 1456,
+    "bridge_unknown": 158,
+    "water_overlap_review": 110,
+    "cut_fill_gt1p5m": 62,
+    "explicit_layer_unknown": 73,
+    "area_not_line": 321,
+    "covered_unknown": 206,
+    "inactive_or_osm_area": 188,
+    "tunnel_unknown": 57,
+    "building_passage_unknown": 12,
+    "ford_unknown": 13,
+    "independent_altimetry_discrepancy_zone": 1,
+    "elevator_unknown": 9
+  },
+  "sectors": 803,
+  "source_skips": {
+    "zero_length": 2
+  },
+  "connected_components": {
+    "motor": {
+      "arcs": 71991,
+      "active_nodes": 32456,
+      "weak_components": 126,
+      "strong_components": 139,
+      "largest_weak_component_nodes": 31889,
+      "largest_weak_fraction_nodes": 0.9825301947251663,
+      "component_sizes_top10": [
+        31889,
+        74,
+        59,
+        27,
+        25,
+        16,
+        13,
+        12,
+        10,
+        7
+      ],
+      "mapped_dead_end_or_clip_nodes": 6699,
+      "mapped_junction_nodes_degree3plus": 14679
+    },
+    "foot": {
+      "arcs": 118908,
+      "active_nodes": 45141,
+      "weak_components": 148,
+      "strong_components": 148,
+      "largest_weak_component_nodes": 44645,
+      "largest_weak_fraction_nodes": 0.9890122061983563,
+      "component_sizes_top10": [
+        44645,
+        25,
+        23,
+        16,
+        11,
+        11,
+        10,
+        10,
+        10,
+        9
+      ]
+    },
+    "bicycle": {
+      "arcs": 80835,
+      "active_nodes": 35553,
+      "weak_components": 169,
+      "strong_components": 181,
+      "largest_weak_component_nodes": 34772,
+      "largest_weak_fraction_nodes": 0.9780327961072202,
+      "component_sizes_top10": [
+        34772,
+        83,
+        82,
+        64,
+        43,
+        25,
+        16,
+        12,
+        10,
+        9
+      ]
+    }
+  },
+  "turn_status": {
+    "resolved_node_candidates": 1207,
+    "outside_or_clipped": 50,
+    "node_no_motor_arc_or_clipped": 27
+  },
+  "crossings": {
+    "separated_or_unknown_vertical": 26,
+    "same_layer_unshared_crossing_review": 1
+  },
+  "qa": {
+    "failures": [],
+    "profile_candidates": 60585,
+    "max_endpoint_xy_rounding_m": 7.071067890479225e-05,
+    "minimum_grade_cap_margin_fraction": 0.0
+  },
+  "tagged_node_controls": {
+    "public_transport": 545,
+    "highway": 1819,
+    "crossing": 1069,
+    "traffic_signals": 90,
+    "barrier": 3026,
+    "railway": 594,
+    "ford": 52
+  },
+  "note": "Preparation only. No geometry support enabled. Motor, foot, bicycle candidate graphs are OSM semantics candidates, not a routing/survey guarantee. Restrictions and barriers preserved for routing; via-way and directional conditional tags not solved here. Candidate profiles absent on unresolved vertical/footprint conflicts. Y values world Y = EGM2008 - 60m.",
+  "highway_area_mode_arcs_removed_from_candidate_graph": 674
+}

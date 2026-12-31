@@ -1,0 +1,347 @@
+{
+  "info": "Internal evidence reference / no verified deck elevation. Not a game geometry file. Lengths are distinct measures. OSM horizontal coordinates projected into T2, source ATL08 segment centres checked for proximity only.",
+  "license_osm": "ODbL 1.0; © OpenStreetMap contributors",
+  "osm_sha256": "991a66f5b92caf903989bc1f1ff8e8c77a6a3cd9648ee962a5e35e5885b3e2b8",
+  "bridges": [
+    {
+      "id": "kommunalny",
+      "reference": {
+        "survey_length_m": 663.4,
+        "parapet_to_parapet_clear_m": 19.02,
+        "main_span_m": 87,
+        "2017_primary_source": "https://tsuab.ru/tgasu-projects/diagnostika-kommunalnogo-mosta-cherez-r-tom-v-g-tomske",
+        "2022_carriageway_clear_m": 16.0,
+        "2022_walkway_m_each": 1.2,
+        "2022_secondary_source": "https://www.riatomsk.ru/article/20221229/vlasti-oplatili-za-remont-mosta-v-tomske-3599-mln-rub-v-2022g/",
+        "historical_span_list_m_unverified": [
+          65,
+          87,
+          87,
+          87,
+          87,
+          87,
+          87,
+          65
+        ],
+        "procurement": [
+          "0165300010522000119",
+          "0165300010522000006",
+          "0165300010522000050"
+        ]
+      },
+      "ways": [
+        {
+          "osm_way_id": 18271047,
+          "name": "Коммунальный мост",
+          "highway": "primary",
+          "lanes": "4",
+          "osm_line_length_m": 660.682,
+          "length_inside_actual_T2_boundary_m": 660.682,
+          "nearest_any_current_ATL08_centre_m": 383.783,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 351046698,
+          "name": "Коммунальный мост",
+          "highway": "footway",
+          "lanes": null,
+          "osm_line_length_m": 653.718,
+          "length_inside_actual_T2_boundary_m": 653.718,
+          "nearest_any_current_ATL08_centre_m": 380.436,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 351046699,
+          "name": "Коммунальный мост",
+          "highway": "footway",
+          "lanes": null,
+          "osm_line_length_m": 655.67,
+          "length_inside_actual_T2_boundary_m": 655.67,
+          "nearest_any_current_ATL08_centre_m": 386.768,
+          "any_current_ATL08_centre_lt_65m": 0
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    },
+    {
+      "id": "north",
+      "reference": {
+        "historic_whole_length_m": 800.7,
+        "official_museum_source": "https://tomskmuseum.ru/afisha_exhibit/vist1/virt_vist/vvvZDTO/vvvZDTO/vvvZDTO2-2soziyv-2/vvvZDTO2-2soziyvTO2-2/",
+        "span_list_m_secondary_unverified": [
+          63,
+          63,
+          63,
+          105,
+          126,
+          105,
+          63,
+          63,
+          63,
+          63
+        ],
+        "carriageway_gauge_secondary_unverified_m": [
+          8.25,
+          3.5,
+          8.25
+        ],
+        "walkway_width_secondary_unverified_m_each": 1.5,
+        "secondary_source": "https://towiki.ru/view/Мосты_Томской_области",
+        "procurement": [
+          "0865200000323002447"
+        ],
+        "warning": "Part of actual bridge outside city boundary; do not compress."
+      },
+      "ways": [
+        {
+          "osm_way_id": 19030516,
+          "name": "Новый мост",
+          "highway": "primary",
+          "lanes": "4",
+          "osm_line_length_m": 781.799,
+          "length_inside_actual_T2_boundary_m": 39.992,
+          "nearest_any_current_ATL08_centre_m": 316.001,
+          "any_current_ATL08_centre_lt_65m": 0
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    },
+    {
+      "id": "burunduk",
+      "reference": {
+        "procurement": [
+          "0865200000321000513"
+        ],
+        "warning": "Part of actual structure outside city boundary."
+      },
+      "ways": [
+        {
+          "osm_way_id": 42023238,
+          "name": "мост через Бурундук",
+          "highway": "tertiary",
+          "lanes": null,
+          "osm_line_length_m": 34.793,
+          "length_inside_actual_T2_boundary_m": 12.649,
+          "nearest_any_current_ATL08_centre_m": 142.572,
+          "any_current_ATL08_centre_lt_65m": 0
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    },
+    {
+      "id": "stone",
+      "reference": {
+        "historic_length_m_secondary": 42.2,
+        "historic_total_width_m_secondary": 24.4,
+        "secondary_source": "https://vtomske.ru/news/217280-ne-uberegli-tomsk-teryaet-odin-iz-glavnyh-simvolov-goroda",
+        "warning": "OSM way lengths about 62m; do not assume bridge-deck footprint same as all mapped way sections."
+      },
+      "ways": [
+        {
+          "osm_way_id": 106087783,
+          "name": "Каменный мост",
+          "highway": "secondary",
+          "lanes": "2",
+          "osm_line_length_m": 61.777,
+          "length_inside_actual_T2_boundary_m": 61.777,
+          "nearest_any_current_ATL08_centre_m": 1028.171,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 106087785,
+          "name": "Каменный мост",
+          "highway": "secondary",
+          "lanes": "2",
+          "osm_line_length_m": 63.581,
+          "length_inside_actual_T2_boundary_m": 63.581,
+          "nearest_any_current_ATL08_centre_m": 1038.181,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 140273747,
+          "name": "Каменный мост",
+          "highway": "footway",
+          "lanes": null,
+          "osm_line_length_m": 64.089,
+          "length_inside_actual_T2_boundary_m": 64.089,
+          "nearest_any_current_ATL08_centre_m": 1042.412,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 140273753,
+          "name": "Каменный мост",
+          "highway": "footway",
+          "lanes": null,
+          "osm_line_length_m": 60.826,
+          "length_inside_actual_T2_boundary_m": 60.826,
+          "nearest_any_current_ATL08_centre_m": 1023.463,
+          "any_current_ATL08_centre_lt_65m": 0
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    },
+    {
+      "id": "aptekarsky",
+      "reference": {
+        "2024_tender_length_m_secondary": 45.2,
+        "secondary_source": "https://rcmm.ru/novosti/65012-v-tomske-otremontirujut-most-cherez-ushajku.html",
+        "repair_completed": "2025-11-25",
+        "completion_source": "https://www.riatomsk.ru/article/20251125/remont-aptekarskogo-mosta-ofitsialno-zavershen-v-tomske",
+        "procurement": [
+          "0165300010525000055",
+          "0165300010524000199"
+        ]
+      },
+      "ways": [
+        {
+          "osm_way_id": 28527500,
+          "name": "Аптекарский мост",
+          "highway": "tertiary",
+          "lanes": "2",
+          "osm_line_length_m": 42.516,
+          "length_inside_actual_T2_boundary_m": 42.516,
+          "nearest_any_current_ATL08_centre_m": 529.351,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 1004642597,
+          "name": "Аптекарский мост",
+          "highway": "footway",
+          "lanes": null,
+          "osm_line_length_m": 42.518,
+          "length_inside_actual_T2_boundary_m": 42.518,
+          "nearest_any_current_ATL08_centre_m": 533.305,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 1004642599,
+          "name": "Аптекарский мост",
+          "highway": "footway",
+          "lanes": null,
+          "osm_line_length_m": 42.514,
+          "length_inside_actual_T2_boundary_m": 42.514,
+          "nearest_any_current_ATL08_centre_m": 525.486,
+          "any_current_ATL08_centre_lt_65m": 0
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    },
+    {
+      "id": "basandajka",
+      "reference": {
+        "reported_length_m": 67.0,
+        "reported_total_width_m": 7.0,
+        "secondary_source": "https://www.riatomsk.ru/article/20241211/most-cherez-basandajku-anikino-tomsk-remont/"
+      },
+      "ways": [
+        {
+          "osm_way_id": 173629006,
+          "name": "Басандайская улица",
+          "highway": "tertiary",
+          "lanes": null,
+          "osm_line_length_m": 67.0,
+          "length_inside_actual_T2_boundary_m": 67.0,
+          "nearest_any_current_ATL08_centre_m": 175.282,
+          "any_current_ATL08_centre_lt_65m": 0
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    },
+    {
+      "id": "central_proposed",
+      "reference": {
+        "status": "PROPOSED_REFERENCE_ONLY",
+        "procurement": [
+          "0165300010523000783"
+        ],
+        "design_source": "https://www.transmost.ru/projects/integrated-projects/central_nyj_mostovoj_perehod_cherez_r_tom_v_g_tomske/",
+        "warning": "Never use proposed design vertical navigation clearance as deck absolute height, or generate as existing bridge."
+      },
+      "ways": [
+        {
+          "osm_way_id": 174621958,
+          "name": "Центральный мост",
+          "highway": "proposed",
+          "lanes": null,
+          "osm_line_length_m": 909.946,
+          "length_inside_actual_T2_boundary_m": 909.946,
+          "nearest_any_current_ATL08_centre_m": 155.161,
+          "any_current_ATL08_centre_lt_65m": 0
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    },
+    {
+      "id": "ushaika_other",
+      "reference": {},
+      "ways": [
+        {
+          "osm_way_id": 39729654,
+          "name": "мост через Ушайку",
+          "highway": "primary",
+          "lanes": "3",
+          "osm_line_length_m": 88.304,
+          "length_inside_actual_T2_boundary_m": 88.304,
+          "nearest_any_current_ATL08_centre_m": 95.42,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 79225583,
+          "name": "мост через Ушайку",
+          "highway": "primary",
+          "lanes": "3",
+          "osm_line_length_m": 88.151,
+          "length_inside_actual_T2_boundary_m": 88.151,
+          "nearest_any_current_ATL08_centre_m": 92.242,
+          "any_current_ATL08_centre_lt_65m": 0
+        },
+        {
+          "osm_way_id": 26994788,
+          "name": "мост через Ушайку",
+          "highway": "tertiary",
+          "lanes": null,
+          "osm_line_length_m": 45.977,
+          "length_inside_actual_T2_boundary_m": 45.977,
+          "nearest_any_current_ATL08_centre_m": 22.671,
+          "any_current_ATL08_centre_lt_65m": 1
+        },
+        {
+          "osm_way_id": 107298355,
+          "name": "Красноармейская улица",
+          "highway": "secondary",
+          "lanes": "4",
+          "osm_line_length_m": 62.258,
+          "length_inside_actual_T2_boundary_m": 62.258,
+          "nearest_any_current_ATL08_centre_m": 59.933,
+          "any_current_ATL08_centre_lt_65m": 1
+        }
+      ],
+      "elevation_datum": null,
+      "deck_absolute_elevation_m": null,
+      "deck_profile": null,
+      "vertical_status": "UNVERIFIED_BLOCK_PHYSICS"
+    }
+  ],
+  "atl08_rows": 3282
+}

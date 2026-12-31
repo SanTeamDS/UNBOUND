@@ -1,0 +1,124 @@
+{
+  "issue_status_counts": {
+    "QA_EVIDENCE": 31695,
+    "BLOCK_PHYSICS": 789,
+    "CHECK_WIDTH": 1271,
+    "CHECK_3D_CLEARANCE": 452,
+    "CHECK_EARTHWORK": 422,
+    "REFERENCE_ONLY": 1281,
+    "BLOCK_TOPOLOGY": 1
+  },
+  "evidence_type_counts": {
+    "DEM_difference_only": 31695,
+    "design_grade_constraint_infeasible": 122,
+    "buffer_only_building_overlap": 1251,
+    "expected_structural_XY_crossing": 82,
+    "vertical_unknown": 506,
+    "confirmed_source_XY_centerline_conflict": 160,
+    "proposed_cut_fill_only": 422,
+    "structure_or_elevated_part": 344,
+    "buffer_only_water_overlap": 20,
+    "OSM_highway_area": 321,
+    "independent_lidar_residual": 1,
+    "non_existing_or_non_line_feature": 960,
+    "expected_or_unknown_grade_separation": 26,
+    "unshared_same_layer_crossing": 1
+  },
+  "dedup_edges_by_readiness": {
+    "provisional_clean_skin_only": 57770,
+    "model_or_cutfill_review": 2812,
+    "blocked_geometric": 255,
+    "width_clearance_review": 1045,
+    "vertical_unresolved": 506,
+    "excluded_reference": 509
+  },
+  "class_readiness": {
+    "motor:provisional_clean_skin_only": 36741,
+    "motor:model_or_cutfill_review": 1277,
+    "walk:provisional_clean_skin_only": 21029,
+    "walk:model_or_cutfill_review": 1535,
+    "motor:blocked_geometric": 109,
+    "motor:width_clearance_review": 843,
+    "motor:vertical_unresolved": 272,
+    "walk:width_clearance_review": 202,
+    "walk:blocked_geometric": 146,
+    "walk:vertical_unresolved": 234,
+    "motor:excluded_reference": 44,
+    "inactive:excluded_reference": 188,
+    "walk:excluded_reference": 277
+  },
+  "owner_chunks": 771,
+  "sector_index_count": 803,
+  "owner_chunk_bytes": 21446931,
+  "mapped_bridge_tunnel_and_other_structures": 528,
+  "area_perimeter_candidate_modes_removed": 674,
+  "connected_components": {
+    "motor": {
+      "arcs": 71991,
+      "active_nodes": 32456,
+      "weak_components": 126,
+      "strong_components": 139,
+      "largest_weak_component_nodes": 31889,
+      "largest_weak_fraction_nodes": 0.9825301947251663,
+      "component_sizes_top10": [
+        31889,
+        74,
+        59,
+        27,
+        25,
+        16,
+        13,
+        12,
+        10,
+        7
+      ],
+      "mapped_dead_end_or_clip_nodes": 6699,
+      "mapped_junction_nodes_degree3plus": 14679
+    },
+    "foot": {
+      "arcs": 118908,
+      "active_nodes": 45141,
+      "weak_components": 148,
+      "strong_components": 148,
+      "largest_weak_component_nodes": 44645,
+      "largest_weak_fraction_nodes": 0.9890122061983563,
+      "component_sizes_top10": [
+        44645,
+        25,
+        23,
+        16,
+        11,
+        11,
+        10,
+        10,
+        10,
+        9
+      ]
+    },
+    "bicycle": {
+      "arcs": 80835,
+      "active_nodes": 35553,
+      "weak_components": 169,
+      "strong_components": 181,
+      "largest_weak_component_nodes": 34772,
+      "largest_weak_fraction_nodes": 0.9780327961072202,
+      "component_sizes_top10": [
+        34772,
+        83,
+        82,
+        64,
+        43,
+        25,
+        16,
+        12,
+        10,
+        9
+      ]
+    }
+  },
+  "turn_status": {
+    "resolved_node_candidates": 1207,
+    "outside_or_clipped": 50,
+    "node_no_motor_arc_or_clipped": 27
+  }
+}

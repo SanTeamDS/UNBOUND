@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:180][date:\"2026-12-31T21:11:20Z\"];(rel[\"boundary\"=\"administrative\"][\"admin_level\"~\"^(8|9|10)$\"](56.420,84.880,56.540,85.080););out geom;",
+  "snapshot_requested": "2026-12-31T21:11:20Z",
+  "osm_base": "2026-12-31T22:05:00Z",
+  "retrieved_utc": "2026-12-31T22:06:24.124675+00:00",
+  "license": "ODbL 1.0",
+  "credit": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "elements": 8,
+  "raw_bytes": 350818,
+  "sha256_json": "d39ab58c9037e5d2c8b912ef08510ab4ce8954254e802507a55df5e30597e11a",
+  "sha256_gzip": "0d7d0e3b72e46f521a5565dc422c9f372f274fee3b59a0669a2c65c14a9e8ad9"
+}

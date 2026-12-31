@@ -1,0 +1,1 @@
+[out:json][timeout:180][date:"2026-12-31T21:11:20Z"];way["highway"]["tunnel"="building_passage"](56.372,84.810,56.577,85.170);out geom;
