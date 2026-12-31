@@ -1,6 +1,7 @@
 extends ColorRect
 
 const Hud = preload("res://lab/Hud.gd")
+const Print = preload("res://lab/SettingsPrint.gd")
 const INK := Color("141310")
 const PAPER := Color("fff0df")
 const ORANGE := Color("ff4815")
@@ -251,11 +252,15 @@ func _build() -> void:
 	var stack := VBoxContainer.new()
 	panel.add_child(stack)
 	stack.add_theme_constant_override("separation",10)
+	var heading := HBoxContainer.new()
+	stack.add_child(heading)
+	heading.add_child(Print.brand())
 	var title := Label.new()
 	title.text = "НАСТРОЙКА ФИЗИКИ    /    " + model
 	title.add_theme_font_size_override("font_size",26)
 	title.add_theme_color_override("font_color",INK)
-	stack.add_child(title)
+	title.size_flags_horizontal = SIZE_EXPAND_FILL
+	heading.add_child(title)
 	var bar := HBoxContainer.new()
 	stack.add_child(bar)
 	bar.add_theme_constant_override("separation",8)
@@ -263,11 +268,14 @@ func _build() -> void:
 		var tab := _button(bar,group,_select.bind(tabs.size()))
 		tab.size_flags_horizontal = SIZE_EXPAND_FILL
 		tab.toggle_mode = true
+		tab.custom_minimum_size.y = 46
+		Print.tab_style(tab)
 		tabs.append(tab)
 		var page := VBoxContainer.new()
 		stack.add_child(page)
 		page.size_flags_vertical = SIZE_EXPAND_FILL
 		pages.append(page)
+		page.add_child(Print.group_title(group))
 		for field in GROUPS[group]:
 			_row(page,field)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -277,6 +285,7 @@ func _build() -> void:
 	status_box.content_margin_left = 16
 	status_box.content_margin_right = 16
 	status.add_theme_stylebox_override("normal",status_box)
+	status.draw.connect(Print.help_icon.bind(status))
 	stack.add_child(status)
 	var info := HBoxContainer.new()
 	stack.add_child(info)
@@ -303,10 +312,17 @@ func _build() -> void:
 
 func _row(page: Control, field: Array) -> void:
 	var key: String = field[0]
+	var card := PanelContainer.new()
+	card.custom_minimum_size.y = 52
+	var card_style := _paper_box(Color("f8e6d7"),2)
+	card_style.border_width_left = 4
+	card_style.border_color = ORANGE
+	card.add_theme_stylebox_override("panel",card_style)
+	page.add_child(card)
 	var row := HBoxContainer.new()
 	row.size_flags_vertical = SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation",14)
-	page.add_child(row)
+	card.add_child(row)
 	var title := Label.new()
 	title.text = field[1]
 	title.custom_minimum_size.x = 240
