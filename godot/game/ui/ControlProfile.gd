@@ -25,6 +25,10 @@ var mouse_sensitivity := 1.0
 var look_sensitivity := 1.0
 var left_stick_sensitivity := 1.0
 var right_stick_sensitivity := 1.0
+var legacy_pad_pending := false
+var has_saved_zones := false
+var has_saved_bumpers := false
+var bumper_pedals := false
 var left_deadzone := 0.14
 var right_deadzone := 0.14
 var trigger_deadzone := 0.05
@@ -45,6 +49,7 @@ func reset_defaults(emit_signal := true) -> void:
     look_sensitivity = 1.0
     left_stick_sensitivity = 1.0
     right_stick_sensitivity = 1.0
+    bumper_pedals = false
     left_deadzone = .14
     right_deadzone = .14
     trigger_deadzone = .05
@@ -69,10 +74,25 @@ func load_profile() -> void:
     look_sensitivity = float(cfg.get_value("mouse", "look_sensitivity", look_sensitivity))
     left_stick_sensitivity = float(cfg.get_value("gamepad", "left_stick_sensitivity", left_stick_sensitivity))
     right_stick_sensitivity = float(cfg.get_value("gamepad", "right_stick_sensitivity", right_stick_sensitivity))
+    has_saved_bumpers = cfg.has_section_key("gamepad","bumper_pedals")
+    bumper_pedals = cfg.get_value("gamepad","bumper_pedals",false) == true
+    has_saved_zones = cfg.has_section_key("gamepad","left_deadzone")
     left_deadzone = float(cfg.get_value("gamepad", "left_deadzone", left_deadzone))
     right_deadzone = float(cfg.get_value("gamepad", "right_deadzone", right_deadzone))
     trigger_deadzone = float(cfg.get_value("gamepad", "trigger_deadzone", trigger_deadzone))
     sanitize_profile()
+
+func import_legacy_pad(cfg:ConfigFile) -> void:
+    if not has_saved_bumpers and cfg.has_section_key("lab","bumpers"):
+        legacy_pad_pending = true
+        bumper_pedals = cfg.get_value("lab","bumpers",0) == 1
+    if not has_saved_zones and (cfg.has_section_key("lab","deadzone") or cfg.has_section_key("lab","trigger_zone")):
+        legacy_pad_pending = true
+        var sticks := [0.05,0.1,0.14,0.2,0.3]
+        var triggers := [0.0,0.03,0.05,0.1,0.15]
+        left_deadzone = sticks[_finite_int(cfg.get_value("lab","deadzone",2),2,0,4)]
+        right_deadzone = left_deadzone
+        trigger_deadzone = triggers[_finite_int(cfg.get_value("lab","trigger_zone",2),2,0,4)]
 
 func _finite_clamp(value: Variant, fallback: float, minimum: float, maximum: float) -> float:
     if not (value is int or value is float):
@@ -144,10 +164,14 @@ func save_profile() -> bool:
     cfg.set_value("gamepad", "left_deadzone", left_deadzone)
     cfg.set_value("gamepad", "right_deadzone", right_deadzone)
     cfg.set_value("gamepad", "trigger_deadzone", trigger_deadzone)
+    cfg.set_value("gamepad", "bumper_pedals", bumper_pedals)
     var error := cfg.save(PATH)
     if error != OK:
         save_failed.emit(error)
         return false
+    legacy_pad_pending = false
+    has_saved_bumpers = true
+    has_saved_zones = true
     changed.emit()
     return true
 func set_key(action:String, keycode:int) -> void:
@@ -177,10 +201,33 @@ func key_name(action:String) -> String:
     var value := int(keys.get(action, -1))
     return "Не назначено" if value < 0 else OS.get_keycode_string(value)
 
+const PAD_BUTTON_NAMES := {
+    JOY_BUTTON_A:"A", JOY_BUTTON_B:"B", JOY_BUTTON_X:"X", JOY_BUTTON_Y:"Y",
+    JOY_BUTTON_BACK:"Back / View", JOY_BUTTON_GUIDE:"Guide", JOY_BUTTON_START:"Start / Menu",
+    JOY_BUTTON_LEFT_STICK:"LS · нажатие", JOY_BUTTON_RIGHT_STICK:"RS · нажатие",
+    JOY_BUTTON_LEFT_SHOULDER:"LB", JOY_BUTTON_RIGHT_SHOULDER:"RB",
+    JOY_BUTTON_DPAD_UP:"Крестовина ↑", JOY_BUTTON_DPAD_DOWN:"Крестовина ↓",
+    JOY_BUTTON_DPAD_LEFT:"Крестовина ←", JOY_BUTTON_DPAD_RIGHT:"Крестовина →",
+    JOY_BUTTON_MISC1:"Share", JOY_BUTTON_TOUCHPAD:"Сенсорная панель",
+    JOY_BUTTON_PADDLE1:"Лепесток 1", JOY_BUTTON_PADDLE2:"Лепесток 2",
+    JOY_BUTTON_PADDLE3:"Лепесток 3", JOY_BUTTON_PADDLE4:"Лепесток 4",
+}
+
 func pad_name(action:String) -> String:
     var binding:Dictionary = pad.get(action, {})
-    if binding.get("kind", "") == "button": return "Кнопка %s" % str(binding.get("button", -1))
-    if binding.get("kind", "") == "axis": return "Ось %s %s" % [str(binding.get("axis", -1)), "+" if int(binding.get("sign",1)) > 0 else "-"]
+    if binding.get("kind") == "button":
+        var button := int(binding.button)
+        return PAD_BUTTON_NAMES.get(button, "Доп. кнопка %d" % button)
+    if binding.get("kind") == "axis":
+        var negative:bool = binding.sign < 0
+        match int(binding.axis):
+            JOY_AXIS_TRIGGER_LEFT: return "LT"
+            JOY_AXIS_TRIGGER_RIGHT: return "RT"
+            JOY_AXIS_LEFT_X: return "Левый стик ←" if negative else "Левый стик →"
+            JOY_AXIS_LEFT_Y: return "Левый стик ↑" if negative else "Левый стик ↓"
+            JOY_AXIS_RIGHT_X: return "Правый стик ←" if negative else "Правый стик →"
+            JOY_AXIS_RIGHT_Y: return "Правый стик ↑" if negative else "Правый стик ↓"
+            _: return "Доп. регулятор %d %s" % [binding.axis,"−" if negative else "+"]
     return "Не назначено"
 
 func event_matches(event:InputEvent, action:String) -> bool:

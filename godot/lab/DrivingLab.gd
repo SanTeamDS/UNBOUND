@@ -1,6 +1,7 @@
 extends Node3D
 
 const CORE := "res://vehicles/unbound/core/"
+var mouse_look_active := false
 var rc12_physics := false
 var hatch := false
 var offroad := false
@@ -238,7 +239,24 @@ func _dry_road(dt: float) -> void:
 	if road_water == 0.0:
 		menu._change(0, "weather")
 
+func set_camera_model(index: int) -> void:
+	if rig.rc12 == (index == 1): return
+	rig.rc12 = index == 1
+	orbit = Vector2.ZERO
+	idle = 0.0
+	snap = true
+
+func clear_drive_gestures() -> void:
+	finger = -1
+	mouse_look_active = false
+	if is_instance_valid(hud): hud.clear_touch_buttons()
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		clear_drive_gestures()
+
 func reset() -> void:
+	clear_drive_gestures()
 	if tire_effects:
 		tire_effects.call("clear_tracks")
 	if car.has_method("reset_vehicle"):
@@ -260,10 +278,11 @@ func open_tuning() -> void:
 
 func open_radial() -> void:
 	if not menu.visible and not radial.visible:
+		clear_drive_gestures()
 		radial.open()
 
 func pause_game(active: bool) -> void:
-	finger = -1
+	clear_drive_gestures()
 	hold = 0
 	reset_armed = false
 	hud.reset_button.release_focus()
@@ -275,6 +294,20 @@ func pause_game(active: bool) -> void:
 	hud.visible = not active
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.index == finger and (not event.pressed or event.canceled):
+		finger = -1
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventScreenDrag and event.index == finger and finger >= 0:
+		_rotate(event.relative * touch_sensitivity)
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		mouse_look_active = false
+	if event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION and mouse_look_active:
+		_rotate(event.relative * sensitivity)
+		get_viewport().set_input_as_handled()
+		return
 	# B also maps to ui_cancel on some platforms. Reserve it for hold-to-reset.
 	if event is InputEventJoypadButton:
 		if not event.pressed or menu.visible or not driver or not driver.focused:
@@ -332,8 +365,7 @@ func _input(event: InputEvent) -> void:
 			KEY_H: toggle_signal(2)
 			KEY_V: cycle_wipers()
 			KEY_P: menu._change((menu.state.weather + 1) % RAIN_RATE.size(), "weather")
-	elif event is InputEventScreenTouch and not event.pressed and event.index == finger:
-		finger = -1
+
 
 func ignition() -> void:
 	if car.has_method("toggle_engine"):
@@ -363,10 +395,11 @@ func change_view() -> void:
 	set_view((camera_mode + 1) % 4)
 
 func set_view(index: int) -> void:
+	var blend := rig.rc12 and rig.can_blend_to(index)
 	camera_mode = index
 	rig.set_cabin(camera_mode == rig.CABIN)
 	vehicle_audio.set_cabin(camera_mode == rig.CABIN)
-	_reset_camera()
+	if not blend: _reset_camera()
 
 func toggle_high() -> void:
 	if road_lights:
@@ -391,14 +424,19 @@ func lights() -> void:
 	headlights = not headlights
 	_read()
 
+func over_toolbar(point: Vector2) -> bool:
+	return is_instance_valid(hud) and hud.button_at(point) != null
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch and event.pressed and finger < 0:
-		if event.position.y < get_viewport().get_visible_rect().size.y*0.61:
+	if get_tree().paused: return
+	if event is InputEventScreenTouch and event.pressed and not event.canceled and finger < 0:
+		if not over_toolbar(event.position) and not (driver and driver.has_method("hit_region") and driver.hit_region(event.position)):
 			finger = event.index
-	elif event is InputEventScreenDrag and event.index == finger:
-		_rotate(event.relative * touch_sensitivity)
-	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT and finger < 0:
-		_rotate(event.relative * sensitivity)
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and finger < 0:
+		if not over_toolbar(event.position) and not (driver and driver.has_method("hit_region") and driver.hit_region(event.position)):
+			mouse_look_active = true
+			get_viewport().set_input_as_handled()
 
 func _rotate(motion: Vector2) -> void:
 	orbit.x = wrapf(orbit.x-motion.x*0.006,-PI,PI)
@@ -406,7 +444,7 @@ func _rotate(motion: Vector2) -> void:
 	if camera_mode >= rig.HOOD:
 		orbit.x = clampf(orbit.x,-0.95,0.95)
 		orbit.y = clampf(orbit.y,-0.16,0.16)
-	idle = 2.4
+	idle = 2.4 if not rig.rc12 or camera_mode >= rig.HOOD else lerpf(1.85, 0.85, smoothstep(0.5,11.0,car.linear_velocity.length()))
 
 func _process(dt: float) -> void:
 	_dry_road(dt)
@@ -415,7 +453,7 @@ func _process(dt: float) -> void:
 		reset_armed = true
 	elif not driver.focused:
 		reset_armed = false
-	var pressed := hud.reset_button.button_pressed or (reset_armed and reset_down)
+	var pressed := hud.reset_button.button_pressed or hud.reset_touch_held() or (reset_armed and reset_down)
 	hold = hold+dt if pressed else 0.0
 	if hold >= 0.65:
 		reset()
@@ -471,14 +509,26 @@ func _follow_camera(pose: Transform3D, dt: float) -> void:
 	var speed := velocity.length()
 	if pad >= 0 and driver.enabled and driver.focused:
 		var stick := Vector2(Input.get_joy_axis(pad,JOY_AXIS_RIGHT_X),Input.get_joy_axis(pad,JOY_AXIS_RIGHT_Y))
-		var zone: float = driver.deadzone
+		var zone: float = driver.control_profile.right_deadzone if driver.control_profile else driver.deadzone
 		if stick.length() > zone:
 			var amount := (minf(stick.length(), 1.0) - zone) / (1.0 - zone)
 			_rotate(stick.normalized()*amount*dt*450*pad_sensitivity)
 	idle -= dt
-	var smoothing := 1.0-exp(-4.0*dt)
-	if idle<0.0 and finger<0 and speed>1 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		orbit = orbit.lerp(Vector2.ZERO,smoothing)
+	if rig.rc12:
+		# Only an owned look (not pedal touch emulated as mouse) suspends auto-centre.
+		var user_looking:=finger>=0 or mouse_look_active
+		# Return at bounded speed/acceleration, not an angle-dependent yank.
+		var returning:=idle<0.0 and not user_looking and (camera_mode<rig.HOOD or speed>1)
+		if camera_mode<rig.HOOD:
+			orbit=rig.recenter_orbit(orbit,dt,returning)
+		elif returning:
+			orbit=orbit.lerp(Vector2.ZERO,1.0-exp(-4.0*dt))
+		rig.reverse_gear = compact_dashboard and car.gear < 0
+		# Finish an intentional look and its return before starting a reverse
+		# orbit. The two view rotations must not add together.
+		rig.manual_look = user_looking or idle>0.0 or (camera_mode<rig.HOOD and orbit.length()>.035)
+	elif idle < 0 and finger < 0 and speed > 1 and not mouse_look_active:
+		orbit = orbit.lerp(Vector2.ZERO,1.0-exp(-4.0*dt))
 	rig.update(camera, arm, pose, velocity, car.angular_velocity.y, camera_mode, drive_mode == 2,
 		orbit, base_fov, clampf(camera_motion, 0.0, 1.0), dt, snap)
 	snap = false

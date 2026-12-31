@@ -60,11 +60,17 @@ func run() -> void:
 			m.controls.drive.grab_focus()
 			for i in 4: await process_frame
 			check(m.scroll.get_global_rect() == viewport_rect, "Drive help keeps list height")
+	check(not m.GROUPS["Управление"].has("Геймпад"),"No duplicate gamepad block")
 	var panel = m.assignments_panel
 	for device in 4:
 		tap(m.device_buttons[device].get_global_rect().get_center())
 		await process_frame
 		check(panel.is_visible_in_tree() and panel.mode == [1,3,2,0][device] and not m.sheet.visible,"Device editor " + str(device))
+		if device==0:
+			check(panel.is_ancestor_of(m.bindings.buttons.jump),"Foot bindings live in keyboard editor")
+		if device==2:
+			var pad_buttons = panel.body.find_children("*","Button",true,false)
+			check(pad_buttons.any(func(b): return b.text=="RT") and pad_buttons.any(func(b): return b.text=="Левый стик ←"),"Gamepad shows named controls")
 		if device in [0,2]:
 			check(panel.body.get_child_count() >= panel.profile.ACTIONS.size()+1,"Full action list")
 		tap(panel.back_button.get_global_rect().get_center())

@@ -145,7 +145,10 @@ func run() -> void:
 	tap(JOY_BUTTON_DPAD_DOWN)
 	check(lab.menu.tabs.get_child(lab.menu.section_index).has_focus(),"Header stops on active tab")
 	tap(JOY_BUTTON_DPAD_DOWN)
-	check(lab.menu.controls.vehicle.has_focus(), "D-pad focuses first option")
+	check(lab.menu.controls.physics_model.has_focus(), "D-pad focuses physics selector")
+	for i in lab.menu.CATEGORIES["Автомобиль"].find("vehicle"):
+		tap(JOY_BUTTON_DPAD_DOWN)
+	check(lab.menu.controls.vehicle.has_focus(), "D-pad reaches vehicle selector")
 	var step := -1 if old_vehicle == 2 else 1
 	tap(JOY_BUTTON_DPAD_RIGHT if step == 1 else JOY_BUTTON_DPAD_LEFT)
 	check(lab.menu.state.vehicle == old_vehicle + step and not lab.menu.picker.visible, "Horizontal input changes vehicle immediately")
@@ -177,9 +180,16 @@ func run() -> void:
 	check(not paused and lab.menu.state.vehicle == old_vehicle, "Explicit discard restores settings")
 	tap(JOY_BUTTON_START)
 	var profile: int = lab.menu.state.preset
-	lab.menu._change(1, "bumpers")
-	lab.menu._change(4, "trigger_zone")
+	var devices = lab.menu.assignments_panel.profile
+	var old_bumpers:bool = devices.bumper_pedals
+	var old_zone:float = devices.trigger_deadzone
+	devices.bumper_pedals = true
+	devices.trigger_deadzone = .15
+	devices.changed.emit()
 	check(driver.bumper_pedals and is_equal_approx(driver.trigger_zone,0.15) and lab.menu.state.preset == profile, "Independent options")
+	devices.bumper_pedals = old_bumpers
+	devices.trigger_deadzone = old_zone
+	devices.changed.emit()
 	lab.menu._cancel()
 	check(lab.menu.state == original, "Direct cancel restores the original snapshot")
 	tick()

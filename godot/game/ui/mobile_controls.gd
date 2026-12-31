@@ -59,6 +59,8 @@ func _touch_alpha(button:String) -> float:
 func _touch_position(button:String, fallback:Vector2) -> Vector2:
 	var data:=_touch_data(button)
 	if data.is_empty(): return fallback
+	var action: String = TOUCH_ACTIONS.get(button, button)
+	if mirrored and data == control_profile.TOUCH_DEFAULTS.get(action, {}): return fallback
 	var p:Vector2=data.get("position", Vector2(-1,-1))
 	return Vector2(_safe.position.x + _safe.size.x*p.x, _safe.position.y + _safe.size.y*p.y) if p.x >= 0.0 and p.y >= 0.0 else fallback
 
@@ -495,8 +497,6 @@ func _input(event:InputEvent)->void:
 				if key==KEY_M:vehicle_tool.emit("MODE")
 			return
 		var jump_key:int = bindings.keys.jump
-		if control_profile and control_profile.keys.jump != KEY_SPACE:
-			jump_key = control_profile.keys.jump
 		if key==jump_key or (not driving_host and key==KEY_E):
 			jump_edge=true
 			_jump_keys[key]=true
@@ -509,7 +509,7 @@ func _stick(x:int,y:int)->Vector2:
 	var raw:=Vector2(Input.get_joy_axis(pad_id,x),Input.get_joy_axis(pad_id,y))
 	if control_profile:
 		var right := x == JOY_AXIS_RIGHT_X
-		var dz:float = control_profile.right_deadzone if right else control_profile.left_deadzone
+		var dz:float = control_profile.right_deadzone if right else (driving_host.driver.deadzone if driving_host else control_profile.left_deadzone)
 		var gain:float = control_profile.right_stick_sensitivity if right else control_profile.left_stick_sensitivity
 		return raw.normalized()*control_profile.axis_value(minf(raw.length(),1.0),dz,gain)
 	var zone:float=driving_host.driver.deadzone if driving_host else 0.15

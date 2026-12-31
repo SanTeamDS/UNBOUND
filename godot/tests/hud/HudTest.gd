@@ -13,6 +13,7 @@ class DriverStub extends Node:
 		add_child(buttons)
 
 class LabStub extends Node:
+	var rc12_physics := false
 	var camera_mode := 0
 	var driver := DriverStub.new()
 	var menu := MenuStub.new()

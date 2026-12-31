@@ -53,7 +53,8 @@ func run() -> void:
 			world.player.reset_to(Vector3(4,.1,0))
 			await ticks(8)
 			world.interact()
-			check(world.menu.visible and world.menu.state.vehicle==1,"Hatch selection")
+			await ticks(150)
+			check(not world.menu.visible and world.session.state=="drive" and world.car==g.parking.cars.Hatch.body,"Board existing Hatch without settings")
 			paused=false
 		world.queue_free()
 		await process_frame

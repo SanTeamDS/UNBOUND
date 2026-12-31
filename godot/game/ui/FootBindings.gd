@@ -26,18 +26,29 @@ func assign(action: String, code: int) -> void:
 func restore(cfg: ConfigFile) -> void:
 	for action in DEFAULTS:
 		var value = cfg.get_value("foot",action,DEFAULTS[action])
-		if value is int and allowed(value): assign(action,value)
+		if value is int and (allowed(value) or (action=="jump" and value >= -1 and value <= KEY_CODE_MASK)): assign(action,value)
 
 func refresh() -> void:
 	for action in buttons:
-		buttons[action].text = LABELS[action]+"    /    "+("…" if pending==action else OS.get_keycode_string(keys[action]))
+		var name := "Не назначено" if keys[action]<0 else OS.get_keycode_string(keys[action])
+		buttons[action].text = "Нажмите клавишу…" if pending==action else name
 
 func build(list: VBoxContainer, info: Label) -> void:
 	for action in DEFAULTS:
+		var row := HBoxContainer.new()
+		list.add_child(row)
+		var label := Label.new()
+		label.text = LABELS[action]
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(label)
 		var button := Button.new()
-		button.custom_minimum_size.y = 48
+		button.custom_minimum_size = Vector2(200,46)
 		buttons[action] = button
-		list.add_child(button)
+		row.add_child(button)
+		var reset := Button.new()
+		reset.text = "По умолчанию"
+		reset.pressed.connect(assign.bind(action,DEFAULTS[action]))
+		row.add_child(reset)
 		button.focus_entered.connect(_hint.bind(info))
 		button.pressed.connect(_listen.bind(action,info))
 	refresh()

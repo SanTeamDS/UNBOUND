@@ -24,7 +24,6 @@ var wordmark := TextureRect.new()
 var face := Style.font(true)
 var poster := TextureRect.new()
 var print_material := ShaderMaterial.new()
-var control_settings: Control
 
 func _ready() -> void:
 	previous_back = get_tree().quit_on_go_back
@@ -39,9 +38,6 @@ func _ready() -> void:
 	add_child(navigator)
 	navigator.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(controls)
-	control_settings = preload("res://game/ui/ControlSettingsPanel.gd").new()
-	add_child(control_settings)
-	control_settings.closed.connect(func(): controls.set_process_input(true))
 	controls.cancel_requested.connect(_back)
 	controls.device_changed.connect(_hint)
 	navigator.screen_changed.connect(_screen_changed)
@@ -52,7 +48,6 @@ func _ready() -> void:
 	_button(home, "Лаборатория (скоро)")
 	_button(home, "Авторы", func(): navigator.push_screen(credits))
 	_button(home, "Выход", func(): navigator.push_screen(confirm_exit))
-	_button(home, "Настройки управления", func(): controls.set_process_input(false); control_settings.open())
 	credits = _page()
 	_label(credits, "Авторы", 36)
 	_label(credits, "TeamDS   /   Разработка UNBOUND\nGodot Engine   /   Jolt Physics\n\nПерсонаж   /   MakeHuman\nАнимации   /   Kevin Iglesias\nQuaternius   /   KinemIQ\n\nШрифты   /   Golos Text\nRoboto Condensed   ·   SIL OFL", 20)

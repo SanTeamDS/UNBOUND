@@ -87,10 +87,10 @@ func run() -> void:
 	var drag := InputEventScreenDrag.new()
 	drag.relative = Vector2(90, 50)
 	drag.index = 4
-	lab._unhandled_input(drag)
+	lab._input(drag)
 	check(lab.orbit == Vector2.ZERO, "Ignore other fingers")
 	drag.index = 3
-	lab._unhandled_input(drag)
+	lab._input(drag)
 	check(lab.orbit.x < 0.0, "Drag")
 	lab.reset()
 	check(lab.camera_mode == 3 and lab.orbit == Vector2.ZERO and lab.finger == -1, "Reset keeps view")
@@ -134,6 +134,23 @@ func run() -> void:
 	lab.reset()
 	check(cam.global_position.distance_to(start + lab.SPAWN.origin) < 0.02, "Immediate reset from teleport")
 	test_head()
+	lab.set_camera_model(1)
+	step(Vector3.BACK*5, true)
+	for i in 60: step(Vector3.BACK*5)
+	check(not lab.rig._reverse, "Rollback without R keeps forward view")
+	lab.rig.reverse_gear = true
+	lab.rig.manual_look = true
+	for i in 60: step(Vector3.BACK*5)
+	check(not lab.rig._reverse, "Manual look overrides reverse")
+	lab.rig.manual_look = false
+	for i in 20: step(Vector3.BACK*5)
+	check(not lab.rig._reverse, "Reverse delay")
+	for i in 180: step(Vector3.BACK*5)
+	check(lab.rig._reverse and cam.global_position.z < -5, "Automatic rear view")
+	lab.rig.reverse_gear = false
+	for i in 180: step(Vector3.FORWARD*5)
+	check(not lab.rig._reverse and cam.global_position.z > 5, "Return to chase")
+	lab.set_camera_model(0)
 	print("Camera checks: ", checks, ", failures: ", failures)
 	lab.vehicle_audio.bind_vehicle(null)
 	lab.queue_free()

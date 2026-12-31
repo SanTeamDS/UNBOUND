@@ -18,6 +18,11 @@ var ui: Control
 var host: Node3D
 var player_home: Node3D
 var pose: RefCounted
+signal vehicle_changed(selected: Node3D)
+var vehicles: Array[Node3D] = []
+var access_side := -1
+var primary: Node3D
+var nearby_model := ""
 var state := "foot"
 var phase := 0.0
 var previous_phase := 0.0
@@ -44,6 +49,15 @@ var view_return := 0.0
 var saved_cam := Transform3D.IDENTITY
 var block_hint := 0.0
 var blocked_seconds := 0.0
+var fade := ColorRect.new()
+var fade_out := 0.0
+var fade_black_hold := 0.0
+var moving_exit := false
+const MOVING_EXIT_MAX_SPEED := 22.0 # 79.2 km/h; higher-speed ragdoll not implemented.
+const MOVING_EXIT_MAX_ANGULAR := 1.35
+const MOVING_EXIT_LIFT := .18
+const MOVING_EXIT_LATERAL := 1.10
+var transfer_progress := 0.0
 
 func setup(h: Node3D, actor: CharacterBody3D, hud: Control, world: Node3D, profile: RefCounted = null, pose_driver: RefCounted = null, vehicle_scene: PackedScene = SPORT, auto_profile := true) -> void:
 	host = h
@@ -74,6 +88,7 @@ func setup(h: Node3D, actor: CharacterBody3D, hud: Control, world: Node3D, profi
 	if auto_profile and profile == null and not bool(body.spec.hatch) and not bool(body.spec.offroad) and ResourceLoader.exists(PROFILE_PATH):
 		profile = load(PROFILE_PATH).new()
 	car.bind(body, profile, view)
+	primary = car
 	pose = pose_driver
 	if pose == null and car.has_seat() and ResourceLoader.exists(POSE_PATH):
 		pose = load(POSE_PATH).new()
@@ -84,6 +99,14 @@ func setup(h: Node3D, actor: CharacterBody3D, hud: Control, world: Node3D, profi
 	cap.radius = 0.33
 	cap.height = 1.50
 	sphere.radius = 0.18
+	var overlay:=CanvasLayer.new()
+	overlay.layer=100
+	overlay.add_child(fade)
+	fade.color=Color(0,0,0,0)
+	fade.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	add_child(overlay)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fade.hide()
 	process_physics_priority = 4
 	change("foot")
 
@@ -96,16 +119,89 @@ func anchor(key: String) -> Vector3:
 func foot_mode() -> bool:
 	return state in ["foot", "approach"]
 
+func _new_pose(adapter:Node3D)->RefCounted:
+	if adapter.uses_static_transfer():return preload("res://game/interaction/static_cabin_transfer.gd").new()
+	return load(POSE_PATH).new()
+
+func uses_static_transfer()->bool:
+	return is_instance_valid(car) and car.uses_static_transfer()
+
 func can_board() -> bool:
 	return is_instance_valid(car) and pose != null and car.has_seat()
 
+func _candidates()->Array[Dictionary]:
+	var options:Array[Dictionary]=[]
+	if not p.grounded or p.action in ["climb","mantle","vault","hang","jump","fall"]: return options
+	for adapter:Node3D in vehicles:
+		if not is_instance_valid(adapter) or not adapter.is_inside_tree() or not adapter.has_seat() or adapter.is_occupied() or not adapter.can_transition():continue
+		for side:int in adapter.access_sides():
+			var d:Vector3=p.global_position-adapter.access_point(side)
+			if not d.is_finite() or absf(d.y)>=.8 or Vector2(d.x,d.z).length()>3.9:continue
+			options.append({"car":adapter,"side":side,"range":d.length_squared()})
+	options.sort_custom(func(a,b):return a.range<b.range)
+	return options
+
+func nearest() -> Dictionary:
+	var options := _candidates()
+	return options[0] if not options.is_empty() else {}
+
 func near_door() -> bool:
+	if not vehicles.is_empty():
+		var target := nearest()
+		nearby_model = str(target.car.body.name) if not target.is_empty() else ""
+		return not target.is_empty()
 	if not can_board() or car.is_occupied() or not car.can_transition():
 		return false
 	if not p.grounded or p.action in ["climb","mantle","vault","hang","jump","fall"]:
 		return false
 	var d := p.global_position - anchor("approach_left")
 	return d.is_finite() and absf(d.y) < 0.8 and Vector2(d.x,d.z).length() <= 3.9
+
+func select_vehicle(adapter: Node3D, side: int) -> void:
+	access_side = side
+	adapter.set_access_side(side)
+	if car == adapter and pose != null: return
+	car = adapter
+	body = car.body
+	view = car.view
+	pose = _new_pose(car) if car.has_seat() else null
+	if pose: pose.setup(p,car)
+	vehicle_changed.emit(car)
+
+func start_nearest() -> void:
+	var target := nearest()
+	if state != "foot" or modal or _host_resetting(): return
+	if target.is_empty():
+		hint("Подойдите к двери автомобиля")
+		return
+	var old := car
+	car = target.car
+	var old_pose := pose
+	if not pose: pose = _new_pose(car)
+	car.set_access_side(target.side)
+	var clear := route_to_door()
+	car = old
+	pose = old_pose
+	if not clear:
+		old.set_access_side(access_side)
+		hint("Нет свободного прохода к двери")
+		return
+	select_vehicle(target.car,target.side)
+	change("approach")
+
+func _choose_exit_side()->bool:
+	var previous:=access_side
+	var options:Array[int]=[previous]
+	# A concealed transfer is not permission to invent a usable door.
+	for side:int in car.access_sides():
+		if not options.has(side):options.append(side)
+	for side:int in options:
+		car.set_access_side(side)
+		if door_clear() and exit_floor().is_finite():
+			access_side=side
+			return true
+	car.set_access_side(previous)
+	return false
 
 func change(value: String) -> void:
 	previous_phase = phase
@@ -251,13 +347,16 @@ func enter() -> void:
 	eye_yaw=p.yaw
 	eye_pitch=p.pitch
 	change("enter")
+	if uses_static_transfer(): _begin_transfer()
 
-func try_exit() -> void:
+func try_exit(allow_moving := false) -> void:
+	if state != "drive" or modal or _host_resetting(): return
 	if not car.can_transition():
-		hint("Stop the car before leaving")
+		if allow_moving and _begin_moving_exit(): return
+		hint("Снизьте скорость до 79 км/ч" if body.linear_velocity.length() > MOVING_EXIT_MAX_SPEED else "Для выхода остановитесь или освободите место слева")
 		return
-	if not door_clear() or not exit_floor().is_finite():
-		hint("Driver door blocked")
+	if not _choose_exit_side():
+		hint("Освободите место у водительской двери")
 		return
 	if not car.release_driver(self):
 		return
@@ -267,6 +366,114 @@ func try_exit() -> void:
 		eye_yaw=p.camera.global_rotation.y
 		eye_pitch=clampf(-p.camera.global_rotation.x, -0.08, 0.9)
 	change("exit")
+	if uses_static_transfer(): _begin_transfer()
+
+func _set_fade(alpha:float)->void:
+	fade.color.a=clampf(alpha,0.,1.)
+	fade.visible=alpha>0.001
+
+func _begin_transfer()->void:
+	transfer_progress=0.
+	fade_out=0.
+	fade_black_hold=0.
+	_set_fade(.001)
+
+# Validate the actual side and local point velocity of this chassis. A
+# short look-ahead uses a real capsule sweep against world, props and cars.
+# No fabricated door opening/trajectory or unvalidated collider penetration.
+func _motion_exit_sample()->Dictionary:
+	var v:Vector3=body.linear_velocity
+	var w:Vector3=body.angular_velocity
+	if not v.is_finite() or not w.is_finite() or Vector2(v.x,v.z).length()>MOVING_EXIT_MAX_SPEED or absf(v.y)>1.5 or w.length()>MOVING_EXIT_MAX_ANGULAR or body.global_basis.y.dot(Vector3.UP)<cos(deg_to_rad(20.)):return {}
+	var supports:=0
+	for wheel in body.wheels:
+		if wheel.grounded and wheel.load_n>0.:supports+=1
+	if supports<3:return {}
+	if not door_clear():return {}
+	var feet:=exit_floor()
+	if not feet.is_finite():return {}
+	var outside:=body.global_basis.x*float(access_side);outside.y=0.;outside=outside.normalized()
+	var departure:=feet+Vector3.UP*MOVING_EXIT_LIFT
+	var carry:=v+w.cross(departure-body.to_global(body.center_of_mass))+outside*MOVING_EXIT_LATERAL
+	var sp:=get_world_3d().direct_space_state
+	var q:=query(p.body_shape,Transform3D(Basis.IDENTITY,departure+p.CENTER),false)
+	q.margin=.004
+	if not sp.intersect_shape(q,1).is_empty():return {}
+	q.motion=carry.slide(Vector3.UP)*.14
+	var f:=sp.cast_motion(q)
+	if f.is_empty() or f[0]<.995:return {}
+	return {"feet":departure,"velocity":carry}
+
+func _begin_moving_exit() -> bool:
+	if not can_board() or _motion_exit_sample().is_empty(): return false
+	if not car.begin_exit_coast(self): return false
+	moving_exit = true
+	phase = 1.0
+	eye_yaw = p.camera.global_rotation.y
+	eye_pitch = clampf(-p.camera.global_rotation.x,-.08,.9)
+	change("exit")
+	_begin_transfer()
+	return true
+
+# Only for rigid shells with independently measured seat and access markers.
+func _advance_static(dt: float) -> void:
+	var entering := state == "enter"
+	var feet := exit_floor() if car.can_transition() and door_clear() else Vector3.INF
+	if not feet.is_finite():
+		if entering:
+			p.collision_layer = old_layer
+			p.collision_mask = old_mask
+			p.set_process(true)
+			p.set_physics_process(true)
+			cancel()
+		elif car.claim_driver(self):
+			change("drive")
+		else:
+			return
+		fade_out = .18 * fade.color.a
+		hint("Проход у двери занят")
+		return
+	transfer_progress += dt / .18
+	_set_fade(smoothstep(0.,1.,transfer_progress))
+	if transfer_progress < 1.: return
+	fade_black_hold = .06
+	fade_out = .18
+	if entering:
+		if not car.claim_driver(self):
+			p.collision_layer = old_layer
+			p.collision_mask = old_mask
+			p.set_process(true)
+			p.set_physics_process(true)
+			cancel()
+			return
+		phase = 1.
+		pose.apply(phase,false)
+		change("drive")
+	else:
+		phase = 0.
+		_finish_exit(feet)
+
+func _advance_moving_exit(dt:float)->void:
+	var sample:=_motion_exit_sample()
+	if sample.is_empty():
+		moving_exit=false
+		car.cancel_exit_coast(self)
+		change("drive")
+		fade_out=.18*fade.color.a
+		hint("Выход заблокирован, остаёмся в машине")
+		return
+	transfer_progress+=dt/.18
+	_set_fade(smoothstep(0.,1.,transfer_progress))
+	if transfer_progress<1.:return
+	if not car.release_driver_coast(self):
+		moving_exit=false
+		car.cancel_exit_coast(self)
+		change("drive");fade_out=.18*fade.color.a
+		return
+	moving_exit=false
+	fade_black_hold=.06;fade_out=.18
+	phase=0.
+	_finish_exit(sample.feet,sample.velocity,true)
 
 func release() -> void:
 	var feet := exit_floor()
@@ -276,28 +483,46 @@ func release() -> void:
 		change("enter")
 		hint("Driver door blocked; returning to seat")
 		return
+	_finish_exit(feet)
+
+func _finish_exit(feet:Vector3,inherited:=Vector3.ZERO,coasting:=false)->void:
 	saved_cam=p.camera.global_transform;view_return=0.36
-	var face := p.rotation.y
+	var face := p.global_rotation.y if coasting or uses_static_transfer() else p.rotation.y
+	if coasting and inherited.slide(Vector3.UP).length_squared()>.01:
+		face=atan2(-inherited.x,-inherited.z)
 	p.collision_layer=old_layer;p.collision_mask=old_mask
-	p.global_position=feet;p.velocity=Vector3.ZERO;p._visual_velocity=Vector3.ZERO
+	p.global_position=feet;p.velocity=inherited;p._visual_velocity=inherited
+	if coasting:
+		p.grounded=false;p._coyote=0.;p._fall_apex=feet.y;p._grip_retry_delay=.30
 	p._terrain_presentation.reset(feet.y);p.rig.position=Vector3.ZERO
 	p._camera_initialized=false;p._jump_active=false;p._step_recent=0.0;p._land_remaining=0.0
 	p.rig._state_key="vehicle/exit";p.rig._current=pose.base
-	p.set_camera_angles(eye_yaw,eye_pitch);p.rotation.y=face;p.camera.global_transform=saved_cam
+	if coasting or uses_static_transfer():
+		p.global_basis = Basis(Vector3.UP,face)
+		p.rig.gait_apply(pose.base)
+	p.rig.show()
+	p.set_camera_angles(eye_yaw,eye_pitch)
+	if not coasting and not uses_static_transfer():p.rotation.y=face
+	p.camera.global_transform=saved_cam
 	p.set_process(not modal);p.set_physics_process(not modal)
-	p.clear_controls();car.clear_drive();car.set_door_ratio(0.0)
+	p.clear_controls()
+	if not coasting:car.clear_drive()
+	car.set_door_ratio(0.0)
 	change("foot")
+	if coasting:p.reset_physics_interpolation()
 
 ## External driving UI can call this method only when its router owns drive mode.
-func submit_drive_command(steer: float, gas: float, brake: float, handbrake: float=0.0) -> bool:
-	return state=="drive" and not modal and not _host_resetting() and car.submit_drive_command(self,steer,gas,brake,handbrake)
+func submit_drive_command(steer: float, gas: float, brake: float, handbrake: float=0.0, allow_direction_change := true) -> bool:
+	return state=="drive" and not modal and not _host_resetting() and car.submit_drive_command(self,steer,gas,brake,handbrake,allow_direction_change)
 
 func submit(c: Dictionary) -> void:
 	if modal or _host_resetting():
 		return
 	var pressed := bool(c.get("vehicle_press",false))
 	if state=="foot":
-		if pressed and near_door():
+		if pressed and not vehicles.is_empty():
+			start_nearest()
+		elif pressed and near_door():
 			if route_to_door():
 				change("approach")
 			else:
@@ -330,6 +555,14 @@ func _physics_process(dt: float) -> void:
 	previous_phase = phase
 	if not is_instance_valid(p) or modal or _host_resetting():
 		return
+	if fade_black_hold>0.:
+		fade_black_hold=maxf(0.,fade_black_hold-dt);_set_fade(1.)
+	elif fade_out>0.:
+		fade_out=maxf(0.,fade_out-dt);_set_fade(fade_out/.18)
+	if moving_exit:
+		pose.apply(1.0,false)
+		_advance_moving_exit(dt)
+		return
 	if foot_mode() and view_return>0.0:
 		view_return=maxf(0.0,view_return-dt)
 		p.camera.global_transform=saved_cam.interpolate_with(p.camera.global_transform,1.0-smoothstep(0.0,0.36,view_return))
@@ -348,7 +581,7 @@ func _physics_process(dt: float) -> void:
 		var d: Vector3=(route[0]-p.global_position).slide(Vector3.UP)
 		if (d.length()<0.15 or align_time>0.0) and route.size()==1:
 			direction=Vector3.ZERO;align_time+=dt
-			var door_yaw: float=car.global_rotation.y-1.42
+			var door_yaw: float=car.global_rotation.y+1.42*access_side
 			p.rotation.y=rotate_toward(p.rotation.y,door_yaw,dt*4.4)
 			if align_time>=0.15 and absf(angle_difference(door_yaw,p.rotation.y))<0.035 and p.velocity.slide(Vector3.UP).length()<0.09:
 				enter()
@@ -367,6 +600,9 @@ func _physics_process(dt: float) -> void:
 			cancel();hint("Approach blocked")
 			return
 		direction=d.normalized()
+		return
+	if state in ["enter","exit"] and uses_static_transfer():
+		_advance_static(dt)
 		return
 	if state in ["enter","exit"]:
 		# Keep parked and stop phase progression if a moving body, a new prop,
@@ -422,7 +658,20 @@ func camera_follow(dt: float) -> void:
 	if cam.global_position.distance_squared_to(at)>0.02:
 		cam.global_basis=cam.global_basis.orthonormalized().slerp(Basis.looking_at((at-cam.global_position).normalized(),Vector3.UP),k)
 
+func _cancel_moving_exit_immediately()->void:
+	if not moving_exit:
+		if fade_out > 0.0 or fade_black_hold > 0.0:
+			fade_out = 0.0
+			fade_black_hold = 0.0
+			_set_fade(0.0)
+		return
+	moving_exit=false
+	car.cancel_exit_coast(self)
+	fade_out=0.;fade_black_hold=0.;_set_fade(0.)
+	change("drive")
+
 func set_modal(open: bool) -> void:
+	if open: _cancel_moving_exit_immediately()
 	modal=open
 	car.set_modal(open)
 	p.clear_controls()
@@ -434,11 +683,16 @@ func clear_drive() -> void:
 		car.clear_drive()
 
 func reset_session() -> void:
+	moving_exit=false
+	fade_out=0.0
+	fade_black_hold=0.0
+	_set_fade(0.0)
 	route.clear();phase=0.0;view_return=0.0
 	car.reset_at(spawn)
 	if pose != null and car.has_seat():
 		pose.setup(p,car)
 	p.collision_layer=old_layer;p.collision_mask=old_mask
+	p.rig.show()
 	p.clear_controls()
 	p.set_process(not modal);p.set_physics_process(not modal)
 	change("foot")
@@ -448,6 +702,7 @@ func stream_focus() -> Node3D:
 
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_PAUSED]:
+		_cancel_moving_exit_immediately()
 		clear_drive()
 		if is_instance_valid(p):
 			p.clear_controls()

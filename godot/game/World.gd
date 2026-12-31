@@ -1,11 +1,15 @@
 extends "res://game/CityPreview.gd"
-## One driver, one vehicle, one settings profile. Maps own only scenery.
+## One input owner. The polygon also exposes its parked vehicles.
 const MAPS := ["Город", "Пустая карта", "Полигон", "Томск"]
 const TomskFlat = preload("res://game/world/TomskFlat.gd")
 var tomsk: TomskFlat
 var map_index := 0
 const Gallery = preload("res://game/world/PolygonGallery.gd")
 var gallery: Gallery
+var _car_lights := {}
+var _car_tuning := {}
+var _bay_spawns := {}
+var _near_model := ""
 var _gallery_action := ""
 var player := preload("res://game/player/player_controller.gd").new()
 var controls := preload("res://game/ui/mobile_controls.gd").new()
@@ -15,6 +19,12 @@ var presentation := preload("res://game/services/WorldPresentation.gd").new()
 var parking := preload("res://game/interaction/RiversideParking.gd").new()
 var resetting := false
 var modal := false
+var _exit_hold_active := false
+var _exit_hold_pending := false
+var _exit_hold_attempted := false
+var _exit_hold_released := false
+var _exit_stop_ticks := 0
+
 var remote := false
 var notice := Label.new()
 var notice_left := 0.0
@@ -74,6 +84,9 @@ func _ready() -> void:
 	session.driving_input_external = true
 	session.camera_external = true
 	session.state_changed.connect(_ownership)
+	session.vehicle_changed.connect(_vehicle_selected)
+	_car_lights[car] = road_lights
+	_car_tuning[car] = tuning
 	driver.command_sink = _drive
 	driver.pad_changed.connect(_pad_changed)
 	controls.pad_id = driver.pad
@@ -123,6 +136,10 @@ func _warm_render_pipeline() -> void:
 func _smoke() -> void:
 	for i in 30: await get_tree().physics_frame
 	get_tree().quit(0 if player.grounded and session.can_board() else 1)
+
+func _vehicle_spawn() -> Transform3D:
+	if _bay_spawns.has(car): return _bay_spawns[car]
+	return super()
 
 func _foot_spawn() -> Vector3:
 	return _vehicle_spawn() * Vector3(-2.2,0,1.10)
@@ -232,7 +249,8 @@ func _driving() -> bool:
 	return remote or session.state=="drive"
 
 func _follow_camera(pose: Transform3D, dt: float) -> void:
-	if _driving():
+	if session.state == "enter" and session.uses_static_transfer(): return
+	if _driving() or session.moving_exit or (session.state == "exit" and session.uses_static_transfer()):
 		super(pose, dt)
 		if camera_mode == rig.CABIN and view and view.cockpit:
 			view.cockpit.update_driver_view(camera)
@@ -267,12 +285,177 @@ func _follow_seat(pose: Transform3D, dt: float) -> void:
 	arm.global_transform = goal
 
 func _drive(steer:float,gas:float,brake:float,hand:float) -> void:
-	if remote:
+	if _exit_hold_active:
+		# Automatic reverse swaps pedal meanings. Request physical service
+		# braking in either direction, explicitly disallow gear direction changes.
+		var reversing: bool = not car.manual and car.gear < 0
+		session.submit_drive_command(steer,1.0 if reversing else 0.0,0.0 if reversing else 1.0,0.0,false)
+	elif remote:
 		session.car.submit_drive_command(self,steer,gas,brake,hand)
 	else:
 		session.submit_drive_command(steer,gas,brake,hand)
 
+func begin_exit_hold() -> bool:
+	if remote or modal or resetting or not _driving() or _exit_hold_active: return false
+	_action_state = ""
+	_exit_hold_active=true
+	_exit_hold_pending=false
+	_exit_hold_attempted=false
+	_exit_hold_released=false
+	_exit_stop_ticks=0
+	return true
+
+func end_exit_hold(canceled:bool=false) -> void:
+	if not _exit_hold_active: return
+	# A fully-stopped, already-queued exit still completes after a normal
+	# release. Cancellation, pause and reset always revoke the request.
+	if _exit_hold_pending and not canceled:
+		_exit_hold_released=true
+		return
+	_action_state = ""
+	_exit_hold_active=false
+	_exit_hold_pending=false
+	_exit_hold_attempted=false
+	_exit_hold_released=false
+	_exit_stop_ticks=0
+
+func _fully_stopped_for_exit() -> bool:
+	return is_instance_valid(car) and car.linear_velocity.length()<=.15 and car.angular_velocity.length()<=.18 and session.car.can_transition()
+
+func _finish_exit_hold() -> void:
+	if not _exit_hold_pending: return
+	_exit_hold_pending=false
+	if not _exit_hold_active or modal or resetting or not _driving():
+		end_exit_hold(true);return
+	if _fully_stopped_for_exit():
+		session.try_exit()
+	else:
+		_exit_hold_attempted=false
+		_exit_stop_ticks=0
+	if _exit_hold_released or not _driving(): end_exit_hold(true)
+
+func _setup_polygon_fleet() -> void:
+	session.vehicles.assign([session.primary])
+	_bay_spawns[car] = _vehicle_spawn()
+	for adapter in gallery.parking.cars.values():
+		session.vehicles.append(adapter)
+		_bay_spawns[adapter.body] = adapter.body.global_transform
+	for adapter in session.vehicles:
+		if adapter.has_seat(): continue
+		if adapter.body.spec.hatch or adapter.body.spec.offroad:
+			adapter.install_profile(preload("res://game/interaction/StaticCabinProfile.gd").new())
+		else:
+			var profile := preload("res://game/interaction/SportSeatProfile.gd").new()
+			profile.allow_unvalidated = true
+			adapter.install_profile(profile)
+	if not session.primary.has_seat() and vehicle_id != 0:
+		# A map change can begin while the remotely driven body is still moving.
+		# Install only after reset, when the wheels have settled.
+		_retry_polygon_profile(gallery)
+	elif session.primary.has_seat() and session.pose == null:
+		session.select_vehicle(session.primary,-1)
+
+func _retry_polygon_profile(source: Gallery) -> void:
+	for i in 120:
+		await get_tree().physics_frame
+		if not is_instance_valid(source) or source != gallery: return
+		if not session.primary.can_transition(): continue
+		var profile := preload("res://game/interaction/StaticCabinProfile.gd").new()
+		if session.primary.install_profile(profile) and session.car == session.primary:
+			session.select_vehicle(session.primary,-1)
+		return
+
+func _leave_polygon() -> void:
+	if session.state == "drive":
+		session.car.release_driver(session)
+		session.reset_session()
+	session.select_vehicle(session.primary,-1)
+	if session.primary.uses_static_transfer():
+		session.primary.remove_static_profile()
+		session.pose = null
+	for adapter in gallery.parking.cars.values():
+		var body: RigidBody3D = adapter.body
+		if _car_lights.has(body): _car_lights[body].queue_free()
+		if _car_tuning.has(body): _car_tuning[body].queue_free()
+		_car_lights.erase(body)
+		_car_tuning.erase(body)
+		$Night._vehicle_visuals.erase(body)
+	session.vehicles.clear()
+	session.nearby_model = ""
+	_bay_spawns.clear()
+
+# All presentation consumers follow the selected physical body. The previous
+# car stays where it was parked, with its own view/spec/gear and no driver.
+func _vehicle_selected(selected:Node3D)->void:
+	if car==selected.body:return
+	# Cancel cabin layers and tint before rebinding their owner.
+	rig.set_cabin(false)
+	vehicle_audio.set_cabin(false)
+	if mirrors:
+		mirrors._stop()
+		mirrors.free()
+	if road_lights:
+		road_lights.toggle_signal(0)
+		road_lights._high_beams.hide()
+		road_lights.set_process(false);road_lights.set_physics_process(false)
+	view.update_lamps({},false)
+	car=selected.body;view=selected.view
+	hatch=car.spec.hatch;offroad=car.spec.offroad
+	compact_dashboard=car.has_method("write_dashboard")
+	driver.bind_vehicle(car)
+	driver.command_sink=_drive
+	vehicle_audio.bind_vehicle(car)
+	if tire_effects:
+		tire_effects.bind_vehicle(car)
+		if tire_effects._plumes: tire_effects._prepare_volume()
+	rig.model_scale=car.spec.model_scale
+	rig.tall=offroad
+	rig.eye=Vector3(-.393,2.13,.059)*rig.model_scale if offroad else (Vector3(-.38,1.416,.28) if hatch else rig.DRIVER_EYE)
+	rig.glass=null
+	rig.bind_glass(car.get_node("VisualBody/Shell"))
+	rig.sweep.exclude=[car.get_rid(),player.get_rid()]
+	contact.scale=Vector3(1.19,1,1.12)*car.spec.model_scale if offroad else (Vector3(.94,1,.87) if hatch else Vector3.ONE)
+	var material:ShaderMaterial=contact.mesh.material
+	material.set_shader_parameter("track",Vector2(car.spec.front_track,car.spec.rear_track)*.5/contact.scale.x)
+	material.set_shader_parameter("axle",car.spec.wheelbase*.5/contact.scale.z)
+	$WetRoad._car=car
+	$Rain._car=car
+	$Night.rebind_vehicle(self)
+	if not _car_lights.has(car):
+		road_lights=_bind_module(preload("res://lab/lights/RoadLights.gd"))
+		road_lights.indicators_changed.connect(_sync_indicators)
+		_car_lights[car]=road_lights
+	else:road_lights=_car_lights[car]
+	road_lights.set_process(true);road_lights.set_physics_process(true)
+	mirrors=_bind_module(preload("res://lab/camera/Mirrors.gd"))
+	mirrors.set_quality(menu.state.mirrors)
+	if not _car_tuning.has(car):
+		var panel=preload("res://lab/VehicleTuning.gd").new()
+		hud.get_parent().add_child(panel)
+		panel.setup(self)
+		_car_tuning[car]=panel
+	tuning=_car_tuning[car]
+	# The model selector describes the live car; do not reload on ordinary
+	# settings saves just because the player boarded a different model.
+	menu.state.vehicle=vehicle_id
+	if menu.controls.has("vehicle"):
+		menu.controls.vehicle.select(vehicle_id)
+		menu._load_options()
+	session.spawn=_vehicle_spawn()
+	drive_mode=-1
+	apply_mode(menu.state.drive)
+	car.set_assists(menu.state)
+	car.ackermann=menu._value("ackermann")*.01
+	car.set_manual(menu.state.manual==1)
+	lamp_state=-1
+	dashboard.clear()
+	apply_weather()
+	_reset_camera()
+	_read()
+
 func _ownership(state:String) -> void:
+	clear_drive_gestures()
+	end_exit_hold(true)
 	var driving := _driving()
 	driver.set_enabled(driving and not modal)
 	_sync_foot_input()
@@ -297,7 +480,7 @@ func _ownership(state:String) -> void:
 		finger = -1
 		idle = 0.0
 		snap = true
-	else:
+	elif not session.moving_exit and not (state == "exit" and session.uses_static_transfer()):
 		player.rig.show()
 		if camera_mode != rig.CLOSE:
 			set_view(rig.CLOSE)
@@ -307,7 +490,7 @@ func _ownership(state:String) -> void:
 	hud.queue_redraw()
 
 func _nearby_exhibit() -> String:
-	if gallery and not remote and session.state == "foot" and not controls.vehicle_near:
+	if gallery and not remote and session.state == "foot":
 		return gallery.action_at(player.global_position)
 	return ""
 
@@ -316,7 +499,9 @@ func _update_action() -> void:
 	if exhibit != _gallery_action:
 		_gallery_action = exhibit
 		_action_state = ""
-	# The vehicle model stays fixed for the lifetime of this World.
+	if _near_model != session.nearby_model:
+		_near_model = session.nearby_model
+		_action_state = ""
 	if _action_state == session.state and _action_pad == pad and _action_remote == remote and _action_near == controls.vehicle_near and _action_device == hud.last_device:
 		return
 	_action_device = hud.last_device
@@ -331,10 +516,12 @@ func _update_action() -> void:
 	var disabled := session.state != "drive" and session.state != "foot"
 	if exhibit:
 		action.text = exhibit + key
-	elif vehicle_id!=0:
+		action.tooltip_text = ""
+	elif vehicle_id!=0 and not gallery:
 		action.text = ("К герою" if remote else "Тест") + key
 	else:
-		action.text = ("Выйти" if _driving() else "Сесть") + key
+		action.text = (("Тормоз…" if _exit_hold_active else "Выйти") if _driving() else ("В " + _near_model if gallery and _near_model else "Сесть")) + key
+		action.tooltip_text = "Коротко — выйти на ходу. Удерживать — остановиться и выйти" if _driving() else "Сесть в " + (_near_model if gallery else "Sport")
 		disabled = disabled or (not _driving() and not controls.vehicle_near)
 	if action.disabled != disabled:
 		action.disabled = disabled
@@ -347,15 +534,15 @@ func _notice(message:String) -> void:
 	notice_left = 2.4
 
 func interact() -> void:
-	if modal or resetting:return
+	if modal or resetting or _exit_hold_active:return
 	var exhibit := _nearby_exhibit()
 	if exhibit:
 		gallery.interact(exhibit,menu)
 		return
-	if _driving() and not session.car.can_transition():
+	if remote and not session.car.can_transition():
 		_notice("Остановите автомобиль")
 		return
-	if vehicle_id!=0:
+	if vehicle_id!=0 and not gallery:
 		# No human seat markers exist for these shells. Leave the actor on foot.
 		if remote:
 			session.car.release_driver(self)
@@ -366,12 +553,10 @@ func interact() -> void:
 			_notice("Тест без посадки")
 		_ownership("foot")
 	elif session.state=="drive":
-		if not session.door_clear() or not session.exit_floor().is_finite():
-			_notice("Освободите место у водительской двери")
-			return
-		session.try_exit()
+		session.try_exit(true)
 	elif session.state=="foot":
-		if session.near_door():controls.vehicle_edge=true
+		if gallery: session.start_nearest()
+		elif session.near_door():controls.vehicle_edge=true
 		else:_notice("Подойдите к водительской двери Sport")
 
 func set_view(index:int) -> void:
@@ -379,7 +564,7 @@ func set_view(index:int) -> void:
 	super(index)
 	if index != rig.CABIN and view and view.cockpit:
 		view.cockpit.update_driver_view(null)
-	player.rig.visible = index!=rig.CABIN
+	player.rig.visible = index!=rig.CABIN and not (session.uses_static_transfer() and session.state=="drive")
 
 func _sync_foot_input() -> void:
 	var active := session.foot_mode() and not remote and not modal
@@ -387,6 +572,7 @@ func _sync_foot_input() -> void:
 	controls.visible = active and (OS.has_feature("mobile") or driver.force_touch) and not (driver.hide_touch_with_pad and pad >= 0)
 
 func _pad_changed(device:int) -> void:
+	hud.clear_touch_buttons()
 	controls.pad_id = device
 	controls._clear_gameplay()
 	_sync_foot_input()
@@ -455,11 +641,6 @@ func _notification(what: int) -> void:
 	elif radial.visible: radial.back()
 	elif not modal: open_pause.call_deferred()
 
-func over_toolbar(point:Vector2) -> bool:
-	for button in hud._toolbar:
-		if button.visible and button.get_global_rect().has_point(point):return true
-	return false
-
 func open_maps() -> void:
 	if modal:return
 	open_radial()
@@ -473,11 +654,15 @@ func select_map(index:int) -> void:
 		get_tree().change_scene_to_file("res://game/stress/CityStress.tscn")
 		return
 	if index==map_index or index<0 or index>=MAPS.size() or resetting:return
+	if remote and index == 2:
+		session.car.release_driver(self)
+		remote=false
 	if session.state not in ["drive","foot"]:
 		_notice("Дождитесь окончания посадки или выхода")
 		return
 	var course := get_node_or_null("TestCourse")
 	if course:
+		if gallery: _leave_polygon()
 		gallery = null
 		remove_child(course)
 		course.queue_free()
@@ -511,6 +696,7 @@ func select_map(index:int) -> void:
 		track.add_child(preload("res://game/world/doors/DoorPractice.gd").new())
 		track.add_child(gallery)
 		gallery.setup(self)
+		_setup_polygon_fleet()
 	hud.map_button.text=MAPS[index]
 	session.spawn=_vehicle_spawn()
 	apply_weather()
@@ -555,6 +741,10 @@ func _input(event:InputEvent) -> void:
 		if event.device in Input.get_connected_joypads():
 			driver.select_pad(event.device)
 		elif pad>=0 and pad!=event.device:return
+	if not remote and session.state == "drive" and (event is InputEventKey or event is InputEventJoypadButton):
+		if hud.exit_binding(event, action == "interact"):
+			get_viewport().set_input_as_handled()
+			return
 	match action:
 		"interact": interact()
 		"map": open_maps()
@@ -584,6 +774,7 @@ func _unhandled_input(event:InputEvent) -> void:
 	if _driving() and not modal:super(event)
 
 func _physics_process(dt: float) -> void:
+	_tick_exit_hold()
 	if not tomsk:
 		super(dt)
 		return
@@ -592,6 +783,17 @@ func _physics_process(dt: float) -> void:
 		reset()
 	elif session.state == "foot" and TomskFlat.outside(player.position):
 		reset()
+
+func _tick_exit_hold() -> void:
+	if not _exit_hold_active: return
+	if modal or resetting or not _driving():
+		end_exit_hold(true);return
+	if _exit_hold_attempted: return
+	_exit_stop_ticks=(_exit_stop_ticks+1) if _fully_stopped_for_exit() else 0
+	if _exit_stop_ticks>=4:
+		_exit_hold_pending=true
+		_exit_hold_attempted=true
+		_finish_exit_hold.call_deferred()
 
 func _process(dt:float) -> void:
 	if resetting:return

@@ -1,14 +1,15 @@
 extends Control
 ## Full control setup panel. It is intentionally independent from graphics settings.
 signal closed
+const Print := preload("res://lab/SettingsPrint.gd")
 const PROFILE_PATH := "/root/ControlProfile"
 var profile:Node
+var settings:Control
+var foot_hint:Label
 var tabs:HBoxContainer
 var body:VBoxContainer
 var scroll:ScrollContainer
 var mode := 0
-var catalog_mode := true
-var catalog_buttons:Array[Button] = []
 var capture_action := ""
 var capture_pad := false
 var restore_focus := ""
@@ -22,40 +23,36 @@ func _ready() -> void:
     profile = get_node_or_null(PROFILE_PATH)
     set_anchors_and_offsets_preset(PRESET_FULL_RECT)
     mouse_filter = Control.MOUSE_FILTER_STOP
-    if not (get_parent() is Control and get_parent().theme):
-        theme = Theme.new()
-        theme.set_color("font_color","Label",Color("171411"))
     _build()
     hide()
 
-func open(device := -1) -> void:
+func open(device := 0) -> void:
     if not is_instance_valid(profile): profile = get_node_or_null(PROFILE_PATH)
     capture_action = ""
     finger = -1
     show()
-    if device >= 0:
-        _set_mode([1,3,2,0][device])
-    else:
-        catalog_mode = true
-        _refresh()
+    _set_mode([1,3,2,0][device])
 
 func _build() -> void:
-    var bg := ColorRect.new(); bg.color=Color("ffefde"); bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT); bg.mouse_filter=MOUSE_FILTER_IGNORE; add_child(bg)
+    var bg := ColorRect.new(); bg.color=Print.PAPER; bg.draw.connect(Print.grain.bind(bg)); bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT); bg.mouse_filter=MOUSE_FILTER_IGNORE; add_child(bg)
     var margin:=MarginContainer.new(); margin.set_anchors_and_offsets_preset(PRESET_FULL_RECT); margin.add_theme_constant_override("margin_left",48); margin.add_theme_constant_override("margin_right",48); margin.add_theme_constant_override("margin_top",30); margin.add_theme_constant_override("margin_bottom",30); add_child(margin)
     var root:=VBoxContainer.new(); root.add_theme_constant_override("separation",16); margin.add_child(root)
     var head:=HBoxContainer.new(); root.add_child(head)
-    var title:=Label.new(); title.text="НАСТРОЙКИ УПРАВЛЕНИЯ"; title.add_theme_font_size_override("font_size",30); title.size_flags_horizontal=Control.SIZE_EXPAND_FILL; head.add_child(title)
+    head.add_child(Print.brand())
+    var title:=Label.new(); title.add_theme_font_override("font",Print.Fonts.font(true)); title.text="НАСТРОЙКИ УПРАВЛЕНИЯ"; title.add_theme_font_size_override("font_size",30); title.size_flags_horizontal=Control.SIZE_EXPAND_FILL; head.add_child(title)
     back_button = Button.new()
     back_button.text="Назад"; back_button.pressed.connect(func(): hide(); closed.emit()); head.add_child(back_button)
     tabs=HBoxContainer.new(); tabs.add_theme_constant_override("separation",8); root.add_child(tabs)
     for i in 4:
-        var b:=Button.new(); b.text=["Клавиатура","Мышь","Геймпад","Сенсорный экран"][i]; b.pressed.connect(_set_mode.bind([1,3,2,0][i])); tabs.add_child(b)
+        var b:=Button.new(); b.size_flags_horizontal=SIZE_EXPAND_FILL; Print.tab_style(b); b.text=["Клавиатура","Мышь","Геймпад","Сенсорный экран"][i]; b.pressed.connect(_set_mode.bind([1,3,2,0][i])); tabs.add_child(b)
     scroll=ScrollContainer.new(); scroll.follow_focus=true; scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_RESERVE; scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL; root.add_child(scroll)
     body=VBoxContainer.new(); body.add_theme_constant_override("separation",8); body.size_flags_horizontal=Control.SIZE_EXPAND_FILL; scroll.add_child(body)
     var reset:=Button.new()
     reset.text="Сбросить все профили управления"
     reset.pressed.connect(func():
         capture_action=""
+        if settings.bindings:
+            settings.bindings.keys=settings.bindings.DEFAULTS.duplicate()
         profile.reset_defaults()
         _refresh())
     root.add_child(reset)
@@ -64,7 +61,6 @@ func _set_mode(value:int) -> void:
     capture_action=""
     restore_focus=""
     mode=value
-    catalog_mode=false
     scroll.scroll_vertical=0
     _refresh()
     for tab in tabs.get_children():
@@ -73,12 +69,15 @@ func _set_mode(value:int) -> void:
         if tab.button_pressed: tab.grab_focus()
 
 func _clear_body() -> void:
+    if settings.bindings:
+        settings.bindings.pending=""
+        settings.bindings.buttons.clear()
     for child in body.get_children():
         body.remove_child(child)
         child.queue_free()
 
 func _heading(text:String) -> void:
-    var l:=Label.new(); l.text=text; l.add_theme_font_size_override("font_size",22); body.add_child(l)
+    body.add_child(Print.group_title(text))
 
 func _row(label:String) -> HBoxContainer:
     var row:=HBoxContainer.new(); row.custom_minimum_size.y=46; body.add_child(row)
@@ -92,16 +91,6 @@ func _slider_row(label:String, value:float, min_value:float, max_value:float, ch
 func _refresh() -> void:
     if not is_instance_valid(profile): return
     _clear_body()
-    catalog_buttons.clear()
-    if catalog_mode:
-        tabs.hide()
-        var title:=Label.new(); title.text="НАЗНАЧЕНИЯ УСТРОЙСТВ"; title.add_theme_font_size_override("font_size",24); body.add_child(title)
-        var hint:=Label.new(); hint.text="Выберите отдельный раздел. Настройки сохраняются независимо для каждого типа устройства."; hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; body.add_child(hint)
-        for i in 4:
-            var card:=Button.new(); card.text=["Клавиатура","Мышь","Геймпад","Сенсорное управление"][i]; card.custom_minimum_size.y=64; card.focus_mode=Control.FOCUS_ALL; card.pressed.connect(_set_mode.bind([1,3,2,0][i])); body.add_child(card); catalog_buttons.append(card)
-        if not catalog_buttons.is_empty(): catalog_buttons[0].grab_focus()
-        return
-    tabs.show()
     if mode==0:
         _heading("Сенсорные кнопки")
         var hint:=Label.new(); hint.text="Для каждой кнопки можно отдельно задать размер, прозрачность и положение. Настройки сохраняются в профиле телефона."; hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; body.add_child(hint)
@@ -118,17 +107,36 @@ func _refresh() -> void:
         _slider_row("Чувствительность мыши",profile.mouse_sensitivity,.1,4.0,func(v): profile.mouse_sensitivity=v; profile.save_profile())
         _slider_row("Чувствительность взгляда",profile.look_sensitivity,.1,4.0,func(v): profile.look_sensitivity=v; profile.save_profile())
     elif mode==1:
-        _heading("Клавиатура")
+        if settings.bindings:
+            _heading("Пешком")
+            foot_hint=Label.new()
+            foot_hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+            foot_hint.text="Изменения пешего управления применяются при сохранении настроек."
+            body.add_child(foot_hint)
+            settings.bindings.build(body,foot_hint)
+        _heading("Автомобиль и общие действия")
     else:
-        _heading("Геймпад")
-        var hint:=Label.new(); hint.text="Назначение принимает любую кнопку, включая дополнительные кнопки Elite. Для оси нажмите/отклоните нужный стик или курок."; hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; body.add_child(hint)
+        var device:int = settings.lab.driver.pad if settings.lab.driver else -1
+        _heading(Input.get_joy_name(device) if device >= 0 else "Геймпад не подключён")
+        if settings.lab.driver:
+            var row := _row("LB / RB за рулём")
+            var bumpers := Button.new()
+            var choices := ["Дворники / дальний","Тормоз / газ"]
+            bumpers.text = choices[int(profile.bumper_pedals)]
+            bumpers.pressed.connect(func():
+                profile.bumper_pedals = not profile.bumper_pedals
+                profile.save_profile()
+                bumpers.text = choices[int(profile.bumper_pedals)])
+            row.add_child(bumpers)
         _slider_row("Чувствительность левого стика",profile.left_stick_sensitivity,.2,3.0,func(v): profile.left_stick_sensitivity=v; profile.save_profile())
         _slider_row("Чувствительность правого стика",profile.right_stick_sensitivity,.2,3.0,func(v): profile.right_stick_sensitivity=v; profile.save_profile())
         _slider_row("Мёртвая зона левого стика",profile.left_deadzone,0.0,.4,func(v): profile.left_deadzone=v; profile.save_profile())
         _slider_row("Мёртвая зона правого стика",profile.right_deadzone,0.0,.4,func(v): profile.right_deadzone=v; profile.save_profile())
         _slider_row("Мёртвая зона курков",profile.trigger_deadzone,0.0,.25,func(v): profile.trigger_deadzone=v; profile.save_profile())
+    if mode==2: _heading("Назначения кнопок")
     if mode in [1,2]:
         for action in profile.ACTIONS:
+            if mode==1 and action=="jump": continue
             _binding_row(action)
 
 func _binding_row(action:String) -> void:
@@ -137,7 +145,7 @@ func _binding_row(action:String) -> void:
     bind.custom_minimum_size.x = 200
     bind.text = profile.key_name(action) if mode==1 else profile.pad_name(action)
     if capture_action==action:
-        bind.text = "Нажмите клавишу…" if mode==1 else "Кнопка или ось…"
+        bind.text = "Нажмите клавишу…" if mode==1 else "Нажмите кнопку или отклоните стик…"
     bind.pressed.connect(_capture_key.bind(action) if mode==1 else _capture_gamepad.bind(action))
     row.add_child(bind)
     if action == restore_focus:
@@ -186,6 +194,10 @@ func _capture_gamepad(action:String) -> void:
 
 func _input(event:InputEvent) -> void:
     if not is_visible_in_tree(): return
+    if settings.bindings and settings.bindings.pending!="":
+        settings.bindings.capture(event,foot_hint)
+        get_viewport().set_input_as_handled()
+        return
     # The project disables global mouse emulation. Forward one finger to native UI.
     if event is InputEventScreenTouch or event is InputEventScreenDrag:
         if event is InputEventScreenTouch and event.pressed and finger < 0:

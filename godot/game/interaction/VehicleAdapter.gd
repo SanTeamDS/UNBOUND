@@ -20,6 +20,8 @@ var _modal := false
 var _released := false
 var _door := 0.0
 var _parking := true
+var _exit_coast := false
+var _unattended_coast := false
 
 ## Called before the body is added to the tree. The baseline _ready builds wheel
 ## rays with road_mask, so the support mask must already be configured at that point.
@@ -52,6 +54,23 @@ func install_profile(profile: RefCounted) -> bool:
 
 func has_seat() -> bool:
 	return is_instance_valid(body) and _pose_profile != null and _pose_profile.has_method("is_ready") and _pose_profile.is_ready()
+
+func remove_static_profile() -> void:
+	if not is_occupied() and uses_static_transfer(): _pose_profile = null
+
+func uses_static_transfer() -> bool:
+	return has_seat() and _pose_profile.has_method("transfer_only") and _pose_profile.transfer_only()
+
+func access_sides() -> Array[int]:
+	if uses_static_transfer(): return _pose_profile.access_sides()
+	return [-1]
+
+func access_point(side: int) -> Vector3:
+	if not has_seat():return Vector3.INF
+	return body.to_global(_pose_profile.approach_for(side)) if uses_static_transfer() else get_anchor("approach_left").origin
+
+func set_access_side(side:int)->void:
+	if uses_static_transfer():_pose_profile.set_access_side(side)
 
 func get_anchor(key: StringName) -> Transform3D:
 	if not has_seat():
@@ -120,7 +139,9 @@ func claim_driver(owner: Node) -> bool:
 		return false
 	if is_occupied() and _driver_owner != owner:
 		return false
+	body.sleeping = false
 	_driver_owner = owner
+	_unattended_coast = false
 	_released = false # require neutral release after every owner transfer/focus pause
 	_apply_park()
 	driver_owner_changed.emit(owner)
@@ -135,8 +156,34 @@ func release_driver(owner: Node) -> bool:
 	driver_owner_changed.emit(null)
 	return true
 
+func begin_exit_coast(owner:Node)->bool:
+	if get_driver_owner()!=owner or _modal:return false
+	_exit_coast=true
+	body.set_command(0.,0.,0.,0.,false)
+	_set_parking(false)
+	return true
+
+func cancel_exit_coast(owner:Node)->void:
+	if get_driver_owner()!=owner:return
+	_exit_coast=false
+	_released=false
+	_apply_park()
+
+func release_driver_coast(owner:Node)->bool:
+	if get_driver_owner()!=owner or not _exit_coast:return false
+	_driver_owner=null
+	_exit_coast=false;_unattended_coast=true
+	_released=false
+	body.set_command(0.,0.,0.,0.,false)
+	_set_parking(false)
+	driver_owner_changed.emit(null)
+	return true
+
 func clear_drive() -> void:
 	_released = false
+	if _exit_coast or _unattended_coast:
+		body.set_command(0.,0.,0.,0.,false)
+		return
 	_apply_park()
 
 func set_modal(open: bool) -> void:
@@ -145,8 +192,8 @@ func set_modal(open: bool) -> void:
 	# The scene coordinator may pause SceneTree. We must not disable
 	# _physics_process on RigidBody3D or mutate freeze; Jolt owns movement.
 
-func submit_drive_command(owner: Node, steer: float, throttle: float, brake: float, handbrake: float = 0.0) -> bool:
-	if not is_instance_valid(body) or _modal or not is_instance_valid(owner) or owner != get_driver_owner():
+func submit_drive_command(owner: Node, steer: float, throttle: float, brake: float, handbrake: float = 0.0, allow_direction_change := true) -> bool:
+	if not is_instance_valid(body) or not body.is_inside_tree() or _modal or not is_instance_valid(owner) or owner != get_driver_owner() or _exit_coast:
 		return false
 	if not is_finite(steer) or not is_finite(throttle) or not is_finite(brake) or not is_finite(handbrake):
 		clear_drive()
@@ -170,7 +217,7 @@ func submit_drive_command(owner: Node, steer: float, throttle: float, brake: flo
 			b = 0.0
 		else:
 			g = 0.0
-	body.set_command(s,g,b,h,not conflict)
+	body.set_command(s,g,b,h,allow_direction_change and not conflict)
 	_set_parking(false)
 	return true
 
@@ -196,6 +243,8 @@ func reset_at(where: Transform3D) -> void:
 	set_door_ratio(0.0)
 	_driver_owner = null
 	_released = false
+	_exit_coast = false
+	_unattended_coast = false
 	body.reset_vehicle(where)
 	_apply_park()
 	driver_owner_changed.emit(null)
@@ -217,6 +266,20 @@ func _physics_process(_dt: float) -> void:
 		return
 	if not body.sleeping and body.linear_velocity.length_squared() > 0.01:
 		_report_street_impacts()
+	if _exit_coast:
+		body.set_command(0.,0.,0.,0.,false)
+		return
+	if _unattended_coast:
+		# Let Jolt/tire/engine drag dissipate motion. Only engage parking
+		# once nearly at rest, level enough and supported; never stop by
+		# overwriting velocity or freeze an airborne/tipping car.
+		var support_count:=0
+		for wheel in body.wheels:
+			if wheel.grounded and wheel.load_n>0.:support_count+=1
+		if not can_transition() or support_count<3:
+			body.set_command(0.,0.,0.,0.,false)
+			return
+		_unattended_coast=false
 	if get_driver_owner() == null or _modal or not _released:
 		_apply_park()
 

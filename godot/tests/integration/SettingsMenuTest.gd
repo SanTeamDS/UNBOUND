@@ -173,7 +173,7 @@ func run() -> void:
 	if paused: menu._cancel()
 	key(KEY_ESCAPE)
 	check(not menu.confirmation.visible, "Confirmation stays closed on reopen")
-	for i in 5: key(KEY_DOWN)
+	for i in menu.CATEGORIES["Автомобиль"].find("drive")+1: key(KEY_DOWN)
 	key(KEY_ENTER)
 	await process_frame
 	await process_frame

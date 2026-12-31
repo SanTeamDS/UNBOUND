@@ -513,6 +513,7 @@ func _change_active(delta:int) -> void:
 	elif focus in tabs: _select(posmod(tabs.find(focus)+(1 if delta>0 else -1),tabs.size()))
 
 func _input(event: InputEvent) -> void:
+	if lab and lab.menu.assignments_panel and lab.menu.assignments_panel.is_visible_in_tree(): return
 	if event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_F6 or event.physical_keycode == KEY_F6):
 		if visible: close()
 		else: open()

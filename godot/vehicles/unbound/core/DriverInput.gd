@@ -103,7 +103,7 @@ func _layout() -> void:
 	analog = 0.0
 	held_mask = 0
 	for id in touches:
-		touches[id] = -1
+		touches[id] = BLOCKED_TOUCH
 	var area := buttons.get_rect()
 	if OS.has_feature("mobile"):
 		var safe := DisplayServer.get_display_safe_area()
@@ -162,34 +162,55 @@ func _draw_buttons() -> void:
 		var baseline := rect.get_center().y + (font.get_ascent(px) - font.get_descent(px)) * 0.5
 		buttons.draw_string(font, Vector2(rect.position.x, baseline), LABELS[i], HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, px)
 
+const BLOCKED_TOUCH := -2
+func hit_region(point: Vector2) -> bool:
+	if not is_node_ready() or not buttons.is_visible_in_tree():
+		return false
+	var p := buttons.get_global_transform_with_canvas().affine_inverse() * point
+	if steering_mode == 1 and slider.has_point(p):
+		return true
+	for i in range(2 if steering_mode == 1 else 0, regions.size()):
+		if regions[i].has_point(p):
+			return true
+	return false
+
 func _input(event: InputEvent) -> void:
 	if not buttons.visible or not (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		return
+	var p: Vector2 = buttons.get_global_transform_with_canvas().affine_inverse() * event.position
 	var captured := touches.has(event.index)
-	if steering_mode == 1:
-		if event is InputEventScreenTouch and event.pressed and not event.canceled and slider.has_point(event.position):
-			if steering_finger >= 0 and event.index != steering_finger:
-				get_viewport().set_input_as_handled()
-				return
+	var ending: bool = event is InputEventScreenTouch and (not event.pressed or event.canceled)
+	if event.index == steering_finger:
+		if ending:
+			steering_finger = -1
+			analog = 0.0
+			touches.erase(event.index)
+		else:
+			var axis: float = (p.x - slider.get_center().x) / (slider.size.x * SLIDER_SPAN)
+			analog = _axis_value(axis, 0.055)
+		buttons.queue_redraw()
+		get_viewport().set_input_as_handled()
+		return
+	if captured and touches[event.index] == BLOCKED_TOUCH:
+		if ending: touches.erase(event.index)
+		get_viewport().set_input_as_handled()
+		return
+	if steering_mode == 1 and event is InputEventScreenTouch and event.pressed and not event.canceled and not captured and slider.has_point(p):
+		if steering_finger >= 0:
+			touches[event.index] = BLOCKED_TOUCH
+		else:
 			steering_finger = event.index
-		if event.index == steering_finger:
-			if event is InputEventScreenTouch and (not event.pressed or event.canceled):
-				steering_finger = -1
-				analog = 0.0
-			else:
-				var axis: float = (event.position.x - slider.get_center().x) / (slider.size.x * SLIDER_SPAN)
-				analog = _axis_value(axis, 0.055)
+			touches[event.index] = -1
+			analog = _axis_value((p.x - slider.get_center().x) / (slider.size.x * SLIDER_SPAN), 0.055)
 			buttons.queue_redraw()
-			get_viewport().set_input_as_handled()
-			return
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventScreenDrag and not captured:
 		return
-	if event is InputEventScreenDrag or (event.pressed and not event.canceled):
-		# Keep ownership in the gaps, but release the action until re-entry.
-		if captured:
-			touches[event.index] = -1
+	if not ending:
+		if captured: touches[event.index] = -1
 		for i in range(2 if steering_mode == 1 else 0, regions.size()):
-			if regions[i].has_point(event.position):
+			if regions[i].has_point(p):
 				touches[event.index] = i
 				captured = true
 				break
@@ -281,7 +302,7 @@ func _pad_action_value(action:String) -> float:
 		var axis := int(binding.get("axis",-1))
 		if axis < 0:return 0.0
 		var value := Input.get_joy_axis(pad,axis) * int(binding.get("sign",1))
-		return clampf((value - control_profile.trigger_deadzone) / maxf(.001,1.0-control_profile.trigger_deadzone),0.0,1.0) if axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT] else maxf(0.0,control_profile.axis_value(value,control_profile.left_deadzone,control_profile.left_stick_sensitivity))
+		return clampf((value - trigger_zone) / maxf(.001,1.0-trigger_zone),0.0,1.0) if axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT] else maxf(0.0,control_profile.axis_value(value,deadzone,control_profile.left_stick_sensitivity))
 	return 0.0
 
 func _pad_steer_value() -> float:

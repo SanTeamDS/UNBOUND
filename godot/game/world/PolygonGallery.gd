@@ -128,24 +128,15 @@ func action_at(pos:Vector3) -> String:
 	for rig in rigs:
 		if pos.distance_squared_to(rig.global_position) < 6.25:
 			return "Предмет"
-	for model in parking.cars:
-		var body:RigidBody3D = parking.cars[model].body
-		var p := body.to_local(pos)
-		if absf(p.x)<2.5 and absf(p.z)<2.8 and absf(p.y)<2:
-			return model
 	return ""
 
-func interact(action:String, menu) -> void:
+func interact(action:String, _menu) -> void:
 	match action:
 		"Далее":
 			page += 1
 			_show_page()
 		"Предмет":
 			mode = (mode+1)%4
-		_:
-			menu.open()
-			menu._section(menu.CATEGORIES.keys().find("Автомобиль"))
-			menu._change(MODELS.find(action),"vehicle")
 
 func _process(dt:float) -> void:
 	if rigs.is_empty() or player.global_position.distance_squared_to(rigs[0].global_position)>900:

@@ -28,10 +28,16 @@ func run() -> void:
 	w.menu._change(1,"physics_model")
 	w.menu._cancel()
 	check(not w.rc12_physics and w.menu.state.physics_model == 0,"Discard B")
+	w.menu.open()
+	w.menu._change(1,"camera_model")
+	w.menu._save()
+	await settle()
+	check(current_scene == w and w.rig.rc12 and not w.rc12_physics, "Camera only keeps scene")
 	for variant in [1,0]:
 		w.open_pause()
 		w._pause_settings()
 		w.menu._change(variant,"physics_model")
+		w.menu._change(1-variant,"camera_model")
 		w.menu._save()
 		await scene_changed
 		w = current_scene
@@ -40,6 +46,7 @@ func run() -> void:
 		w._resume()
 		await settle()
 		var b: bool = variant == 1
+		check(w.rig.rc12 != b,"Independent camera restored after reload")
 		check(w.rc12_physics == b and w.menu.state.physics_model == variant,"Saved profile")
 		check(w.car.spec.anti_roll == (10800 if b else 13000),"Sport calibration")
 		check(w.parking.cars.Hatch.body.spec.anti_roll == (5700 if b else 8900),"Hatch calibration")
@@ -63,6 +70,14 @@ func run() -> void:
 		key.pressed=false
 		Input.parse_input_event(key)
 		check(w.car.linear_velocity.length()>2.0,"Drive Sport "+str(w.car.linear_velocity.length()))
+		# The departure capsule crosses cone_02 on the first straight.
+		w.interact()
+		for i in 12: await physics_frame
+		check(w.session.state=="drive","Blocked departure beside Riverside cone")
+		for i in 23: await physics_frame
+		w.interact()
+		await settle()
+		check(w.session.state=="foot" and w.session.car._unattended_coast,"Moving departure with physics "+str(variant))
 		w.select_map(2)
 		await settle()
 	w.vehicle_audio.bind_vehicle(null)
@@ -73,6 +88,7 @@ func run() -> void:
 		var lab = current_scene
 		lab.menu.open()
 		lab.menu._change(model,"vehicle")
+		lab.menu._change(0,"camera_model")
 		lab.menu._change(1 if model else 0,"physics_model")
 		lab.menu._save()
 		await scene_changed

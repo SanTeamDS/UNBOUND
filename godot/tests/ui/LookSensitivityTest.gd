@@ -57,13 +57,15 @@ func run() -> void:
 	m.open()
 	m._section(m.CATEGORIES.keys().find("Управление"))
 	var bindings = ui.bindings
+	m.device_buttons[0].pressed.emit()
 	bindings.buttons.jump.grab_focus()
-	m._accept()
+	bindings.buttons.jump.pressed.emit()
 	var press := InputEventKey.new()
 	press.physical_keycode = KEY_F
 	press.pressed = true
 	root.push_input(press)
 	check(bindings.keys.jump==KEY_F and bindings.keys.attack==KEY_SPACE,"Conflicting actions swap keys")
+	m.assignments_panel.back_button.pressed.emit()
 	var saved = m._config()
 	m._request_exit()
 	check(m.confirmation.visible,"Key edits require confirmation")

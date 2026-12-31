@@ -80,7 +80,6 @@ const GROUPS := {
 		"Обзор и камера":["sens","pad_sens","touch_sens","motion"],
 		"Сенсорные кнопки":["touch","left","size","opacity"],
 		"Рулевое управление":["steering","steer","return"],
-		"Геймпад":["deadzone","trigger_zone","bumpers"],
 		"Телеметрия":["telemetry"],
 	},
 	"Помощники":{
@@ -93,7 +92,7 @@ const GROUPS := {
 		"Дорога и столкновения":["road_volume","effects_volume"],
 	},
 	"Автомобиль":{
-		"Машина и загрузка":["physics_model","vehicle","passengers","cargo"],
+		"Машина и загрузка":["physics_model","camera_model","vehicle","passengers","cargo"],
 		"Вождение и трансмиссия":["drive","manual","ackermann"],
 	},
 }
@@ -222,6 +221,7 @@ const ROWS := {
 	"effects_volume":["Скольжение и удары",LEVELS],
 	"passengers":["Пассажиры · по 75 кг",[0,1,2,3]],
 	"cargo":["Груз в багажнике, кг",[0,30,60,90,120,150,200,250,300]],
+	"camera_model":["Камера автомобиля",["UNBOUND","RC12"]],
 	"physics_model":["Физика автомобиля",["UNBOUND · основная","RC12 · альтернативная"]],
 	"vehicle":["Автомобиль при продолжении",["Sport · RWD","Hatch · FWD","Offroad · AWD"]],
 	"drive":["Режим вождения",MODES],
@@ -245,9 +245,7 @@ const ROWS := {
 	"ackermann":["Геометрия Аккермана",[0,25,50,75,100]],
 	"steer":["Скорость руля",[2.0,3.2,4.5,6.0]],
 	"return":["Возврат руля",[3.0,5.5,7.5,10.0]],
-	"deadzone":["Мёртвая зона стиков",[0.05,0.1,0.14,0.2,0.3]],
-	"trigger_zone":["Мёртвая зона курков",[0.0,0.03,0.05,0.1,0.15]],
-	"bumpers":["Кнопки LB / RB",["Дворники / дальний","Тормоз / газ"]]}
+}
 var pad_rows: Array[Node] = []
 var picker := ColorRect.new()
 var items := ItemList.new()
@@ -261,7 +259,6 @@ var pad_delay := 0.0
 var wait_vertical_release := false
 const FootBindings := preload("res://game/ui/FootBindings.gd")
 var bindings: FootBindings
-var pad_info := Label.new()
 var lab: Node
 var stats := preload("res://lab/FrameStats.gd").new()
 const DEFAULTS := {
@@ -274,9 +271,9 @@ const DEFAULTS := {
 	"wipers":0,"adaptive":0,"mirrors":1,
 	"night":0,"weather":0,"weather_cycle":0,"weather_fx":1,
 	"motion":10,"engine_volume":8,"road_volume":7,"effects_volume":8,
-	"physics_model":0,"vehicle":0,"passengers":0,"cargo":0,"drive":0,"telemetry":0,"manual":0,"steering":0,"tracks":2,"stats":0,"filter":1,"sharpness":2,
+	"camera_model":0,"physics_model":0,"vehicle":0,"passengers":0,"cargo":0,"drive":0,"telemetry":0,"manual":0,"steering":0,"tracks":2,"stats":0,"filter":1,"sharpness":2,
 	"vsync":1,"contact":1,"exposure":2,"fov":2,"sens":2,"pad_sens":2,"touch_sens":2,"touch":0,
-	"left":0,"size":2,"opacity":2,"steer":1,"ackermann":4,"return":1,"deadzone":2,"trigger_zone":2,"bumpers":0
+	"left":0,"size":2,"opacity":2,"steer":1,"ackermann":4,"return":1
 }
 var state := DEFAULTS.duplicate()
 var custom_assists: Dictionary = {}
@@ -332,7 +329,7 @@ var device_origin: Button
 
 func setup(scene: Node) -> void:
 	lab = scene
-	if "controls" in scene and not OS.has_feature("mobile"): bindings = scene.controls.bindings
+	if "controls" in scene: bindings = scene.controls.bindings
 	# Conservative first launch. Let measured GPU times guide later adjustments.
 	var ram: int = OS.get_memory_info().get("physical", -1)
 	if (ram > 0 and ram <= (4 if mobile else 8) * 1073741824) or OS.get_processor_count() <= 4:
@@ -350,6 +347,11 @@ func setup(scene: Node) -> void:
 	if cfg.load(source)==OK:
 		_restore(cfg, source == LEGACY_PATH)
 	_build()
+	var profile = assignments_panel.profile
+	if bindings and not cfg.get_value("foot","unified_jump",false) and profile.keys.jump != KEY_SPACE:
+		bindings.assign("jump",profile.keys.jump)
+	profile.import_legacy_pad(cfg)
+	profile.changed.connect(_sync_pad_profile)
 	_apply()
 	if replaced_realism:
 		_show_migration()
@@ -636,7 +638,7 @@ func _build() -> void:
 				button.size_flags_horizontal = SIZE_EXPAND_FILL
 				button.custom_minimum_size.y = 52
 				button.pressed.connect(_open_device.bind(button,device_buttons.size()))
-				button.focus_entered.connect(_action_help.bind("Назначения устройств сохраняются сразу, отдельно от остальных настроек."))
+				button.focus_entered.connect(_action_help.bind("Выберите устройство, чтобы настроить управление."))
 				devices.add_child(button)
 				device_buttons.append(button)
 		for group_name in GROUPS[section]:
@@ -662,9 +664,6 @@ func _build() -> void:
 			var header := Print.group_title(group_name)
 			list.add_child(header)
 			list.move_child(header,start)
-		if section=="Управление" and bindings:
-			list.add_child(Print.group_title("Клавиатура  /  Пешком"))
-			bindings.build(list,info)
 	info.custom_minimum_size.y = 72
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_theme_font_size_override("font_size", 17)
@@ -679,6 +678,7 @@ func _build() -> void:
 	_build_actions(stack)
 	assignments_panel = preload("res://game/ui/ControlSettingsPanel.gd").new()
 	add_child(assignments_panel)
+	assignments_panel.settings = self
 	assignments_panel.closed.connect(_close_device)
 	assignments_panel.hide()
 	add_child(preview)
@@ -718,6 +718,13 @@ func _build() -> void:
 			row.gui_input.connect(_field_input.bind(row))
 	_build_confirmation()
 	_section(CATEGORIES.size() - 1)
+
+func _sync_pad_profile() -> void:
+	if not lab.driver: return
+	var profile = assignments_panel.profile
+	lab.driver.bumper_pedals = profile.bumper_pedals
+	lab.driver.deadzone = profile.left_deadzone
+	lab.driver.trigger_zone = profile.trigger_deadzone
 
 func _open_device(button: Button, index: int) -> void:
 	device_origin = button
@@ -811,7 +818,7 @@ func _continue_editing() -> void:
 
 func _value_caption(key: String, value: Variant) -> String:
 	if key == "fps" and value == 0: return "Без лимита"
-	if key in ["opacity","size","deadzone","trigger_zone"]:
+	if key in ["opacity","size"]:
 		return str(roundi(value*100))+"%"
 	if key in ["scale","motion","ackermann"] or key.ends_with("_volume"):
 		return str(value)+"%"
@@ -860,7 +867,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 		if key == "sens" and OS.has_feature("mobile"): continue
 		if not forward and key in FORWARD_ONLY: continue
 		if key in RT_PARENT and not controls.has(RT_PARENT[key]): continue
-		if not lab.driver and key in ["drive","deadzone","trigger_zone","bumpers"]: continue
+		if not lab.driver and key=="drive": continue
 		if key == "aid_abs":
 			assist_heading.custom_minimum_size.y = 42
 			assist_heading.add_theme_font_override("font",Breakout.font(true))
@@ -874,20 +881,6 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 				button.size_flags_horizontal = SIZE_EXPAND_FILL
 				button.pressed.connect(_all_assists.bind(i))
 				shortcuts.add_child(button)
-		if key == "deadzone":
-			pad_info.add_theme_font_override("font",Breakout.font(true))
-			pad_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			list.add_child(pad_info)
-			_pad_status()
-			Input.joy_connection_changed.connect(_pad_status.unbind(2), CONNECT_DEFERRED)
-			var hint := Label.new()
-			hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			hint.text = "Левый стик — руль, правый — обзор. RT / LT — газ и тормоз. После остановки отпустите LT и нажмите снова для заднего хода.
-A — ручник, B — сброс удержанием, X — режим, Y — камера.
-Крестовина ↑ фары, ↓ аварийка, ← → поворотники. L3 — дворники, R3 — дальний. Start — пауза и продолжение."
-			list.add_child(hint)
-			hint.text += "
-В ручном режиме LB / RB — передачи вниз / вверх. Если на них педали, переключайте крестовиной ← / →. В ручном режиме для заднего хода выберите R через N и нажмите газ."
 		var row := HBoxContainer.new()
 		list.add_child(row)
 		var label := Label.new()
@@ -1090,13 +1083,6 @@ func _preview_graphics(original: bool) -> void:
 		state.preset = before.preset
 	_apply()
 
-func _pad_status() -> void:
-	wait_vertical_release = false
-	pad_direction = Vector2i.ZERO
-	held.clear()
-	var device: int = lab.driver.pad
-	pad_info.text = "ГЕЙМПАД    /    " + (Input.get_joy_name(device) if device >= 0 else "Не подключён")
-
 func open_assists() -> void:
 	open()
 	_section(CATEGORIES.keys().find("Помощники"))
@@ -1223,6 +1209,10 @@ func _change(index: int,key: String) -> void:
 		controls.telemetry.select(index)
 		lab.telemetry.set_level(index)
 		return
+	if key == "camera_model":
+		controls[key].select(index)
+		lab.set_camera_model(index)
+		return
 	if key == "physics_model":
 		controls[key].select(index)
 		return
@@ -1248,7 +1238,7 @@ func _change(index: int,key: String) -> void:
 		if key == "road_volume":
 			lab.apply_weather()
 		return
-	if key not in ["adaptive","drive","steering","tracks","stats","fov","touch","left","size","opacity","steer","return","deadzone","trigger_zone","bumpers"]:
+	if key not in ["adaptive","drive","steering","tracks","stats","fov","touch","left","size","opacity","steer","return"]:
 		state.preset = CUSTOM
 	_apply()
 
@@ -1272,6 +1262,7 @@ func _value(key: String):
 	return ROWS[key][1][state[key]]
 
 func _apply_feedback() -> void:
+	lab.set_camera_model(state.camera_model)
 	lab.camera_motion = _value("motion") * 0.01
 	lab.vehicle_audio.set_levels(_value("engine_volume") * 0.01, _value("road_volume") * 0.01, _value("effects_volume") * 0.01)
 
@@ -1364,14 +1355,12 @@ func _apply() -> void:
 			driver.call("set_steering_mode", state.steering)
 		driver.force_touch = state.touch == 1
 		driver.hide_touch_with_pad = state.touch == 2
-		driver.trigger_zone = _value("trigger_zone")
-		driver.bumper_pedals = bool(state.bumpers)
 		driver.left_handed = bool(state.left)
 		driver.button_scale = _value("size")
 		driver.opacity = _value("opacity")
 		driver.steer_rate = _value("steer")
 		driver.return_rate = _value("return")
-		driver.deadzone = _value("deadzone")
+		_sync_pad_profile()
 		driver.call("_layout")
 		driver.call("_refresh")
 
@@ -1381,8 +1370,7 @@ func open() -> void:
 	held.clear()
 	pad_direction = Vector2i.ZERO
 	csv.button_pressed = lab.telemetry.recording
-	if lab.driver:
-		_pad_status()
+	wait_vertical_release = false
 	before = state.duplicate()
 	if bindings: bindings.saved = bindings.keys.duplicate()
 	previous_lights = lab.headlights
@@ -1609,10 +1597,6 @@ func _field_at(point: Vector2) -> Field:
 
 func _input(event: InputEvent) -> void:
 	if not visible or assignments_panel.visible: return
-	if bindings and bindings.pending!="":
-		get_viewport().set_input_as_handled()
-		bindings.capture(event,info)
-		return
 	if event is InputEventScreenTouch:
 		mouse_field = null
 		_shortcuts("touch")
@@ -1777,12 +1761,15 @@ func _config() -> ConfigFile:
 	for key in state: cfg.set_value("lab",key,state[key])
 	for key in ASSIST_KEYS: cfg.set_value("lab", "custom_" + key, custom_assists.get(key, DEFAULTS[key]))
 	if bindings:
+		cfg.set_value("foot","unified_jump",true)
 		for action in bindings.keys: cfg.set_value("foot",action,bindings.keys[action])
 	return cfg
 
 func _save() -> void:
 	if comparing: _compare()
-	var saved := _config().save(profile_path) == OK
+	var profile = assignments_panel.profile
+	var saved: bool = not profile.legacy_pad_pending or profile.save_profile()
+	if saved: saved = _config().save(profile_path) == OK
 	if not saved:
 		_continue_editing()
 		info.text = "Не удалось сохранить настройки. Повторите попытку."
