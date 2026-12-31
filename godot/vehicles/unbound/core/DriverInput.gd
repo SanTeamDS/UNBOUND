@@ -257,6 +257,26 @@ func _key_down(action:String, fallback:int) -> bool:
 		return control_profile.is_key_pressed(action)
 	return Input.is_physical_key_pressed(fallback)
 
+func _pad_action_value(action:String) -> float:
+	if not is_instance_valid(control_profile) or pad < 0:return 0.0
+	var binding:Dictionary = control_profile.pad.get(action,{})
+	if binding.get("kind","")=="button":
+		return float(Input.is_joy_button_pressed(pad,int(binding.get("button",-1))))
+	if binding.get("kind","")=="axis":
+		var axis := int(binding.get("axis",-1))
+		if axis < 0:return 0.0
+		var value := Input.get_joy_axis(pad,axis) * int(binding.get("sign",1))
+		return clampf((value - control_profile.trigger_deadzone) / maxf(.001,1.0-control_profile.trigger_deadzone),0.0,1.0) if axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT] else absf(control_profile.axis_value(value,control_profile.left_deadzone,control_profile.left_stick_sensitivity))
+	return 0.0
+
+func _pad_steer_value() -> float:
+	if not is_instance_valid(control_profile) or pad < 0:return 0.0
+	var left:Dictionary=control_profile.pad.get("steer_left",{})
+	var right:Dictionary=control_profile.pad.get("steer_right",{})
+	if left.get("kind","")=="axis" and right.get("kind","")=="axis" and int(left.get("axis",-1))==int(right.get("axis",-1)):
+		var axis := Input.get_joy_axis(pad,int(left.get("axis",JOY_AXIS_LEFT_X)))
+		return control_profile.axis_value(axis,control_profile.left_deadzone,control_profile.left_stick_sensitivity)
+	return _pad_action_value("steer_right")-_pad_action_value("steer_left")
 func _physics_process(dt: float) -> void:
 	if not enabled or not focused or not is_instance_valid(vehicle):
 		return
@@ -270,8 +290,7 @@ func _physics_process(dt: float) -> void:
 	var stop := float(_key_down("brake", KEY_S) or Input.is_key_pressed(KEY_DOWN) or (held_mask & 8)!=0)
 	var park := float(_key_down("handbrake", KEY_SPACE) or (held_mask & 16)!=0)
 	if pad >= 0:
-		var axis := _axis_value(Input.get_joy_axis(pad, JOY_AXIS_LEFT_X), control_profile.left_deadzone if is_instance_valid(control_profile) else deadzone)
-		axis *= control_profile.left_stick_sensitivity if is_instance_valid(control_profile) else 1.0
+		var axis := _pad_steer_value() if is_instance_valid(control_profile) else _axis_value(Input.get_joy_axis(pad, JOY_AXIS_LEFT_X), deadzone)
 		# Send the stick's final neutral sample directly, without slowing keyboard return.
 		if not precise and (axis != 0.0 or (_pad_steering and target == 0.0)):
 			precise = true
@@ -282,7 +301,7 @@ func _physics_process(dt: float) -> void:
 		if bumper_pedals:
 			gas = maxf(gas, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_RIGHT_SHOULDER)))
 			stop = maxf(stop, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_LEFT_SHOULDER)))
-		park = maxf(park, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_A)))
+		park = maxf(park, _pad_action_value("handbrake") if is_instance_valid(control_profile) else float(Input.is_joy_button_pressed(pad, JOY_BUTTON_A)))
 	if not released:
 		released = maxf(gas, maxf(stop, park)) < 0.08 and is_zero_approx(target)
 		return

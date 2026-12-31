@@ -4,6 +4,7 @@ const MAPS := ["Город", "Пустая карта", "Полигон"]
 var map_index := 0
 var player := preload("res://game/player/player_controller.gd").new()
 var controls := preload("res://game/ui/mobile_controls.gd").new()
+var control_profile: Node
 var session := preload("res://game/interaction/VehicleSession.gd").new()
 var presentation := preload("res://game/services/WorldPresentation.gd").new()
 var parking := preload("res://game/interaction/RiversideParking.gd").new()
@@ -30,10 +31,12 @@ func _ready() -> void:
 	var benchmark_start := Time.get_ticks_usec() if OS.get_cmdline_user_args().has("--startup-benchmark") else 0
 	presentation.bind_atmosphere($World, $Sun)
 	super()
+	if benchmark_start: print("BENCH_PHASE city_preview_ready_ms=", snappedf(float(Time.get_ticks_usec() - benchmark_start) / 1000.0, 0.01))
 	city.name = "Riverside"
 	add_child(presentation)
 	add_child(parking)
-	parking.setup()
+	parking.setup(rc12_physics)
+	if benchmark_start: print("BENCH_PHASE parking_ready_ms=", snappedf(float(Time.get_ticks_usec() - benchmark_start) / 1000.0, 0.01))
 	for vehicle in [car,parking.cars.Hatch.body,parking.cars.Offroad.body]:
 		preload("res://game/interaction/ChassisOcclusion.gd").new().attach(vehicle)
 	player.name = "Player"
@@ -42,8 +45,9 @@ func _ready() -> void:
 	player.camera_base_fov = base_fov
 	add_child(player)
 	player.setup(preload("res://game/player/native_humanoid.gd").new())
+	if benchmark_start: print("BENCH_PHASE player_ready_ms=", snappedf(float(Time.get_ticks_usec() - benchmark_start) / 1000.0, 0.01))
 	var denim := preload("res://game/player/denim_display.gd").new()
-	denim.attach(player.rig)
+	denim.attach(player.rig,session)
 	player.set_camera_angles(PI if in_city else -PI/2,0.20)
 	controls.driving_host = self
 	hud.get_parent().add_child(controls)
@@ -60,6 +64,7 @@ func _ready() -> void:
 		profile = preload("res://game/interaction/SportSeatProfile.gd").new()
 		profile.allow_unvalidated = true
 	session.setup(self,player,controls,city,profile,null,session.SPORT,false)
+	if benchmark_start: print("BENCH_PHASE session_ready_ms=", snappedf(float(Time.get_ticks_usec() - benchmark_start) / 1000.0, 0.01))
 	session.driving_input_external = true
 	session.camera_external = true
 	session.state_changed.connect(_ownership)
@@ -451,6 +456,8 @@ func select_map(index:int) -> void:
 		add_child(track)
 		for body in track.find_children("*","StaticBody3D",true,false):
 			body.collision_layer |= Adapter.SUPPORT_LAYER
+		# Frames and doors must never acquire wheel support.
+		track.add_child(preload("res://game/world/doors/DoorPractice.gd").new())
 	hud.map_button.text=MAPS[index]
 	session.spawn=_vehicle_spawn()
 	apply_weather()
@@ -487,29 +494,34 @@ func reset_player() -> void:
 
 func _input(event:InputEvent) -> void:
 	if modal or resetting or not is_node_ready():return
-	var key := 0
-	var button := -1
-	if event is InputEventKey and event.pressed and not event.echo:
-		key=event.physical_keycode if event.physical_keycode else event.keycode
+	var action := _profile_action(event)
 	if event is InputEventJoypadButton and event.pressed:
-		button=event.button_index
-		if button==JOY_BUTTON_START and event.device in Input.get_connected_joypads():
+		if event.device in Input.get_connected_joypads():
 			driver.select_pad(event.device)
 		elif pad>=0 and pad!=event.device:return
-	if key==KEY_C or button==JOY_BUTTON_Y:interact()
-	elif key==KEY_T:open_maps()
-	elif key==KEY_TAB or button==JOY_BUTTON_BACK:open_radial()
-	elif key==KEY_ESCAPE or button==JOY_BUTTON_START:
-		hud.observe_input(event)
-		open_pause()
-	elif key==KEY_BACKSPACE:reset()
-	elif _driving() and (key==KEY_V or button==JOY_BUTTON_RIGHT_STICK):change_view()
-	elif _driving():
-		super(event)
-		return
-	else:return
+	match action:
+		"interact": interact()
+		"map": open_maps()
+		"radial": open_radial()
+		"pause":
+			hud.observe_input(event)
+			open_pause()
+		"reset": reset()
+		"view":
+			if _driving(): change_view()
+		_:
+			if _driving():
+				super(event)
+				return
+			else:return
 	get_viewport().set_input_as_handled()
 
+func _profile_action(event:InputEvent) -> String:
+	if not is_instance_valid(control_profile):
+		return ""
+	for action in ["interact","map","radial","pause","reset","view"]:
+		if control_profile.event_matches(event,action): return action
+	return ""
 func _unhandled_input(event:InputEvent) -> void:
 	if _driving() and not modal:super(event)
 
