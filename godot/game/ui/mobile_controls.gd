@@ -39,7 +39,7 @@ const TOUCH_ACTIONS := {
 	"GAS":"accelerate", "BRAKE":"brake", "LEFT":"steer_left", "RIGHT":"steer_right",
 	"HANDBRAKE":"handbrake", "ENTER CAR":"interact", "EXIT":"interact",
 	"CAM":"camera", "LIGHT":"lights", "MODE":"pause",
-	"jump":"jump", "attack":"interact", "aim":"camera", "weapon":"interact"
+	"jump":"jump", "attack":"attack", "aim":"aim", "weapon":"weapon"
 }
 
 func configure_touch(factor: float, opacity: float, left: bool) -> void:
@@ -128,8 +128,7 @@ var _safe:=Rect2()
 func _ready()->void:
 	control_profile = get_node_or_null("/root/ControlProfile")
 	if is_instance_valid(control_profile):
-		action_scale = float(control_profile.touch.get("accelerate", {}).get("size", action_scale))
-		self_modulate.a = float(control_profile.touch.get("accelerate", {}).get("alpha", self_modulate.a))
+		control_profile.changed.connect(_layout)
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	font=STYLE.font(false)
@@ -372,8 +371,9 @@ func handle_touch(index:int,p:Vector2,pressed:bool,canceled:bool=false)->bool:
 func _add_look(relative:Vector2,mouse:bool)->void:
 	if driving_host:
 		var sensitivity:float = driving_host.sensitivity if mouse else driving_host.touch_sensitivity
-		if not mouse and is_instance_valid(control_profile):
-			sensitivity *= float(control_profile.right_stick_sensitivity)
+		if is_instance_valid(control_profile):
+			sensitivity *= control_profile.look_sensitivity
+			if mouse: sensitivity *= control_profile.mouse_sensitivity
 		relative *= sensitivity
 	look_sum += relative
 
@@ -412,8 +412,9 @@ func _pad_event(event:InputEvent)->void:
 			queue_redraw()
 		return
 	var button:int=event.button_index
+	var jump_button:int = control_profile.pad.jump.get("button",-1) if control_profile else JOY_BUTTON_A
 	if not event.pressed:
-		if button==JOY_BUTTON_A:_jump_pad_held=false
+		if button==jump_button:_jump_pad_held=false
 		return
 	if button==JOY_BUTTON_START or (button==JOY_BUTTON_B and is_modal_open()):
 		if picker_open:_set_picker(false)
@@ -434,7 +435,7 @@ func _pad_event(event:InputEvent)->void:
 			JOY_BUTTON_BACK:vehicle_tool.emit("CAM")
 			JOY_BUTTON_DPAD_UP:vehicle_tool.emit("LIGHT")
 			JOY_BUTTON_DPAD_RIGHT:vehicle_tool.emit("MODE")
-	elif vehicle_state in ["foot","approach"] and button==JOY_BUTTON_A:
+	elif vehicle_state in ["foot","approach"] and button==jump_button:
 		jump_edge=true
 		_jump_pad_held=true
 
@@ -443,6 +444,10 @@ func _input(event:InputEvent)->void:
 	if driving_host:
 		driving_host.hud.observe_input(event)
 		if driving_host.modal:return
+		# Let World handle the configured action before legacy foot shortcuts
+		# (in particular E, previously also a jump key) consume it.
+		if driving_host.has_method("_profile_action") and driving_host._profile_action(event) != "":
+			return
 		if not visible:
 			if event is InputEventScreenTouch or event is InputEventScreenDrag:return
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:return
@@ -489,7 +494,10 @@ func _input(event:InputEvent)->void:
 				if key==KEY_L:vehicle_tool.emit("LIGHT")
 				if key==KEY_M:vehicle_tool.emit("MODE")
 			return
-		if key==bindings.keys.jump or key==KEY_E:
+		var jump_key:int = bindings.keys.jump
+		if control_profile and control_profile.keys.jump != KEY_SPACE:
+			jump_key = control_profile.keys.jump
+		if key==jump_key or (not driving_host and key==KEY_E):
 			jump_edge=true
 			_jump_keys[key]=true
 		elif key==bindings.keys.attack:attack_edge=true
@@ -499,6 +507,11 @@ func _input(event:InputEvent)->void:
 
 func _stick(x:int,y:int)->Vector2:
 	var raw:=Vector2(Input.get_joy_axis(pad_id,x),Input.get_joy_axis(pad_id,y))
+	if control_profile:
+		var right := x == JOY_AXIS_RIGHT_X
+		var dz:float = control_profile.right_deadzone if right else control_profile.left_deadzone
+		var gain:float = control_profile.right_stick_sensitivity if right else control_profile.left_stick_sensitivity
+		return raw.normalized()*control_profile.axis_value(minf(raw.length(),1.0),dz,gain)
 	var zone:float=driving_host.driver.deadzone if driving_host else 0.15
 	return raw.normalized()*clampf((raw.length()-zone)/(1.0-zone),0,1)
 

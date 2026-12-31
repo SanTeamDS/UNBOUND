@@ -5,11 +5,13 @@ const Motion := preload("res://game/ui/shell/MenuMotion.gd")
 const Symbols := preload("res://lab/hud/Symbols.gd")
 const GROUPS := ["Вождение","Камера","Свет","Телеметрия","Погода","Машина"]
 const VIEWS := ["Ближняя","Дальняя","Капот","Салон"]
-const Style := preload("res://game/ui/shell/BreakoutStyle.gd")
+const Print := preload("res://lab/SettingsPrint.gd")
+const Style := Print.Fonts
 var from_pause := false
-const ACCENT := Color("ff4815")
-const DIM := Color("e6d6c6")
-const DARK := Color("141310")
+const ACCENT := Print.ORANGE
+const PAPER := Print.PAPER
+const DARK := Print.INK
+const MUTED := Color("655a50")
 var lab: Node
 var reveal := 1.0
 var page := -1
@@ -71,7 +73,7 @@ func _page(index: int) -> void:
 				details[2] = lab.MAPS[lab.map_index]
 		6:
 			labels = lab.MAPS + ["Стресс-тест"]
-			details = ["Riverside","Без препятствий","Тестовые трассы","Автозаезд · 3 круга"]
+			details = ["Riverside","Без препятствий","Тестовые трассы","19,83 × 21,29 км","Автозаезд · 3 круга"]
 	queue_redraw()
 
 func close(resume := false) -> void:
@@ -199,49 +201,99 @@ func _step(direction: int) -> void:
 	queue_redraw()
 
 func _text(at: Vector2, value: String, px: int, color: Color) -> void:
-	draw_string(Style.font(px >= 19),at-Vector2(105,0),value,HORIZONTAL_ALIGNMENT_CENTER,210,px,color)
+	draw_string(Style.font(px >= 19),at-Vector2(105,0),value.to_upper() if px >= 19 else value,HORIZONTAL_ALIGNMENT_CENTER,210,px,color)
 
 func _reveal(value: float) -> void:
 	reveal = value
 	queue_redraw()
 
+func _paper() -> void:
+	# Fit strips of the Settings paper to the rim. Each strip uses the same
+	# horizontal texture scale, even where the circle narrows at its poles.
+	var atlas := Print.ART.get_size()
+	for band in 22:
+		var points := PackedVector2Array()
+		var uv := PackedVector2Array()
+		for side in [1,-1]:
+			for j in 7:
+				var k := band*6 + (j if side == 1 else 6-j)
+				if side == -1 and k in [0,132]: continue
+				var a := PI*k/132.0
+				var p := Vector2(side*sin(a),-cos(a))*311
+				points.append(p)
+				uv.append(Vector2(215+p.x*0.64,219+p.y-points[0].y)/atlas)
+		draw_polygon(points,[Color(1,1,1,.42)],uv,Print.ART)
+
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO,size),Color("14131097"))
+	draw_rect(Rect2(Vector2.ZERO,size),Color("141310ac"))
 	draw_set_transform(size/2,0,Vector2.ONE*_scale_factor()*lerpf(.91,1.0,reveal))
+	draw_circle(Vector2(0,6),319,Color("14131088"),true,-1,true)
+	draw_circle(Vector2.ZERO,319,DARK,true,-1,true)
+	draw_circle(Vector2.ZERO,311,PAPER,true,-1,true)
+	_paper()
 	var step := TAU/labels.size()
+	if selected >= 0:
+		var start := selected*step-PI/2-step/2
+		var wedge := PackedVector2Array([Vector2.ZERO])
+		for j in 49: wedge.append(Vector2.from_angle(start+step*j/48.0)*311)
+		draw_colored_polygon(wedge,ACCENT)
 	for i in labels.size():
 		var a := i*step-PI/2
-		var poly := PackedVector2Array()
-		for j in 33: poly.append(Vector2.from_angle(a+step*(j/32.0-0.5)+0.011-0.022*j/32.0)*310)
-		for j in 33: poly.append(Vector2.from_angle(a+step*(0.5-j/32.0)-0.028+0.056*j/32.0)*111)
+		var edge := Vector2.from_angle(a-step/2)
+		draw_line(edge*100,edge*314,DARK,4,true)
 		var focus := selected == i
 		var active: bool = i == lab.map_index if page == 6 else i == [lab.drive_mode,lab.camera_mode,-1,lab.telemetry.level,lab.menu.state.weather,-1,-1][page if page>=0 else 6]
-		draw_colored_polygon(poly, ACCENT if focus else Color("211f1cf5"))
-		draw_arc(Vector2.ZERO,306,a-step/2+0.02,a+step/2-0.02,40,ACCENT if active or focus else Color("76685c"),4,true)
 		var p := Vector2.from_angle(a)*211
-		var color := DARK if focus else Color.WHITE
-		if page == -1: _icon(i,p-Vector2(0,32),DARK if focus else ACCENT)
-		elif page == 2:
-			var at := p-Vector2(0,26)
-			match i:
-				0,1: Symbols.lamp(self,at,i==1,color)
-				2,4: Symbols.arrow(self,at,1 if i==2 else -1,color)
-				3: Symbols.hazard(self,at,color)
-				5: Symbols.wiper(self,at,color)
-		elif active: draw_circle(p-Vector2(0,35),5,ACCENT if not focus else DARK,true,-1,true)
-		var y := 13 if page in [-1,2] else 0
-		_text(p+Vector2(0,y),labels[i],23,color)
-		_text(p+Vector2(0,y+25),details[i],17,DARK if focus else DIM)
-	draw_circle(Vector2.ZERO,101,DARK,true,-1,true)
-	draw_arc(Vector2.ZERO,100,0,TAU,100,Color("ff4815"),2,true)
+		if active:
+			var mark := Vector2.from_angle(a-step*0.35)*278
+			draw_circle(mark,13,DARK,true,-1,true)
+			draw_polyline(PackedVector2Array([mark+Vector2(-7,0),mark+Vector2(-2,5),mark+Vector2(7,-6)]),PAPER,3,true)
+		var icon := p-Vector2(0,32)
+		match page:
+			-1: _icon(i,icon,DARK)
+			2:
+				match i:
+					0,1: Symbols.lamp(self,icon,i==1,DARK)
+					2,4: Symbols.arrow(self,icon,1 if i==2 else -1,DARK)
+					3: Symbols.hazard(self,icon,DARK)
+					5: Symbols.wiper(self,icon,DARK)
+			6: _map_icon(i,icon)
+		var y := 14 if page in [-1,2,6] else 0
+		_text(p+Vector2(0,y),labels[i],24,DARK)
+		_text(p+Vector2(0,y+24),details[i],16,DARK if focus else MUTED)
+	draw_circle(Vector2.ZERO,105,DARK,true,-1,true)
+	draw_arc(Vector2.ZERO,98,0,TAU,128,ACCENT,2,true)
 	if page == 0 and selected >= 0 and selected < lab.menu.MODES.size():
-		_text(Vector2(0,-44),labels[selected],19,ACCENT)
-		draw_multiline_string(Style.font(),Vector2(-87,-17),lab.menu.MODE_HINTS[selected],HORIZONTAL_ALIGNMENT_CENTER,174,15)
-		_text(Vector2(0,62),"Назад",15,DIM)
+		_text(Vector2(0,-47),labels[selected],21,ACCENT)
+		draw_multiline_string(Style.font(),Vector2(-85,-20),lab.menu.MODE_HINTS[selected],HORIZONTAL_ALIGNMENT_CENTER,170,15,-1,PAPER)
+		_text(Vector2(0,66),"Назад",16,PAPER)
 		return
-	_text(Vector2(0,-25),"П А У З А",15,ACCENT)
-	_text(Vector2(0,9),"Карта" if page==6 else ("UNBOUND" if page<0 else GROUPS[page]),22,Color.WHITE)
-	_text(Vector2(0,42),"Закрыть" if page<0 else "Назад",17,DIM)
+	_text(Vector2(0,-34),"П А У З А",14,ACCENT)
+	_text(Vector2(0,4),"Карта" if page==6 else ("Меню" if page<0 else GROUPS[page]),25,PAPER)
+	draw_line(Vector2(-48,20),Vector2(48,20),ACCENT,3)
+	_text(Vector2(0,50),"Закрыть" if page<0 else "Назад",17,PAPER)
+
+func _map_icon(i: int, p: Vector2) -> void:
+	if i == labels.size()-1:
+		_icon(3,p,DARK)
+		return
+	match i:
+		0:
+			for n in 3:
+				var h: int = [19,32,24][n]
+				draw_rect(Rect2(p+Vector2(-17+12*n,15-h),Vector2(9,h)),DARK,false,2.5)
+		1:
+			draw_polyline(PackedVector2Array([p+Vector2(-19,12),p+Vector2(-10,-12),p+Vector2(10,-12),p+Vector2(19,12),p+Vector2(-19,12)]),DARK,3,true)
+			for y in [-9,0,9]: draw_line(p+Vector2(0,y-3),p+Vector2(0,y+3),DARK,2)
+		2:
+			draw_line(p+Vector2(-14,-16),p+Vector2(-14,17),DARK,3,true)
+			for row in 3:
+				for col in 5:
+					if (row+col)%2 == 0: draw_rect(Rect2(p+Vector2(-13+6*col,-15+6*row),Vector2(6,6)),DARK)
+		3:
+			draw_circle(p+Vector2(0,-5),12,DARK,true,-1,true)
+			draw_colored_polygon([p+Vector2(-11,0),p+Vector2(11,0),p+Vector2(0,17)],DARK)
+			draw_circle(p+Vector2(0,-5),5,ACCENT if selected==i else PAPER,true,-1,true)
 
 func _icon(i: int, p: Vector2, c: Color) -> void:
 	match i:

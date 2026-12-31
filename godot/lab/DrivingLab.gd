@@ -74,7 +74,11 @@ func _ready() -> void:
 	if ResourceLoader.exists(CORE+"Sport.tscn"):
 		car = load(CORE+"Sport.tscn").instantiate()
 		var saved := ConfigFile.new()
-		if _use_saved_vehicle() and not hatch and not offroad and saved.load(menu.PATH) == OK and saved.get_value("lab","version",0) in [1,menu.VERSION]:
+		var use_profile: bool = _use_saved_vehicle() and saved.load(menu.PATH) == OK and saved.get_value("lab","version",0) in [1,menu.VERSION]
+		if use_profile:
+			var variant = saved.get_value("lab","physics_model",0)
+			rc12_physics = variant is int and variant == 1
+		if use_profile and not hatch and not offroad:
 			var choice = saved.get_value("lab","vehicle",0)
 			hatch = choice is int and choice == 1
 			offroad = choice is int and choice == 2
@@ -89,6 +93,8 @@ func _ready() -> void:
 			car.name = "Hatch"
 			car.spec = load(CORE+"Hatch.tres")
 			rig.eye = Vector3(-0.38,1.416,0.28)
+		if rc12_physics:
+			preload("res://vehicles/unbound/rc12/Comparison.gd").use_rc12(car)
 	else:
 		car = _preview()
 	car.transform = _vehicle_spawn() if not car.freeze else Transform3D.IDENTITY
@@ -113,6 +119,8 @@ func _ready() -> void:
 		tire_effects.call("bind_vehicle", car)
 	if ResourceLoader.exists(CORE+"DriverInput.tscn") and car.has_method("set_command"):
 		driver = load(CORE+"DriverInput.tscn").instantiate()
+		if rc12_physics:
+			driver.set_script(preload("res://vehicles/unbound/rc12/DriverInput.gd"))
 		add_child(driver)
 		driver.call("bind_vehicle",car)
 	var ui := CanvasLayer.new()

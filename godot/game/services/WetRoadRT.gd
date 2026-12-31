@@ -123,6 +123,9 @@ func capture(stage: Node) -> void:
 			# Godot 4.8 requires a nonzero range even for inline ray queries.
 			# No hit shader is invoked by rayQueryProceedEXT.
 			item.hit_sbt_range = 1
+			item.mask = 1
+			if key in ["storefront","glazing","window","slate","glint"]: item.mask |= 8
+			if key in ["metalwork","iron","zinc","copper"]: item.mask |= 16
 			item.id = _colors.size()
 			_mesh_slots.append(meshes[batch.mesh])
 			_instances.append(item)
@@ -175,7 +178,7 @@ func _pack_hit_data() -> PackedByteArray:
 	var data := PackedColorArray([Color(_colors.size(),0,0,0)])
 	data.append_array(_colors)
 	var first := data.size()
-	data.resize(first + _instances.size())
+	data.resize(first + _instances.size() + actors.vehicle_count)
 	var offsets := PackedInt32Array()
 	for slot in _static_mesh_count:
 		var faces := _meshes[slot]
@@ -184,8 +187,20 @@ func _pack_hit_data() -> PackedByteArray:
 			var n := (faces[i+1]-faces[i]).cross(faces[i+2]-faces[i]).normalized()
 			data.append(Color(n.x,n.y,n.z,0))
 	for i in _instances.size():
-		data[first + _instances[i].id] = Color(offsets[_mesh_slots[i]],0,0,0)
-	return data.to_byte_array()
+		var mask := _instances[i].mask
+		var rough := 0.47 if mask & 16 else (0.18 if _colors[i].a == -2 else 0.27)
+		data[first + _instances[i].id] = Color(offsets[_mesh_slots[i]],rough,0,0)
+	for i in actors.vehicle_count:
+		var start := actors.finish_offsets[i]
+		var end := actors.finish_offsets[i+1] if i+1 < actors.vehicle_count else actors.finish_ranges.size()
+		data[first + actors.instances[i].id] = Color(data.size()-1+start,end-start,0,0)
+	data.append_array(actors.finish_ranges)
+	data[0].g = data.size()-1
+	var bytes := data.to_byte_array()
+	bytes.append_array(actors.finish_data)
+	bytes.resize((bytes.size()+15) & ~15)
+	actors.finish_data.clear()
+	return bytes
 
 func _add_caster(slot: int, pose: Transform3D, tint := Color(0.3,0.28,0.25,0)) -> void:
 	var item := RDAccelerationStructureInstance.new()
@@ -881,7 +896,8 @@ void resolve_road(ivec2 cell, ivec2 source, ivec2 size) {
 			if (x==0 && y==0) continue;
 			ivec2 q = clamp(cell+ivec2(x,y),ivec2(0),limit);
 			vec4 other = imageLoad(surface,q);
-			if (abs(other.x-info.x)>0.045*info.x || abs(other.w-info.w)>0.24) continue;
+			if (abs(other.x-info.x)>0.045*abs(info.x) || abs(other.w-info.w)>0.24) continue;
+			if (info.x<0.0 && distance(other.yz,info.yz)>0.075) continue;
 			vec4 tap = imageLoad(reflection,q);
 			if ((tap.a>0.0)!=(center.a>0.0)) continue;
 			float w = (x*y==0 ? 2.0 : 1.0)*mix(0.32,1.0,smoothstep(0.12,0.65,info.w));
@@ -981,6 +997,78 @@ void apply_ao(ivec2 pixel, ivec2 size, vec3 point) {
 	imageStore(scene_color,pixel,vec4(base.rgb*(1.0-loss),base.a));
 }
 
+float finish_word(int offset) {
+	return materials[int(hit_header.y)+(offset>>2)][offset&3];
+}
+
+vec3 finish_normal(int base, int indices, int corner) {
+	int vertex = indices<0 ? corner : floatBitsToInt(finish_word(indices+corner));
+	int k = base+3*vertex;
+	return vec3(finish_word(k),finish_word(k+1),finish_word(k+2));
+}
+
+// Receiver bits 8/16 are separate from visibility, shadow and diffuse masks.
+// Transparent vehicle windows can be closer than the opaque depth buffer.
+bool gloss_receiver(ivec2 cell, vec3 ray, float depth) {
+	float range = 12.0+7.0*rt_quality.z;
+	float end = min(depth+0.025,range);
+	if (end<=0.12) return false;
+	vec3 camera = camera_wetness.xyz;
+	rayQueryEXT q;
+	rayQueryInitializeEXT(q,actors,gl_RayFlagsOpaqueEXT,8,camera,0.12,ray,end);
+	while(rayQueryProceedEXT(q)) {}
+	bool car = rayQueryGetIntersectionTypeEXT(q,true)==gl_RayQueryCommittedIntersectionTriangleEXT;
+	if (!car) {
+		if (depth>=range) return false;
+		rayQueryInitializeEXT(q,district,gl_RayFlagsOpaqueEXT,24,camera,max(0.01,depth-0.025),ray,end);
+		while(rayQueryProceedEXT(q)) {}
+		if (rayQueryGetIntersectionTypeEXT(q,true)!=gl_RayQueryCommittedIntersectionTriangleEXT) return false;
+	}
+	int id = rayQueryGetIntersectionInstanceCustomIndexEXT(q,true);
+	vec2 meta = materials[int(hit_header.x)+id].xy;
+	int prim = rayQueryGetIntersectionPrimitiveIndexEXT(q,true);
+	vec3 local_n;
+	float rough = meta.y;
+	if (car) {
+		int k = int(meta.x);
+		int end_range = k+int(meta.y);
+		int corner = 3*prim;
+		while (k<end_range && materials[k].y<=float(corner)) k+=2;
+		if (k>=end_range || float(corner)<materials[k].x) return false;
+		corner -= int(materials[k].x);
+		rough = materials[k].z;
+		int indices = int(materials[k].w), base = int(materials[k+1].x);
+		vec2 b = rayQueryGetIntersectionBarycentricsEXT(q,true);
+		local_n = finish_normal(base,indices,corner)*(1.0-b.x-b.y)
+			+finish_normal(base,indices,corner+1)*b.x+finish_normal(base,indices,corner+2)*b.y;
+	} else {
+		local_n = materials[int(meta.x)+prim].xyz;
+	}
+	vec3 n = transpose(mat3(rayQueryGetIntersectionWorldToObjectEXT(q,true)))*local_n;
+	if(dot(n,n)<1e-12) return false;
+	n = normalize(n);
+	n = faceforward(n,ray,n);
+	float d = rayQueryGetIntersectionTEXT(q,true);
+	vec3 hit = camera+ray*d;
+	vec3 dir = reflect(ray,n);
+	float fresnel = pow(1.0-clamp(-dot(ray,n),0.0,1.0),5.0);
+	float f0 = car ? (rough<0.1 ? 0.105 : (rough<0.2 ? 0.085 : 0.32)) : (rough>0.4 ? 0.28 : 0.115);
+	float weight = mix(f0,0.64,fresnel)*(1.0-smoothstep(range*0.65,range,d));
+	rough = max(0.04,rough-0.045*camera_wetness.w);
+	weight *= 1.0-smoothstep(0.12,0.62,rough);
+	if (weight<0.005) return false;
+	float travel;
+	bool moving;
+	vec3 light = trace_surface(hit+n*0.012,dir,false,travel,moving);
+	// Preserve the existing environment probe on misses and near the trace limit.
+	weight *= 1.0-smoothstep(23.0,55.0,travel);
+	vec2 oct = n.xy/(abs(n.x)+abs(n.y)+abs(n.z));
+	if (n.z<0.0) oct = (1.0-abs(oct.yx))*mix(vec2(-1),vec2(1),greaterThanEqual(oct,vec2(0)));
+	imageStore(surface,cell,vec4(-d,oct,rough));
+	imageStore(reflection,cell,vec4(min(light,vec3(3.0))*weight,weight));
+	return true;
+}
+
 void main() {
 	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
 	ivec2 size = imageSize(scene_color);
@@ -1009,7 +1097,7 @@ void main() {
 	if (composite == 0 || composite == 3) imageStore(surface,pixel,vec4(0));
 	float depth = texelFetch(scene_depth, source, 0).r;
 	if (half_pass) imageStore(reflection, pixel, vec4(0.0));
-	if (depth <= 0.0) return;
+	if (depth <= 0.0 && composite!=0 && composite!=1) return;
 	vec3 point = world_position((vec2(source) + 0.5) / vec2(size), depth);
 	if (composite == 7) {
 		gather_ao(pixel,source,size,point);
@@ -1035,9 +1123,16 @@ void main() {
 		shade_shadows(pixel, size, point);
 		return;
 	}
-	float coverage = road_coverage(point);
-	if (coverage <= 0.0) return;
+	vec3 delta = point-camera_wetness.xyz;
+	float dist = length(delta);
+	if (composite==0 && gloss_receiver(pixel,delta/max(dist,0.001),dist)) return;
+	float coverage = camera_wetness.w>0.0 && depth>0.0 ? road_coverage(point) : 0.0;
 	if (composite != 0) {
+		float receiver = imageLoad(surface,pixel/2).x;
+		if (receiver<0.0) {
+			if (-receiver>dist+0.035) return;
+			coverage = 1.0;
+		} else if (coverage<=0.0) return;
 		// Blend the half-resolution pass without pulling light onto adjacent
 		// sidewalks, the car, or other geometry above the road.
 		// Half-resolution samples originate at 2 * cell + 1.
@@ -1046,13 +1141,18 @@ void main() {
 		vec2 f = fract(cell);
 		ivec2 hi = clamp(lo + 1, ivec2(0), ray_size - 1);
 		lo = clamp(lo, ivec2(0), ray_size - 1);
-		vec4 a = mix(imageLoad(filtered, lo), imageLoad(filtered, ivec2(hi.x, lo.y)), f.x);
-		vec4 b = mix(imageLoad(filtered, ivec2(lo.x, hi.y)), imageLoad(filtered, hi), f.x);
+		ivec2 ab = ivec2(hi.x,lo.y), ba = ivec2(lo.x,hi.y);
+		vec4 a = mix(imageLoad(filtered, lo), imageLoad(filtered, ab), f.x);
+		vec4 b = mix(imageLoad(filtered, ba), imageLoad(filtered, hi), f.x);
 		vec4 reflected = mix(a, b, f.y) * coverage;
+		if ((imageLoad(surface,lo).x<0.0)!=(receiver<0.0) || (imageLoad(surface,ab).x<0.0)!=(receiver<0.0)
+			|| (imageLoad(surface,ba).x<0.0)!=(receiver<0.0) || (imageLoad(surface,hi).x<0.0)!=(receiver<0.0))
+			reflected = imageLoad(filtered,pixel/2)*coverage;
 		vec4 base = imageLoad(scene_color, pixel);
 		imageStore(scene_color, pixel, vec4(base.rgb * (1.0 - reflected.a) + reflected.rgb, base.a));
 		return;
 	}
+	if (coverage<=0.0) return;
 	vec3 view = camera_wetness.xyz - point;
 	float distance_to_camera = length(view);
 	float reflection_range = mix(32.0, 45.0, clamp(rt_quality.z / 2.0, 0.0, 1.0));

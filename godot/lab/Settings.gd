@@ -93,7 +93,7 @@ const GROUPS := {
 		"Дорога и столкновения":["road_volume","effects_volume"],
 	},
 	"Автомобиль":{
-		"Машина и загрузка":["vehicle","passengers","cargo"],
+		"Машина и загрузка":["physics_model","vehicle","passengers","cargo"],
 		"Вождение и трансмиссия":["drive","manual","ackermann"],
 	},
 }
@@ -222,6 +222,7 @@ const ROWS := {
 	"effects_volume":["Скольжение и удары",LEVELS],
 	"passengers":["Пассажиры · по 75 кг",[0,1,2,3]],
 	"cargo":["Груз в багажнике, кг",[0,30,60,90,120,150,200,250,300]],
+	"physics_model":["Физика автомобиля",["UNBOUND · основная","RC12 · альтернативная"]],
 	"vehicle":["Автомобиль при продолжении",["Sport · RWD","Hatch · FWD","Offroad · AWD"]],
 	"drive":["Режим вождения",MODES],
 	"aid_abs":["ABS · антиблокировка",AID],
@@ -273,7 +274,7 @@ const DEFAULTS := {
 	"wipers":0,"adaptive":0,"mirrors":1,
 	"night":0,"weather":0,"weather_cycle":0,"weather_fx":1,
 	"motion":10,"engine_volume":8,"road_volume":7,"effects_volume":8,
-	"vehicle":0,"passengers":0,"cargo":0,"drive":0,"telemetry":0,"manual":0,"steering":0,"tracks":2,"stats":0,"filter":1,"sharpness":2,
+	"physics_model":0,"vehicle":0,"passengers":0,"cargo":0,"drive":0,"telemetry":0,"manual":0,"steering":0,"tracks":2,"stats":0,"filter":1,"sharpness":2,
 	"vsync":1,"contact":1,"exposure":2,"fov":2,"sens":2,"pad_sens":2,"touch_sens":2,"touch":0,
 	"left":0,"size":2,"opacity":2,"steer":1,"ackermann":4,"return":1,"deadzone":2,"trigger_zone":2,"bumpers":0
 }
@@ -326,6 +327,8 @@ var active_key := ""
 var assist_heading := Label.new()
 var replaced_realism := false
 var assignments_panel: Control
+var device_buttons: Array[Button] = []
+var device_origin: Button
 
 func setup(scene: Node) -> void:
 	lab = scene
@@ -603,6 +606,7 @@ func _build() -> void:
 	preset.item_selected.connect(func(i: int): _profile(i); _apply(); _describe("preset"))
 	scroll = ScrollContainer.new()
 	scroll.follow_focus = true
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var inset := StyleBoxEmpty.new()
 	inset.set_content_margin_all(4)
@@ -622,6 +626,19 @@ func _build() -> void:
 		var list := VBoxContainer.new()
 		pages.append(list)
 		body.add_child(list)
+		if section == "Управление":
+			list.add_child(Print.group_title("Назначения устройств"))
+			var devices := HBoxContainer.new()
+			list.add_child(devices)
+			for label in ["Клавиатура","Мышь","Геймпад","Сенсорный экран"]:
+				var button := Button.new()
+				button.text = label
+				button.size_flags_horizontal = SIZE_EXPAND_FILL
+				button.custom_minimum_size.y = 52
+				button.pressed.connect(_open_device.bind(button,device_buttons.size()))
+				button.focus_entered.connect(_action_help.bind("Назначения устройств сохраняются сразу, отдельно от остальных настроек."))
+				devices.add_child(button)
+				device_buttons.append(button)
 		for group_name in GROUPS[section]:
 			var start := list.get_child_count()
 			var keys: Array = GROUPS[section][group_name]
@@ -648,17 +665,7 @@ func _build() -> void:
 		if section=="Управление" and bindings:
 			list.add_child(Print.group_title("Клавиатура  /  Пешком"))
 			bindings.build(list,info)
-			var assignments_title:=Label.new()
-			assignments_title.text="Назначения устройств: Keyboard / Mouse / Gamepad / Touch"
-			assignments_title.add_theme_font_size_override("font_size",20)
-			assignments_title.add_theme_color_override("font_color",PAPER)
-			list.add_child(assignments_title)
-			var assignments_button:=Button.new()
-			assignments_button.text="Назначения"
-			assignments_button.custom_minimum_size.y=52
-			assignments_button.pressed.connect(func(): hide(); assignments_panel.open())
-			list.add_child(assignments_button)
-	info.custom_minimum_size.y = 68
+	info.custom_minimum_size.y = 72
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_theme_font_size_override("font_size", 17)
 	var note := _box(INK,10)
@@ -672,7 +679,7 @@ func _build() -> void:
 	_build_actions(stack)
 	assignments_panel = preload("res://game/ui/ControlSettingsPanel.gd").new()
 	add_child(assignments_panel)
-	assignments_panel.closed.connect(func(): show(); _section(section_index))
+	assignments_panel.closed.connect(_close_device)
 	assignments_panel.hide()
 	add_child(preview)
 	preview.show_before.connect(_preview_graphics)
@@ -711,6 +718,17 @@ func _build() -> void:
 			row.gui_input.connect(_field_input.bind(row))
 	_build_confirmation()
 	_section(CATEGORIES.size() - 1)
+
+func _open_device(button: Button, index: int) -> void:
+	device_origin = button
+	pad_direction = Vector2i.ZERO
+	held.clear()
+	sheet.hide()
+	assignments_panel.open(index)
+
+func _close_device() -> void:
+	sheet.show()
+	device_origin.grab_focus()
 
 func _field_input(event: InputEvent, option: OptionButton) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -988,6 +1006,9 @@ func _section(index: int) -> void:
 		scroll.ensure_control_visible.call_deferred(remembered)
 		if remembered is Field: _describe(controls.find_key(remembered))
 		return
+	if pages[index].is_ancestor_of(device_buttons[0]):
+		device_buttons[0].grab_focus()
+		return
 	for key in CATEGORIES.values()[index]:
 		if controls.has(key) and not controls[key].disabled:
 			controls[key].grab_focus()
@@ -1116,8 +1137,7 @@ func _assist_summary(mode: int) -> String:
 	return "Включены: " + ", ".join(enabled) if enabled.size() else "Все помощники выключены"
 
 func _describe_mode(mode: int) -> void:
-	info.text = MODE_HINTS[mode] + " Без заметной нагрузки.
-" + _assist_summary(mode)
+	info.text = MODE_HINTS[mode] + " Без заметной нагрузки.\n" + _assist_summary(mode)
 
 func _show_migration() -> void:
 	var notice := Label.new()
@@ -1202,6 +1222,9 @@ func _change(index: int,key: String) -> void:
 	if key == "telemetry":
 		controls.telemetry.select(index)
 		lab.telemetry.set_level(index)
+		return
+	if key == "physics_model":
+		controls[key].select(index)
 		return
 	if key in ["vehicle","passengers","cargo"]:
 		controls[key].select(index)
@@ -1585,7 +1608,7 @@ func _field_at(point: Vector2) -> Field:
 	return null
 
 func _input(event: InputEvent) -> void:
-	if not visible: return
+	if not visible or assignments_panel.visible: return
 	if bindings and bindings.pending!="":
 		get_viewport().set_input_as_handled()
 		bindings.capture(event,info)
@@ -1767,7 +1790,7 @@ func _save() -> void:
 		return
 	confirmation.hide()
 	hide()
-	var reload: bool = lab.vehicle_id != state.vehicle or before.get("passengers",0) != state.passengers or before.get("cargo",0) != state.cargo
+	var reload: bool = before.physics_model != state.physics_model or lab.vehicle_id != state.vehicle or before.get("passengers",0) != state.passengers or before.get("cargo",0) != state.cargo
 	if return_to_shell:
 		closed.emit(reload)
 		return

@@ -4,6 +4,9 @@ const Profiles = preload("LampProfiles.gd")
 const SIZE := Vector2i(320, 224)
 const SCALE := 3.0
 var image := Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
+var main_lamps: Array[bool] = []
+var disabled: Dictionary = {}
+var windows: Image
 var emitters: Array[Vector3] = []
 var halos := MultiMeshInstance3D.new()
 var pavement := ShaderMaterial.new()
@@ -16,6 +19,28 @@ func _pixel(p: Vector3) -> Vector2:
 
 func lamp(p: Vector3, main: bool) -> void:
 	emitters.append(p)
+	main_lamps.append(main)
+
+# Rebuild only on impact. Preserve the shop lighting and all remaining poles.
+func extinguish(index: int) -> void:
+	disabled[index] = true
+	var count := 0
+	for i in emitters.size():
+		if disabled.has(i): continue
+		halos.multimesh.set_instance_transform(count, Transform3D(Basis.IDENTITY, emitters[i]))
+		count += 1
+	halos.multimesh.visible_instance_count = count
+	image = windows.duplicate()
+	_bake_lamps()
+	texture.update(image)
+	image = null
+
+func _bake_lamps() -> void:
+	for i in emitters.size():
+		if not disabled.has(i):
+			_bake_lamp(emitters[i], main_lamps[i])
+
+func _bake_lamp(p: Vector3, main: bool) -> void:
 	var center := _pixel(p)
 	var curve: Array = Profiles.QUAY if main else Profiles.CROSSING
 	var origin := Vector2i(center.round())
@@ -85,6 +110,8 @@ func _shop_fill(pose: Transform3D, hue: Color, power: float) -> void:
 func finish(parent: Node3D, road: ShaderMaterial, stone: StandardMaterial3D, paint: ShaderMaterial) -> void:
 	for light in shop_lights:
 		parent.add_child(light)
+	windows = image.duplicate()
+	_bake_lamps()
 	texture = ImageTexture.create_from_image(image)
 	image = null
 	pavement.shader = preload("pavement_light.gdshader")

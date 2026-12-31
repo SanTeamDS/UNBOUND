@@ -51,6 +51,11 @@ var _rain_ratio := 0.0
 var _local_rain := true
 var target_nodes: Array[PracticeTarget] = []
 var _cells: Dictionary = {}
+# This fixed district has only nine actual road slabs. Keep the exact outer slab
+# collision alive across visual cell culling so a struck prop never loses its floor.
+# No architecture/visual instances are retained, and the central training cell
+# is intentionally excluded from this cache.
+var _retained_road_support: Dictionary = {}
 var _desired: Dictionary = {}
 var _pending: Array[Vector2i] = []
 var _cell := Vector2i(999,999)
@@ -70,19 +75,24 @@ var _max_build_ms := 0.0
 var _level_name := "Riverside Works · Dock District"
 var _surface_textures: Array[Texture2D] = []
 
-func setup(owner_player: Node3D) -> void:
+func setup(owner_player: Node3D, on_course := false) -> void:
 	if _initialized:
 		player = owner_player
 		return
 	player = owner_player
 	stream_focus = owner_player
 	_init_resources()
-	district=DISTRICT.new();add_child(district);district.setup(player)
+	district=DISTRICT.new();add_child(district);district.setup(player,on_course)
 	district.cover.plaza = _meshes.plaza
 	district.cover.dry_plaza = district.cover.plaza_tiles.duplicate()
 	_meshes.plaza.material = district.cover.dry_plaza
 	district.cover.setup_course(_meshes,_materials)
 	_initialized = true
+	if on_course:
+		# The surrounding track already supplies the ground and wheel support.
+		_build_cell(Vector2i.ZERO)
+		set_process(false)
+		return
 	_cell = _get_cell(player.global_position) if is_instance_valid(player) else Vector2i.ZERO
 	_forecast_cell = _cell
 	_request_cells(_cell,_forecast_cell)
@@ -154,6 +164,11 @@ func _request_cells(center: Vector2i, forecast: Vector2i) -> void:
 			var item: Dictionary = _cells[id]
 			var node: Node3D = item.node
 			for t in item.targets: target_nodes.erase(t)
+			if id != Vector2i.ZERO:
+				var slab := node.get_node("RoadSupport") as StaticBody3D
+				slab.reparent(self,true)
+				slab.name = "RetainedRoadSupport_%d_%d" % [id.x,id.y]
+				_retained_road_support[id] = slab
 			remove_child(node)
 			node.queue_free()
 			_cells.erase(id)
@@ -177,6 +192,7 @@ func get_stats() -> Dictionary:
 	return {
 		"level": _level_name, "district_batches":district.batches, "district_instances":district.pieces, "district_shapes":district.touches, "loose_props":district.props, "resident_cells": _cells.size(),
 		"registered_cells": (GRID_RADIUS * 2 + 1) * (GRID_RADIUS * 2 + 1),
+		"retained_road_slabs":_retained_road_support.size(),"physical_road_slabs":_cells.size()+_retained_road_support.size(),
 		"pending_cells": _pending.size(), "peak_resident_cells": _peak_cells,
 		"geometry_nodes": geometry, "logical_mesh_instances": mesh_instances,
 		"collision_shapes": collisions, "shared_meshes": _meshes.size()+1,
@@ -306,14 +322,22 @@ func _build_cell(id: Vector2i) -> void:
 	var body := StaticBody3D.new()
 	body.name = "StaticCollisions"; body.collision_layer = 1; body.collision_mask = 0
 	cell.add_child(body)
-	var road := StaticBody3D.new()
-	road.name = "RoadSupport";road.collision_layer = STATIC_MASK|ROAD_SUPPORT_MASK;road.collision_mask=0
-	road.set_meta("surface","dry")
-	cell.add_child(road)
+	var road: StaticBody3D
+	var reuse_slab := _retained_road_support.has(id)
+	if reuse_slab:
+		road = _retained_road_support[id]
+		_retained_road_support.erase(id)
+		road.reparent(cell,true)
+		road.name = "RoadSupport"
+	else:
+		road = StaticBody3D.new()
+		road.name = "RoadSupport";road.collision_layer = STATIC_MASK|ROAD_SUPPORT_MASK;road.collision_mask=0
+		road.set_meta("surface","dry")
+		cell.add_child(road)
 	var batch: Dictionary = {}
 	var targets: Array = []
 	# Shared unit box, exactly abutting floor slabs. Collision top y=0.
-	_box(batch,road,"plaza" if id == Vector2i.ZERO else "road",Vector3(0,-0.2,0),Vector3(CELL_SIZE,0.4,CELL_SIZE),true)
+	_box(batch,road,"plaza" if id == Vector2i.ZERO else "road",Vector3(0,-0.2,0),Vector3(CELL_SIZE,0.4,CELL_SIZE),not reuse_slab)
 	if id == Vector2i.ZERO:
 		_training(batch,body,cell,targets,road)
 		_contacts.bake(batch,targets,district.cover.footprints)
@@ -414,6 +438,26 @@ func _lamp(batch: Dictionary, body: StaticBody3D, x: float, z: float, inward: fl
 	_box(batch,body,"rail",Vector3(x+inward*0.42,3.40,z),Vector3(0.84,0.095,0.095))
 	_box(batch,body,"frame",Vector3(x+inward*0.83,3.38,z),Vector3(0.35,0.14,0.42))
 	_box(batch,body,"white",Vector3(x+inward*0.83,3.302,z),Vector3(0.29,0.025,0.35))
+
+func add_street_samples(practice: Node3D) -> void:
+	# Earlier street kit, displayed alongside the current Riverside models.
+	var body := StaticBody3D.new()
+	body.name = "StreetSamples"
+	body.collision_layer = STATIC_MASK
+	body.collision_mask = 0
+	practice.add_child(body)
+	var batch := {}
+	_planter(batch,body,-27,-6)
+	_lamp(batch,body,-30,-6,1)
+	_tree(batch,body,-30,-12)
+	for key in batch:
+		for pose:Transform3D in batch[key]:
+			var visual := MeshInstance3D.new()
+			visual.mesh = _meshes[key]
+			visual.transform = pose
+			body.add_child(visual)
+	practice.label("Клумба",Vector3(-27,1.35,-6),.004,16)
+	practice.label("Столб",Vector3(-30,2,-6),.004,16)
 
 func _street(batch: Dictionary, body: StaticBody3D, id: Vector2i) -> void:
 	# Two traversable streets cross every cell; curb is paint rather than a collision seam.

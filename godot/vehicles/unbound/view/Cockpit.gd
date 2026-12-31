@@ -17,13 +17,23 @@ var strip := MultiMesh.new()
 var bars: Array[MeshInstance3D] = []
 var finishes := {}
 var clock := 0.0
+var _cabin: MeshInstance3D
+var _full: Mesh
+var _front: Mesh
+var _rear: AABB
 
 func setup(vehicle: RigidBody3D, windows: StandardMaterial3D, shell: MeshInstance3D) -> void:
 	car = vehicle
 	glass = windows
 	shell_mesh = shell
 	body_lod = shell.lod_bias
-	add_child(CABIN.instantiate())
+	var interior := CABIN.instantiate()
+	add_child(interior)
+	_cabin = interior.get_node_or_null("Cabin")
+	if _cabin and _cabin.mesh.has_meta("driver_front"):
+		_full = _cabin.mesh
+		_front = _full.get_meta("driver_front")
+		_rear = _full.get_meta("driver_rear_bounds")
 	var column := Node3D.new()
 	add_child(column)
 	column.position = Vector3(-0.3471, 0.94251, 0.00881)
@@ -109,6 +119,24 @@ func _label(at: Vector3, scale_px: float) -> Label3D:
 	label.modulate = Color(0.75,1,1.3)
 	label.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return label
+
+# Only World opts in. Its mirrors exclude the vehicle and its reflection
+# probe sees scenery only. Test the whole discarded region in camera space.
+func update_driver_view(eye: Camera3D) -> void:
+	if not _front:
+		return
+	var target := _full
+	if eye and eye.is_current() and glass and glass.albedo_color.a < 0.3:
+		var local := eye.get_camera_transform().affine_inverse() * _cabin.get_global_transform_interpolated()
+		var behind: AABB = local * _rear
+		# Positive Z is behind the eye. Hysteresis stays on the safe side.
+		if behind.position.z > (0.01 if _cabin.mesh == _front else 0.035):
+			target = _front
+	if target != _cabin.mesh:
+		_cabin.mesh = target
+		if instruments.visible:
+			for i in finishes[_cabin]:
+				_cabin.set_surface_override_material(i, finishes[_cabin][i])
 
 func _process(dt: float) -> void:
 	# DriveCamera already signals cabin entry by changing this vehicle's glass.

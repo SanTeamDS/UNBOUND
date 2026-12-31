@@ -17,4 +17,6 @@ func _init() -> void:
     assert(panel.has_method("_edit_touch"), "assignments entry must expose touch layout editing")
     var tuning_script := preload("res://lab/VehicleTuning.gd")
     assert(tuning_script != null, "VehicleTuning must remain loadable")
+    panel.free()
+    profile.free()
     quit()

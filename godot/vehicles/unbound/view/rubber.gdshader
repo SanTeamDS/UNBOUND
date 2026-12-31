@@ -18,12 +18,16 @@ void fragment() {
 	ROUGHNESS = 0.59+0.19*tread-0.13*ring;
 	float footprint = length(fwidth(wheel));
 	if (surface_detail > 0) {
-		float theta = atan(wheel.y,wheel.z);
-		float block = abs(sin(36.0*theta + 29.0*abs(wheel.x)));
-		float cut = tread * (1.0-smoothstep(0.05,0.28,block)) *
-			(1.0-smoothstep(0.001,0.006,footprint));
-		ALBEDO *= 1.0 - 0.47 * cut;
-		if (surface_detail == 2) {
+		// At these cutoffs the filtered contribution is exactly zero.
+		// Keep all derivatives above the non-uniform branches.
+		if (tread > 0.0 && footprint < 0.006) {
+			float theta = atan(wheel.y,wheel.z);
+			float block = abs(sin(36.0*theta + 29.0*abs(wheel.x)));
+			float cut = tread * (1.0-smoothstep(0.05,0.28,block)) *
+				(1.0-smoothstep(0.001,0.006,footprint));
+			ALBEDO *= 1.0 - 0.47 * cut;
+		}
+		if (surface_detail == 2 && footprint*160.0 < 0.48) {
 			ROUGHNESS += 0.19 * fleck(wheel*160.0, footprint*160.0);
 		}
 	}

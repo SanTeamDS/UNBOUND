@@ -33,7 +33,20 @@ func go()->void:
 	var wall:=top(0.,-1.7,ROAD)
 	check("vault wall excluded from wheel support",has_surface(wall) and absf(wall.position.y)<.01,wall.get("position"))
 	var props:=get_nodes_in_group("district_loose_prop")
-	check("all 12 physical furniture items",props.size()==12,props.size())
+	check("all 22 physical furniture items",props.size()==22,props.size())
+	var bikes:=0;var stack_crates:=0;var pallets:=0
+	for p in props:
+		bikes+=int(p.kind=="bike" and p.name.begins_with("bike_"))
+		stack_crates+=int(p.kind=="crate" and p.name.begins_with("pallet_crate_"))
+		pallets+=int(p.kind=="pallet" and p.name.begins_with("pallet_"))
+	check("two original bikes converted once",bikes==2,bikes)
+	check("six individual pallet crates",stack_crates==6,stack_crates)
+	check("two original independent physical pallets",pallets==2,pallets)
+	var lamps:=get_nodes_in_group("district_breakaway_lamp")
+	check("six separately anchored physical streetlamps",lamps.size()==6,lamps.size())
+	for post in lamps:
+		check("intact lamp is not a light prop "+post.name,post.freeze and post.collision_layer==1 and not post.is_in_group("foot_pushable"),post.collision_layer)
+	check("exact foot pushable furniture inventory",get_nodes_in_group("foot_pushable").size()==22,get_nodes_in_group("foot_pushable").size())
 	for p in props:
 		check("prop has exclusive bit8 "+p.name,p.collision_layer==8,p.collision_layer)
 	var c:RigidBody3D=d.get_node("cone_03")

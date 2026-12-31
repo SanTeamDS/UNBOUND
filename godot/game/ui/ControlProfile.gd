@@ -13,7 +13,7 @@ const PAD_AXIS_MAX := 31
 
 const PATH := "user://controls.cfg"
 const ACTIONS := ["accelerate", "brake", "steer_left", "steer_right", "handbrake", "jump", "interact", "camera", "lights", "pause", "map", "radial", "reset", "view"]
-const LABELS := {"accelerate":"Газ / вперёд", "brake":"Тормоз / назад", "steer_left":"Руль влево", "steer_right":"Руль вправо", "handbrake":"Ручник", "jump":"Прыжок", "interact":"Взаимодействие", "camera":"Камера", "lights":"Фары", "pause":"Пауза"}
+const LABELS := {"accelerate":"Газ / вперёд", "brake":"Тормоз / назад", "steer_left":"Руль влево", "steer_right":"Руль вправо", "handbrake":"Ручник", "jump":"Прыжок", "interact":"Взаимодействие", "camera":"Камера", "lights":"Фары", "pause":"Пауза", "map":"Карта", "radial":"Круговое меню", "reset":"Вернуть автомобиль", "view":"Сменить вид"}
 const DEFAULT_KEYS := {"accelerate":KEY_W, "brake":KEY_S, "steer_left":KEY_A, "steer_right":KEY_D, "handbrake":KEY_SPACE, "jump":KEY_SPACE, "interact":KEY_E, "camera":KEY_V, "lights":KEY_L, "pause":KEY_ESCAPE, "map":KEY_T, "radial":KEY_TAB, "reset":KEY_BACKSPACE, "view":KEY_V}
 const DEFAULT_PAD := {"accelerate": {"kind":"axis", "axis":JOY_AXIS_TRIGGER_RIGHT, "sign":1}, "brake": {"kind":"axis", "axis":JOY_AXIS_TRIGGER_LEFT, "sign":1}, "steer_left": {"kind":"axis", "axis":JOY_AXIS_LEFT_X, "sign":-1}, "steer_right": {"kind":"axis", "axis":JOY_AXIS_LEFT_X, "sign":1}, "handbrake": {"kind":"button", "button":JOY_BUTTON_A}, "jump": {"kind":"button", "button":JOY_BUTTON_A}, "interact": {"kind":"button", "button":JOY_BUTTON_Y}, "camera": {"kind":"button", "button":JOY_BUTTON_BACK}, "lights": {"kind":"button", "button":JOY_BUTTON_DPAD_UP}, "pause": {"kind":"button", "button":JOY_BUTTON_START}, "map": {"kind":"button", "button":JOY_BUTTON_DPAD_DOWN}, "radial": {"kind":"button", "button":JOY_BUTTON_BACK}, "reset": {"kind":"button", "button":JOY_BUTTON_LEFT_STICK}, "view": {"kind":"button", "button":JOY_BUTTON_RIGHT_STICK}}
 const TOUCH_DEFAULTS := {"accelerate": {"position":Vector2(.90,.82),"size":1.0,"alpha":.76}, "brake": {"position":Vector2(.78,.82),"size":1.0,"alpha":.76}, "steer_left": {"position":Vector2(.10,.82),"size":1.0,"alpha":.76}, "steer_right": {"position":Vector2(.20,.82),"size":1.0,"alpha":.76}, "handbrake": {"position":Vector2(.67,.84),"size":1.0,"alpha":.76}, "jump": {"position":Vector2(.90,.62),"size":1.0,"alpha":.76}, "interact": {"position":Vector2(.80,.62),"size":1.0,"alpha":.76}}
@@ -63,7 +63,7 @@ func load_profile() -> void:
         if pad_value is Dictionary:
             pad[action] = pad_value
         var touch_value = cfg.get_value("touch", action, touch.get(action, {}))
-        if touch_value is Dictionary:
+        if action in TOUCH_DEFAULTS and touch_value is Dictionary:
             touch[action] = touch_value
     mouse_sensitivity = float(cfg.get_value("mouse", "sensitivity", mouse_sensitivity))
     look_sensitivity = float(cfg.get_value("mouse", "look_sensitivity", look_sensitivity))
@@ -105,6 +105,7 @@ func _sanitize_pad(action: String, value: Variant) -> Dictionary:
     var fallback: Dictionary = DEFAULT_PAD.get(action, {}).duplicate()
     if not value is Dictionary:
         return fallback
+    if value.is_empty(): return {}
     var kind := str(value.get("kind", fallback.get("kind", "")))
     if kind == "button":
         return {"kind":"button", "button":_finite_int(value.get("button", fallback.get("button", 0)), int(fallback.get("button", 0)), 0, PAD_BUTTON_MAX)}
@@ -116,7 +117,7 @@ func _sanitize_pad(action: String, value: Variant) -> Dictionary:
 
 func sanitize_profile() -> void:
     for action in ACTIONS:
-        keys[action] = _finite_int(keys.get(action, -1), -1, -1, 65535)
+        keys[action] = _finite_int(keys.get(action, -1), -1, -1, KEY_CODE_MASK)
         pad[action] = _sanitize_pad(action, pad.get(action, {}))
         if TOUCH_DEFAULTS.has(action):
             touch[action] = _sanitize_touch(action, touch.get(action, {}))

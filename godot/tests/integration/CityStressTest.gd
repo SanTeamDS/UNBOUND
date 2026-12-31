@@ -11,7 +11,7 @@ func run() -> void:
 	if not paused or world.radial.labels.back() != "Стресс-тест":
 		quit(1)
 		return
-	world.radial.choose(3)
+	world.radial.choose(world.MAPS.size())
 	await scene_changed
 	var test = current_scene
 	for tick in 220: await physics_frame

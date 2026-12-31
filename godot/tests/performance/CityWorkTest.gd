@@ -34,7 +34,21 @@ func _run() -> void:
 	WorkerThreadPool.wait_for_task_completion(lap_id)
 	var same := drops.buffer == expected and drops.start_state == initial and drops.end_state == rng.state
 	var stats := lap.row == {"frames":5, "fps":5000.0/60.0, "p50_ms":6.0,
-			"p95_ms":40.0, "p99_ms":40.0, "max_ms":40.0, "over_33_ms":1}
+			"p95_ms":40.0, "p99_ms":40.0, "max_ms":40.0, "over_33_ms":1,
+			"min_fps":25.0, "max_fps":500.0, "low_0_1_fps":25.0}
+	lap.samples.resize(2000)
+	lap.samples.fill(10.0)
+	lap.samples[7] = 40.0
+	lap.samples[1234] = 60.0
+	lap.calculate()
+	stats = stats and lap.row.low_0_1_fps == 20.0
+	var graphs := preload("res://game/stress/StressGraphs.gd").new()
+	graphs.add_frame(10.0)
+	graphs.add_frame(30.0)
+	graphs.flush()
+	graphs.flush()
+	stats = stats and graphs.history.size() == 1 and graphs.history[0] == Vector2(50, 30)
+	graphs.free()
 	var rain = _start_rain()
 	rain._batch(Rain.SPRAY, 112)
 	rain._batch(Rain.FALL, Rain.FALL_COUNT)

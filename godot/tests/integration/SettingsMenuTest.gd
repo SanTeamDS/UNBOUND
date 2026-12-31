@@ -68,6 +68,39 @@ func run() -> void:
 	key(KEY_ESCAPE)
 	await process_frame
 	await process_frame
+	menu._section(menu.CATEGORIES.keys().find("Управление"))
+	await process_frame
+	var editor = menu.assignments_panel
+	menu.device_buttons[0].pressed.emit()
+	var profile = editor.profile
+	var old_key: int = profile.keys.accelerate
+	var old_pad: Dictionary = profile.pad.brake.duplicate()
+	var old_touch: Dictionary = profile.touch.jump.duplicate()
+	editor._capture_key("accelerate")
+	key(KEY_J)
+	check(profile.keys.accelerate == KEY_J and not menu.sheet.visible, "Capture keyboard in modal editor")
+	editor._set_mode(2)
+	editor._capture_gamepad("brake")
+	key(KEY_F)
+	check(editor.capture_action == "brake", "Ignore keys during pad capture")
+	pad(JOY_BUTTON_A)
+	check(profile.pad.brake.get("button",-1) == JOY_BUTTON_A, "Capture pad before UI accept")
+	editor._set_mode(0)
+	editor._edit_touch("jump")
+	editor.body.get_child(1).get_child(1).value = .42
+	editor.body.get_child(5).pressed.emit()
+	profile.reset_defaults(false)
+	profile.load_profile()
+	check(is_equal_approx(profile.touch.jump.position.x,.42) and profile.keys.accelerate == KEY_J and profile.pad.brake.get("button",-1)==JOY_BUTTON_A,"Reload device settings")
+	profile.keys.accelerate = old_key
+	profile.pad.brake = old_pad
+	profile.touch.jump = old_touch
+	profile.save_profile()
+	key(KEY_ESCAPE)
+	check(menu.sheet.visible and not editor.visible,"Escape returns to settings")
+	menu._section(menu.CATEGORIES.size()-1)
+	menu.preset.grab_focus()
+	await process_frame
 	var original: Dictionary = menu.state.duplicate()
 	var water: float = lab.road_water
 	var lights: bool = lab.headlights
@@ -140,7 +173,7 @@ func run() -> void:
 	if paused: menu._cancel()
 	key(KEY_ESCAPE)
 	check(not menu.confirmation.visible, "Confirmation stays closed on reopen")
-	for i in 4: key(KEY_DOWN)
+	for i in 5: key(KEY_DOWN)
 	key(KEY_ENTER)
 	await process_frame
 	await process_frame

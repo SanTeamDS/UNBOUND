@@ -49,6 +49,29 @@ func run() -> void:
 	tap(m.tabs.get_child(sound).get_global_rect().get_center())
 	for i in 3: await process_frame
 	check(m.pages[sound].visible and m.tabs.get_child(sound).button_pressed,"Tap changes tab")
+	var width: float = m.pages[sound].size.x
+	for section in ["Автомобиль", "Управление"]:
+		var index: int = m.CATEGORIES.keys().find(section)
+		tap(m.tabs.get_child(index).get_global_rect().get_center())
+		for i in 4: await process_frame
+		check(m.pages[index].size.x == width, "Stable list width " + section)
+		if section == "Автомобиль":
+			var viewport_rect: Rect2 = m.scroll.get_global_rect()
+			m.controls.drive.grab_focus()
+			for i in 4: await process_frame
+			check(m.scroll.get_global_rect() == viewport_rect, "Drive help keeps list height")
+	var panel = m.assignments_panel
+	for device in 4:
+		tap(m.device_buttons[device].get_global_rect().get_center())
+		await process_frame
+		check(panel.is_visible_in_tree() and panel.mode == [1,3,2,0][device] and not m.sheet.visible,"Device editor " + str(device))
+		if device in [0,2]:
+			check(panel.body.get_child_count() >= panel.profile.ACTIONS.size()+1,"Full action list")
+		tap(panel.back_button.get_global_rect().get_center())
+		await process_frame
+		check(m.sheet.is_visible_in_tree() and m.device_buttons[device].has_focus(),"Return to device button")
+	tap(m.tabs.get_child(sound).get_global_rect().get_center())
+	for i in 3: await process_frame
 	var area: Rect2 = m.controls.engine_volume.get_global_rect()
 	tap(area.get_center(),Vector2(-area.size.x*.47,0))
 	check(m.state.engine_volume==0 and not m.picker.visible,"Horizontal drag sets volume")

@@ -56,8 +56,8 @@ func run() -> void:
 	await ticks(80)
 	check_desktop(host)
 	host.menu._change(3,"weather")
-	for index in [1,2,0]:
-		key(KEY_C)
+	for index in [1,2,3,0]:
+		key(host.control_profile.DEFAULT_KEYS.interact)
 		await ticks(300)
 		check(host.session.state=="drive" and host.driver.enabled,"entry before %d"%index)
 		check(not host.controls.is_processing_input() and (OS.has_feature("mobile") or not host.driver.buttons.visible),"driving input ownership")
@@ -70,7 +70,7 @@ func run() -> void:
 		check(host.session.state=="drive" and host.session.car.get_driver_owner()==host.session and host.driver.enabled,"driver retained")
 		check(host.car.wheels.all(func(w):return w.grounded) and host.car.road_mask==32,"wheel support")
 		check(host.menu.state.weather==3 and host.car.water_map==(host.city.district.water_map if index==0 else host.get_node("WetRoad").basins),"rain and water map")
-		key(KEY_C)
+		key(host.control_profile.DEFAULT_KEYS.interact)
 		await ticks(205)
 		check(host.session.state=="foot" and host.player.grounded and not host.driver.enabled,"exit on %d"%index)
 		check_desktop(host)
@@ -79,7 +79,7 @@ func run() -> void:
 		host.radial.choose(2)
 		check(host.radial.page==6 and paused,"radial map picker")
 		host.radial.close()
-	for index in [2,1,0]:
+	for index in [2,3,1,0]:
 		host.select_map(index)
 		await ticks(50)
 		check(host.session.state=="foot" and host.player.grounded and host.session.near_door(),"foot spawn %d"%index)

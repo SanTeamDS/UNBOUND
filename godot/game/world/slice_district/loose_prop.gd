@@ -4,7 +4,9 @@ extends RigidBody3D
 static var _unit_box:BoxMesh
 static var _caps:Dictionary={}
 static var _hulls:Dictionary={}
+static var _cone_taper:ConvexPolygonShape3D
 var home:=Transform3D.IDENTITY
+var _district_origin := Vector3.ZERO
 var kind:=""
 var _reset_wanted:=false
 func _shape(shape:Shape3D,at:Vector3)->void:
@@ -26,15 +28,31 @@ func _section(y:float,h:float,bot:float,top:float,m:Material,solid:bool)->void:
 				var u:=float(i)*TAU/12;pts.append(Vector3(sin(u)*bot,-h*.5,cos(u)*bot));pts.append(Vector3(sin(u)*top,h*.5,cos(u)*top))
 			var shape:=ConvexPolygonShape3D.new();shape.points=pts;_hulls[key]=shape
 		_shape(_hulls[key],Vector3(0,y+h*.5,0))
-func initialize(variety:String,place:Vector3,palette:Dictionary)->void:
+func initialize_capture(variety:String,pose:Transform3D,weight:float)->void:
+	var parent := get_parent_node_3d()
+	_district_origin = parent.global_position if parent else Vector3.ZERO
 	kind=variety;add_to_group("district_loose_prop");collision_layer=8;collision_mask=1|2|8|16;continuous_cd=true
-	position=place;home=global_transform;can_sleep=true;linear_damp=.18;angular_damp=.40
+	if kind in ["cone","crate","bike","bin","pallet"]:add_to_group("foot_pushable")
+	transform=pose;home=global_transform;can_sleep=true;linear_damp=.18;angular_damp=.40;mass=weight
 	var pm:=PhysicsMaterial.new();pm.friction=.68;pm.bounce=.06;physics_material_override=pm
+
+func initialize(variety:String,place:Vector3,palette:Dictionary)->void:
+	initialize_capture(variety,Transform3D(Basis.IDENTITY,place),2.2 if variety=="cone" else (13.5 if variety=="bin" else 7.8))
 	match kind:
 		"cone":
 			mass=2.2
 			_part(Vector3(0,.033,0),Vector3(.38,.066,.38),palette.base,true)
-			_section(.066,.201,.153,.102,palette.red,true);_section(.267,.096,.102,.077,palette.stripe,true);_section(.363,.147,.077,.037,palette.red,true)
+			# The three adjacent visual frusta share one exact convex taper.
+			# Four original 12-point rings retain the real exterior; no shape seam
+			# or redundant contact at the two cosmetic colour boundaries.
+			_section(.066,.201,.153,.102,palette.red,false);_section(.267,.096,.102,.077,palette.stripe,false);_section(.363,.147,.077,.037,palette.red,false)
+			if not _cone_taper:
+				var points:=PackedVector3Array()
+				for ring in [Vector2(.066,.153),Vector2(.267,.102),Vector2(.363,.077),Vector2(.510,.037)]:
+					for i in range(12):
+						var a:=float(i)*TAU/12;points.append(Vector3(sin(a)*ring.y,ring.x-.288,cos(a)*ring.y))
+				_cone_taper=ConvexPolygonShape3D.new();_cone_taper.points=points
+			_shape(_cone_taper,Vector3(0,.288,0))
 		"bin":
 			mass=13.5
 			_part(Vector3(0,.49,0),Vector3(.62,.87,.54),palette.quay,true)
@@ -53,5 +71,6 @@ func initialize(variety:String,place:Vector3,palette:Dictionary)->void:
 func reset_home()->void:
 	_reset_wanted=true;sleeping=false
 func _integrate_forces(state:PhysicsDirectBodyState3D)->void:
-	if _reset_wanted or state.transform.origin.y < -3.0 or absf(state.transform.origin.x)>59.8 or absf(state.transform.origin.z)>59.8:
+	var local := state.transform.origin - _district_origin
+	if _reset_wanted or local.y < -3.0 or absf(local.x)>59.8 or absf(local.z)>59.8:
 		state.transform=home;state.linear_velocity=Vector3.ZERO;state.angular_velocity=Vector3.ZERO;_reset_wanted=false

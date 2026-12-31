@@ -13,6 +13,11 @@ var overlap_queries:=0
 var scans:=0
 var sample_us:Array[int]=[]
 var sample_q:Array[int]=[]
+# Sensor clients can be any physical actor implementing its original probe
+# contract, not just PlayerController. Door semantics belong to the hit node.
+static func _is_door_parkour_surface(collider: Variant) -> bool:
+	return collider is Node and is_instance_valid(collider) and (collider.is_in_group("push_door_leaf") or collider.is_in_group("door_parkour_excluded"))
+
 func _probe(p,a:Vector3,b:Vector3,broad:bool=false)->Dictionary:
 	if meter:
 		if broad:broad_rays+=1
@@ -74,16 +79,16 @@ func _scan(p,dir:Vector3)->Dictionary:
 		for h in [1.32,.93,1.76]:
 			var o:=pos+Vector3.UP*float(h)
 			var r:Dictionary=_probe(p,o,o+aim*SCAN_RADIUS,true)
-			if not r.is_empty() and absf(r.normal.y)<.43 and r.normal.dot(aim)<-.26:face=r;break
+			if not r.is_empty() and not _is_door_parkour_surface(r.get("collider")) and absf(r.normal.y)<.43 and r.normal.dot(aim)<-.26:face=r;break
 		if face.is_empty():
 			# Thin shelves need not have an uninterrupted chest-height wall.
 			for d in [.43,.70]:
 				var s:=pos+aim*float(d)
 				var lid:Dictionary=_probe(p,s+Vector3.UP*2.52,s+Vector3.UP*.80,true)
-				if lid.is_empty() or lid.normal.y<.75:continue
+				if lid.is_empty() or _is_door_parkour_surface(lid.get("collider")) or lid.normal.y<.75:continue
 				var o:=Vector3(pos.x,lid.position.y-.035,pos.z)
 				var r:Dictionary=_probe(p,o,o+aim*(float(d)+.03),true)
-				if not r.is_empty() and absf(r.normal.y)<.43 and r.normal.dot(aim)<-.26:face=r;break
+				if not r.is_empty() and not _is_door_parkour_surface(r.get("collider")) and absf(r.normal.y)<.43 and r.normal.dot(aim)<-.26:face=r;break
 		if face.is_empty():continue
 		if not scanned_chains:
 			if is_instance_valid(p.rig) and p.rig.has_method("get_air_grip_chains"):chains=p.rig.get_air_grip_chains()
@@ -105,38 +110,39 @@ func _scan(p,dir:Vector3)->Dictionary:
 			if not best.is_empty() and not _pads_can_meet_pair(chains,edge,into,lateral):continue
 			var probe:=edge+into*.055
 			var top:Dictionary=_probe(p,Vector3(probe.x,highest+.10,probe.z),Vector3(probe.x,pos.y+.72,probe.z))
-			if top.is_empty() or top.normal.y<.74 or top.position.y+.02<face.position.y:continue
+			if top.is_empty() or _is_door_parkour_surface(top.get("collider")) or top.normal.y<.74 or top.position.y+.02<face.position.y:continue
 			edge.y=top.position.y
 			# Require a real front at the same lip. A chest-height face must
 			# not authorize a roof/setback ledge that doesn't join that face.
 			var lip:Dictionary=_probe(p,edge-into*.10-Vector3.UP*.04,edge+into*.11-Vector3.UP*.04)
-			if lip.is_empty() or lip.normal.dot(into)>-.7:continue
+			if lip.is_empty() or _is_door_parkour_surface(lip.get("collider")) or lip.normal.dot(into)>-.7:continue
 			if absf((lip.position-edge).dot(into))>.08:continue
 			edge+=into*(lip.position-edge).dot(into)
 			if lip.rid!=top.rid:
 				# Separate trim/cap colliders may form one actual lip. Verify
 				# continuous front at the top, rather than accepting a gap.
 				var seam:=_probe(p,edge-into*.075-Vector3.UP*.009,edge+into*.065-Vector3.UP*.009)
-				if seam.is_empty() or seam.normal.dot(into)>-.55 or absf((seam.position-edge).dot(into))>.028:continue
+				if seam.is_empty() or _is_door_parkour_surface(seam.get("collider")) or seam.normal.dot(into)>-.55 or absf((seam.position-edge).dot(into))>.028:continue
 			var anchors:Array[Vector3]=[]
 			var anchor_owners:Array=[]
+			var anchor_shapes:Array[int]=[]
 			for half in [.183,.12]:
-				anchors.clear();anchor_owners.clear()
+				anchors.clear();anchor_owners.clear();anchor_shapes.clear()
 				for sign_x in [-1.,1.]:
 					var a:=edge+lateral*(float(half)*float(sign_x))+into*.037
 					var t:Dictionary=_probe(p,a+Vector3.UP*.125,a-Vector3.UP*.085)
-					if t.is_empty() or t.normal.y<.74 or absf(t.position.y-edge.y)>.055:break
+					if t.is_empty() or _is_door_parkour_surface(t.get("collider")) or t.normal.y<.74 or absf(t.position.y-edge.y)>.055:break
 					if t.rid!=top.rid:
 						var at_lip:=a-into*.037
 						var f:=_probe(p,at_lip-into*.075-Vector3.UP*.025,at_lip+into*.085-Vector3.UP*.025)
-						if f.is_empty() or f.normal.dot(into)>-.55 or absf((f.position-at_lip).dot(into))>.055:break
+						if f.is_empty() or _is_door_parkour_surface(f.get("collider")) or f.normal.dot(into)>-.55 or absf((f.position-at_lip).dot(into))>.055:break
 					a.y=t.position.y+.009
 					# Reject a railing/overhang lying directly in the hand path.
 					var sh:Vector3=chains[anchors.size()].shoulder
 					var via:=a-into*.055+Vector3.UP*.035
 					var block:Dictionary=_probe(p,sh,via)
 					if not block.is_empty():break
-					anchors.append(a);anchor_owners.append(t.collider)
+					anchors.append(a);anchor_owners.append(t.collider);anchor_shapes.append(int(t.shape))
 				if anchors.size()==2:break
 			if anchors.size()!=2:continue
 			var slack:=INF
@@ -166,13 +172,13 @@ func _scan(p,dir:Vector3)->Dictionary:
 					# onto the top so a grazing normal can't miss a real rim.
 					var m:=witness[i]+into*.005
 					var actual:=_probe(p,m+Vector3.UP*.045,m-Vector3.UP*.045)
-					if actual.is_empty() or actual.normal.y<.74 or absf(actual.position.y-m.y)>.020:
+					if actual.is_empty() or _is_door_parkour_surface(actual.get("collider")) or actual.normal.y<.74 or absf(actual.position.y-m.y)>.020:
 						contact=false;break
 			var weight:=smoothstep(-ARM_PREVIEW,-.045,slack)
 			# Central preview remains the stable target on a straight wall. A
 			# real catch on an adjacent offset/face ALWAYS beats that preview.
 			# Do not reserve an option for a future frame or raise the arms' reach.
 			if best.is_empty() or contact:
-				best={"point":edge,"into":into,"left":anchors[0],"right":anchors[1],"margin":slack,"tip_error":tip_dist,"weight":weight,"caught":false,"distance":dist,"height":edge.y-pos.y,"owner":top.collider,"anchor_owners":anchor_owners.duplicate(),"face_owner":lip.collider,"can_grip":contact}
+				best={"point":edge,"into":into,"left":anchors[0],"right":anchors[1],"margin":slack,"tip_error":tip_dist,"weight":weight,"caught":false,"distance":dist,"height":edge.y-pos.y,"owner":top.collider,"owner_shape":int(top.shape),"anchor_owners":anchor_owners.duplicate(),"anchor_shapes":anchor_shapes.duplicate(),"face_owner":lip.collider,"face_shape":int(lip.shape),"can_grip":contact}
 				if contact:return best
 	return best

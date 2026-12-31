@@ -77,6 +77,8 @@ func run() -> void:
 	floor_body.set_meta("surface", "dry")
 	floor_body.add_child(collision)
 	root.add_child(floor_body)
+	# Account for project autoloads, including ControlProfile.
+	var initial_children := root.get_children()
 	for cycle in 2:
 		var course := COURSE.instantiate()
 		root.add_child(course)
@@ -113,7 +115,7 @@ func run() -> void:
 		course.queue_free()
 		await physics_frame
 		await physics_frame
-		check(root.get_child_count() == 1, "Course left nodes in tree")
+		check(root.get_children() == initial_children, "Course left nodes in tree")
 		for x in [-16, -8, 0, 8, 16, 26, 36, 46, 56, 66]:
 			probe(x, -64)
 		probe(76, -60.4)

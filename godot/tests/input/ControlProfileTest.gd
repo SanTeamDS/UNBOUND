@@ -16,4 +16,5 @@ func _init() -> void:
     profile.set_pad_axis("steer_right", JOY_AXIS_RIGHT_X, 1)
     assert(int(profile.pad["steer_right"]["axis"]) == JOY_AXIS_RIGHT_X, "right stick axis must be persisted")
     profile.reset_defaults(false)
+    profile.free()
     quit()

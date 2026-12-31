@@ -303,7 +303,7 @@ func submit(c: Dictionary) -> void:
 			else:
 				hint("No clear path to driver door")
 		if state=="foot":
-			p.set_controls(c.move,c.look_delta,c.sprint,c.jump_pressed,c.parkour_pressed,c.aim,c.attack_pressed,c.weapon_mode)
+			p.set_controls(c.move,c.look_delta,c.sprint,c.jump_pressed,c.parkour_pressed,c.aim,c.attack_pressed,c.weapon_mode,c.get("jump_held",false))
 			return
 	if state=="approach":
 		var stick := Vector2(c.move)
@@ -311,7 +311,7 @@ func submit(c: Dictionary) -> void:
 		var intent_dir := direction if direction.length_squared()>0.1 else (anchor("handle_left")-p.global_position).slide(Vector3.UP).normalized()
 		if c.jump_pressed or (moved.length()>0.28 and moved.normalized().dot(intent_dir)<-0.24):
 			cancel()
-			p.set_controls(c.move,c.look_delta,c.sprint,c.jump_pressed,false,false,false,c.weapon_mode)
+			p.set_controls(c.move,c.look_delta,c.sprint,c.jump_pressed,false,false,false,c.weapon_mode,c.get("jump_held",false))
 			return
 		var w := Basis(Vector3.UP,-p.yaw)*direction
 		p.set_controls(Vector2(w.x,w.z)*0.55,c.look_delta,false,false,false,false,false,0)

@@ -98,5 +98,11 @@ func run() -> void:
 	w.vehicle_audio.bind_vehicle(null)
 	w.queue_free()
 	await process_frame
+	# The audio mixer releases stopped rain and engine voices in real time.
+	# A fixed-step headless frame can finish before the next mixer callback.
+	var deadline := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < deadline:
+		OS.delay_msec(4)
+		await process_frame
 	print("G12 failures ",failures)
 	quit(int(failures > 0))

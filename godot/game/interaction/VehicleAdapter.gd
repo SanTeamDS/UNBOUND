@@ -27,6 +27,7 @@ static func configure_body(vehicle: RigidBody3D) -> void:
 	vehicle.collision_layer = VEHICLE_LAYER
 	vehicle.collision_mask = STATIC_LAYER | PLAYER_LAYER | PROP_LAYER | VEHICLE_LAYER
 	vehicle.set("road_mask", SUPPORT_LAYER)
+	vehicle.max_contacts_reported = maxi(vehicle.max_contacts_reported, 8)
 
 func bind(vehicle: RigidBody3D, profile: RefCounted = null, visual: Node = null) -> void:
 	assert(vehicle == get_parent(), "VehicleAdapter must be attached to its physical body")
@@ -199,9 +200,23 @@ func reset_at(where: Transform3D) -> void:
 	_apply_park()
 	driver_owner_changed.emit(null)
 
+# Read Jolt contacts without changing the chassis, wheel solver or commands.
+func _report_street_impacts() -> void:
+	var state := PhysicsServer3D.body_get_direct_state(body.get_rid())
+	if state == null:
+		return
+	for i in state.get_contact_count():
+		var other := state.get_contact_collider_object(i) as RigidBody3D
+		if other == null or not other.has_method("receive_vehicle_impact"):
+			continue
+		var incoming := state.get_contact_local_velocity_at_position(i) - state.get_contact_collider_velocity_at_position(i)
+		other.receive_vehicle_impact(body.mass, -state.get_contact_impulse(i), incoming, state.get_contact_collider_position(i))
+
 func _physics_process(_dt: float) -> void:
 	if not is_instance_valid(body):
 		return
+	if not body.sleeping and body.linear_velocity.length_squared() > 0.01:
+		_report_street_impacts()
 	if get_driver_owner() == null or _modal or not _released:
 		_apply_park()
 

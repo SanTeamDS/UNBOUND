@@ -39,6 +39,8 @@ func prepare(stage: Node) -> void:
 		face.mesh = mirror.face.mesh
 		face.material_override = mirror.glass
 		add_child(face)
+	if stage.view.cockpit:
+		_prepare_cockpit(stage.view.cockpit)
 	stage.add_child(self)
 	RenderingServer.frame_post_draw.connect(queue_free, CONNECT_ONE_SHOT)
 
@@ -58,3 +60,33 @@ func _sample(mesh: Mesh, material: Material, custom := false) -> void:
 	sample.material_override = material
 	sample.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(sample)
+
+func _prepare_cockpit(cockpit: Node) -> void:
+	# Cockpit applies these overrides only when entering the cabin. A box
+	# misses pipeline variants specific to the imported vertex layouts.
+	for part: MeshInstance3D in cockpit.finishes:
+		var overrides: Dictionary = cockpit.finishes[part]
+		if overrides.is_empty():
+			continue
+		var trim := MeshInstance3D.new()
+		trim.mesh = part.mesh
+		for surface in overrides:
+			trim.set_surface_override_material(surface, overrides[surface])
+		trim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(trim)
+	var lights := MultiMeshInstance3D.new()
+	lights.multimesh = cockpit.strip
+	lights.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(lights)
+	if not cockpit.bars.is_empty():
+		var bar := MeshInstance3D.new()
+		bar.mesh = cockpit.bars[0].mesh
+		bar.material_override = cockpit.bars[0].material_override
+		bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(bar)
+	var digits := Label3D.new()
+	digits.font_size = cockpit.speed.font_size
+	digits.outline_size = cockpit.speed.outline_size
+	digits.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	digits.text = "0123456789NR"
+	add_child(digits)

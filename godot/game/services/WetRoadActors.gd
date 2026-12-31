@@ -1,6 +1,6 @@
 extends RefCounted
 ## Main thread reads the live scene. Only immutable snapshots cross to the renderer.
-var parts: Array[MeshInstance3D] = []
+var parts: Array[Node3D] = []
 var skeleton: Skeleton3D
 var bind_ids := PackedInt32Array()
 var binds: Array[Transform3D] = []
@@ -19,7 +19,11 @@ var _skin_pipeline: RID
 var _skin_set: RID
 var _palette: RID
 var _human: RID
-var _vehicle_parts := 0
+var _reflective_parts := 0
+var vehicle_count := 0
+var finish_offsets := PackedInt32Array()
+var finish_ranges := PackedColorArray()
+var finish_data := PackedByteArray()
 
 func capture(stage: Node, meshes: Array[PackedVector3Array], colors: PackedColorArray) -> void:
 	first_shape = meshes.size()
@@ -33,7 +37,31 @@ func capture(stage: Node, meshes: Array[PackedVector3Array], colors: PackedColor
 		if door: _add_part(door, paint, meshes, colors)
 		for wheel in ["FL","FR","RL","RR"]:
 			_add_part(car.get_node("Wheel%s/Rim%s" % [wheel,wheel]), Color("28282b"), meshes, colors)
-	_vehicle_parts = parts.size()
+	vehicle_count = parts.size()
+	for i in vehicle_count:
+		_capture_finish(parts[i] as MeshInstance3D)
+	# Previously static fittings still participate in glossy reflections.
+	# Bake each compound once in body space. Only one pose per body per frame.
+	for prop in stage.city.district.get_children():
+		if not (prop.is_in_group("district_breakaway_lamp") or prop.is_in_group("district_loose_prop")): continue
+		var faces := PackedVector3Array()
+		var tint := Color.BLACK
+		for part in prop.get_children():
+			if not part is MultiMeshInstance3D or part.get_meta("rank", 0) != 0: continue
+			var batch: MultiMesh = part.multimesh
+			var source := batch.mesh.get_faces()
+			if faces.is_empty():
+				var material := part.material_override as StandardMaterial3D
+				if material: tint = material.albedo_color
+				if batch.use_colors: tint = batch.get_instance_color(0)
+			for i in batch.instance_count:
+				var pose: Transform3D = part.transform * batch.get_instance_transform(i)
+				faces.append_array(pose * source)
+		if not faces.is_empty():
+			parts.append(prop)
+			meshes.append(faces)
+			_add_instance(tint, colors)
+	_reflective_parts = parts.size()
 	for prop in stage.city.district.get_children():
 		if not prop.is_in_group("district_loose_prop"): continue
 		for part in prop.get_children():
@@ -73,6 +101,35 @@ func capture(stage: Node, meshes: Array[PackedVector3Array], colors: PackedColor
 	skin_data.append_array(indices.to_byte_array())
 	_add_instance(Color("66544a"), colors)
 
+# Preserve BLAS primitive order without expanding indexed normals on the CPU.
+func _capture_finish(part: MeshInstance3D) -> void:
+	finish_offsets.append(finish_ranges.size())
+	var mesh := part.mesh
+	var corner := 0
+	for i in mesh.get_surface_count():
+		var mat := mesh.surface_get_material(i)
+		var key := mat.resource_name if mat else ""
+		var rough := 0.0
+		if key in ["Sport_Paint","HD_M_Paint"]: rough = 0.16
+		elif key in ["Sport_Automotive_Glass","HD_M_Clear_automotive_glass"]: rough = 0.075
+		elif key in ["Sport_Steel","TrailSilver","HD_M_Lock_stainless_steel"]: rough = 0.23
+		elif mat is StandardMaterial3D and mat.metallic >= 0.5: rough = clampf(mat.roughness,0.23,0.48)
+		var arrays := mesh.surface_get_arrays(i)
+		var indices = arrays[Mesh.ARRAY_INDEX]
+		var count: int = indices.size() if indices != null else arrays[Mesh.ARRAY_VERTEX].size()
+		if rough > 0.0:
+			var normals = arrays[Mesh.ARRAY_NORMAL]
+			if normals != null:
+				var index_offset := -1
+				if indices != null:
+					index_offset = finish_data.size() >> 2
+					finish_data.append_array(indices.to_byte_array())
+				var normal_offset := finish_data.size() >> 2
+				finish_data.append_array(normals.to_byte_array())
+				finish_ranges.append(Color(corner,corner+count,rough,index_offset))
+				finish_ranges.append(Color(normal_offset,0,0,0))
+		corner += count
+
 func _add_part(part: MeshInstance3D, tint: Color, meshes: Array[PackedVector3Array], colors: PackedColorArray) -> void:
 	parts.append(part)
 	meshes.append(part.mesh.get_faces())
@@ -93,7 +150,8 @@ func snapshot() -> void:
 	for i in parts.size():
 		var part := parts[i]
 		poses.append(part.get_global_transform_interpolated())
-		var mask := 1 if i < _vehicle_parts else 2
+		var mask := 1 if i < _reflective_parts else 2
+		if i < vehicle_count: mask |= 8
 		visibility.append(mask if part.is_visible_in_tree() else 0)
 	var palette := PackedFloat32Array()
 	if corner_count:

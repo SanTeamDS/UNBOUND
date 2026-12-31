@@ -1,7 +1,12 @@
 extends "res://game/CityPreview.gd"
 ## One driver, one vehicle, one settings profile. Maps own only scenery.
-const MAPS := ["Город", "Пустая карта", "Полигон"]
+const MAPS := ["Город", "Пустая карта", "Полигон", "Томск"]
+const TomskFlat = preload("res://game/world/TomskFlat.gd")
+var tomsk: TomskFlat
 var map_index := 0
+const Gallery = preload("res://game/world/PolygonGallery.gd")
+var gallery: Gallery
+var _gallery_action := ""
 var player := preload("res://game/player/player_controller.gd").new()
 var controls := preload("res://game/ui/mobile_controls.gd").new()
 var control_profile: Node
@@ -139,6 +144,19 @@ func _sync_surface() -> void:
 	presentation.sync_city_rt(self)
 	$Rain.set_city_cover(city.district.cover.texture if in_city else null)
 	parking.set_wetness(road_water)
+	if gallery:
+		gallery.parking.set_wetness(road_water)
+		for section in [gallery.street,gallery.architecture]:
+			section.apply_weather_state(night_active,road_water,presentation.rain_rate,false)
+			if section.detail != menu.state.city_detail:
+				section.set_detail_level(menu.state.city_detail)
+			if section.density != menu.state.city_density:
+				section.set_density(menu.state.city_density)
+		gallery.district.apply_weather_state(night_active,road_water,presentation.rain_rate,false)
+		if gallery.district.district.detail != menu.state.city_detail:
+			gallery.district.set_detail_level(menu.state.city_detail)
+		if gallery.district.district.density != menu.state.city_density:
+			gallery.district.set_density(menu.state.city_density)
 
 func pool_level() -> float:
 	return city.district.water_map.level
@@ -216,6 +234,8 @@ func _driving() -> bool:
 func _follow_camera(pose: Transform3D, dt: float) -> void:
 	if _driving():
 		super(pose, dt)
+		if camera_mode == rig.CABIN and view and view.cockpit:
+			view.cockpit.update_driver_view(camera)
 	elif session.state in ["enter","exit"] and dt > 0.0:
 		_follow_seat(pose,dt)
 
@@ -286,7 +306,16 @@ func _ownership(state:String) -> void:
 	_update_action()
 	hud.queue_redraw()
 
+func _nearby_exhibit() -> String:
+	if gallery and not remote and session.state == "foot" and not controls.vehicle_near:
+		return gallery.action_at(player.global_position)
+	return ""
+
 func _update_action() -> void:
+	var exhibit := _nearby_exhibit()
+	if exhibit != _gallery_action:
+		_gallery_action = exhibit
+		_action_state = ""
 	# The vehicle model stays fixed for the lifetime of this World.
 	if _action_state == session.state and _action_pad == pad and _action_remote == remote and _action_near == controls.vehicle_near and _action_device == hud.last_device:
 		return
@@ -296,9 +325,13 @@ func _update_action() -> void:
 	_action_remote = remote
 	_action_near = controls.vehicle_near
 	var action := hud.interaction
-	var key := "" if _action_device == &"touch" else (" · Y" if _action_device == &"gamepad" else " · C")
+	var key := ""
+	if _action_device != &"touch" and control_profile:
+		key = " · " + (control_profile.pad_name("interact") if _action_device == &"gamepad" else control_profile.key_name("interact"))
 	var disabled := session.state != "drive" and session.state != "foot"
-	if vehicle_id!=0:
+	if exhibit:
+		action.text = exhibit + key
+	elif vehicle_id!=0:
 		action.text = ("К герою" if remote else "Тест") + key
 	else:
 		action.text = ("Выйти" if _driving() else "Сесть") + key
@@ -315,6 +348,10 @@ func _notice(message:String) -> void:
 
 func interact() -> void:
 	if modal or resetting:return
+	var exhibit := _nearby_exhibit()
+	if exhibit:
+		gallery.interact(exhibit,menu)
+		return
 	if _driving() and not session.car.can_transition():
 		_notice("Остановите автомобиль")
 		return
@@ -340,6 +377,8 @@ func interact() -> void:
 func set_view(index:int) -> void:
 	if index!=0 and not _driving():return
 	super(index)
+	if index != rig.CABIN and view and view.cockpit:
+		view.cockpit.update_driver_view(null)
 	player.rig.visible = index!=rig.CABIN
 
 func _sync_foot_input() -> void:
@@ -439,15 +478,23 @@ func select_map(index:int) -> void:
 		return
 	var course := get_node_or_null("TestCourse")
 	if course:
+		gallery = null
 		remove_child(course)
 		course.queue_free()
 	if in_city:
 		remove_child(parking)
 		remove_child(city)
+	if tomsk:
+		remove_child(tomsk)
+		tomsk.queue_free()
+		tomsk = null
 	map_index=index
 	in_city=index==0
-	$Floor.visible=not in_city
-	$Floor.collision_layer=0 if in_city else 33
+	$Floor.visible = index in [1, 2]
+	$Floor.collision_layer = 33 if $Floor.visible else 0
+	if index == 3:
+		tomsk = TomskFlat.new()
+		add_child(tomsk)
 	if in_city:
 		add_child(city)
 		add_child(parking)
@@ -455,10 +502,15 @@ func select_map(index:int) -> void:
 	elif index==2:
 		var track := preload("res://lab/course/TestCourse.tscn").instantiate()
 		add_child(track)
+		gallery = Gallery.new()
+		gallery.name = "Gallery"
+		gallery.practice.jumps(track)
 		for body in track.find_children("*","StaticBody3D",true,false):
 			body.collision_layer |= Adapter.SUPPORT_LAYER
 		# Frames and doors must never acquire wheel support.
 		track.add_child(preload("res://game/world/doors/DoorPractice.gd").new())
+		track.add_child(gallery)
+		gallery.setup(self)
 	hud.map_button.text=MAPS[index]
 	session.spawn=_vehicle_spawn()
 	apply_weather()
@@ -467,6 +519,9 @@ func select_map(index:int) -> void:
 func reset() -> void:
 	if resetting:return
 	resetting=true
+	if gallery:
+		gallery.reset_street()
+		_sync_surface()
 	var on_foot := session.state!="drive"
 	if on_foot:
 		if remote:session.car.release_driver(self)
@@ -508,7 +563,9 @@ func _input(event:InputEvent) -> void:
 			hud.observe_input(event)
 			open_pause()
 		"reset": reset()
-		"view":
+		"lights":
+			if _driving(): lights()
+		"view","camera":
 			if _driving(): change_view()
 		_:
 			if _driving():
@@ -520,11 +577,21 @@ func _input(event:InputEvent) -> void:
 func _profile_action(event:InputEvent) -> String:
 	if not is_instance_valid(control_profile):
 		return ""
-	for action in ["interact","map","radial","pause","reset","view"]:
+	for action in ["interact","map","radial","pause","reset","view","lights","camera"]:
 		if control_profile.event_matches(event,action): return action
 	return ""
 func _unhandled_input(event:InputEvent) -> void:
 	if _driving() and not modal:super(event)
+
+func _physics_process(dt: float) -> void:
+	if not tomsk:
+		super(dt)
+		return
+	# DrivingLab's 988 m limit belongs to the small test floor.
+	if TomskFlat.outside(car.position) or car.position.y < -3:
+		reset()
+	elif session.state == "foot" and TomskFlat.outside(player.position):
+		reset()
 
 func _process(dt:float) -> void:
 	if resetting:return

@@ -43,6 +43,8 @@ def summarize(path):
                                  for r in window[:2]) / 1000,
             "gpu_peak12_ms": max(r["gpu_us"] for r in window) / 1000,
             "render_cpu_peak12_ms": max(r["render_cpu_us"] for r in window) / 1000,
+            **{key + "_mean": round(sum(frames[i][key] for i in indices) / len(indices), 2)
+               if key in first else "" for key in ("calls", "triangles", "shadow_calls", "shadow_triangles")},
             **{key.split("COMPILATIONS_")[-1].lower() + "_12": window[-1][key] - first[key]
                for key in counters},
         }

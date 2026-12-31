@@ -56,8 +56,15 @@ func prepare_target() -> void:
 		return
 	if RenderingServer.frame_post_draw.is_connected(_finish_preparation):
 		return
+	# Cover the road ahead and both sides in the three allocation draws.
+	# The faces stay hidden until _process sets the actual reflected poses.
+	var road := _car.global_transform.orthonormalized()
+	road.origin += Vector3.UP * 2.5
 	for mirror in _mirrors:
-		mirror.camera.global_transform = _lab.camera.global_transform
+		var pose := road.rotated_local(Vector3.UP, mirror.side * PI * 0.5)
+		if mirror.side == 0:
+			pose = pose.rotated_local(Vector3.RIGHT, -0.3)
+		mirror.camera.global_transform = pose
 		mirror.viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	RenderingServer.frame_post_draw.connect(_finish_preparation, CONNECT_ONE_SHOT)
 

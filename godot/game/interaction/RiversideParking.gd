@@ -21,6 +21,7 @@ const PROFILES := {
 	},
 }
 var cars: Dictionary = {}
+var _profiles := PROFILES
 var _wetness := -1.0
 var _settled: Dictionary[String, int] = {}
 
@@ -37,7 +38,7 @@ func _physics_process(_dt: float) -> void:
 			continue
 		if body.sleeping:
 			continue
-		if not _at_rest(body, PROFILES[model].bay):
+		if not _at_rest(body, _profiles[model].bay):
 			_settled[model] = 0
 			continue
 		var ticks: int = _settled.get(model, 0) + 1
@@ -58,12 +59,22 @@ func _at_rest(body: RigidBody3D, bay: Vector3) -> bool:
 			return false
 	return true
 
-func setup() -> void:
-	for model: String in PROFILES:
+func setup(rc12_physics := false, active_model := -1) -> void:
+	if active_model >= 0:
+		_profiles = PROFILES.duplicate(true)
+		_profiles.Sport = {"spec":preload("res://vehicles/unbound/core/VehicleSpec.tres")}
+		_profiles.erase(["Sport","Hatch","Offroad"][active_model])
+		var x := 5.5
+		for profile in _profiles.values():
+			profile.bay = Vector3(x,0.12,0)
+			x += 5.0
+	for model: String in _profiles:
 		var body: RigidBody3D = CHASSIS.instantiate()
 		body.name = model
 		body.can_sleep = true
-		body.spec = PROFILES[model].spec
+		body.spec = _profiles[model].spec
+		if rc12_physics:
+			preload("res://vehicles/unbound/rc12/Comparison.gd").use_rc12(body)
 		ADAPTER.configure_body(body)
 		body.transform = _bay(model)
 		add_child(body)
@@ -77,7 +88,7 @@ func setup() -> void:
 		var shell := body.get_node("VisualBody/Shell") as MeshInstance3D
 		var mobile := RenderingServer.get_current_rendering_method() == "mobile"
 		shell.lod_bias = 0.24 if mobile else 1.0
-		_use_shadow_lod(shell, mobile)
+		_use_shadow_lod(shell, mobile, view._glass)
 		for hub in view.hubs:
 			for part in hub.get_children():
 				if part is MeshInstance3D and part.name.begins_with("Rim"):
@@ -88,16 +99,26 @@ func setup() -> void:
 		adapter.bind(body, null, view)
 		cars[model] = adapter
 
-func _use_shadow_lod(shell: MeshInstance3D, mobile: bool) -> void:
-	# Keep the live glass material, including its fractional shadow pass.
+func _use_shadow_lod(shell: MeshInstance3D, mobile: bool, glass: StandardMaterial3D) -> void:
 	var caster := MeshInstance3D.new()
 	caster.name = "ShellShadow"
 	if shell.mesh.has_meta("parking_depth") and shell.mesh.has_meta("parking_sources"):
 		caster.mesh = shell.mesh.get_meta("parking_depth")
 		var sources: PackedInt32Array = shell.mesh.get_meta("parking_sources")
+		# VehicleView owns a private tint per car. Only the shadow caster
+		# needs the coverage pass. Leave the fallback mesh chain intact.
+		var coverage := glass.next_pass if glass else null
+		var separated := false
 		for i in sources.size():
-			if sources[i] >= 0:
-				caster.set_surface_override_material(i,shell.get_active_material(sources[i]))
+			if sources[i] < 0:
+				continue
+			var material := shell.get_active_material(sources[i])
+			if material == glass and coverage:
+				material = coverage
+				separated = true
+			caster.set_surface_override_material(i, material)
+		if separated:
+			glass.next_pass = null
 	else:
 		caster.mesh = shell.mesh
 		for i in shell.mesh.get_surface_count():
@@ -109,7 +130,7 @@ func _use_shadow_lod(shell: MeshInstance3D, mobile: bool) -> void:
 	shell.add_child(caster)
 
 func _bay(model: String) -> Transform3D:
-	return Transform3D(Basis.IDENTITY, PROFILES[model].bay)
+	return Transform3D(Basis.IDENTITY, _profiles[model].bay)
 
 func reset_cars() -> void:
 	_settled.clear()

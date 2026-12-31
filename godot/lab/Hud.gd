@@ -308,6 +308,10 @@ func _draw() -> void:
 	else:
 		_draw_cluster()
 	draw_set_transform(Vector2.ZERO)
+	if not _hydro and not edge:
+		var badge := _dash.position - Vector2(0, 29)
+		_plate(self, Rect2(badge, Vector2(108, 25)), INK, 7)
+		draw_string(_bold, badge + Vector2(0,18), "B · RC12" if lab.rc12_physics else "A · Основная", HORIZONTAL_ALIGNMENT_CENTER, 108, 14, PAPER)
 	if _hydro and not edge:
 		var pos := _dash.get_center().x
 		_plate(self, Rect2(pos-122, _dash.position.y-40, 244, 34), INK, 8)

@@ -95,7 +95,7 @@ func sync_city_rt(stage: Node) -> void:
 	var gi := enabled and bool(settings.rtgi)
 	var active: Camera3D = stage.get_viewport().get_camera_3d()
 	var shadows := enabled and bool(settings.rt_shadows)
-	var reflections: bool = enabled and settings.rt_wet_road and stage.road_water > 0.0
+	var reflections: bool = enabled and settings.rt_wet_road
 	if not (shadows or reflections or gi or rtao) or not stage.in_city or not active \
 			or not supports_city_rt() or (road_rt and road_rt.failed):
 		detach_road_rt()

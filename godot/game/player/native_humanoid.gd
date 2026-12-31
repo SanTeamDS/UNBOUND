@@ -23,7 +23,9 @@ var props:Array[Node3D]=[null,null,null,null]
 var sockets:Dictionary={}
 var equipment_socket:Node3D
 var _equipment_adapter:RefCounted
+var _equipment_gesture:Node
 var _gait=GROUND_DRIVER.new()
+var _upper_motion=preload("res://game/player/native_upper_motion.gd").new()
 var _articulation=preload("res://game/player/native_articulation.gd").new()
 var _floor=FLOOR_SUPPORT.new()
 var _ledge_grip=LEDGE_GRIP.new()
@@ -104,6 +106,9 @@ var _state_key:=""
 var _blend_elapsed:=0.0
 var _blend_duration:=.12
 var _leaving_parkour:=false
+var _near_floor_hang:=false
+var _near_floor_release:=false
+var _near_floor_ray:=PhysicsRayQueryParameters3D.new()
 var _landing_visual:=false
 var _landing_move_weight:=0.0
 var _leg_match:Array[int]=[]
@@ -143,6 +148,7 @@ func _ready()->void:
 		for pair in [["Arm","UpperArm"],["ForeArm","LowerArm"],["UpLeg","UpperLeg"],["Leg","LowerLeg"],["ToeBase","Toes"]]:
 			bones[side+pair[0]]=skeleton.find_bone(side+pair[1])
 	_gait.configure(skeleton,GROUND_BANK)
+	_upper_motion.configure(skeleton)
 	for side in ["Left","Right"]:
 		_leg_chain.append([skeleton.find_bone(side+"UpperLeg"),skeleton.find_bone(side+"LowerLeg"),skeleton.find_bone(side+"Foot")])
 	for name in ["LeftUpperLeg","LeftLowerLeg","LeftFoot","RightUpperLeg","RightLowerLeg","RightFoot"]:
@@ -165,6 +171,7 @@ func _ready()->void:
 		props.assign(setup.get("props",props));sockets=setup.get("sockets",{})
 		_equipment_adapter.configure_display(skeleton)
 		equipment_socket=setup.get("primary",null)
+		_equipment_gesture=setup.get("gesture",null)
 	update_pose(0.0,Vector3.ZERO,true,"idle",0,0.0)
 
 func _register_bank(bank:AnimationLibrary,source:String)->void:
@@ -466,6 +473,18 @@ func _recover_exit_shoe_ground()->void:
 		if overlap>.0005 and overlap<.12:_raise_authored_foot(side,overlap)
 
 
+# Gait composition may react to a real light-object contact already collected
+# by the player physics step. Never create a contact, query an object, or
+# change terrain, landing, parkour, seating, aim or held equipment.
+func _prop_gait_context(parent:Node3D,grounded:bool,action:String,aiming:bool,mode:int)->int:
+	if not is_instance_valid(parent) or not parent is CharacterBody3D or not "_foot_prop_contacts" in parent:return 0
+	if not grounded or action not in ["free","idle"] or parent._jump_active or parent._land_remaining>0. or parent._roll_elapsed>=0. or parent._post_parkour_grace>0. or not parent._parkour_points.is_empty() or parent._air_hanging or parent._terrain_step_near or parent._step_recent>0. or aiming or mode!=0:return 0
+	if not parent._foot_prop_contacts.is_empty():
+		var frame:=Engine.get_physics_frames()
+		for record in parent._foot_prop_contacts.values():
+			if frame-record.x<=ceili(.075*Engine.physics_ticks_per_second):return 2
+	return 1
+
 func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,weapon_mode:int,attack_phase:float)->void:
 	if skeleton==null:return
 	dt=clampf(dt,0.,.05);_elapsed+=dt
@@ -484,7 +503,7 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		_attack_clip=aimed_name if aiming and has_native_clip(aimed_name) else "prop%d_action"%mode
 	elif _attack_elapsed>=0.0:_attack_elapsed+=dt
 	_prev_attack=attack_phase
-	var ground:Dictionary=_gait.sample(dt,local_velocity,aiming,turn_rate,grounded and action=="idle" and mode==0 and not _park_active)
+	var ground:Dictionary=_gait.sample(dt,local_velocity,aiming,turn_rate,grounded and action=="idle" and mode==0 and not _park_active,_prop_gait_context(parent,grounded,action,aiming,mode))
 	if ground.is_empty():return
 	ground["source"]=_ground_source(ground)
 	ground["time"]=float(ground.get("phase",0.0))
@@ -496,10 +515,15 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 	var special:=false
 	var landed_visual:=false
 	var jump_choice:Dictionary={}
-	if _jump_selector!=null:jump_choice=_jump_selector.choose(action,_jump_kind,_jump_phase,_jump_vy,_jump_takeoff,grounded,dt,String(parent.get("_landing_variant")) if parent and "_landing_variant" in parent else "normal")
+	if _jump_selector!=null:jump_choice=_jump_selector.choose(action,_jump_kind,_jump_phase,_jump_vy,_jump_takeoff,grounded,dt,String(parent.get("_landing_variant")) if parent and "_landing_variant" in parent else "normal",float(parent.get("_impact_elapsed")) if parent and "_impact_elapsed" in parent else -1.,float(parent.get("_impact_duration")) if parent and "_impact_duration" in parent else 0.)
+	# A real low hang can release only a few centimetres above actual ground.
+	# Its already-supported feet need a short fade into the real idle/gait,
+	# not the full deep landing source which sweeps sleeves through the lip.
+	if _near_floor_release and grounded and parent is CharacterBody3D and not parent._release_face.is_empty() and parent._last_drop>=0. and parent._last_drop<=.25 and absf(parent._jump_impact)<=3.2 and jump_choice.has("recovery_progress"):
+		_jump_selector.reset();jump_choice={}
 	# Gameplay never waits for the extra visual recovery. A newly triggered
 	# prepared mock action may blend directly from the current landing pose.
-	if grounded and jump_choice.has("recovery_progress") and _attack_elapsed>=0.0:
+	if grounded and jump_choice.has("recovery_progress") and _attack_elapsed>=0.0 and not jump_choice.has("impact_variant"):
 		_jump_selector.reset();jump_choice={}
 	if _park_active and action in ["vault","mantle","climb"]:
 		special=true;_attack_elapsed=-1.
@@ -521,6 +545,7 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 			_jump_selector.adapt_sample(desired,jump_choice,1.0-maxf(_ledge_grip.overhead_request,_ledge_grip.requested),local_velocity)
 			if jump_choice.has("flight_epoch"):key+="/"+str(int(jump_choice.flight_epoch))
 			if jump_choice.get("contact_blend",false):key+="/contact"
+			if jump_choice.get("impact_variant","") in ["moving","settle"]:key+="/"+String(jump_choice.impact_variant)
 			target_offset.y=float(jump_choice.get("root_offset_y",0.0))
 			landed_visual=grounded and jump_choice.has("recovery_progress")
 			if landed_visual:
@@ -531,7 +556,10 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 				var moving:=_landing_move_weight
 				var w:=smoothstep(lerpf(.63,0.0,moving),lerpf(1.0,.30,moving),float(jump_choice.recovery_progress))
 				if jump_choice.has("impact_variant"):
-					w=smoothstep(.74,.98,float(jump_choice.recovery_progress))
+					match String(jump_choice.impact_variant):
+						"moving":w=smoothstep(.08,.38,float(jump_choice.recovery_progress))
+						"settle":w=smoothstep(.52,.90,float(jump_choice.recovery_progress))
+						_:w=smoothstep(.74,.98,float(jump_choice.recovery_progress))
 				# Keep the original compression/recovery, blend over the
 				# matching moving gait instead of forcing a stationary pose.
 				if w>0.0:
@@ -570,6 +598,10 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 			else:current_gap="Missing verified ready hold for mode %d"%mode
 	_landing_visual=landed_visual
 	if desired.is_empty():desired=ground
+	var free_motion:=key=="ground" and grounded and action in ["idle","free"] and mode==0 and not aiming and not _park_active
+	if free_motion and parent and "_door_camera_left" in parent and parent._door_camera_left>0.0:
+		free_motion=false
+	_upper_motion.apply(desired,dt,speed,turn_rate,_gait,free_motion)
 	if _state_key!=key:
 		_leaving_parkour=_state_key.begins_with("parkour/") and not key.begins_with("parkour/")
 		_from=_current.duplicate(true);_offset_from=_base_offset;_blend_elapsed=0.;_state_key=key
@@ -579,9 +611,21 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		# The airborne entry has a separate contact-synchronized preparation
 		# phase, never the shorter wall-adjacent standing blend.
 		if key.begins_with("parkour/") and _native_anchor_active and (_park_airborne or (parent and "_native_height_adapted" in parent and bool(parent.get("_native_height_adapted")))):_blend_duration=.13
+		# A distant standing climb may begin near the authored contact phase.
+		# Lengthen only the accepted visual entry, not the pre-grip sensor pose.
+		if key=="parkour/climb" and _native_anchor_active and not _park_airborne and parent is CharacterBody3D and _park_progress>.32 and not parent._parkour_points.is_empty():
+			var entry_gap:float=(parent.global_position-parent._parkour_contact_world).slide(Vector3.UP).length()
+			if entry_gap>.65:_blend_duration=maxf(_blend_duration,.18)
+		# Heavy brace starts from a high fall pose; a longer entry spreads
+		# the measured shoulder/hip compression without retiming the contact
+		# clock. The display solver still owns true floor and palm support.
+		# Give the planted knee and hip time to fold together on a stationary drop.
+		if key=="jump/jump_land" and landed_visual and speed<.35:_blend_duration=.16
+		if key=="jump/land_brace" and landed_visual and dt<.04:_blend_duration=.16
 		if _leaving_parkour:_blend_duration=.18
 	_blend_elapsed=minf(_blend_elapsed+dt,_blend_duration)
 	var blend:=smoothstep(0.0,maxf(_blend_duration,.0001),_blend_elapsed)
+	if key=="jump/land_brace" and landed_visual and _blend_duration==.16:blend=lerpf(blend,clampf(_blend_elapsed/maxf(_blend_duration,.0001),0.,1.),.45)
 	_current=_mix(_from,desired,blend) if not _from.is_empty() and blend<1.0 else desired
 	_base_offset=_offset_from.lerp(target_offset,blend)
 	body.position=_base_offset
@@ -633,6 +677,7 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 			body.position+=_air_contact.correction(self,skeleton,to_local(wall.point),to_local(global_position+Vector3(wall.into)),dt,true)
 		else:_air_contact.reset()
 	else:_air_contact.reset()
+	_near_floor_hang_support(parent)
 	_ledge_grip.apply(dt,_park_progress)
 	if _courier_support!=null and parent is CharacterBody3D:
 		_courier_support.apply(self,skeleton,body,parent,grounded,landed_visual and not _park_active,dt)
@@ -643,11 +688,45 @@ func update_pose(dt:float,local_velocity:Vector3,grounded:bool,action:String,wea
 		var presented:=aiming or (_attack_elapsed>=0.0 and key.begins_with("gear/action/"))
 		var carry:=smoothstep(.10,.85,speed) if mode==2 and not presented and key.begins_with("gear/hold/") else 0.
 		_equipment_adapter.compose_display(dt,skeleton,view_cam,mode,presented,special,carry)
+	if is_instance_valid(_equipment_gesture):
+		_equipment_gesture.apply_accent(mode,attack_phase,blend,grounded and not special and key.begins_with("gear/action/") and _attack_elapsed>=0.)
 	if blend>=1.0:_leaving_parkour=false
 	_phase=float(desired.get("phase",0.0));current_clip=String(desired.get("clip","idle"));current_clip_time=float(desired.get("time",0.0));current_clip_source=String(desired.get("source",""))
 	var shown_mode:int=_equipment_adapter.get_display_mode(mode) if _equipment_adapter!=null else mode
 	for n in range(1,props.size()):
 		if props[n]!=null:props[n].visible=shown_mode==n and not special and current_gap.is_empty()
+	if is_instance_valid(_equipment_gesture):
+		_equipment_gesture.set_display_context(shown_mode,not special and current_gap.is_empty(),grounded and not special and key.begins_with("gear/") and mode==2 and current_gap.is_empty())
+
+# A low real lip can be gripped while the physical capsule remains just
+# above a floor. The long-ladder source has a fixed two-metre visual anchor;
+# never translate its boots below the actual floor. Align only the rendered
+# source, then let the existing real-ledger hand IK solve the genuine grips.
+func _near_floor_hang_support(parent:Node)->void:
+	var hanging:=parent is CharacterBody3D and "_air_hanging" in parent and bool(parent.get("_air_hanging"))
+	if not hanging and (not _near_floor_hang or not _leaving_parkour):
+		_near_floor_hang=false
+		if not (_near_floor_release and (_landing_visual or _blend_elapsed<_blend_duration) and parent is CharacterBody3D and not parent._release_face.is_empty()):_near_floor_release=false
+		return
+	if not parent is CharacterBody3D:return
+	var actor:=parent as CharacterBody3D
+	var root:=actor.global_position
+	_near_floor_ray.from=root+Vector3.UP*.13;_near_floor_ray.to=root-Vector3.UP*.82
+	_near_floor_ray.collision_mask=1;_near_floor_ray.exclude=[actor.get_rid()]
+	var floor_hit:=actor.get_world_3d().direct_space_state.intersect_ray(_near_floor_ray)
+	if floor_hit.is_empty() or Vector3(floor_hit.normal).y<.85:
+		_near_floor_hang=false;return
+	var floor_y:=float(floor_hit.position.y)
+	if hanging:
+		var edge:Vector3=parent.get("_parkour_contact_world")
+		_near_floor_hang=edge.y-floor_y>0.42 and edge.y-floor_y<1.91 and root.y-floor_y<.80
+		_near_floor_release=_near_floor_hang
+	if not _near_floor_hang:return
+	var sole_world:=skeleton.global_position.y+_floor.lowest_sole(skeleton)
+	# Body-only shift is limited, uses actual measured imported sole support.
+	# Applied AFTER authored contact offset and BEFORE the bilateral arm IK
+	# so neither collider, physical root nor the real ledge target is moved.
+	body.position.y+=clampf(floor_y+.005-sole_world,0.,.85)
 
 func gait_apply(pose:Dictionary)->void:
 	for i in skeleton.get_bone_count():

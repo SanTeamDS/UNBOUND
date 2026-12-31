@@ -45,8 +45,7 @@ func _ready() -> void:
 	if is_instance_valid(control_profile):
 		deadzone = control_profile.left_deadzone
 		trigger_zone = control_profile.trigger_deadzone
-		button_scale = float(control_profile.touch.get("accelerate", {}).get("size", button_scale))
-		opacity = float(control_profile.touch.get("accelerate", {}).get("alpha", opacity))
+		control_profile.changed.connect(_layout)
 	Input.joy_connection_changed.connect(_refresh_pad)
 	_refresh_pad()
 	buttons.draw.connect(_draw_buttons)
@@ -97,6 +96,8 @@ func _notification(what: int) -> void:
 		focused = true
 		_refresh()
 
+const TOUCH_KEYS := ["steer_left","steer_right","accelerate","brake","handbrake"]
+
 func _layout() -> void:
 	steering_finger = -1
 	analog = 0.0
@@ -118,6 +119,14 @@ func _layout() -> void:
 		Rect2(x, y, size, size), Rect2(x + size * 1.14, y, size, size),
 		Rect2(r, y - size * 0.5, size, size * 1.5), Rect2(r - size * 1.14, y, size, size),
 		Rect2(r - size * 1.14, y - size, size, size * 0.84)]
+	if control_profile:
+		for i in TOUCH_KEYS.size():
+			var action: String = TOUCH_KEYS[i]
+			var data: Dictionary = control_profile.touch[action]
+			if data == control_profile.TOUCH_DEFAULTS[action]: continue
+			var extent: Vector2 = regions[i].size * data.size
+			var center: Vector2 = area.position + area.size * data.position
+			regions[i] = Rect2(center - extent * .5, extent)
 	slider = regions[0].merge(regions[1])
 	buttons.queue_redraw()
 
@@ -142,7 +151,13 @@ func _draw_buttons() -> void:
 				buttons.draw_circle(thumb,slider.size.y*0.1,Color("182431"),true,-1,true)
 			continue
 		var rect := regions[i]
-		buttons.draw_style_box(styles[(held_mask >> i) & 1], rect)
+		var style := styles[(held_mask >> i) & 1]
+		style.bg_color.a = opacity
+		if control_profile:
+			var action: String = TOUCH_KEYS[i]
+			if control_profile.touch[action] != control_profile.TOUCH_DEFAULTS[action]:
+				style.bg_color.a = control_profile.touch[action].alpha
+		buttons.draw_style_box(style, rect)
 		var px := roundi(rect.size.x * (0.62 if i < 2 else 0.21))
 		var baseline := rect.get_center().y + (font.get_ascent(px) - font.get_descent(px)) * 0.5
 		buttons.draw_string(font, Vector2(rect.position.x, baseline), LABELS[i], HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, px)
@@ -266,16 +281,11 @@ func _pad_action_value(action:String) -> float:
 		var axis := int(binding.get("axis",-1))
 		if axis < 0:return 0.0
 		var value := Input.get_joy_axis(pad,axis) * int(binding.get("sign",1))
-		return clampf((value - control_profile.trigger_deadzone) / maxf(.001,1.0-control_profile.trigger_deadzone),0.0,1.0) if axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT] else absf(control_profile.axis_value(value,control_profile.left_deadzone,control_profile.left_stick_sensitivity))
+		return clampf((value - control_profile.trigger_deadzone) / maxf(.001,1.0-control_profile.trigger_deadzone),0.0,1.0) if axis in [JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT] else maxf(0.0,control_profile.axis_value(value,control_profile.left_deadzone,control_profile.left_stick_sensitivity))
 	return 0.0
 
 func _pad_steer_value() -> float:
 	if not is_instance_valid(control_profile) or pad < 0:return 0.0
-	var left:Dictionary=control_profile.pad.get("steer_left",{})
-	var right:Dictionary=control_profile.pad.get("steer_right",{})
-	if left.get("kind","")=="axis" and right.get("kind","")=="axis" and int(left.get("axis",-1))==int(right.get("axis",-1)):
-		var axis := Input.get_joy_axis(pad,int(left.get("axis",JOY_AXIS_LEFT_X)))
-		return control_profile.axis_value(axis,control_profile.left_deadzone,control_profile.left_stick_sensitivity)
 	return _pad_action_value("steer_right")-_pad_action_value("steer_left")
 func _physics_process(dt: float) -> void:
 	if not enabled or not focused or not is_instance_valid(vehicle):
@@ -296,8 +306,8 @@ func _physics_process(dt: float) -> void:
 			precise = true
 			target = axis
 		_pad_steering = steering_finger < 0 and axis != 0.0
-		gas = maxf(gas, _pedal(JOY_AXIS_TRIGGER_RIGHT))
-		stop = maxf(stop, _pedal(JOY_AXIS_TRIGGER_LEFT))
+		gas = maxf(gas, _pad_action_value("accelerate") if control_profile else _pedal(JOY_AXIS_TRIGGER_RIGHT))
+		stop = maxf(stop, _pad_action_value("brake") if control_profile else _pedal(JOY_AXIS_TRIGGER_LEFT))
 		if bumper_pedals:
 			gas = maxf(gas, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_RIGHT_SHOULDER)))
 			stop = maxf(stop, float(Input.is_joy_button_pressed(pad, JOY_BUTTON_LEFT_SHOULDER)))

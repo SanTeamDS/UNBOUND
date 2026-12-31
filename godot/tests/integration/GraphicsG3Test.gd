@@ -65,7 +65,10 @@ func run() -> void:
 			count += shell.mesh.surface_get_array_index_len(i)
 		for i in caster.mesh.get_surface_count():
 			count -= caster.mesh.surface_get_array_index_len(i)
-			if caster.get_active_material(i) == adapter.view._glass: glass = true
+			var material := caster.get_active_material(i) as ShaderMaterial
+			if material and material.shader == preload("res://vehicles/unbound/view/glass_shadow.gdshader"):
+				glass = true
+		check(adapter.view._glass.next_pass == null, "No shadow pass on visible parked glass")
 		check(count == 0 and glass and caster.mesh.get_surface_count() < shell.mesh.get_surface_count(),
 				"All triangles and glass retained " + adapter.body.name)
 	var probe = world.get_node_or_null("LocalReflection")
