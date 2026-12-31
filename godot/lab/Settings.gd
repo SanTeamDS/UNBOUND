@@ -83,6 +83,11 @@ const GROUPS := {
 		"Геймпад":["deadzone","trigger_zone","bumpers"],
 		"Телеметрия":["telemetry"],
 	},
+	"Помощники":{
+		"Торможение и устойчивость":["aid_abs","aid_tcs","aid_esc"],
+		"Руление и занос":["aid_counter","aid_speed","aid_drift","aid_parking"],
+		"Трансмиссия и старт":["aid_shift","aid_start","aid_split"],
+	},
 	"Звук":{
 		"Автомобиль":["engine_volume"],
 		"Дорога и столкновения":["road_volume","effects_volume"],
@@ -273,6 +278,7 @@ const DEFAULTS := {
 	"left":0,"size":2,"opacity":2,"steer":1,"ackermann":4,"return":1,"deadzone":2,"trigger_zone":2,"bumpers":0
 }
 var state := DEFAULTS.duplicate()
+var custom_assists: Dictionary = {}
 var before: Dictionary
 var previous_lights := false
 var previous_water := 0.0
@@ -379,6 +385,9 @@ func _restore(cfg: ConfigFile, legacy := false) -> void:
 		var limit: int = NAMES.size()-1 if key=="preset" else ROWS[key][1].size()-1
 		if value is int and value>=0 and value<=limit:
 			state[key] = value
+	for key in ASSIST_KEYS:
+		var saved_custom = cfg.get_value("lab", "custom_" + key, state[key] if state.preset == CUSTOM else DEFAULTS[key])
+		custom_assists[key] = int(saved_custom)
 	if not cfg.has_section_key("lab","rt_master"):
 		state.rt_master = int(bool(state.rt_shadows or state.rtgi or state.rt_wet_road or state.rtao))
 	if standard and not migrate:
@@ -394,7 +403,11 @@ func _rt_available() -> bool:
 	return forward and not mobile and is_instance_valid(lab) and "presentation" in lab and lab.presentation.supports_city_rt()
 
 func _profile(index: int) -> void:
-	if index == CUSTOM or index < 0 or index >= PROFILES.size():
+	if index < 0 or index >= PROFILES.size():
+		return
+	if index == CUSTOM:
+		state.preset = CUSTOM
+		for key in ASSIST_KEYS: state[key] = int(custom_assists.get(key, DEFAULTS[key]))
 		return
 	if index >= RT_BALANCE:
 		if not _rt_available():
@@ -413,6 +426,7 @@ func _profile(index: int) -> void:
 		for key in RT_PARENT: state[key] = 1 + state.rtgi
 		for i in PROFILES[index].size():
 			state[PROFILE_KEYS[i]] = PROFILES[index][i]
+		for key in ASSIST_KEYS: state[key] = DEFAULTS[key]
 		return
 	if index == ULTRA_PLUS and not forward:
 		index = default_profile
@@ -439,9 +453,14 @@ func _profile(index: int) -> void:
 	state.mirrors = [0,1,1,0,1,2,2,0,2][index]
 	for i in PROFILES[index].size():
 		state[PROFILE_KEYS[i]] = PROFILES[index][i]
+	for key in ASSIST_KEYS: state[key] = DEFAULTS[key]
 
 func choose_profile(index: int) -> void:
-	if index != CUSTOM and index >= 0 and index < PROFILES.size() and state.adaptive == 2 and state.preset != index:
+	if index == CUSTOM:
+		_profile(CUSTOM)
+		_apply()
+		return
+	if index >= 0 and index < PROFILES.size() and state.adaptive == 2 and state.preset != index:
 		var limit: int = state.fps
 		_profile(index)
 		state.fps = limit
@@ -576,7 +595,7 @@ func _build() -> void:
 	for i in NAMES.size():
 		if i >= RT_BALANCE and not _rt_available(): break
 		preset.add_item(NAMES[i])
-	preset.set_item_disabled(CUSTOM,true)
+	preset.set_item_disabled(CUSTOM,false)
 	preset.set_item_disabled(ULTRA_PLUS,not forward)
 	if mobile:
 		for i in range(3,7): preset.set_item_disabled(i,true)
@@ -1047,8 +1066,12 @@ func open_assists() -> void:
 			lab.tuning._select(4) # ПОМОЩНИКИ
 
 func _all_assists(index: int) -> void:
+	if state.preset != CUSTOM:
+		for aid in ASSIST_KEYS: custom_assists[aid] = state[aid]
+		state.preset = CUSTOM
 	for key in ASSIST_KEYS:
 		state[key] = index
+		custom_assists[key] = index
 		controls[key].select(index)
 	_sync_assists()
 
@@ -1131,12 +1154,16 @@ func _change(index: int,key: String) -> void:
 	if index == 1 and key == "gi" and state.rt_master: state.rtgi = 0
 	if index == 1 and key == "rt_master" and state.rtgi: state.gi = 0
 	if index == 1 and key == "rtgi": state.gi = 0
+	if key.begins_with("aid_") and state.preset != CUSTOM:
+		for aid in ASSIST_KEYS: custom_assists[aid] = state[aid]
+		state.preset = CUSTOM
 	state[key] = index
 	if key in ["sens","pad_sens","touch_sens"]:
 		controls[key].select(index)
 		_apply_look()
 		return
 	if key.begins_with("aid_"):
+		custom_assists[key] = index
 		controls[key].select(index)
 		_sync_assists()
 		return
@@ -1181,6 +1208,8 @@ func _change(index: int,key: String) -> void:
 
 func _reset_state() -> void:
 	state = DEFAULTS.duplicate()
+	custom_assists.clear()
+	for key in ASSIST_KEYS: custom_assists[key] = DEFAULTS[key]
 	state.vsync = int(mobile)
 	_profile(default_profile)
 
@@ -1700,6 +1729,7 @@ func _config() -> ConfigFile:
 	cfg.set_value("lab","version",VERSION)
 	cfg.set_value("lab","presentation_v2",true)
 	for key in state: cfg.set_value("lab",key,state[key])
+	for key in ASSIST_KEYS: cfg.set_value("lab", "custom_" + key, custom_assists.get(key, DEFAULTS[key]))
 	if bindings:
 		for action in bindings.keys: cfg.set_value("foot",action,bindings.keys[action])
 	return cfg
