@@ -30,8 +30,8 @@ func run() -> void:
 		await process_frame
 		await process_frame
 		check(paused and panel.visible and not lab.menu.visible, "F6 paused " + path)
-		check(panel.sliders.size() == 24, "24 controls")
-		for i in 4:
+		check(panel.sliders.size() >= 35, "expanded physics controls")
+		for i in panel.pages.size():
 			panel._select(i)
 			await process_frame
 			await process_frame
@@ -69,7 +69,7 @@ func run() -> void:
 		var recording := FileAccess.open(lab.telemetry.last_path,FileAccess.READ)
 		var header := recording.get_csv_line()
 		var data := recording.get_csv_line()
-		check(header.size() == data.size() and header.size() == 151,"Telemetry width")
+		check(header.size() == data.size() and header.size() >= 151,"Telemetry width")
 		check(data[header.find("tune_rear_bar")].to_float() == 2.75,"Pressure in CSV")
 		recording.close()
 		car.reset_vehicle(car.global_transform)

@@ -1074,8 +1074,11 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var diff := front_diff if i < 2 else rear_diff
 		var motor := (front if i < 2 else rear)*0.5 + (diff if i%2 == 0 else -diff)
 		var stopping := brake_system.pressure * spec.brake_torque * (bias if i < 2 else 1.0 - bias)
-		if i >= 2:
-			stopping += brake_system.parking * spec.handbrake_torque
+		if brake_system.parking > 0.0:
+			# Handbrake bias is configurable; default 0 keeps the classic rear-only pull.
+			var handbrake_front_bias := clampf(float(get_meta("handbrake_front_bias", 0.0)), 0.0, 1.0)
+			var handbrake_share := handbrake_front_bias if i < 2 else 1.0 - handbrake_front_bias
+			stopping += brake_system.parking * spec.handbrake_torque * handbrake_share
 		wheel.diff_nm = diff if i % 2 == 0 else -diff
 		wheel.driver_brake_nm = stopping
 		wheel.tcs_brake_nm = 0.0

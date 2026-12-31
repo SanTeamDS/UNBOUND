@@ -3,44 +3,60 @@ extends ColorRect
 const Hud = preload("res://lab/Hud.gd")
 const SAVE_PATH := "user://vehicle_tuning.cfg"
 const GROUPS := {
-	"Шины": [
-		["grip", "Общее сцепление", 0.4, 2.5, 0.01, "%.2f"],
-		["front_grip", "Сцепление спереди", 0.5, 1.8, 0.01, "× %.2f"],
-		["rear_grip", "Сцепление сзади", 0.5, 1.8, 0.01, "× %.2f"],
-		["front_bar", "Давление спереди", 1.2, 3.5, 0.05, "%.2f бар"],
-		["rear_bar", "Давление сзади", 1.2, 3.5, 0.05, "%.2f бар"],
-		["load_sensitivity", "Влияние нагрузки", 0, 0.25, 0.01, "%.2f"],
+	"TIRES": [
+		["grip", "Overall grip", 0.4, 2.5, 0.01, "%.2f"],
+		["front_grip", "Front axle grip", 0.5, 1.8, 0.01, "%.2f"],
+		["rear_grip", "Rear axle grip", 0.5, 1.8, 0.01, "%.2f"],
+		["front_bar", "Front pressure", 1.2, 3.5, 0.05, "%.2f bar"],
+		["rear_bar", "Rear pressure", 1.2, 3.5, 0.05, "%.2f bar"],
+		["load_sensitivity", "Load sensitivity", 0, 0.25, 0.01, "%.2f"],
 	],
-	"Двигатель": [
-		["power_scale", "Мощность двигателя", 0.1, 3, 0.01, "× %.2f"],
-		["coast_torque", "Торможение двигателем", 0, 120, 1, "%.0f Н·м"],
-		["final_drive", "Главная передача", 2, 6, 0.01, "%.2f"],
-		["shift_duration", "Время переключения", 0.04, 0.4, 0.01, "%.2f с"],
-		["diff_power_lock", "Блокировка под тягой", 0, 0.45, 0.01, "%.2f"],
-		["diff_coast_lock", "Блокировка на сбросе", 0, 0.45, 0.01, "%.2f"],
+	"POWERTRAIN": [
+		["mass_kg", "Vehicle mass", 900, 2600, 10, "%.0f kg"],
+		["power_scale", "Engine power", 0.1, 3, 0.01, "%.2f x"],
+		["final_drive", "Final drive", 2, 6, 0.01, "%.2f"],
+		["reverse_ratio", "Reverse ratio", 1, 5.5, 0.01, "%.2f"],
+		["gear1", "1st gear", 1, 5.5, 0.01, "%.2f"],
+		["gear2", "2nd gear", 0.8, 4.5, 0.01, "%.2f"],
+		["gear3", "3rd gear", 0.6, 3.5, 0.01, "%.2f"],
+		["gear4", "4th gear", 0.5, 3.0, 0.01, "%.2f"],
+		["gear5", "5th gear", 0.4, 2.5, 0.01, "%.2f"],
+		["gear6", "6th gear", 0.3, 2.0, 0.01, "%.2f"],
 	],
-	"Шасси": [
-		["gravity_scale", "Гравитация машины", 0.2, 2, 0.01, "× %.2f"],
-		["front_hz", "Пружины спереди", 1, 3, 0.01, "%.2f Гц"],
-		["rear_hz", "Пружины сзади", 1, 3, 0.01, "%.2f Гц"],
-		["damping", "Демпфирование", 0.2, 1.5, 0.01, "%.2f"],
-		["anti_roll", "Стабилизатор", 0, 30000, 100, "%.0f Н/м"],
-		["front_roll_share", "Доля передней оси", 0.1, 0.9, 0.01, "%.2f"],
+	"CHASSIS": [
+		["gravity_scale", "Gravity scale", 0.2, 2, 0.01, "%.2f x"],
+		["com_height", "Centre of mass height", 0.2, 1.2, 0.01, "%.2f m"],
+		["front_hz", "Front spring rate", 1, 3, 0.01, "%.2f Hz"],
+		["rear_hz", "Rear spring rate", 1, 3, 0.01, "%.2f Hz"],
+		["damping", "Damping", 0.2, 1.5, 0.01, "%.2f"],
+		["travel", "Suspension travel", 0.03, 0.2, 0.005, "%.3f m"],
+		["anti_roll", "Anti-roll stiffness", 0, 30000, 100, "%.0f N/m"],
+		["front_roll_share", "Front roll share", 0.1, 0.9, 0.01, "%.2f"],
 	],
-	"Руль и тормоза": [
-		["steering_deg", "Максимальный выворот", 15, 50, 1, "%.0f°"],
-		["rack_scale", "Скорость поворота руля", 0.3, 2.5, 0.01, "× %.2f"],
-		["brake_torque", "Тормозной момент", 500, 10000, 10, "%.0f Н·м"],
-		["front_bias", "Доля передних тормозов", 0.35, 0.85, 0.01, "%.2f"],
-		["handbrake_torque", "Ручной тормоз", 0, 9000, 50, "%.0f Н·м"],
-		["drag", "Сопротивление воздуха", 0, 2, 0.01, "%.2f"],
+	"BRAKES & STEERING": [
+		["steering_deg", "Steering lock", 15, 50, 1, "%.0f deg"],
+		["rack_scale", "Steering response", 0.3, 2.5, 0.01, "%.2f x"],
+		["brake_torque", "Service brake torque", 500, 10000, 10, "%.0f Nm"],
+		["front_bias", "Front brake bias", 0.35, 0.85, 0.01, "%.2f"],
+		["handbrake_torque", "Handbrake torque", 0, 9000, 50, "%.0f Nm"],
+		["handbrake_bias", "Handbrake front bias", 0, 1, 0.01, "%.2f"],
+		["drag", "Aerodynamic drag", 0, 2, 0.01, "%.2f"],
+	],
+	"DRIVER AIDS": [
+		["differential_type", "Differential type", 0, 2, 1, "%.0f (0/1/2)"],
+		["diff_power_lock", "Diff power lock", 0, 0.45, 0.01, "%.2f"],
+		["diff_coast_lock", "Diff coast lock", 0, 0.45, 0.01, "%.2f"],
+		["aid_abs", "ABS", 0, 1, 1, "%.0f"],
+		["aid_tcs", "Traction control", 0, 1, 1, "%.0f"],
+		["aid_esc", "Stability control", 0, 1, 1, "%.0f"],
 	],
 }
 const HINTS := [
-	"Давление задаётся на холодных шинах. Коэффициенты осей умножаются на общее сцепление.",
-	"Мощность масштабирует момент во всём диапазоне оборотов. Помощники остаются активны по настройкам.",
-	"Гравитация действует только на машину. Доля передней оси задаёт распределение жёсткости стабилизатора.",
-	"Скорость руля задаёт темп движения рейки. На скорости выворот может ограничивать помощник.",
+	"Tune tire grip and pressure independently for each axle.",
+	"Change mass, final drive and every available gear ratio. Higher ratios accelerate harder but shorten each gear.",
+	"Set centre of mass, spring rates, damping and roll stiffness. Changes apply to the live vehicle.",
+	"Balance service brakes and handbrake between axles, then tune steering response and drag.",
+	"Configure the differential and driver aids. Values are saved per vehicle profile.",
 ]
 var lab
 var car
@@ -87,6 +103,21 @@ func csv_values() -> String:
 	return row
 
 func _read(key: String) -> float:
+	if key == "mass_kg":
+		return float(car.spec.mass_kg)
+	if key == "handbrake_bias":
+		return float(car.get_meta("handbrake_front_bias", 0.0))
+	if key == "aid_abs":
+		return 1.0 if car.abs_enabled else 0.0
+	if key == "aid_tcs":
+		return 1.0 if car.tcs_enabled else 0.0
+	if key == "aid_esc":
+		return 1.0 if car.stability_enabled else 0.0
+	if key == "reverse_ratio":
+		return float(car.spec.ratios[0]) if car.spec.ratios.size() > 0 else 0.0
+	if key.begins_with("gear"):
+		var index := int(key.trim_prefix("gear"))
+		return float(car.spec.ratios[index]) if index >= 1 and index < car.spec.ratios.size() else 0.0
 	match key:
 		"front_grip": return car.axle_grip.x
 		"rear_grip": return car.axle_grip.y
@@ -94,11 +125,35 @@ func _read(key: String) -> float:
 		"rear_bar": return car.cold_pressure[1]
 		"front_hz": return car.spec.frequency.x
 		"rear_hz": return car.spec.frequency.y
-		"power_scale", "gravity_scale", "rack_scale": return car.get(key)
-		_: return car.spec.get(key)
+		"power_scale", "gravity_scale", "rack_scale": return float(car.get(key))
+		_: return float(car.spec.get(key))
+
+func _refresh_payload() -> void:
+	var passengers := 0
+	var cargo_kg := 0
+	if is_instance_valid(lab) and "menu" in lab and is_instance_valid(lab.menu):
+		passengers = int(lab.menu.state.get("passengers", 0))
+		if lab.menu.has_method("_value"):
+			cargo_kg = int(lab.menu._value("cargo"))
+	car.set_payload(passengers, cargo_kg)
 
 func _change(value: float, key: String) -> void:
 	match key:
+		"mass_kg":
+			car.spec.mass_kg = value
+			_refresh_payload()
+		"reverse_ratio":
+			if car.spec.ratios.size() > 0:
+				car.spec.ratios[0] = value
+		"gear1", "gear2", "gear3", "gear4", "gear5", "gear6":
+			var index := int(key.trim_prefix("gear"))
+			if index < car.spec.ratios.size():
+				car.spec.ratios[index] = value
+		"handbrake_bias":
+			car.set_meta("handbrake_front_bias", clampf(value, 0.0, 1.0))
+		"aid_abs": car.abs_enabled = value >= 0.5
+		"aid_tcs": car.tcs_enabled = value >= 0.5
+		"aid_esc": car.stability_enabled = value >= 0.5
 		"front_grip": car.axle_grip.x = value
 		"rear_grip": car.axle_grip.y = value
 		"front_bar", "rear_bar":
@@ -113,7 +168,6 @@ func _change(value: float, key: String) -> void:
 		_: car.spec.set(key, value)
 	_refresh(key)
 	status.text = HINTS[selected]
-
 func _refresh(key: String) -> void:
 	var value := _read(key)
 	sliders[key].set_value_no_signal(value)
