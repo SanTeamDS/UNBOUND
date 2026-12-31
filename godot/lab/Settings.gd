@@ -654,7 +654,7 @@ func _build() -> void:
 			assignments_title.add_theme_color_override("font_color",PAPER)
 			list.add_child(assignments_title)
 			var assignments_button:=Button.new()
-			assignments_button.text="Открыть полное переназначение кнопок"
+			assignments_button.text="Назначения"
 			assignments_button.custom_minimum_size.y=52
 			assignments_button.pressed.connect(func(): hide(); assignments_panel.open())
 			list.add_child(assignments_button)

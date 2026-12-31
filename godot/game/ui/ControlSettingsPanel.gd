@@ -7,6 +7,8 @@ var tabs:HBoxContainer
 var body:VBoxContainer
 var scroll:ScrollContainer
 var mode := 0
+var catalog_mode := true
+var catalog_buttons:Array[Button] = []
 var capture_action := ""
 var capture_pad := false
 var touch_values:Dictionary = {}
@@ -20,6 +22,7 @@ func _ready() -> void:
 
 func open() -> void:
     if not is_instance_valid(profile): profile = get_node_or_null(PROFILE_PATH)
+    catalog_mode = true
     show()
     _refresh()
     grab_focus()
@@ -39,7 +42,7 @@ func _build() -> void:
     var reset:=Button.new(); reset.text="Сбросить все профили управления"; reset.pressed.connect(func(): profile.reset_defaults()); root.add_child(reset)
 
 func _set_mode(value:int) -> void:
-    mode=value; _refresh()
+    mode=value; catalog_mode=false; _refresh()
 
 func _clear_body() -> void:
     for child in body.get_children(): child.queue_free()
@@ -59,6 +62,16 @@ func _slider_row(label:String, value:float, min_value:float, max_value:float, ch
 func _refresh() -> void:
     if not is_instance_valid(profile): return
     _clear_body()
+    catalog_buttons.clear()
+    if catalog_mode:
+        tabs.hide()
+        var title:=Label.new(); title.text="НАЗНАЧЕНИЯ УСТРОЙСТВ"; title.add_theme_font_size_override("font_size",24); body.add_child(title)
+        var hint:=Label.new(); hint.text="Выберите отдельный раздел. Настройки сохраняются независимо для каждого типа устройства."; hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; body.add_child(hint)
+        for i in 4:
+            var card:=Button.new(); card.text=["Клавиатура","Мышь","Геймпад","Сенсорное управление"][i]; card.custom_minimum_size.y=64; card.focus_mode=Control.FOCUS_ALL; card.pressed.connect(_set_mode.bind(i)); body.add_child(card); catalog_buttons.append(card)
+        if not catalog_buttons.is_empty(): catalog_buttons[0].grab_focus()
+        return
+    tabs.show()
     if mode==0:
         _heading("Сенсорные кнопки")
         var hint:=Label.new(); hint.text="Для каждой кнопки можно отдельно задать размер, прозрачность и положение. Настройки сохраняются в профиле телефона."; hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; body.add_child(hint)
@@ -105,7 +118,19 @@ func _capture_gamepad(action:String) -> void:
     capture_action=action; capture_pad=true; _refresh()
 
 func _unhandled_input(event:InputEvent) -> void:
-    if not visible or capture_action.is_empty(): return
+    if not visible: return
+    if catalog_mode:
+        if event is InputEventJoypadButton and event.pressed:
+            if event.button_index==JOY_BUTTON_B: hide(); closed.emit()
+            elif event.button_index==JOY_BUTTON_A and get_viewport().gui_get_focus_owner() is BaseButton: (get_viewport().gui_get_focus_owner() as BaseButton).pressed.emit()
+            get_viewport().set_input_as_handled()
+        elif event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
+            hide(); closed.emit(); get_viewport().set_input_as_handled()
+        return
+    if capture_action.is_empty():
+        if event is InputEventJoypadButton and event.pressed and event.button_index==JOY_BUTTON_B:
+            catalog_mode=true; _refresh(); get_viewport().set_input_as_handled()
+        return
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode==KEY_ESCAPE: capture_action=""; _refresh(); return
         profile.set_key(capture_action,event.physical_keycode if event.physical_keycode else event.keycode); capture_action=""; _refresh(); get_viewport().set_input_as_handled()
