@@ -47,6 +47,12 @@ jobs:
       - name: Disable icon metadata for headless export
         run: sed -i 's|^config/icon=.*|config/icon=""|' project.godot
 
+      - name: Startup benchmark (headless)
+        run: |
+          set +e
+          godot --headless --path . --script tests/performance/StartupBenchmark.gd -- --startup-benchmark --runs=3 2>&1 | tee build/startup-benchmark.log
+          echo "Benchmark exit code: ${PIPESTATUS[0]}" >> build/startup-benchmark.log
+
       - name: Export Windows
         run: godot --headless --path . --export-release "Windows Desktop" build/UNBOUND.exe
 

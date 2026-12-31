@@ -27,6 +27,7 @@ var _seat_start := Transform3D.IDENTITY
 var _seat_fov := 0.0
 
 func _ready() -> void:
+	var benchmark_start := Time.get_ticks_usec() if OS.get_cmdline_user_args().has("--startup-benchmark") else 0
 	presentation.bind_atmosphere($World, $Sun)
 	super()
 	city.name = "Riverside"
@@ -83,7 +84,10 @@ func _ready() -> void:
 		if DisplayServer.get_name() != "headless":
 			# Warm shader/material variants after the first frame so the scene becomes interactive sooner.
 			# The warmup still runs unchanged, preserving final rendering quality.
-			call_deferred("_warm_render_pipeline")
+			if OS.get_cmdline_user_args().has("--benchmark-sync-warmup"):
+				preload("res://game/services/CityPipelineWarmup.gd").new().prepare(self)
+			else:
+				call_deferred("_warm_render_pipeline")
 	var first := int(get_tree().get_meta("resume_map",0))
 	get_tree().remove_meta("resume_map")
 	if first != 0: select_map(first)
@@ -97,6 +101,8 @@ func _ready() -> void:
 		_reopen_pause()
 	if OS.get_cmdline_user_args().has("--merge-smoke"):
 		_smoke.call_deferred()
+	if benchmark_start:
+		print("BENCH_PHASE world_ready_ms=", snappedf(float(Time.get_ticks_usec() - benchmark_start) / 1000.0, 0.01))
 
 func _warm_render_pipeline() -> void:
 	await get_tree().process_frame
