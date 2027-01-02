@@ -1,0 +1,45 @@
+{
+  "backup": "D:\\DS\\Work\\TeamDS\\UNBOUND\\docs\\tomsk-t22-t23-integration\\main-before-t22-t23",
+  "existing_files": {
+    "export_presets.cfg": "b6b5a7bbdaf5b05af501aec81475f4efef11369a6f584171b6693f0d370c6004",
+    "game/world/TomskFlat.gd": "b032bdcf248223fd88f095588b189cfacc72987acdab2ec66cae93c1a71e677f",
+    "game/world/tomsk/TomskRuntimeFlags.gd": "e7d7eceb1aef09847c4aebfa4a6786597db08e8e06a767c931868ce3776b2428"
+  },
+  "added_files": [
+    "game/world/tomsk/TomskT22NOTICE.txt",
+    "game/world/tomsk/TomskT22Zones.gd",
+    "game/world/tomsk/TomskT22Zones.t22z",
+    "game/world/tomsk/t23/NOTICE.txt",
+    "game/world/tomsk/t23/TomskT23Walk.index.json",
+    "game/world/tomsk/t23/TomskT23Walk.pack",
+    "game/world/tomsk/t23/TomskT23WalkFixture.json",
+    "game/world/tomsk/t23/TomskT23WalkFramework.gd",
+    "game/world/tomsk/t23/TomskT23WalkFramework.gd.uid",
+    "tests/integration/TomskT22T23JoinTest.gd",
+    "tests/integration/TomskT22ZonesTest.gd",
+    "tests/integration/TomskT23WalkTest.gd",
+    "tests/integration/TomskT23WalkTest.gd.uid"
+  ],
+  "concurrent_main_files_preserved": {
+    "game/audio_fx/CityAudioFX.gd": "df286339fbaed3a4360978ce88a202cdbde21c6b8421687605279f0d3c761536",
+    "lab/Settings.gd": "8e620a5123fa0fcac081259fe37d06ecbc41de39205cd0c79a1dcf981c6509b0"
+  },
+  "main_after": {
+    "export_presets.cfg": "1bb30705feeff6c0d55ef00a5add0e41f01db073cc64b0ccf48267f6f61fdc60",
+    "game/world/TomskFlat.gd": "3094ff7a54c844713c74b3d2c4a8248390a1c249b30b2c4f7a795ef2a7932c5d",
+    "game/world/tomsk/TomskRuntimeFlags.gd": "4dbd6241d2c669e2e9a64ef0014a8806f86a2f9cdd5a12b69f176ca11a490d8d",
+    "tests/integration/TomskT22T23JoinTest.gd": "213ef768b76ad13bce3492a0abca08a4030c12ed52bca3ab270a2d34285c57bf",
+    "tests/integration/TomskT22ZonesTest.gd": "48f1f0be7614ce8beedc84b79f637aa70c929b10a8051b43bf437cd6d0493b69",
+    "tests/integration/TomskT23WalkTest.gd": "9f53c28db7871f281a62c15ae2b1dad6804dbd5888266283b74f6e374a2a46c9",
+    "tests/integration/TomskT23WalkTest.gd.uid": "dfea8e321e7dccbd6bf968ee377464c2a865ad8d2a7a6892ab4559eb9df18d1c",
+    "game/world/tomsk/TomskT22NOTICE.txt": "27907a3db5f8562889052e5f3223dbdab74bc605704832715084bef56b4f8b92",
+    "game/world/tomsk/TomskT22Zones.gd": "3d5dcf3e6c673ae3cceb281375c486800ed70118d47653e483ae39e7c5258cbb",
+    "game/world/tomsk/TomskT22Zones.t22z": "debfd7711ea199773944b90d764a703d306f87179439ad64f24d990ea5b35464",
+    "game/world/tomsk/t23/NOTICE.txt": "d336bb7e8ebe206a00d9fb35ecac6feecda4907679d4330ec8c4808ff1eb39e5",
+    "game/world/tomsk/t23/TomskT23Walk.index.json": "4375155ab1d0c453fb291a88cfe50fc816686694c953a45bf807f010afe8d0f8",
+    "game/world/tomsk/t23/TomskT23Walk.pack": "9c0551ec91163ed1ab76fe516c66edcef07b11358134b0c6efa87127ed579b5d",
+    "game/world/tomsk/t23/TomskT23WalkFixture.json": "a6ca1c1a498665c8a66225ef882410ed9a2fc652ea66ead9816904ed43fc9433",
+    "game/world/tomsk/t23/TomskT23WalkFramework.gd": "1f1f01fc4a3a1c09b6fc1f5be9f51b5dc8278db6330f7f25ecdafd412d989e12",
+    "game/world/tomsk/t23/TomskT23WalkFramework.gd.uid": "ff839fc344f45deaf5b4b1cf565f3e4df859c189d914790086aeec0e48ab3e5f"
+  }
+}

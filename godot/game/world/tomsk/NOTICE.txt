@@ -63,3 +63,16 @@ checked against the approximate T3 water and actual bank geometry.
 No real-world deck datum, measured clearance, structural load or bridge width
 is claimed. No physical piers or true construction documentation inferred.
 See docs/tomsk-t5/bridge-candidate.json and source/evidence documents.
+
+T6 geometric review: OpenStreetMap source IDs and all raw source tags are
+retained; corrected ODbL derivative building database and review records in
+docs/tomsk-t6/ (OpenStreetMap contributors; how-old-is-this.house, ODbL 1.0).
+T6 source level, bridge, roof and passage semantics are unverified for actual
+vertical clearances. No unmeasured deck/foundation depth or bathymetry claimed.
+GEDTM30 / NASA ATL08 retained as independent validation only, not merged into
+the terrain. No third-party satellite imagery is shipped in the runtime.
+See docs/Tomsk-T6.md and individual source/evidence notices.
+
+T6 71 residual modeled solid overlaps are marked fail-closed for automatic
+route review; actual OSM source graph/access tags and physical geometry remain
+unchanged. No certified road clearance or public through-access implied.

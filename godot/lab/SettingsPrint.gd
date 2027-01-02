@@ -94,3 +94,42 @@ static func grain(canvas: ColorRect) -> void:
 	for y in range(0,ceili(canvas.size.y),46):
 		for x in range(0,ceili(canvas.size.x),402):
 			canvas.draw_texture_rect_region(ART,Rect2(Vector2(x,y),patch.size),patch,Color(1,1,1,.42))
+
+# Secondary actions share the same focus treatment as the binding column.
+static func action_style(button: Button, secondary := false) -> void:
+	for state: String in ["normal","hover","pressed","hover_pressed","focus"]:
+		var skin := StyleBoxFlat.new()
+		skin.set_content_margin_all(5)
+		var focus := state == "focus"
+		var active := state.ends_with("pressed")
+		skin.bg_color = Color.TRANSPARENT if secondary else Color(INK,.065)
+		skin.border_width_bottom = 1 if secondary else 2
+		skin.border_color = Color(INK,.24)
+		if focus:
+			skin.bg_color = Color.TRANSPARENT
+			skin.border_color = ORANGE
+			skin.set_border_width_all(2)
+		elif active or state == "hover":
+			skin.bg_color = ORANGE if active else INK
+			skin.border_color = ORANGE
+		button.add_theme_stylebox_override(state,skin)
+		var suffix := "" if state == "normal" else "_"+state
+		button.add_theme_color_override("font"+suffix+"_color",PAPER if state=="hover" else INK)
+	button.add_theme_font_size_override("font_size",15 if secondary else 17)
+
+static func slider_style(slider: HSlider) -> void:
+	slider.custom_minimum_size.y = 44
+	for state in ["slider","grabber_area","grabber_area_highlight"]:
+		var track := StyleBoxFlat.new()
+		track.bg_color = Color(INK,.22) if state=="slider" else ORANGE
+		track.content_margin_top = 3
+		track.content_margin_bottom = 3
+		slider.add_theme_stylebox_override(state,track)
+	for state in ["grabber","grabber_highlight"]:
+		var thumb := GradientTexture2D.new()
+		thumb.width = 16
+		thumb.height = 24
+		thumb.gradient = Gradient.new()
+		var tone := INK if state=="grabber" else ORANGE
+		thumb.gradient.colors = PackedColorArray([tone,tone])
+		slider.add_theme_icon_override(state,thumb)

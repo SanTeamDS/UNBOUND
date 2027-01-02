@@ -24,19 +24,19 @@ const HIP=[
  Vector3(-1.48,.97,.81),Vector3(-1.37,.935,.79),Vector3(-1.62,.94,1.055),
  Vector3(-1.57,.925,.91),Vector3(-1.30,.855,.57),Vector3(-1.035,.737,.40),
  Vector3(-.805,.632,.345),Vector3(-.55,.60,.339),Vector3(-.38,.569,.32),
- Vector3(-.347,.569,.32),Vector3(-.347,.569,.32)]
+ Vector3(-.347,.585,.365),Vector3(-.347,.585,.365)]
 const YAW=[-1.42,-1.34,-1.19,-1.07,-.83,-.47,-.22,-.09,-.03,0.,0.]
 const LEAN=[0.,.18,.09,.13,.32,.53,.56,.44,.32,.30,.30]
 const LEFT=[
  Vector3(-1.55,.098,.67),Vector3(-1.55,.098,.67),Vector3(-1.55,.098,.67),
  Vector3(-1.53,.145,.55),Vector3(-1.40,.099,.31),Vector3(-1.40,.099,.31),
  Vector3(-1.265,.221,.208),Vector3(-.99,.498,.038),Vector3(-.732,.516,-.072),
- Vector3(-.548,.406,-.171),Vector3(-.473,.364,-.215)]
+ Vector3(-.548,.422,-.196),Vector3(-.473,.415,-.269)]
 const RIGHT=[
  Vector3(-1.46,.098,.985),Vector3(-1.46,.098,.985),Vector3(-1.55,.105,1.155),
  Vector3(-1.54,.102,1.15),Vector3(-1.19,.314,.695),Vector3(-.866,.536,.103),
- Vector3(-.54,.478,-.105),Vector3(-.282,.386,-.191),Vector3(-.246,.364,-.198),
- Vector3(-.246,.364,-.198),Vector3(-.246,.364,-.198)]
+ Vector3(-.54,.478,-.105),Vector3(-.282,.418,-.191),Vector3(-.246,.415,-.245),
+ Vector3(-.246,.415,-.245),Vector3(-.246,.415,-.245)]
 func setup(actor:CharacterBody3D,v:Node3D)->void:
  p=actor;car=v;rig=p.rig;sk=rig.skeleton
  _sole_contact.setup(rig)
@@ -155,8 +155,17 @@ func apply(t:float,exiting:bool)->void:
  var up:Vector3=root.y
  var lp:=forward.lerp(front,smoothstep(.30,.64,t))-right*.22+up*(1.15*smoothstep(.52,.72,t))
  var rp:=forward.lerp(front,smoothstep(.29,.48,t))+right*.14+up*(1.15*smoothstep(.32,.49,t))
+ # Clear the wheel after crossing the sill. Fade out before either shoe
+ # returns to street support on exit. Axes follow the tilting car.
+ var settled := smoothstep(.72,.93,t)
+ lp -= right * (.66 * settled)
+ rp += right * (.76 * settled)
  chain("Left",true,lf,lp,w)
  chain("Right",true,rf,rp,w)
+ if settled>0.:
+  var toe_lift := Quaternion((sk.global_basis.inverse()*root.x).normalized(),deg_to_rad(34.)*settled)
+  for foot in [ids.LeftFoot,ids.RightFoot]:
+   rotate_joint(foot,toe_lift*q(foot))
  _sole_contact.correct(self,t,exiting)
  # Exterior pull is released before the door's rear edge passes the actor;
  # inertia completes opening while the actor steps back. Keep the spare arm

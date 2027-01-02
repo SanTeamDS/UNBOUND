@@ -1,0 +1,180 @@
+{
+  "beamng_earth_commit": "8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b",
+  "worldcover": "ESA WorldCover project 2021 v200, CC BY 4.0, processed/reprojected",
+  "canopy": "Meta and World Resources Institute CHMv2 v2-ml3, CC BY 4.0, processed/reprojected",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "raster": [
+    {
+      "kind": "landcover",
+      "sources": [
+        {
+          "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E084_Map.tif",
+          "source_window": [
+            9924,
+            5148,
+            13804,
+            7453
+          ],
+          "source_resolution": [
+            8.333333333333333e-05,
+            8.333333333333333e-05
+          ],
+          "window_sha256": "3e9a77306ef8362582d8596b26dc678d65d4e59a5189d18ae70d6ff2ab525644",
+          "target_valid_pixels": 16891194
+        }
+      ],
+      "width": 3966,
+      "height": 4259,
+      "meters_per_pixel": [
+        4.999278228693898,
+        4.999749030523597
+      ],
+      "crs": "+proj=tmerc +lat_0=56.475 +lon_0=85 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+      "bounds": [
+        -10609.216169669,
+        -10646.809042877001,
+        9217.921285331,
+        10647.122078123
+      ],
+      "valid_pixels": 16891194,
+      "classes": {
+        "10": 9106009,
+        "30": 2837210,
+        "40": 1586329,
+        "50": 2587117,
+        "60": 99004,
+        "70": 147,
+        "80": 669476,
+        "90": 5710,
+        "100": 192
+      },
+      "archive_sha256": "1e892e64cf40ff08f57e9e54ff5ccc4e44f726325d923ff406b13dc5a3f97a11"
+    },
+    {
+      "kind": "canopy",
+      "sources": [
+        {
+          "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1211332023.tif",
+          "source_window": [
+            9395,
+            30880,
+            32768,
+            32768
+          ],
+          "source_resolution": [
+            1.1943285669559032,
+            1.1943285669559032
+          ],
+          "window_sha256": "b999b512094cc834b1402aca772d8b608cfd5f26aa0df546a98da7794a1a65e1",
+          "target_valid_pixels": 4768111
+        },
+        {
+          "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1211332032.tif",
+          "source_window": [
+            0,
+            30880,
+            6700,
+            32768
+          ],
+          "source_resolution": [
+            1.1943285669558463,
+            1.1943285669559032
+          ],
+          "window_sha256": "60138198c43fe0eca68f7bec3865dd707c282fbd91c61f29544949cda69228d1",
+          "target_valid_pixels": 1363344
+        },
+        {
+          "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1211332201.tif",
+          "source_window": [
+            9395,
+            0,
+            32768,
+            30414
+          ],
+          "source_resolution": [
+            1.1943285669559032,
+            1.1943285669558747
+          ],
+          "window_sha256": "66047b36e8c19ab43935dd9a04e85aca1511b74e44d3a3341c3ecdc828979b3e",
+          "target_valid_pixels": 77356560
+        },
+        {
+          "url": "https://dataforgood-fb-data.s3.amazonaws.com/forests/v2/global/dinov3_global_chm_v2_ml3/chm/1211332210.tif",
+          "source_window": [
+            0,
+            0,
+            6700,
+            30414
+          ],
+          "source_resolution": [
+            1.1943285669558463,
+            1.1943285669558747
+          ],
+          "window_sha256": "1a93ed195e20a103c473da3969a3086f062404b70ab93eaa1b2b0c4a2ba725eb",
+          "target_valid_pixels": 22086889
+        }
+      ],
+      "width": 9914,
+      "height": 10647,
+      "meters_per_pixel": [
+        1.9999129972765786,
+        1.9999935306659153
+      ],
+      "crs": "+proj=tmerc +lat_0=56.475 +lon_0=85 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+      "bounds": [
+        -10609.216169669,
+        -10646.809042877001,
+        9217.921285331,
+        10647.122078123
+      ],
+      "valid_pixels": 105554358,
+      "classes": {
+        "0": 57572841,
+        "1": 2538333,
+        "2": 2273931,
+        "3": 2338680,
+        "4": 2245656,
+        "5": 2297683,
+        "6": 2182099,
+        "7": 1800602,
+        "8": 1601725,
+        "9": 1481121,
+        "10": 1472166,
+        "11": 1561467,
+        "12": 1590284,
+        "13": 1611008,
+        "14": 1508836,
+        "15": 1648093,
+        "16": 1838302,
+        "17": 1927128,
+        "18": 1971592,
+        "19": 2155579,
+        "20": 1811987,
+        "21": 1825372,
+        "22": 2399302,
+        "23": 1531926,
+        "24": 1400996,
+        "25": 1301042,
+        "26": 804289,
+        "27": 277956,
+        "28": 271407,
+        "29": 153441,
+        "30": 77216,
+        "31": 28606,
+        "32": 26401,
+        "33": 9954,
+        "34": 10013,
+        "35": 3353,
+        "36": 2450,
+        "37": 655,
+        "38": 385,
+        "39": 325,
+        "40": 96,
+        "41": 38,
+        "42": 12,
+        "43": 10
+      },
+      "archive_sha256": "75630b6b907b65a97577bf109a8407395bf1e20733adf5f86054475f5893db38"
+    }
+  ]
+}

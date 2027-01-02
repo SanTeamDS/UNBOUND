@@ -31,5 +31,13 @@ func _init() -> void:
 	check(tire.update(1, 0, 20, 8, 0.55, 4000, 4000, 0.04) > 0, "Camber thrust")
 	check(tire.update(dt, 0.1, 20, 8, 0.55, 0, 4000, 0) == 0 and tire.aligning_nm == 0, "Lift")
 	check(tire.update(dt, 0, 20, 8, 0.55, 4000, 4000, 0) == 0, "Recontact")
+	for direction in [-1.0, 1.0]:
+		tire.reset()
+		var angle := 0.15 * float(direction)
+		tire.update(0.3, angle, 9, 8, 0.55, 4000, 4000, 0, 1.0)
+		var released := tire.update(dt, angle, 9, 8, 0.55, 4000, 4000, 0)
+		var recovered := tire.update(0.4, angle, 9, 8, 0.55, 4000, 4000, 0)
+		check(released * angle < 0 and absf(released) < absf(recovered), "Progressive regrip")
+		check(absf(recovered + angle * 8) < 0.002, "Rolling stiffness restored")
 	print("Tire flex failures ", failures)
 	quit(1 if failures else 0)

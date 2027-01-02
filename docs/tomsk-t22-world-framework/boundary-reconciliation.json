@@ -1,0 +1,9 @@
+{
+  "original_osm_area_m2": 176801455.4717901,
+  "current_unsnapped_runtime_area_m2": 176800855.3331688,
+  "source_only_m2": 87422.66001227322,
+  "runtime_only_m2": 86822.52139107333,
+  "symmetric_difference_m2": 174245.18140334653,
+  "ratio_pct": 0.09855415552908078,
+  "policy": "No runtime boundary changes. T22 query follows current runtime city; original outline and both discrepancy bands preserved separately as source QA, not silently assigned land use. Polygon net-area difference is not equivalent to symmetric difference."
+}

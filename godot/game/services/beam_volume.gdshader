@@ -26,6 +26,8 @@ void vertex() {
 void fragment() {
 	vec2 p = UV*2.0-1.0;
 	float weight = max(0.0,1.0-dot(p,p));
+	// The additive beam has no coverage beyond the elliptical slice.
+	if (weight == 0.0) { discard; }
 	ALBEDO = vec3(1.,0.88,0.68) * intensity;
 	ALPHA = weight*weight*weight;
 }

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "reference": "BeamNG.Earth MIT pin 8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b; independent T15 shade and evidence-led geometry",
+  "license": "© OpenStreetMap contributors ODbL 1.0; T11 kept unchanged",
+  "policy": "Same-direction divider only; lane_markings=yes means verified presence, paint shape/width/layout estimated. No direction centreline, edge line, arrows or solid restrictions inferred. Tier1 proposals opt-in. Actual asphalt explicit and T7 skin clipped. Blank around crossings and intersections.",
+  "material_policy": "T8 masks retained; generic fallback unknown not asserted as asphalt.",
+  "sectors": 165,
+  "rendered_ways": 729,
+  "confirmed_presence_ways": 1,
+  "proposed_only_ways": 728,
+  "candidate_edges": {
+    "0": 14,
+    "1": 2579
+  },
+  "candidate_length_m": {
+    "0": 287.526724172121,
+    "1": 112595.98561998326
+  },
+  "excluded_dash_candidates": {
+    "crossing junction or unpaved exclusion": 5358,
+    "incomplete actual motor skin": 1219,
+    "tight curvature": 8,
+    "duplicate lane ribbon": 1
+  },
+  "counts": {
+    "accepted_dashes:0": 20,
+    "triangles:0": 54,
+    "accepted_dashes:1": 15271,
+    "triangles:1": 48546
+  },
+  "inputs": {
+    "build\\tomsk_t5_prep\\graph\\edges.json.gz": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "build\\tomsk_t5_prep\\graph\\source-way-tags.json.gz": "cde5631561ec0402e839f7129e4431cc5e6d3b73d30e1b2cea8f24ea77784526",
+    "build\\tomsk_t5_prep\\graph\\nodes.json.gz": "d863b084f6bae9807ab54c18c32c8b770a5586f045081e3d33a244bc3a95712f",
+    "build\\tomsk_t7_patch_world\\patch-district-opt\\TomskT7Roads.t5r": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "docs\\tomsk-t11-infrastructure\\T11-evidence.json.gz": "0d5336004efdb32d2b3f42dc28c0ac2cb5f8e7c8845d578f2877f2443097def3",
+    "docs\\tomsk-t11-infrastructure\\TomskT11Data.json.gz": "eca166419f178810cc5790052d58e1fb351a5cb2ff2f965c51d252796f0bd858"
+  },
+  "paint_pack_sha256": "d3fb89facd96488bc4d47ad371a8696b0e0514a5393049ac62b6916987c95e53"
+}

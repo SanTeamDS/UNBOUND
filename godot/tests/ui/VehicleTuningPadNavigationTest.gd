@@ -2,6 +2,7 @@ extends SceneTree
 ## UI contract test for gamepad navigation and the assignments entry point.
 func _init() -> void:
     var profile := preload("res://game/ui/ControlProfile.gd").new()
+    profile.storage_path = "user://qa-tuning-pad.cfg"
     profile.reset_defaults(false)
     var start := InputEventJoypadButton.new()
     start.button_index = JOY_BUTTON_START

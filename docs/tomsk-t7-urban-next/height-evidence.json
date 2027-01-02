@@ -1,0 +1,272 @@
+{
+  "checked_at": "2027-01-01 Asia/Tomsk",
+  "scope": "Evidence-only top-priority audit; no geometry, height, floor or scene modification; source facts differ from estimated model. OSM/HOITH/GloBFP values from local height-audit.json. Links to permits only, no copies or personal data.",
+  "priority": [
+    {
+      "case": "ЖК ЛетоПарк",
+      "ids": [
+        "w1372273811",
+        "w1372273812"
+      ],
+      "addresses": [
+        "Вершинина 58",
+        "Вершинина 58с1"
+      ],
+      "existing": {
+        "height_each_m": 46.5,
+        "levels_each": 15,
+        "type": "construction",
+        "source": "osm_levels"
+      },
+      "public_evidence": [
+        {
+          "url": "https://gkkarier.ru/dokumentyi/dokumentyi-zhk-leto-park",
+          "authority": "primary developer",
+          "fact": "Раздел документов именно для Вершинина 58 содержит отдельные разрешения на ввод корпусов А и Б; отдельно перечислено разрешение на строительство. Оба в меню отмечены как сданные."
+        },
+        {
+          "url": "https://gkkarier.ru/about/news/zhk-letopark-vveden-i-postavlen-na-kadastrovyij-uchet",
+          "authority": "primary developer dated 10.12.2026",
+          "fact": "Корпус А введён в эксплуатацию в ноябре 2026 года, передача квартир 18.11, затем поставлен на кадастровый учёт."
+        },
+        {
+          "url": "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/62564",
+          "authority": "state development registry",
+          "fact": "128 квартир, разрешение на ввод 70-21-023-2026 от 27.02.2026; максимальное число этажей в карточке 10, вероятно с подземным этажом."
+        },
+        {
+          "url": "https://gkkarier.ru/about/news/zhk-letopark-i-leto-budet-kruglyij-god",
+          "authority": "primary developer original project",
+          "fact": "Проект Вершинина 58: два корпуса переменной этажности 3, 9 и 16; 409 квартир. Это проектное описание, а не техническая документация фактических высот."
+        },
+        {
+          "url": "https://tomsk.sibdom.ru/novostroyki/tomsk/11278-LetoPark-korpus-B/",
+          "authority": "secondary updated 14.12.2026",
+          "fact": "Корпус Б, Промышленный переулок 2, 9 этажей, введён февраль 2026, 128 квартир; другой корпус имеет 3–16 этажей."
+        },
+        {
+          "url": "https://tomsk.sibdom.ru/novostroyki/tomsk/11274-LetoPark-korpus-A/",
+          "authority": "secondary document catalogue",
+          "fact": "Ссылка на разрешение на ввод от 13.11.2026; полный документ не просмотрен."
+        }
+      ],
+      "secondary_spatial_evidence": {
+        "url": "https://punkty-vydachi.ru/pvz/yandex-market-10040294902/",
+        "point_lonlat": [
+          84.9641,
+          56.45603
+        ],
+        "address": "Промышленный переулок, 2",
+        "point_inside": "w1372273812",
+        "note": "Координата ПВЗ внутри восточного контура в локальном OSM; это только косвенное сопоставление B, недостаточное для точного изменения геометрии/этажности. Западный контур w1372273811 вероятно А. Сводные карточки старее декабря могут ошибаться в назначении корпуса."
+      },
+      "recommended_action": "Source-specific status update for both rows construction→completed apartments from primary current developer. Keep unknown floor counts and 46.5 m geometry as unresolved prior representation, do not imply correct height. For render only a completed but generic facade without inferred floor layout; avoid newly fabricated finished roof geometry.",
+      "geometry_status": "hold until cadastral geometry + as-built height and actual 3/16-storey sections match source footprint",
+      "confidence": "high for both completed, moderate for exact A/B polygon identity, none for actual metres"
+    },
+    {
+      "case": "Белинского 60/1, бывший СОК Луч",
+      "ids": [
+        "w92028419"
+      ],
+      "existing": {
+        "height_m": 3.1,
+        "source": "external_hoith_floors",
+        "levels": 1,
+        "globfp_m": 17.527275,
+        "footprint_m2": 852.773
+      },
+      "public_evidence": [
+        {
+          "url": "https://auctionvestnik.ru/pdf/AV_264.pdf#page=8",
+          "authority": "primary 2015 owner auction notice",
+          "fact": "Объект спортивно-оздоровительного комплекса по Белинского 60/1; площадь именно здания 2101.9 м²."
+        },
+        {
+          "url": "https://investor-tomsk.ru/objects/prodazha/ul-belinskogo-d-60-1/",
+          "authority": "commercial sale offer",
+          "fact": "Площадь 2102 м²; два этажа и полноценный цоколь с потолком не менее 3 м; участок 70:21:0200021:30."
+        },
+        {
+          "url": "https://www.riatomsk.ru/article/20150907/vostokgazprom-prodaet-sportkompleks-luch-tomsk/",
+          "authority": "secondary quoting Gazprom sale",
+          "fact": "Три этажа с учётом цоколя по совокупности источников; пристройка к многоэтажному дому."
+        }
+      ],
+      "recommended_action": "Prioritize manual survey. Current single 3.1m box likely underrepresents complex. Strong evidence two above-ground levels at address; adjacent source w163389071 shares edge, neither separate actual slab heights nor above-grade basement exposure confirmed. No new geometry or exact metre value.",
+      "geometry_status": "hold",
+      "confidence": "high exact complex and area; reasonable building-level two floors plus basement; no surveyed height"
+    },
+    {
+      "case": "Главный корпус ТПУ, пр. Ленина 30",
+      "ids": [
+        "w103627741"
+      ],
+      "existing": {
+        "height_m": 10.5,
+        "source": "osm_levels",
+        "levels": 3,
+        "globfp_m": 21.707031,
+        "footprint_m2": 4421.918
+      },
+      "public_evidence": [
+        {
+          "url": "https://news.tpu.ru/news/na-zdanii-glavnogo-korpusa-tomskogo-politekha-poyavilas-istoricheskaya-doska-s-qr-kodom/",
+          "authority": "primary university",
+          "fact": "Адрес главного корпуса, объект федерального культурного наследия; актовый зал и парадная лестница сохранились."
+        },
+        {
+          "url": "https://oic.tpu.ru/article/272/7163.htm",
+          "authority": "university newspaper 2012",
+          "fact": "Фасад отсканирован с высокой точностью и была создана 3D-модель для реставрации. Масштабная модель в публичном доступе не установлена."
+        },
+        {
+          "url": "https://hht.tpu.ru/upload/constructor/2f3/00xjtx56tut9zs352hgye8u8herrh2dq.pdf#page=1",
+          "authority": "primary university conference programme 2026",
+          "fact": "В главном корпусе по пр. Ленина 30 существует аудитория на 3 этаже."
+        },
+        {
+          "url": "https://heritage.tomsk.gov.ru/documents/front/view/id/12555",
+          "authority": "regional heritage committee official register",
+          "fact": "Документ 16.05.2013 №215/01-09 устанавливает границы территории объекта по Ленина 30."
+        }
+      ],
+      "recommended_action": "High-priority bespoke landmark mesh; obtain public survey dimensional elevations or exact historic plan first. Neither modeled 21.7m nor standard 10.5m estimate is a proven height. Keep existing geometry pending evidence.",
+      "geometry_status": "hold",
+      "confidence": "high address and at least three levels, no exact height"
+    },
+    {
+      "case": "Химический корпус ТПУ, пр. Ленина 43А",
+      "ids": [
+        "w39666291"
+      ],
+      "existing": {
+        "height_m": 22,
+        "source": "osm_height",
+        "levels": 4,
+        "hoith_levels": 3,
+        "footprint_m2": 4596.34
+      },
+      "public_evidence": [
+        {
+          "url": "https://wiki.tpu.ru/wiki/Химический_корпус",
+          "authority": "university encyclopaedia, heritage description",
+          "fact": "Химический корпус №2, Ленина 43А; композиция 1903 г.: высокий цоколь, 2-этажный учебный объём, центральный 3-этажный акцент и прилегающие 3-этажные жилые корпуса."
+        },
+        {
+          "url": "https://tpu.ru/tpu-life/univer-museum/eu-hood/",
+          "authority": "primary university museum",
+          "fact": "На трёх этажах размещались лаборатории и учебные помещения; три примыкающих флигеля."
+        }
+      ],
+      "recommended_action": "Existing single flat 4-level prism cannot represent historic variable-volume composition. Need footprints of sections, eaves/ridges and actual current elevations; no uniform height replacement.",
+      "geometry_status": "hold",
+      "confidence": "strong documented historical split composition, exact current geometry/height unresolved"
+    },
+    {
+      "case": "Улица Белинского 62, многоквартирный дом",
+      "ids": [
+        "w111321553"
+      ],
+      "existing": {
+        "height_m": 27,
+        "levels": 9,
+        "source": "osm_levels",
+        "hoith_levels": 9,
+        "globfp_m": 11.050656
+      },
+      "public_evidence": [
+        {
+          "url": "https://domreestr.ru/tomskaya-oblast/tomsk/71372b/",
+          "authority": "secondary housing register reproduction",
+          "fact": "Дом 1973 г., девять этажей по тому же адресу."
+        },
+        {
+          "url": "https://prawdom.ru/dom.php?hm=belinsky8_62",
+          "authority": "secondary passport",
+          "fact": "Девятиэтажный кирпичный жилой дом; 1973 г."
+        },
+        {
+          "url": "https://dompassport.ru/ulica/tomsk/belinskogo-2/",
+          "authority": "secondary alternate registry listing",
+          "fact": "На сводке 10 этажей; возможна разница в системах подсчёта (не подтверждено)."
+        }
+      ],
+      "recommended_action": "Do not lower to 11.05m historic model; nine floors supported by OSM, near-exact Hoith match and multiple indirect housing records. Retain 27m as estimate unless surveyed height or official building technical passport found.",
+      "geometry_status": "hold",
+      "confidence": "high that GloBFP 11m is inconsistent with nine-story structure; no primary measured height"
+    }
+  ],
+  "supplemental": [
+    {
+      "case": "Аркадия Иванова 18А",
+      "ids": [
+        "w105471178"
+      ],
+      "existing": {
+        "height_m": 5,
+        "globfp_m": 22.567282,
+        "source": "estimate_type_default"
+      },
+      "public_evidence": [
+        {
+          "url": "https://ukrugera.ru/",
+          "authority": "primary operator",
+          "fact": "Ресторанный комплекс Дом пива У Крюгера по указанному адресу; действует с 2001 года. Этажность всего комплекса не опубликована."
+        }
+      ],
+      "recommended_action": "Keep 5m as unresolved estimate. Commercial use is supported at address, but identify building sections before reclassification. GloBFP IoU .664 weak; surrounding brewery/terrain may distort result."
+    },
+    {
+      "case": "Ленина 41, бывший ДК ТЭМЗ",
+      "ids": [
+        "w39665912"
+      ],
+      "existing": {
+        "height_m": 15.5,
+        "levels": 2,
+        "globfp_m": 7.9485765
+      },
+      "public_evidence": [
+        {
+          "url": "https://base.garant.ru/409355166/f7ee959fd36b5699076b35abf4f52c5c/",
+          "authority": "reproduced primary Ministry of Culture order 1055, 04.06.2024",
+          "fact": "Объект в перечне исторически ценных градоформирующих зданий; кирпичное двухэтажное здание."
+        }
+      ],
+      "recommended_action": "Retain existing height as unverified explicit OSM; heritage floors confirmed but roof/ceiling heights undocumented."
+    },
+    {
+      "case": "Усова 15Б, общежитие ТПУ",
+      "ids": [
+        "w400217274",
+        "w1179681330"
+      ],
+      "existing": {
+        "high_block_height_m": 51,
+        "low_block_height_m": 21
+      },
+      "public_evidence": [
+        {
+          "url": "https://news.tpu.ru/news/sest-komnat-dla-malomobilnyh-studentov-poavilis-v-obnovlennom-obsezitii-tpu-na-ulice-pirogova/",
+          "authority": "primary university 2017",
+          "fact": "Усова 15Б — 17-этажное общежитие, открытое в 2015, соединено с Пирогова 18А."
+        },
+        {
+          "url": "https://www.riatomsk.ru/article/20151021/tpu-novoe-obschezhitie/",
+          "authority": "secondary contemporary reporting",
+          "fact": "Два блока 5 и 17 этажей."
+        }
+      ],
+      "recommended_action": "Local footprint has distinct low/high rows already. No exact metres evidence; do not modify."
+    }
+  ],
+  "conclusions": {
+    "status_only_candidate_ids": [
+      "w1372273811",
+      "w1372273812"
+    ],
+    "confirmed_actual_height_corrections": [],
+    "reason": "No verified measured heights beyond already corrected 107В; do not promote model or floor-based estimates to survey. Both LetoPark buildings complete, source-specific status correction safe, geometry remains unresolved."
+  }
+}

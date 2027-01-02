@@ -1,0 +1,1928 @@
+{
+  "source_hashes": {
+    "stage_road": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "stage_terrain": "fb0c77fcb132306df1c7f74fa73bf38759c05eebfa980b6bb1619cea1d0bb4a3",
+    "base_road": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+    "base_elevation": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "base_boundary": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+    "base_island": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "base_bridge": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769",
+    "base_building": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "overlay": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b",
+    "graph_pack": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "integrated_building_rows": "694ea1ce84ea5d8386c2dbb64f509a4d4128884981af5470f8e6b1dceb8982f5",
+    "extra_audit": "c6584e39af4d3ca0a2d46e8a9a94eef007c867ce981301c41d365d3349a0823d",
+    "graph_edges": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "foot_arcs": "fbb4af888b2b4b1bd18b36d65a907aaad6b9ecf4edd85ae65bd00dec97b59355",
+    "policy": "35f39d6d3497a95a06090598c40a40e1607d3ad20f94052a84c435627d2dccac",
+    "probe_npz": "debed37a22d087f4249c5c6d896691bf728439709da8360193f517fbdeea0c94",
+    "yard-observations.osm.json.gz": "cf94a2a6ec0051e1f6f8a65bac19f36006517b78f5862113b3867a81415fdbc1",
+    "yard-evidence.odbl.json.gz": "4fd2e9175fa9bd772ed6baabc27adafd75e84eed35b3d5804bfed4c764dd67ad",
+    "TomskT10Streets.pack": "87cbfaad4b6d513be38df2f299069501eb5eeb758f6d12056d33dea7d26cca04",
+    "TomskT15Geometry.pack": "0ec71b541669e60a0d290fcd09a62ad0230198c445c6371bfdb0b8f8c9fe8508",
+    "TomskT18Yards.pack": "193d162d1c5cf99ce6ec290bfdf42edfdbcebfda8295b56eb2735385b0f78233",
+    "T15-paint-evidence.json.gz": "12241e12d69cb267491ca50cbc54c526628a6b27b8e24684bf54b54c1fa8f2c2",
+    "T11-evidence.json.gz": "0d5336004efdb32d2b3f42dc28c0ac2cb5f8e7c8845d578f2877f2443097def3"
+  },
+  "pack_hash": "9c0551ec91163ed1ab76fe516c66edcef07b11358134b0c6efa87127ed579b5d",
+  "index_hash": "4375155ab1d0c453fb291a88cfe50fc816686694c953a45bf807f010afe8d0f8",
+  "pack_bytes": 16000636,
+  "rows": 52624,
+  "states": {
+    "supported_walk": 18821,
+    "review": 3287,
+    "review_vertical": 1530,
+    "supported_crossing": 1660,
+    "conditional_shared_local": 27226,
+    "supported_sidewalk": 100
+  },
+  "kind_state": {
+    "path|supported_walk": 18821,
+    "path|review": 1440,
+    "stairs|review_vertical": 857,
+    "crossing|supported_crossing": 1660,
+    "crossing|review": 151,
+    "path|review_vertical": 494,
+    "shared_local|conditional_shared_local": 18391,
+    "driveway|conditional_shared_local": 8835,
+    "shared_local|review": 1176,
+    "driveway|review": 507,
+    "shared_local|review_vertical": 115,
+    "driveway|review_vertical": 64,
+    "sidewalk|supported_sidewalk": 100,
+    "sidewalk|review": 13
+  },
+  "feature_counts": {
+    "mapped_crossing": 1253,
+    "barrier_gate": 1920,
+    "kerb": 1478,
+    "entrance": 2938
+  },
+  "feature_access": {
+    "no_barrier_or_vehicle_only": 5037,
+    "explicit_passage": 99,
+    "unknown_passage": 1467,
+    "restricted": 985,
+    "not_applicable": 1
+  },
+  "feature_graph_connection": {
+    "two_supported_source_walk_arms_opposite_road_sides": 354,
+    "mapped_crossing_anchor_without_two_verified_arms": 825,
+    "source_gate_approach_only_or_unknown": 1862,
+    "source_gate_explicit_access_with_two_support_arms": 58
+  },
+  "T11_rendered_crossings": 374,
+  "T11_anchor_only_crossings": 805,
+  "review_reasons": {
+    "major_road_shared_node_without_crossing_evidence": 228,
+    "stairs_or_elevator_unverified": 866,
+    "vertical_rise_unsurveyed": 857,
+    "source_building_conflict": 1627,
+    "unmarked_or_conflicting_crossing_review": 148,
+    "source_grade_unresolved": 153,
+    "structure_unverified:explicit_layer_unknown": 38,
+    "terrain_or_body_probe_conflict": 867,
+    "source_water_conflict": 68,
+    "structure_unverified:bridge_unknown": 119,
+    "T18_mapped_enclosure_contact_review": 221,
+    "access_not_public": 555,
+    "no_public_foot_arc": 549,
+    "structure_unverified:area_not_line": 277,
+    "structure_unverified:tunnel_unknown": 47,
+    "T6_semantic_clearance_uncertified": 125,
+    "visual_skin_or_width_review": 123,
+    "endpoint_barrier_access_review": 415,
+    "structure_unverified:covered_unknown": 185,
+    "structure_unverified:building_passage_unknown": 11,
+    "structure_unverified:ford_unknown": 4,
+    "structure_unverified:elevator_unknown": 9,
+    "source_unshared_vertical_crossing": 6
+  },
+  "sidewalk_counts": {
+    "short_fragment": 182,
+    "supported_sidewalk": 100,
+    "review": 13
+  },
+  "strict_topology": {
+    "components": 1961,
+    "nodes": 20490,
+    "edges": 20581,
+    "length_m": 765148.073,
+    "largest": [
+      {
+        "id": "closed:n10082855814:53736",
+        "nodes": 9275,
+        "edges": 10340,
+        "length_m": 290413.085,
+        "tiles": 123
+      },
+      {
+        "id": "closed:n7707572884:42611",
+        "nodes": 693,
+        "edges": 783,
+        "length_m": 50823.998,
+        "tiles": 31
+      },
+      {
+        "id": "closed:n1196601406:47510",
+        "nodes": 443,
+        "edges": 577,
+        "length_m": 44036.568,
+        "tiles": 23
+      },
+      {
+        "id": "closed:n3508185636:33486",
+        "nodes": 716,
+        "edges": 820,
+        "length_m": 31528.805,
+        "tiles": 24
+      },
+      {
+        "id": "n1015579358",
+        "nodes": 369,
+        "edges": 416,
+        "length_m": 28652.751,
+        "tiles": 24
+      },
+      {
+        "id": "n10577794775",
+        "nodes": 415,
+        "edges": 495,
+        "length_m": 13666.891,
+        "tiles": 9
+      },
+      {
+        "id": "closed:n10038427906:53578",
+        "nodes": 125,
+        "edges": 157,
+        "length_m": 10387.005,
+        "tiles": 9
+      },
+      {
+        "id": "closed:n12209022134:60420",
+        "nodes": 169,
+        "edges": 181,
+        "length_m": 6263.335,
+        "tiles": 8
+      },
+      {
+        "id": "closed:n1122105453:22740",
+        "nodes": 44,
+        "edges": 55,
+        "length_m": 5054.545,
+        "tiles": 6
+      },
+      {
+        "id": "closed:n3838459830:35460",
+        "nodes": 116,
+        "edges": 123,
+        "length_m": 4770.611,
+        "tiles": 6
+      },
+      {
+        "id": "n12513718176",
+        "nodes": 41,
+        "edges": 53,
+        "length_m": 4754.222,
+        "tiles": 5
+      },
+      {
+        "id": "closed:n10908778991:61263",
+        "nodes": 32,
+        "edges": 31,
+        "length_m": 4564.437,
+        "tiles": 11
+      },
+      {
+        "id": "n11133135398",
+        "nodes": 128,
+        "edges": 148,
+        "length_m": 3983.03,
+        "tiles": 3
+      },
+      {
+        "id": "closed:n1839716042:22636",
+        "nodes": 40,
+        "edges": 50,
+        "length_m": 3964.711,
+        "tiles": 4
+      },
+      {
+        "id": "n10137637654",
+        "nodes": 25,
+        "edges": 26,
+        "length_m": 3805.302,
+        "tiles": 5
+      },
+      {
+        "id": "closed:n11241254722:10733",
+        "nodes": 74,
+        "edges": 98,
+        "length_m": 3293.686,
+        "tiles": 2
+      },
+      {
+        "id": "n2355764158",
+        "nodes": 10,
+        "edges": 11,
+        "length_m": 3281.873,
+        "tiles": 6
+      },
+      {
+        "id": "n1647278938",
+        "nodes": 49,
+        "edges": 50,
+        "length_m": 3200.699,
+        "tiles": 5
+      },
+      {
+        "id": "closed:n9345284026:48079",
+        "nodes": 59,
+        "edges": 60,
+        "length_m": 2976.231,
+        "tiles": 4
+      },
+      {
+        "id": "n12533652764",
+        "nodes": 11,
+        "edges": 11,
+        "length_m": 2879.721,
+        "tiles": 4
+      },
+      {
+        "id": "closed:n14091066529:62427",
+        "nodes": 26,
+        "edges": 30,
+        "length_m": 2771.744,
+        "tiles": 4
+      },
+      {
+        "id": "n1129090606",
+        "nodes": 97,
+        "edges": 136,
+        "length_m": 2709.289,
+        "tiles": 2
+      },
+      {
+        "id": "closed:n1432627053:8072",
+        "nodes": 70,
+        "edges": 71,
+        "length_m": 2644.941,
+        "tiles": 6
+      },
+      {
+        "id": "closed:n9911056591:52616",
+        "nodes": 27,
+        "edges": 27,
+        "length_m": 2634.522,
+        "tiles": 4
+      },
+      {
+        "id": "closed:n1601380393:37843",
+        "nodes": 91,
+        "edges": 102,
+        "length_m": 2568.927,
+        "tiles": 5
+      }
+    ],
+    "components_lt100m": 1347,
+    "components_gt1km": 45
+  },
+  "conditional_topology": {
+    "components": 1421,
+    "nodes": 41048,
+    "edges": 47807,
+    "length_m": 2151979.858,
+    "largest": [
+      {
+        "id": "clip-110029588-34-35-0-b",
+        "nodes": 32411,
+        "edges": 39565,
+        "length_m": 1550829.05,
+        "tiles": 405
+      },
+      {
+        "id": "n12259997922",
+        "nodes": 342,
+        "edges": 472,
+        "length_m": 48199.207,
+        "tiles": 21
+      },
+      {
+        "id": "closed:n10908778991:61263",
+        "nodes": 315,
+        "edges": 355,
+        "length_m": 37538.758,
+        "tiles": 29
+      },
+      {
+        "id": "closed:n1613185539:17641",
+        "nodes": 318,
+        "edges": 504,
+        "length_m": 29389.751,
+        "tiles": 10
+      },
+      {
+        "id": "clip-220716157-1-4-0-a",
+        "nodes": 128,
+        "edges": 152,
+        "length_m": 22181.453,
+        "tiles": 17
+      },
+      {
+        "id": "clip-824175642-1-4-0-b",
+        "nodes": 288,
+        "edges": 330,
+        "length_m": 21649.109,
+        "tiles": 19
+      },
+      {
+        "id": "n1164596825",
+        "nodes": 95,
+        "edges": 115,
+        "length_m": 16601.146,
+        "tiles": 14
+      },
+      {
+        "id": "n13272441175",
+        "nodes": 85,
+        "edges": 105,
+        "length_m": 14858.471,
+        "tiles": 10
+      },
+      {
+        "id": "clip-126034477-0-2-0-a",
+        "nodes": 105,
+        "edges": 125,
+        "length_m": 14807.318,
+        "tiles": 8
+      },
+      {
+        "id": "clip-553668253-0-6-0-b",
+        "nodes": 135,
+        "edges": 155,
+        "length_m": 12530.496,
+        "tiles": 10
+      },
+      {
+        "id": "n1023223414",
+        "nodes": 130,
+        "edges": 139,
+        "length_m": 11944.898,
+        "tiles": 10
+      },
+      {
+        "id": "closed:n10006747014:25256",
+        "nodes": 79,
+        "edges": 90,
+        "length_m": 10884.13,
+        "tiles": 9
+      },
+      {
+        "id": "n13672863667",
+        "nodes": 85,
+        "edges": 108,
+        "length_m": 8571.536,
+        "tiles": 7
+      },
+      {
+        "id": "closed:n14050666873:23336",
+        "nodes": 70,
+        "edges": 89,
+        "length_m": 6730.762,
+        "tiles": 5
+      },
+      {
+        "id": "n1039302996",
+        "nodes": 59,
+        "edges": 61,
+        "length_m": 6505.086,
+        "tiles": 13
+      },
+      {
+        "id": "n10137637654",
+        "nodes": 57,
+        "edges": 62,
+        "length_m": 6191.914,
+        "tiles": 6
+      },
+      {
+        "id": "closed:n11241254722:10733",
+        "nodes": 130,
+        "edges": 167,
+        "length_m": 5750.362,
+        "tiles": 3
+      },
+      {
+        "id": "n12542983131",
+        "nodes": 23,
+        "edges": 23,
+        "length_m": 5390.516,
+        "tiles": 8
+      },
+      {
+        "id": "closed:n9880139612:40296",
+        "nodes": 39,
+        "edges": 41,
+        "length_m": 5383.306,
+        "tiles": 8
+      },
+      {
+        "id": "clip-124845380-1-5-0-a",
+        "nodes": 43,
+        "edges": 47,
+        "length_m": 5293.119,
+        "tiles": 6
+      },
+      {
+        "id": "clip-123302819-3-7-0-b",
+        "nodes": 44,
+        "edges": 48,
+        "length_m": 5054.75,
+        "tiles": 6
+      },
+      {
+        "id": "closed:n1613173496:17639",
+        "nodes": 48,
+        "edges": 48,
+        "length_m": 4944.507,
+        "tiles": 9
+      },
+      {
+        "id": "clip-122616699-0-2-0-a",
+        "nodes": 27,
+        "edges": 30,
+        "length_m": 4379.664,
+        "tiles": 5
+      },
+      {
+        "id": "closed:n10137522236:38076",
+        "nodes": 36,
+        "edges": 35,
+        "length_m": 4034.35,
+        "tiles": 5
+      },
+      {
+        "id": "closed:n10653304677:2704",
+        "nodes": 53,
+        "edges": 53,
+        "length_m": 3601.984,
+        "tiles": 3
+      }
+    ],
+    "components_lt100m": 810,
+    "components_gt1km": 83
+  },
+  "city_area_km2": 176.801,
+  "verified_covered_cells": 472,
+  "verified_cell_area_km2": 113.807,
+  "conditional_covered_cells": 708,
+  "conditional_cell_area_km2": 160.941,
+  "nominal_verified_walk_width_times_length_km2": 1.336,
+  "area_qualifier": "city area lying in sectors intersected by routes, not pavement area; nominal width*length double counts overlaps and uses source estimates",
+  "gap_proposals": 46,
+  "endpoint_gap_proposals": 42,
+  "explicit_layout_proposals": 4,
+  "layout_counts": {
+    "explicit_gate_no_near_supported_path": 35,
+    "crossing_no_two_side_walk_candidates": 26,
+    "gate_approach_candidates": 4,
+    "explicit_gate_on_existing_path_no_new_arc": 2
+  },
+  "gap_reasons": {
+    "gate_terminal_not_joined": 582,
+    "source_connection_not_explicit": 42
+  },
+  "gap_examples": [
+    {
+      "id": "gap:0db40899f6790ba8",
+      "u": "sw:920026587:left:43770:1:b",
+      "v": "sw:920026587:left:43770:3:a",
+      "coords": [
+        [
+          -2509.6287,
+          25.74459,
+          -1646.6671
+        ],
+        [
+          -2509.627,
+          25.74341,
+          -1646.8661
+        ],
+        [
+          -2509.6252,
+          25.74255,
+          -1647.0651
+        ],
+        [
+          -2509.6235,
+          25.74201,
+          -1647.2641
+        ]
+      ],
+      "gap_m": 0.59702,
+      "height_delta_m": 0.00258,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:920026587:left:43770:1"
+        ],
+        [
+          "sw:920026587:left:43770:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:4fc7a9b3254f8a12",
+      "u": "sw:920026587:right:43770:1:b",
+      "v": "sw:920026587:right:43770:3:a",
+      "coords": [
+        [
+          -2494.5382,
+          25.47173,
+          -1646.6671
+        ],
+        [
+          -2494.5365,
+          25.47119,
+          -1646.8661
+        ],
+        [
+          -2494.5347,
+          25.47129,
+          -1647.0651
+        ],
+        [
+          -2494.533,
+          25.47202,
+          -1647.2641
+        ]
+      ],
+      "gap_m": 0.59702,
+      "height_delta_m": 0.00029,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:920026587:right:43770:1"
+        ],
+        [
+          "sw:920026587:right:43770:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:a5a94f5339f51574",
+      "u": "sw:920026590:left:43776:5:b",
+      "v": "sw:920026590:left:43776:7:a",
+      "coords": [
+        [
+          -2500.8417,
+          25.30723,
+          -2146.6671
+        ],
+        [
+          -2500.8387,
+          25.30873,
+          -2146.8661
+        ],
+        [
+          -2500.8356,
+          25.3101,
+          -2147.0651
+        ],
+        [
+          -2500.8326,
+          25.31134,
+          -2147.2641
+        ]
+      ],
+      "gap_m": 0.59707,
+      "height_delta_m": 0.00411,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 654,
+      "endpoint_edges": [
+        [
+          "sw:920026590:left:43776:5"
+        ],
+        [
+          "sw:920026590:left:43776:7"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:d6e021e7146452c7",
+      "u": "sw:920026590:right:43776:5:b",
+      "v": "sw:920026590:right:43776:7:a",
+      "coords": [
+        [
+          -2485.7499,
+          25.17252,
+          -2146.6671
+        ],
+        [
+          -2485.7469,
+          25.17466,
+          -2146.8661
+        ],
+        [
+          -2485.7439,
+          25.17649,
+          -2147.0651
+        ],
+        [
+          -2485.7409,
+          25.178,
+          -2147.2641
+        ]
+      ],
+      "gap_m": 0.59707,
+      "height_delta_m": 0.00548,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 654,
+      "endpoint_edges": [
+        [
+          "sw:920026590:right:43776:5"
+        ],
+        [
+          "sw:920026590:right:43776:7"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:e1dfc42c4ea8f281",
+      "u": "sw:1013651385:left:48138:4:b",
+      "v": "sw:1013651385:left:48138:6:a",
+      "coords": [
+        [
+          -1636.7261,
+          33.56066,
+          -647.2641
+        ],
+        [
+          -1636.7296,
+          33.57451,
+          -647.0651
+        ],
+        [
+          -1636.7332,
+          33.58632,
+          -646.8661
+        ],
+        [
+          -1636.7367,
+          33.5961,
+          -646.6671
+        ]
+      ],
+      "gap_m": 0.59709,
+      "height_delta_m": 0.03544,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 776,
+      "endpoint_edges": [
+        [
+          "sw:1013651385:left:48138:4"
+        ],
+        [
+          "sw:1013651385:left:48138:6"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:dc4f48fc76de43d1",
+      "u": "sw:109380551:left:8987:10:b",
+      "v": "sw:109380551:left:8987:12:a",
+      "coords": [
+        [
+          641.0561,
+          73.26071,
+          -2647.2641
+        ],
+        [
+          641.0635,
+          73.24478,
+          -2647.0651
+        ],
+        [
+          641.0708,
+          73.2279,
+          -2646.8661
+        ],
+        [
+          641.0782,
+          73.21007,
+          -2646.6671
+        ]
+      ],
+      "gap_m": 0.59741,
+      "height_delta_m": 0.05064,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 621,
+      "endpoint_edges": [
+        [
+          "sw:109380551:left:8987:10"
+        ],
+        [
+          "sw:109380551:left:8987:12"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:a8c036303d0fa90e",
+      "u": "sw:130324525:left:14377:4:b",
+      "v": "sw:130324525:left:14377:6:a",
+      "coords": [
+        [
+          -2506.8801,
+          25.40983,
+          -1812.8699
+        ],
+        [
+          -2506.8775,
+          25.40998,
+          -1813.0695
+        ],
+        [
+          -2506.8749,
+          25.41013,
+          -1813.2692
+        ],
+        [
+          -2506.8723,
+          25.41028,
+          -1813.4688
+        ]
+      ],
+      "gap_m": 0.59895,
+      "height_delta_m": 0.00045,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:130324525:left:14377:4"
+        ],
+        [
+          "sw:130324525:left:14377:6"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:ba533377641aea72",
+      "u": "sw:130324525:left:14377:6:b",
+      "v": "sw:130324525:left:14377:8:a",
+      "coords": [
+        [
+          -2506.8542,
+          25.41133,
+          -1814.8677
+        ],
+        [
+          -2506.8516,
+          25.41148,
+          -1815.0673
+        ],
+        [
+          -2506.8491,
+          25.41162,
+          -1815.267
+        ],
+        [
+          -2506.8465,
+          25.41177,
+          -1815.4666
+        ]
+      ],
+      "gap_m": 0.59895,
+      "height_delta_m": 0.00044,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:130324525:left:14377:6"
+        ],
+        [
+          "sw:130324525:left:14377:8"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:5754200422dd9544",
+      "u": "sw:627145929:left:39585:3:b",
+      "v": "sw:627145929:left:39585:5:a",
+      "coords": [
+        [
+          -1586.6921,
+          64.64512,
+          970.5755
+        ],
+        [
+          -1586.698,
+          64.64642,
+          970.7751
+        ],
+        [
+          -1586.7038,
+          64.64772,
+          970.9746
+        ],
+        [
+          -1586.7097,
+          64.64902,
+          971.1742
+        ]
+      ],
+      "gap_m": 0.59896,
+      "height_delta_m": 0.0039,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 936,
+      "endpoint_edges": [
+        [
+          "sw:627145929:left:39585:3"
+        ],
+        [
+          "sw:627145929:left:39585:5"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:138363cc44d98ed6",
+      "u": "sw:920026590:right:43776:1:b",
+      "v": "sw:920026590:right:43776:3:a",
+      "coords": [
+        [
+          -2485.9213,
+          25.04627,
+          -2135.3805
+        ],
+        [
+          -2485.9183,
+          25.04893,
+          -2135.5801
+        ],
+        [
+          -2485.9152,
+          25.05159,
+          -2135.7798
+        ],
+        [
+          -2485.9122,
+          25.05424,
+          -2135.9794
+        ]
+      ],
+      "gap_m": 0.59897,
+      "height_delta_m": 0.00797,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:920026590:right:43776:1"
+        ],
+        [
+          "sw:920026590:right:43776:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:14af7724abc24fd6",
+      "u": "sw:920026590:left:43776:1:b",
+      "v": "sw:920026590:left:43776:3:a",
+      "coords": [
+        [
+          -2501.0096,
+          25.21763,
+          -2135.611
+        ],
+        [
+          -2501.0065,
+          25.21976,
+          -2135.8106
+        ],
+        [
+          -2501.0035,
+          25.22189,
+          -2136.0103
+        ],
+        [
+          -2501.0004,
+          25.22402,
+          -2136.2099
+        ]
+      ],
+      "gap_m": 0.59897,
+      "height_delta_m": 0.00639,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:920026590:left:43776:1"
+        ],
+        [
+          "sw:920026590:left:43776:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:36b36a18bafdca4b",
+      "u": "sw:627145929:right:39585:1:b",
+      "v": "sw:627145929:right:39585:3:a",
+      "coords": [
+        [
+          -1594.7187,
+          64.47053,
+          968.3374
+        ],
+        [
+          -1594.7247,
+          64.4727,
+          968.537
+        ],
+        [
+          -1594.7308,
+          64.47486,
+          968.7365
+        ],
+        [
+          -1594.7368,
+          64.47702,
+          968.9361
+        ]
+      ],
+      "gap_m": 0.59897,
+      "height_delta_m": 0.00649,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 936,
+      "endpoint_edges": [
+        [
+          "sw:627145929:right:39585:1"
+        ],
+        [
+          "sw:627145929:right:39585:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:4c01fd586419dc7f",
+      "u": "sw:920026590:left:43776:3:b",
+      "v": "sw:920026590:left:43776:5:a",
+      "coords": [
+        [
+          -2500.9791,
+          25.23893,
+          -2137.608
+        ],
+        [
+          -2500.9761,
+          25.24066,
+          -2137.8076
+        ],
+        [
+          -2500.973,
+          25.24216,
+          -2138.0073
+        ],
+        [
+          -2500.97,
+          25.24366,
+          -2138.2069
+        ]
+      ],
+      "gap_m": 0.59897,
+      "height_delta_m": 0.00473,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:920026590:left:43776:3"
+        ],
+        [
+          "sw:920026590:left:43776:5"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:b3199d29e77d71f2",
+      "u": "sw:627145929:left:39585:1:b",
+      "v": "sw:627145929:left:39585:3:a",
+      "coords": [
+        [
+          -1586.6324,
+          64.63215,
+          968.5818
+        ],
+        [
+          -1586.6384,
+          64.63345,
+          968.7814
+        ],
+        [
+          -1586.6445,
+          64.63475,
+          968.9809
+        ],
+        [
+          -1586.6505,
+          64.63604,
+          969.1805
+        ]
+      ],
+      "gap_m": 0.59897,
+      "height_delta_m": 0.00389,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 936,
+      "endpoint_edges": [
+        [
+          "sw:627145929:left:39585:1"
+        ],
+        [
+          "sw:627145929:left:39585:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:02966269e33df1b9",
+      "u": "sw:144705784:left:16682:1:b",
+      "v": "sw:144705784:left:16682:3:a",
+      "coords": [
+        [
+          -2509.3415,
+          25.6679,
+          -1668.6183
+        ],
+        [
+          -2509.338,
+          25.66721,
+          -1668.8179
+        ],
+        [
+          -2509.3345,
+          25.66653,
+          -1669.0176
+        ],
+        [
+          -2509.331,
+          25.66584,
+          -1669.2172
+        ]
+      ],
+      "gap_m": 0.59899,
+      "height_delta_m": 0.00206,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:144705784:left:16682:1"
+        ],
+        [
+          "sw:144705784:left:16682:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:590925ed575acde5",
+      "u": "sw:144705784:right:16682:3:b",
+      "v": "sw:144705784:right:16682:5:a",
+      "coords": [
+        [
+          -2494.2187,
+          25.53392,
+          -1670.35
+        ],
+        [
+          -2494.2152,
+          25.53452,
+          -1670.5496
+        ],
+        [
+          -2494.2116,
+          25.53511,
+          -1670.7493
+        ],
+        [
+          -2494.2081,
+          25.53571,
+          -1670.9489
+        ]
+      ],
+      "gap_m": 0.59899,
+      "height_delta_m": 0.00179,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:144705784:right:16682:3"
+        ],
+        [
+          "sw:144705784:right:16682:5"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:5c3edbcc278c738d",
+      "u": "sw:144705784:left:16682:3:b",
+      "v": "sw:144705784:left:16682:5:a",
+      "coords": [
+        [
+          -2509.3063,
+          25.66103,
+          -1670.617
+        ],
+        [
+          -2509.3028,
+          25.66034,
+          -1670.8166
+        ],
+        [
+          -2509.2992,
+          25.65966,
+          -1671.0163
+        ],
+        [
+          -2509.2957,
+          25.65897,
+          -1671.2159
+        ]
+      ],
+      "gap_m": 0.59899,
+      "height_delta_m": 0.00206,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:144705784:left:16682:3"
+        ],
+        [
+          "sw:144705784:left:16682:5"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:9a41a5271108ab4f",
+      "u": "sw:144705784:right:16682:1:b",
+      "v": "sw:144705784:right:16682:3:a",
+      "coords": [
+        [
+          -2494.2539,
+          25.52793,
+          -1668.3533
+        ],
+        [
+          -2494.2504,
+          25.52853,
+          -1668.5529
+        ],
+        [
+          -2494.2468,
+          25.52913,
+          -1668.7526
+        ],
+        [
+          -2494.2433,
+          25.52973,
+          -1668.9522
+        ]
+      ],
+      "gap_m": 0.59899,
+      "height_delta_m": 0.0018,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:144705784:right:16682:1"
+        ],
+        [
+          "sw:144705784:right:16682:3"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:4e83e81cb498762c",
+      "u": "sw:130324525:right:14377:4:b",
+      "v": "sw:130324525:right:14377:6:a",
+      "coords": [
+        [
+          -2491.7913,
+          25.55855,
+          -1812.6745
+        ],
+        [
+          -2491.7887,
+          25.55794,
+          -1812.8742
+        ],
+        [
+          -2491.7862,
+          25.55733,
+          -1813.0738
+        ],
+        [
+          -2491.7836,
+          25.55672,
+          -1813.2735
+        ]
+      ],
+      "gap_m": 0.59905,
+      "height_delta_m": 0.00182,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:130324525:right:14377:4"
+        ],
+        [
+          "sw:130324525:right:14377:6"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:5962af772db46331",
+      "u": "sw:130324525:right:14377:6:b",
+      "v": "sw:130324525:right:14377:8:a",
+      "coords": [
+        [
+          -2491.7655,
+          25.55247,
+          -1814.6724
+        ],
+        [
+          -2491.7629,
+          25.55186,
+          -1814.8721
+        ],
+        [
+          -2491.7603,
+          25.55125,
+          -1815.0717
+        ],
+        [
+          -2491.7577,
+          25.55064,
+          -1815.2714
+        ]
+      ],
+      "gap_m": 0.59905,
+      "height_delta_m": 0.00183,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:130324525:right:14377:6"
+        ],
+        [
+          "sw:130324525:right:14377:8"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:c63e71d8e131d769",
+      "u": "sw:627145929:right:39585:3:b",
+      "v": "sw:627145929:right:39585:5:a",
+      "coords": [
+        [
+          -1594.7786,
+          64.49224,
+          970.3379
+        ],
+        [
+          -1594.7845,
+          64.4944,
+          970.5375
+        ],
+        [
+          -1594.7903,
+          64.49657,
+          970.7371
+        ],
+        [
+          -1594.7962,
+          64.49874,
+          970.9367
+        ]
+      ],
+      "gap_m": 0.59906,
+      "height_delta_m": 0.0065,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 936,
+      "endpoint_edges": [
+        [
+          "sw:627145929:right:39585:3"
+        ],
+        [
+          "sw:627145929:right:39585:5"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:4f4c21fe5f8fc702",
+      "u": "sw:920026590:right:43776:3:b",
+      "v": "sw:920026590:right:43776:5:a",
+      "coords": [
+        [
+          -2485.8909,
+          25.07227,
+          -2137.379
+        ],
+        [
+          -2485.8879,
+          25.07443,
+          -2137.5787
+        ],
+        [
+          -2485.8848,
+          25.07658,
+          -2137.7783
+        ],
+        [
+          -2485.8818,
+          25.07874,
+          -2137.978
+        ]
+      ],
+      "gap_m": 0.59907,
+      "height_delta_m": 0.00647,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "sw:920026590:right:43776:3"
+        ],
+        [
+          "sw:920026590:right:43776:5"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:ec30c2cb58c19f25",
+      "u": "sw:1206719131:right:57533:4:b",
+      "v": "sw:1206719131:right:57533:6:a",
+      "coords": [
+        [
+          2223.9639,
+          66.10086,
+          2852.7359
+        ],
+        [
+          2223.9236,
+          66.10854,
+          2852.9349
+        ],
+        [
+          2223.8833,
+          66.11583,
+          2853.1339
+        ],
+        [
+          2223.843,
+          66.12274,
+          2853.3329
+        ]
+      ],
+      "gap_m": 0.60912,
+      "height_delta_m": 0.02188,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 1064,
+      "endpoint_edges": [
+        [
+          "sw:1206719131:right:57533:4"
+        ],
+        [
+          "sw:1206719131:right:57533:6"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:89e3c059c35edebd",
+      "u": "sw:160319164:right:19717:18:b",
+      "v": "sw:160319164:right:19717:20:a",
+      "coords": [
+        [
+          1096.0238,
+          71.59087,
+          3353.3329
+        ],
+        [
+          1095.885,
+          71.55855,
+          3353.1339
+        ],
+        [
+          1095.7461,
+          71.52764,
+          3352.9349
+        ],
+        [
+          1095.6073,
+          71.49812,
+          3352.7359
+        ]
+      ],
+      "gap_m": 0.72793,
+      "height_delta_m": 0.09275,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 1102,
+      "endpoint_edges": [
+        [
+          "sw:160319164:right:19717:18"
+        ],
+        [
+          "sw:160319164:right:19717:20"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:ebe3f1aa5260bf97",
+      "u": "sw:160319164:right:19717:7:b",
+      "v": "sw:160319164:right:19717:9:a",
+      "coords": [
+        [
+          1586.7298,
+          76.76825,
+          3585.3525
+        ],
+        [
+          1586.5806,
+          76.77513,
+          3585.4749
+        ],
+        [
+          1586.4313,
+          76.78201,
+          3585.5973
+        ],
+        [
+          1586.2821,
+          76.78917,
+          3585.7197
+        ],
+        [
+          1586.1328,
+          76.79634,
+          3585.8421
+        ]
+      ],
+      "gap_m": 0.77209,
+      "height_delta_m": 0.02809,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 1143,
+      "endpoint_edges": [
+        [
+          "sw:160319164:right:19717:7"
+        ],
+        [
+          "sw:160319164:right:19717:9"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:328579cb55ff499d",
+      "u": "sw:109380551:right:8987:10:b",
+      "v": "sw:109380551:right:8987:12:a",
+      "coords": [
+        [
+          632.9606,
+          73.55877,
+          -2647.2641
+        ],
+        [
+          632.9682,
+          73.54036,
+          -2647.0584
+        ],
+        [
+          632.9758,
+          73.52117,
+          -2646.8528
+        ],
+        [
+          632.9834,
+          73.50132,
+          -2646.6471
+        ],
+        [
+          632.991,
+          73.48267,
+          -2646.4415
+        ],
+        [
+          632.9986,
+          73.46405,
+          -2646.2358
+        ]
+      ],
+      "gap_m": 1.029,
+      "height_delta_m": 0.09472,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 661,
+      "endpoint_edges": [
+        [
+          "sw:109380551:right:8987:10"
+        ],
+        [
+          "sw:109380551:right:8987:12"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:6df5c12bc65b647f",
+      "u": "sw:1196293255:right:55674:4:b",
+      "v": "sw:1196293255:right:55674:6:a",
+      "coords": [
+        [
+          586.7298,
+          61.69048,
+          -2433.2085
+        ],
+        [
+          586.6303,
+          61.68409,
+          -2433.0134
+        ],
+        [
+          586.5308,
+          61.6777,
+          -2432.8182
+        ],
+        [
+          586.4313,
+          61.67132,
+          -2432.6231
+        ],
+        [
+          586.3318,
+          61.66499,
+          -2432.4279
+        ],
+        [
+          586.2323,
+          61.65867,
+          -2432.2328
+        ],
+        [
+          586.1328,
+          61.65234,
+          -2432.0376
+        ]
+      ],
+      "gap_m": 1.31431,
+      "height_delta_m": 0.03814,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 661,
+      "endpoint_edges": [
+        [
+          "sw:1196293255:right:55674:4"
+        ],
+        [
+          "sw:1196293255:right:55674:6"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:579f24de10d16406",
+      "u": "sw:1196293255:left:55674:4:b",
+      "v": "sw:1196293255:left:55674:6:a",
+      "coords": [
+        [
+          586.7298,
+          60.22006,
+          -2415.3982
+        ],
+        [
+          586.6303,
+          60.21262,
+          -2415.203
+        ],
+        [
+          586.5308,
+          60.20517,
+          -2415.0079
+        ],
+        [
+          586.4313,
+          60.19773,
+          -2414.8127
+        ],
+        [
+          586.3318,
+          60.19015,
+          -2414.6175
+        ],
+        [
+          586.2323,
+          60.18258,
+          -2414.4224
+        ],
+        [
+          586.1328,
+          60.17501,
+          -2414.2272
+        ]
+      ],
+      "gap_m": 1.3144,
+      "height_delta_m": 0.04504,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 661,
+      "endpoint_edges": [
+        [
+          "sw:1196293255:left:55674:4"
+        ],
+        [
+          "sw:1196293255:left:55674:6"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:ac77736cded41ead",
+      "u": "n9121501338",
+      "v": "sw:144705784:left:16682:5:b",
+      "coords": [
+        [
+          -2509.0324,
+          25.58916,
+          -1684.8553
+        ],
+        [
+          -2509.0401,
+          25.5904,
+          -1684.6257
+        ],
+        [
+          -2509.0478,
+          25.59163,
+          -1684.396
+        ],
+        [
+          -2509.0556,
+          25.59287,
+          -1684.1664
+        ],
+        [
+          -2509.0633,
+          25.5941,
+          -1683.9368
+        ],
+        [
+          -2509.071,
+          25.59534,
+          -1683.7071
+        ],
+        [
+          -2509.0787,
+          25.59657,
+          -1683.4775
+        ]
+      ],
+      "gap_m": 1.37858,
+      "height_delta_m": 0.00742,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "e:18349",
+          "e:45675"
+        ],
+        [
+          "sw:144705784:left:16682:5"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    },
+    {
+      "id": "gap:38e857595e547bcc",
+      "u": "n9121501338",
+      "v": "sw:144705784:left:16682:8:a",
+      "coords": [
+        [
+          -2509.0324,
+          25.58916,
+          -1684.8553
+        ],
+        [
+          -2509.032,
+          25.58799,
+          -1685.0851
+        ],
+        [
+          -2509.0317,
+          25.58681,
+          -1685.3149
+        ],
+        [
+          -2509.0314,
+          25.58563,
+          -1685.5447
+        ],
+        [
+          -2509.031,
+          25.58445,
+          -1685.7745
+        ],
+        [
+          -2509.0306,
+          25.58327,
+          -1686.0043
+        ],
+        [
+          -2509.0303,
+          25.58209,
+          -1686.2341
+        ]
+      ],
+      "gap_m": 1.3788,
+      "height_delta_m": 0.00707,
+      "state": "calculated_review_only",
+      "reasons": [
+        "source_connection_not_explicit"
+      ],
+      "authorized": false,
+      "conditional_alternative": false,
+      "owner": 694,
+      "endpoint_edges": [
+        [
+          "e:18349",
+          "e:45675"
+        ],
+        [
+          "sw:144705784:left:16682:8"
+        ]
+      ],
+      "confidence": "proximity + sampled floor only, not a graph relation"
+    }
+  ],
+  "geometry_additions": 0,
+  "routes_authorized": false,
+  "confidence": "verified source connectivity plus sampled floor/skin on immutable T21 inputs; conditional shared local separate; no claim surveyed/current access or continuous Jolt navigation certification"
+}

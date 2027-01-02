@@ -25,6 +25,14 @@ def summarize(path):
             raise ValueError(f"{path}: missing lap {stage + 1}")
         durations = [frames[i]["process_us"] - frames[i - 1]["process_us"] for i in indices]
         ordered = sorted(durations)
+        peak_index = indices[durations.index(ordered[-1])]
+        peak = frames[peak_index]
+        previous = frames[peak_index - 1]
+        # A skipped draw can leave stale signal timestamps. Only split a host
+        # interval when both signals actually belong to that interval.
+        marks = (previous["process_us"], peak["previous_pre_draw_us"],
+                 peak["previous_post_draw_us"], peak["process_us"])
+        valid = marks[0] <= marks[1] < marks[2] <= marks[3]
         window = [frames[i] for i in indices[:12]]
         first = frames[indices[0] - 1]
         if not any(row["gpu_us"] for row in window):
@@ -47,6 +55,12 @@ def summarize(path):
                if key in first else "" for key in ("calls", "triangles", "shadow_calls", "shadow_triangles")},
             **{key.split("COMPILATIONS_")[-1].lower() + "_12": window[-1][key] - first[key]
                for key in counters},
+            "gpu_mean_ms": round(sum(frames[i]["gpu_us"] for i in indices) / len(indices) / 1000, 3),
+            "max_tick": peak["physics_tick"],
+            "max_before_draw_ms": (marks[1] - marks[0]) / 1000 if valid else "",
+            "max_in_draw_ms": (marks[2] - marks[1]) / 1000 if valid else "",
+            "max_after_draw_ms": (marks[3] - marks[2]) / 1000 if valid else "",
+            "max_compilation_delta": sum(peak[k] - previous[k] for k in counters) if counters else "",
         }
 
 

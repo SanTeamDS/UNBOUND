@@ -146,6 +146,29 @@ static func apply_sampling(vp: Viewport, scale_3d: float, temporal: bool, spatia
 		bias -= 0.35
 	if not is_equal_approx(vp.texture_mipmap_bias,bias): vp.texture_mipmap_bias = bias
 
+static func apply_environment(vp: Viewport, sun: DirectionalLight3D, env: Environment,
+		state: Dictionary, forward: bool) -> void:
+	const rows = preload("res://shared/SettingsCatalog.gd").ROWS
+	vp.mesh_lod_threshold = [4.0,2.0,1.0,0.5][state.lod]
+	sun.shadow_enabled = state.shadow>0
+	configure_local_shadows(vp,forward,rows.shadow[1][state.shadow] if state.shadow else 0)
+	if sun.shadow_enabled:
+		RenderingServer.directional_shadow_atlas_set_size(rows.shadow[1][state.shadow],true)
+	sun.directional_shadow_max_distance = rows.distance[1][state.distance]
+	sun.directional_shadow_mode = state.split
+	sun.directional_shadow_split_1 = 0.18 if state.split==2 else 0.32
+	sun.directional_shadow_split_2 = 0.36
+	sun.directional_shadow_split_3 = 0.64
+	sun.directional_shadow_blend_splits = state.split>0
+	sun.light_angular_distance = 0.6 if state.soft else 0.0
+	env.tonemap_exposure = rows.exposure[1][state.exposure]
+	env.glow_enabled = bool(state.glow)
+	configure_contrast(env, sun, forward)
+	if forward:
+		env.ssao_enabled = state.ao>0
+		env.ssao_intensity = 2.4 if state.ao==2 else 1.4
+		env.ssr_enabled = bool(state.ssr)
+
 static func configure_local_shadows(vp: Viewport, forward: bool, shadow_size: int) -> void:
 	# The first two quadrants each hold a low beam. Leave space for high
 	# beams and reverse lamps, and restore the project budget on downgrade.

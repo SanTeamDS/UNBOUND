@@ -1,0 +1,106 @@
+{
+  "records": 475284,
+  "plant_records": 333091,
+  "excluded_ids": 127,
+  "found_exclusions": {
+    "tree": 1,
+    "verge_grass": 126
+  },
+  "counts": {
+    "tree": 164170,
+    "pine": 47338,
+    "shrub": 76360,
+    "bench": 1769,
+    "fence_iron": 5069,
+    "fence_mesh": 130111,
+    "street_lamp": 4815,
+    "verge_grass": 45223,
+    "fence_wood": 429
+  },
+  "unchanged_inputs": {
+    "TomskT9Cells.index.json": "9d09890ba48a56e877d1ad61313d3beb8b51c3081f59c0485853e3f980b71038",
+    "TomskT9Cells.pack": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "TomskT10T13T9Excluded.json": "8aaee70040d7b3623741c0271f28c93cfd771cb94ad533349f6e857ac0ceeb4d",
+    "TomskT10T13Green.png": "4b2b93e8a2f70e6dd6aa2b072c257fe71afdd0244bc8ad1fa1da5c10126c6db1",
+    "TomskT10T13GreenMobile.png": "c64e30c390345289f62d7786747e33336e2c97c87cc475b8d3b94682ab6fef95",
+    "TomskT15Geometry.pack": "0ec71b541669e60a0d290fcd09a62ad0230198c445c6371bfdb0b8f8c9fe8508"
+  },
+  "model_counts": {
+    "tree:0:near": {
+      "vertices": 808,
+      "triangles": 584,
+      "radius": 0.2499999850988388
+    },
+    "tree:0:far": {
+      "vertices": 184,
+      "triangles": 120,
+      "radius": 0.25
+    },
+    "tree:1:near": {
+      "vertices": 808,
+      "triangles": 584,
+      "radius": 0.2849999964237213
+    },
+    "tree:1:far": {
+      "vertices": 184,
+      "triangles": 120,
+      "radius": 0.2849999964237213
+    },
+    "tree:2:near": {
+      "vertices": 808,
+      "triangles": 584,
+      "radius": 0.20499999821186066
+    },
+    "tree:2:far": {
+      "vertices": 184,
+      "triangles": 120,
+      "radius": 0.20499999821186066
+    },
+    "pine:0:near": {
+      "vertices": 1138,
+      "triangles": 716,
+      "radius": 0.2069999873638153
+    },
+    "pine:0:far": {
+      "vertices": 284,
+      "triangles": 162,
+      "radius": 0.2069999873638153
+    },
+    "pine:1:near": {
+      "vertices": 1138,
+      "triangles": 716,
+      "radius": 0.16215631365776062
+    },
+    "pine:1:far": {
+      "vertices": 284,
+      "triangles": 162,
+      "radius": 0.1787099838256836
+    },
+    "shrub:0:near": {
+      "vertices": 348,
+      "triangles": 252,
+      "radius": 0.4300000071525574
+    },
+    "shrub:0:far": {
+      "vertices": 48,
+      "triangles": 24,
+      "radius": 0.4300000071525574
+    },
+    "shrub:1:near": {
+      "vertices": 348,
+      "triangles": 252,
+      "radius": 0.4300000071525574
+    },
+    "shrub:1:far": {
+      "vertices": 48,
+      "triangles": 24,
+      "radius": 0.429999977350235
+    },
+    "grass:0:near": {
+      "vertices": 24,
+      "triangles": 16,
+      "radius": 0.17000000178813934
+    }
+  },
+  "policy": "same placement, scale, opacity/cell tier/grass-mask and all source exclusions; no physical collisions. Crowns may overlap naturally, not a census of real species."
+}

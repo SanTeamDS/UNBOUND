@@ -137,4 +137,10 @@ func run() -> void:
 	await ticks(180)
 	check(w.session.state=="foot" and not w.session.car._unattended_coast, "Normal animated exit complete")
 	w.vehicle_audio.bind_vehicle(null)
+	w.queue_free()
+	# Let the autoload detach its streams and the mixer finish before shutdown.
+	var until := Time.get_ticks_msec() + 350
+	while Time.get_ticks_msec() < until:
+		OS.delay_msec(8)
+		await process_frame
 	quit(1 if failures else 0)

@@ -1,4 +1,5 @@
 extends Node3D
+const RuntimeFlags=preload("res://game/world/tomsk/TomskRuntimeFlags.gd")
 ## T4: local offline sector reader. One owner mesh and at most one body per
 ## sector, no building-per-node explosion; wheel support bit 32 is never set.
 ## Read only the header/CSR index; sector bytes are read on demand from one
@@ -18,6 +19,8 @@ const CACHE_MOBILE := 10
 const CACHE_BYTES_PC := 8 * 1024 * 1024
 const CACHE_BYTES_MOBILE := 3 * 1024 * 1024
 var _source:FileAccess
+var _t12_skin:RefCounted
+var _t14_detail:RefCounted
 var _header_ok := false
 var _draw := false
 var _mobile := false
@@ -41,6 +44,11 @@ var _prefetched_shapes:=0
 var _pair:Array[Vector2i] = []
 var _overview := false
 var _material:StandardMaterial3D
+var _facade_data:Dictionary={}
+var _facade_material:ShaderMaterial
+var _urban:=RuntimeFlags.args().has("--tomsk-t7-urban-height")
+var _urban_roofs:=RuntimeFlags.args().has("--tomsk-t7-urban-height") and RuntimeFlags.args().has("--tomsk-t7-urban-roofs")
+var _urban_facade_next:=RuntimeFlags.args().has("--tomsk-t7-urban-facade-next")
 var _loaded_bytes_total := 0
 var _reads := 0
 var _shape_builds := 0
@@ -50,16 +58,28 @@ var _errors := 0
 
 func _ready() -> void:
 	name="TomskBuildings"
-	_mobile=OS.has_feature("mobile")
+	_mobile=(OS.has_feature("mobile") or RuntimeFlags.args().has("--tomsk-t7-mobile-budget"))
 	_draw=DisplayServer.get_name()!="headless"
 	_material=StandardMaterial3D.new()
 	_material.albedo_color=Color("#dedbd0")
 	_material.roughness=1.0
+	if _urban_roofs and RuntimeFlags.args().has("--tomsk-t12-buildings"):
+		var skin=preload("res://game/world/tomsk/TomskT12BuildingSkins.gd").new()
+		if skin.open_sidecar(): _t12_skin=skin
+		else: push_error("Tomsk T12 visual attribute pack rejected, using base buildings")
+	if _t12_skin!=null and RuntimeFlags.args().has("--tomsk-t14-buildings"):
+		var detail=preload("res://game/world/tomsk/TomskT14BuildingDetail.gd").new()
+		if detail.open_detail(): _t14_detail=detail
+		else: push_error("Tomsk T14 details unavailable; retaining T12")
+	if _t12_skin==null and _draw and _urban and RuntimeFlags.args().has("--tomsk-t7-urban-facades"):
+		var data:Variant=JSON.parse_string(FileAccess.get_file_as_string(("res://game/world/tomsk/TomskT7FacadesRoofNextUV.json" if _urban_roofs else "res://game/world/tomsk/TomskT7FacadesNextUV.json") if _urban_facade_next else "res://game/world/tomsk/TomskT7FacadesRoof.json" if _urban_roofs else "res://game/world/tomsk/TomskT7Facades.json"));assert(data is Dictionary)
+		for k:String in data:_facade_data[int(k)]=data[k]
+		_facade_material=ShaderMaterial.new();_facade_material.shader=preload("res://game/world/tomsk/TomskT7UrbanFacadeNext.gdshader") if _urban_facade_next else preload("res://game/world/tomsk/TomskT7UrbanFacade.gdshader")
 	_header_ok=_open_pack()
 	set_process(_draw and _header_ok)
 
 func _open_pack() -> bool:
-	_source=FileAccess.open(PACK,FileAccess.READ)
+	_source=FileAccess.open("res://game/world/tomsk/TomskT7BuildingsUrbanRoof.t4b" if _urban_roofs else "res://game/world/tomsk/TomskT7BuildingsUrban.t4b" if _urban else "res://game/world/tomsk/TomskT7BuildingsSupplement.t4b" if RuntimeFlags.args().has("--tomsk-t7-extra-building") else PACK,FileAccess.READ)
 	if _source==null:
 		push_error("Tomsk T4 data pack missing: "+PACK);_errors+=1;return false
 	if _source.get_length()<32 or _source.get_buffer(4).get_string_from_ascii()!="T4B1":
@@ -151,8 +171,19 @@ func _resource(id:int,want_mesh:bool,want_shape:bool)->Dictionary:
 		if make_mesh:
 			var a:Array=[];a.resize(Mesh.ARRAY_MAX)
 			a[Mesh.ARRAY_VERTEX]=dec.pts;a[Mesh.ARRAY_NORMAL]=dec.normals;a[Mesh.ARRAY_INDEX]=dec.indices
+			var facade:Dictionary=_facade_data.get(id,{})
+			if not facade.is_empty():
+				var nv:int=dec.pts.size();assert(int(facade.vertices)==nv)
+				var raw:=Marshalls.base64_to_raw(str(facade.blob)).decompress(int(facade.raw_bytes),FileAccess.COMPRESSION_DEFLATE).to_float32_array()
+				assert(raw.size()==nv*7)
+				var uv:=PackedVector2Array();var uv2:=PackedVector2Array();var color:=PackedColorArray();uv.resize(nv);uv2.resize(nv);color.resize(nv)
+				for j in nv:
+					uv[j]=Vector2(raw[j*7],raw[j*7+1]);color[j]=Color(raw[j*7+2],raw[j*7+3],raw[j*7+4],1.0);uv2[j]=Vector2(raw[j*7+5],raw[j*7+6])
+				a[Mesh.ARRAY_TEX_UV]=uv;a[Mesh.ARRAY_TEX_UV2]=uv2;a[Mesh.ARRAY_COLOR]=color
+			var t12_applied:bool=(_t12_skin!=null and _t12_skin.call("apply",id,dec.pts.size(),a)==true)
+			var t14_applied:bool=t12_applied and _t14_detail!=null and _t14_detail.call("apply",id,dec.pts.size(),a)==true
 			var mesh:=ArrayMesh.new();mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
-			mesh.surface_set_material(0,_material);e["mesh"]=mesh;_mesh_builds+=1
+			mesh.surface_set_material(0,_t14_detail.get("material") if t14_applied else (_t12_skin.get("material") if t12_applied else (_facade_material if not facade.is_empty() else _material)));e["mesh"]=mesh;_mesh_builds+=1
 		if make_shape:
 			var faces:=PackedVector3Array()
 			if e.has("mesh"):
@@ -217,7 +248,10 @@ func _remove_visual(id:int)->void:
 func _idle_bytes()->int:
 	var total:=0
 	for id in _idle+_warm_shapes:
-		if _entries.has(id):total+=_raw_sizes[id]
+		if _entries.has(id):
+			total+=_raw_sizes[id]
+			if _t12_skin!=null and _entries[id].has("mesh"):total+=_vertices[id]*12
+			if _t14_detail!=null and _entries[id].has("mesh"):total+=_vertices[id]*4
 	return total
 
 func _trim_idle()->void:
@@ -313,7 +347,7 @@ func _process(_dt:float)->void:
 ## Diagnostic top view: same actual World geometry, all owners visible without
 ## increasing physics radius. Normal gameplay never keeps the full city resident.
 func load_overview_for_qa()->bool:
-	if not OS.get_cmdline_user_args().has("--t4-render-views") or not _draw or not _header_ok:return false
+	if not RuntimeFlags.args().has("--t4-render-views") or not _draw or not _header_ok:return false
 	_overview=true;_pending.clear();_prefetch.clear();_prediction.clear()
 	var ok:=true
 	for id in COUNT:

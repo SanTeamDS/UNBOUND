@@ -1,0 +1,58 @@
+{
+  "status": "UNRESOLVED_BLOCKED_PHYSICS",
+  "scope": "T6 independent Kommunalny multi-layer evidence. no product mesh.",
+  "way": 18271047,
+  "edge": 531,
+  "approach_centerline_ids": [
+    1904,
+    531,
+    1150
+  ],
+  "total_length_m": 716.4867222053829,
+  "source_bridge_axis_m": 660.6818549071862,
+  "known_sidewalk_continuation_pairs": [
+    [
+      23306,
+      34549
+    ],
+    [
+      19192,
+      34547
+    ],
+    [
+      35063,
+      34547
+    ],
+    [
+      39382,
+      34548
+    ],
+    [
+      56020,
+      34548
+    ]
+  ],
+  "genuine_lower_motor_edges": [
+    53372,
+    60036
+  ],
+  "genuine_lower_walk_edges": [
+    23314,
+    42509
+  ],
+  "genuine_lower_track_fixed_first_anchor_depth2_margin_m": -1.2612942909386682,
+  "genuine_lower_track_fixed_walkway_branch_depth2_margin_m_by_walking_grade_pct": {
+    "8": -1.2226741343120402,
+    "10": -0.8708167629525647,
+    "12": -0.5189593915930892,
+    "15": 0.008826665446125759
+  },
+  "required_authoritative_future_data": [
+    "current longitudinal road deck and girder soffit elevations with datum",
+    "bridge approach and interchange profile including branch ramps",
+    "sidewalk/steps and lower pathways levels",
+    "cross section and actual thickness/span details"
+  ],
+  "product_action": "no deck, no collider, no road routing edge activation. preserve lower roads and all original source topology",
+  "report": "README.md"
+}

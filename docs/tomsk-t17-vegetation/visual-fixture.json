@@ -1,0 +1,38 @@
+[
+  {
+    "name": "park_mixed",
+    "kind": "grass",
+    "xz": [
+      -2306.964933333333,
+      559.9272
+    ],
+    "yaw": 1.047197551196598,
+    "camera_height": 2.3,
+    "target_distance": 30.0,
+    "target_height": 3.0,
+    "near_counts": {
+      "tree": 5,
+      "pine": 2,
+      "shrub": 6,
+      "verge_grass": 8
+    }
+  },
+  {
+    "name": "pine_path",
+    "kind": "road",
+    "xz": [
+      -395.39686829907197,
+      3754.272965329866
+    ],
+    "yaw": 2.0943951023931953,
+    "camera_height": 2.3,
+    "target_distance": 30.0,
+    "target_height": 3.0,
+    "near_counts": {
+      "tree": 2,
+      "pine": 8,
+      "shrub": 0,
+      "verge_grass": 0
+    }
+  }
+]

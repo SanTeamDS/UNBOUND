@@ -10,8 +10,8 @@ func check(ok: bool, label: String) -> void:
 		failures += 1
 
 func _init() -> void:
-	var left := Wheel.new(Node3D.new(), Vector3.ZERO, RID(), 1)
-	var right := Wheel.new(Node3D.new(), Vector3.ZERO, RID(), 1)
+	var left := Wheel.new(Node3D.new(), Vector3.UP * 0.32, RID(), 1)
+	var right := Wheel.new(Node3D.new(), Vector3.UP * 0.32, RID(), 1)
 	var rack := Rack.new()
 	var dt := 1.0 / 60.0
 	for direction in [-1.0, 1.0]:
@@ -22,6 +22,8 @@ func _init() -> void:
 			wheel.load_n = 4000.0
 			wheel.forward = Vector3.FORWARD.rotated(Vector3.UP, -angle)
 			wheel.velocity = Vector3.FORWARD * 30.0
+			# Test rolling self-alignment, not a fully locked hub.
+			wheel.omega = wheel.velocity.dot(wheel.forward) / wheel.rest.y
 			wheel.prepare_contact(1.0, 4000.0, 0.55)
 		check(rack.update(dt, 30, angle, 0, 0, 0, left, right) == 0, "Unchanged target")
 		var first := rack.return_gain

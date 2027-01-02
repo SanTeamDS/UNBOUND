@@ -1,0 +1,47 @@
+[
+  {
+    "path": "game/world/TomskRoaded.gd",
+    "sha256": "3c592dc96c6684b174ba9f1dfc1e432d002259028447ba200bd164a4fb0e72d9",
+    "bytes": 5359
+  },
+  {
+    "path": "game/world/TomskFlat.gd",
+    "sha256": "ab5e2eeb05058df55eb9e6821b66288419e9c643b5cb6e21b996b11db908ed87",
+    "bytes": 14682
+  },
+  {
+    "path": "game/world/tomsk/TomskRoads.gd",
+    "sha256": "da0777259d5f025f4db10d0125c66921e1d7ba795605ce4fac5d847464e3fdca",
+    "bytes": 24948
+  },
+  {
+    "path": "game/world/tomsk/TomskBuildings.gd",
+    "sha256": "06793999fc5825700335703916029a7d6f919bfccfb8bd0aea6f9b15cbbb10ef",
+    "bytes": 17214
+  },
+  {
+    "path": "game/world/tomsk/TomskT12BuildingSkins.t12b",
+    "sha256": "0b13e23483f7b98cab86912b0561c3c7a0a1f10da0248604550dfea00c4fa60a",
+    "bytes": 4657564
+  },
+  {
+    "path": "game/world/tomsk/TomskT10Streets.pack",
+    "sha256": "87cbfaad4b6d513be38df2f299069501eb5eeb758f6d12056d33dea7d26cca04",
+    "bytes": 42129
+  },
+  {
+    "path": "game/world/tomsk/TomskT10Yards.pack",
+    "sha256": "4348733b1629c689593848a6ab0c4887e3fa8a6210054af2675f355f4a21d1b6",
+    "bytes": 297240
+  },
+  {
+    "path": "game/world/tomsk/TomskT9Cells.pack",
+    "sha256": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "bytes": 11847573
+  },
+  {
+    "path": "game/world/tomsk/t11/TomskT11Data.json.gz",
+    "sha256": "eca166419f178810cc5790052d58e1fb351a5cb2ff2f965c51d252796f0bd858",
+    "bytes": 603709
+  }
+]

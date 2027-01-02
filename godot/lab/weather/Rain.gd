@@ -18,6 +18,7 @@ var _glass: MultiMeshInstance3D
 var _wipers: MultiMeshInstance3D
 var _spray: MultiMeshInstance3D
 var _sound: AudioStreamPlayer
+var _envelope := preload("res://game/audio_fx/RainEnvelope.gd").new()
 var _prepared_sound: AudioStream
 var _rain := 0.0
 var _wet := 0.0
@@ -191,8 +192,11 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	elif _fall:
 		_fall.hide()
 		_glass.hide()
-		_sound.stop()
-		_sound.stream = null
+		if _sound.bus == &"UF Ambience":
+			_envelope.release(_sound)
+		else:
+			_sound.stop()
+			_sound.stream = null
 	if _wipers:
 		_wipers.material_override.set_shader_parameter("night", _night)
 	_set_water(clampf(wet,0,1))
@@ -296,8 +300,11 @@ func _process(dt: float) -> void:
 		_fall.global_position = active_camera.global_position
 		_fall.material_override.set_shader_parameter("clock",_clock)
 		_fall.material_override.set_shader_parameter("velocity",_car.linear_velocity)
-		var gain := float(_lab.menu.state.get("road_volume",7))*0.1
-		if gain > 0:
+		var gain := float(_lab.menu.state.get("road_volume",7))*.1
+		if _sound.bus == &"UF Ambience":
+			if not _sound.stream: _sound.stream = _prepared_sound if _prepared_sound else load(SOUND)
+			_envelope.update(_sound, _rain*(.16 if cabin else .26), dt)
+		elif gain > 0:
 			_sound.volume_linear = gain*_rain*(0.23 if cabin else 0.37)
 			if not _sound.playing:
 				if not _sound.stream:

@@ -1,0 +1,762 @@
+{
+  "junction": {
+    "id": "t6-derived-junction-35899",
+    "xz": [
+      683.3196239376703,
+      -1642.7745638176068
+    ],
+    "world_y": 39.318752684868414,
+    "provenance": "mathematical intersection and source node history; not a new OSM node"
+  },
+  "source_edge_rows": [
+    {
+      "edge": 9930,
+      "width_model_m": 5.5,
+      "road_tag": "asphalt",
+      "source_probe": [
+        {
+          "offset_m": -20,
+          "cross_offset_m": -2.475,
+          "xz": [
+            663.3289955687882,
+            -1645.3241524936038
+          ],
+          "actual_y": 39.00159157466753,
+          "water": null
+        },
+        {
+          "offset_m": -20,
+          "cross_offset_m": 0.0,
+          "xz": [
+            663.3197630891473,
+            -1642.8491697135992
+          ],
+          "actual_y": 39.060068399431294,
+          "water": null
+        },
+        {
+          "offset_m": -20,
+          "cross_offset_m": 2.475,
+          "xz": [
+            663.3105306095064,
+            -1640.3741869335945
+          ],
+          "actual_y": 39.11854522419506,
+          "water": null
+        },
+        {
+          "offset_m": -15,
+          "cross_offset_m": -2.475,
+          "xz": [
+            668.3289607808908,
+            -1645.305501019606
+          ],
+          "actual_y": 39.06760306640843,
+          "water": null
+        },
+        {
+          "offset_m": -15,
+          "cross_offset_m": 0.0,
+          "xz": [
+            668.319728301278,
+            -1642.8305182396011
+          ],
+          "actual_y": 39.126091711271,
+          "water": null
+        },
+        {
+          "offset_m": -15,
+          "cross_offset_m": 2.475,
+          "xz": [
+            668.3104958216652,
+            -1640.3555354595962
+          ],
+          "actual_y": 39.18458035613358,
+          "water": null
+        },
+        {
+          "offset_m": -10,
+          "cross_offset_m": -2.475,
+          "xz": [
+            673.3289259930216,
+            -1645.286849545608
+          ],
+          "actual_y": 39.13204330564369,
+          "water": null
+        },
+        {
+          "offset_m": -10,
+          "cross_offset_m": 0.0,
+          "xz": [
+            673.3196935134088,
+            -1642.811866765603
+          ],
+          "actual_y": 39.19053195050626,
+          "water": null
+        },
+        {
+          "offset_m": -10,
+          "cross_offset_m": 2.475,
+          "xz": [
+            673.310461033796,
+            -1640.3368839855982
+          ],
+          "actual_y": 39.24902059536883,
+          "water": null
+        },
+        {
+          "offset_m": -5,
+          "cross_offset_m": -2.475,
+          "xz": [
+            678.3288912051805,
+            -1645.2681980716097
+          ],
+          "actual_y": 39.196483544879314,
+          "water": null
+        },
+        {
+          "offset_m": -5,
+          "cross_offset_m": 0.0,
+          "xz": [
+            678.3196587255395,
+            -1642.793215291605
+          ],
+          "actual_y": 39.257930575431345,
+          "water": null
+        },
+        {
+          "offset_m": -5,
+          "cross_offset_m": 2.475,
+          "xz": [
+            678.3104262458985,
+            -1640.3182325116004
+          ],
+          "actual_y": 39.31957605490661,
+          "water": null
+        },
+        {
+          "offset_m": 0,
+          "cross_offset_m": -2.475,
+          "xz": [
+            683.3288564173113,
+            -1645.2495465976115
+          ],
+          "actual_y": 39.257077659655074,
+          "water": null
+        },
+        {
+          "offset_m": 0,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.3196239376703,
+            -1642.7745638176068
+          ],
+          "actual_y": 39.318752684868414,
+          "water": null
+        },
+        {
+          "offset_m": 0,
+          "cross_offset_m": 2.475,
+          "xz": [
+            683.3103914580292,
+            -1640.2995810376021
+          ],
+          "actual_y": 39.380427710081754,
+          "water": null
+        },
+        {
+          "offset_m": 5,
+          "cross_offset_m": -2.475,
+          "xz": [
+            688.328821629442,
+            -1645.2308951236134
+          ],
+          "actual_y": 39.31194223529205,
+          "water": null
+        },
+        {
+          "offset_m": 5,
+          "cross_offset_m": 0.0,
+          "xz": [
+            688.319589149801,
+            -1642.7559123436088
+          ],
+          "actual_y": 39.37361726050539,
+          "water": null
+        },
+        {
+          "offset_m": 5,
+          "cross_offset_m": 2.475,
+          "xz": [
+            688.31035667016,
+            -1640.280929563604
+          ],
+          "actual_y": 39.435292285718724,
+          "water": null
+        },
+        {
+          "offset_m": 10,
+          "cross_offset_m": -2.475,
+          "xz": [
+            693.3287868415446,
+            -1645.2122436496156
+          ],
+          "actual_y": 39.36680681092872,
+          "water": null
+        },
+        {
+          "offset_m": 10,
+          "cross_offset_m": 0.0,
+          "xz": [
+            693.3195543619318,
+            -1642.7372608696107
+          ],
+          "actual_y": 39.429596695211174,
+          "water": null
+        },
+        {
+          "offset_m": 10,
+          "cross_offset_m": 2.475,
+          "xz": [
+            693.3103218823189,
+            -1640.2622780896058
+          ],
+          "actual_y": 39.49285013773138,
+          "water": null
+        },
+        {
+          "offset_m": 15,
+          "cross_offset_m": -2.475,
+          "xz": [
+            698.3287520537034,
+            -1645.1935921756174
+          ],
+          "actual_y": 39.41634923970667,
+          "water": null
+        },
+        {
+          "offset_m": 15,
+          "cross_offset_m": 0.0,
+          "xz": [
+            698.3195195740625,
+            -1642.7186093956127
+          ],
+          "actual_y": 39.47963222345657,
+          "water": null
+        },
+        {
+          "offset_m": 15,
+          "cross_offset_m": 2.475,
+          "xz": [
+            698.3102870944216,
+            -1640.243626615608
+          ],
+          "actual_y": 39.54291520720646,
+          "water": null
+        },
+        {
+          "offset_m": 20,
+          "cross_offset_m": -2.475,
+          "xz": [
+            703.3287172658341,
+            -1645.1749407016193
+          ],
+          "actual_y": 39.458427992316516,
+          "water": null
+        },
+        {
+          "offset_m": 20,
+          "cross_offset_m": 0.0,
+          "xz": [
+            703.3194847861932,
+            -1642.6999579216147
+          ],
+          "actual_y": 39.521710976066416,
+          "water": null
+        },
+        {
+          "offset_m": 20,
+          "cross_offset_m": 2.475,
+          "xz": [
+            703.3102523065523,
+            -1640.22497514161
+          ],
+          "actual_y": 39.5849939598163,
+          "water": null
+        }
+      ]
+    },
+    {
+      "edge": 20320,
+      "width_model_m": 6.0,
+      "road_tag": "asphalt",
+      "source_probe": [
+        {
+          "offset_m": -20,
+          "cross_offset_m": -2.7,
+          "xz": [
+            686.4855450263155,
+            -1662.7061202962282
+          ],
+          "actual_y": 38.69005194733721,
+          "water": null
+        },
+        {
+          "offset_m": -20,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.786280093266,
+            -1662.7691188772335
+          ],
+          "actual_y": 38.6623588976738,
+          "water": null
+        },
+        {
+          "offset_m": -20,
+          "cross_offset_m": 2.7,
+          "xz": [
+            681.0870151602164,
+            -1662.8321174582388
+          ],
+          "actual_y": 38.63466584801039,
+          "water": null
+        },
+        {
+          "offset_m": -15,
+          "cross_offset_m": -2.7,
+          "xz": [
+            686.3688809874167,
+            -1657.7074815313215
+          ],
+          "actual_y": 38.86420013973867,
+          "water": null
+        },
+        {
+          "offset_m": -15,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.6696160543671,
+            -1657.7704801123268
+          ],
+          "actual_y": 38.83783759672771,
+          "water": null
+        },
+        {
+          "offset_m": -15,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.9703511213175,
+            -1657.8334786933322
+          ],
+          "actual_y": 38.811475053716755,
+          "water": null
+        },
+        {
+          "offset_m": -10,
+          "cross_offset_m": -2.7,
+          "xz": [
+            686.2522169485177,
+            -1652.7088427664148
+          ],
+          "actual_y": 39.03653719531644,
+          "water": null
+        },
+        {
+          "offset_m": -10,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.5529520154681,
+            -1652.7718413474201
+          ],
+          "actual_y": 39.009545540100525,
+          "water": null
+        },
+        {
+          "offset_m": -10,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.8536870824186,
+            -1652.8348399284255
+          ],
+          "actual_y": 38.98318299708958,
+          "water": null
+        },
+        {
+          "offset_m": -5,
+          "cross_offset_m": -2.7,
+          "xz": [
+            686.1355529096188,
+            -1647.7102040015081
+          ],
+          "actual_y": 39.217618148758916,
+          "water": null
+        },
+        {
+          "offset_m": -5,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.4362879765692,
+            -1647.7732025825135
+          ],
+          "actual_y": 39.185952275602816,
+          "water": null
+        },
+        {
+          "offset_m": -5,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.7370230435197,
+            -1647.8362011635188
+          ],
+          "actual_y": 39.154890940462394,
+          "water": null
+        },
+        {
+          "offset_m": 0,
+          "cross_offset_m": -2.7,
+          "xz": [
+            686.0188888707199,
+            -1642.7115652366022
+          ],
+          "actual_y": 39.34969281314088,
+          "water": null
+        },
+        {
+          "offset_m": 0,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.3196239376703,
+            -1642.7745638176068
+          ],
+          "actual_y": 39.318752684868414,
+          "water": null
+        },
+        {
+          "offset_m": 0,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.6203590046206,
+            -1642.8375623986115
+          ],
+          "actual_y": 39.287812556595945,
+          "water": null
+        },
+        {
+          "offset_m": 5,
+          "cross_offset_m": -2.7,
+          "xz": [
+            685.902224831821,
+            -1637.7129264716948
+          ],
+          "actual_y": 39.473189350381986,
+          "water": null
+        },
+        {
+          "offset_m": 5,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.2029598987714,
+            -1637.7759250527001
+          ],
+          "actual_y": 39.4422492221095,
+          "water": null
+        },
+        {
+          "offset_m": 5,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.5036949657218,
+            -1637.8389236337055
+          ],
+          "actual_y": 39.411309093837026,
+          "water": null
+        },
+        {
+          "offset_m": 10,
+          "cross_offset_m": -2.7,
+          "xz": [
+            685.7855607929221,
+            -1632.7142877067888
+          ],
+          "actual_y": 39.59939403392209,
+          "water": null
+        },
+        {
+          "offset_m": 10,
+          "cross_offset_m": 0.0,
+          "xz": [
+            683.0862958598724,
+            -1632.7772862877935
+          ],
+          "actual_y": 39.566685679347415,
+          "water": null
+        },
+        {
+          "offset_m": 10,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.3870309268227,
+            -1632.840284868798
+          ],
+          "actual_y": 39.53480563107813,
+          "water": null
+        },
+        {
+          "offset_m": 15,
+          "cross_offset_m": -2.7,
+          "xz": [
+            685.6688967540231,
+            -1627.7156489418815
+          ],
+          "actual_y": 39.70049607314745,
+          "water": null
+        },
+        {
+          "offset_m": 15,
+          "cross_offset_m": 0.0,
+          "xz": [
+            682.9696318209735,
+            -1627.7786475228868
+          ],
+          "actual_y": 39.66823123104392,
+          "water": null
+        },
+        {
+          "offset_m": 15,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.270366887924,
+            -1627.8416461038921
+          ],
+          "actual_y": 39.63596638894039,
+          "water": null
+        },
+        {
+          "offset_m": 20,
+          "cross_offset_m": -2.7,
+          "xz": [
+            685.5522327151241,
+            -1622.7170101769748
+          ],
+          "actual_y": 39.7919271295064,
+          "water": null
+        },
+        {
+          "offset_m": 20,
+          "cross_offset_m": 0.0,
+          "xz": [
+            682.8529677820745,
+            -1622.78000875798
+          ],
+          "actual_y": 39.75966228740287,
+          "water": null
+        },
+        {
+          "offset_m": 20,
+          "cross_offset_m": 2.7,
+          "xz": [
+            680.153702849025,
+            -1622.8430073389854
+          ],
+          "actual_y": 39.72730921090614,
+          "water": null
+        }
+      ]
+    }
+  ],
+  "straight_sport_runs": [
+    {
+      "edge": 9930,
+      "direction": -1,
+      "start_xz": [
+        701.319498701341,
+        -1642.7074185112137
+      ],
+      "end_xz": [
+        665.3197491739995,
+        -1642.841709124
+      ],
+      "mid_xz": [
+        683.3196239376703,
+        -1642.7745638176068
+      ],
+      "start_world_y": 39.50487947502248,
+      "end_world_y": 39.08742756772985,
+      "yaw_rad": 1.5670660233439846,
+      "max_chord_centerline_error_m": 1.67946365217306e-13,
+      "max_chord_segment_abs_grade_pct": 1.4173088174314779,
+      "all_chord_3col_dry_count": 303,
+      "expected_3col_probe_count": 303,
+      "no_wet_count": 303,
+      "road_half_width_m": 2.75
+    },
+    {
+      "edge": 9930,
+      "direction": 1,
+      "start_xz": [
+        665.3197491739995,
+        -1642.841709124
+      ],
+      "end_xz": [
+        701.319498701341,
+        -1642.7074185112137
+      ],
+      "mid_xz": [
+        683.3196239376703,
+        -1642.7745638176068
+      ],
+      "start_world_y": 39.08742756772985,
+      "end_world_y": 39.50487947502248,
+      "yaw_rad": -1.5745266302458085,
+      "max_chord_centerline_error_m": 1.67946365217306e-13,
+      "max_chord_segment_abs_grade_pct": 1.4173088174314779,
+      "all_chord_3col_dry_count": 303,
+      "expected_3col_probe_count": 303,
+      "no_wet_count": 303,
+      "road_half_width_m": 2.75
+    },
+    {
+      "edge": 20320,
+      "direction": -1,
+      "start_xz": [
+        682.8996333976341,
+        -1624.7794642639428
+      ],
+      "end_xz": [
+        683.7396144777065,
+        -1660.7696633712708
+      ],
+      "mid_xz": [
+        683.3196239376703,
+        -1642.7745638176068
+      ],
+      "start_world_y": 39.72308986485928,
+      "end_world_y": 38.734812830704016,
+      "yaw_rad": -0.023334925439517942,
+      "max_chord_centerline_error_m": 9.562965278929472e-14,
+      "max_chord_segment_abs_grade_pct": 3.6216190688520706,
+      "all_chord_3col_dry_count": 303,
+      "expected_3col_probe_count": 303,
+      "no_wet_count": 303,
+      "road_half_width_m": 3.0
+    },
+    {
+      "edge": 20320,
+      "direction": 1,
+      "start_xz": [
+        683.7396144777065,
+        -1660.7696633712708
+      ],
+      "end_xz": [
+        682.8996333976341,
+        -1624.7794642639428
+      ],
+      "mid_xz": [
+        683.3196239376703,
+        -1642.7745638176068
+      ],
+      "start_world_y": 38.734812830704016,
+      "end_world_y": 39.72308986485928,
+      "yaw_rad": 3.1182577281502755,
+      "max_chord_centerline_error_m": 9.562965278929472e-14,
+      "max_chord_segment_abs_grade_pct": 3.6216190688520706,
+      "all_chord_3col_dry_count": 303,
+      "expected_3col_probe_count": 303,
+      "no_wet_count": 303,
+      "road_half_width_m": 3.0
+    }
+  ],
+  "local_actual_t4_roof_projection_clearance_radius_m": 45,
+  "projected_t4_overlap_m2": 0.0,
+  "physical_and_skin_approach_verified": [
+    {
+      "edge": 9930,
+      "part": 0,
+      "probe_count": 213,
+      "solid_count": 213,
+      "water_count": 0,
+      "skin_count": 213,
+      "residual_skin": {
+        "n": 213,
+        "min": -1.700317070457008e-06,
+        "max": 1.6248545342718856e-06,
+        "median": -4.1021017010284266e-08,
+        "p95_abs": 1.4908310852761175e-06,
+        "max_abs": 1.700317070457008e-06
+      },
+      "max_skin_groups": 1,
+      "group_counts": [
+        0,
+        0,
+        213
+      ]
+    },
+    {
+      "edge": 9930,
+      "part": 1,
+      "probe_count": 213,
+      "solid_count": 213,
+      "water_count": 0,
+      "skin_count": 213,
+      "residual_skin": {
+        "n": 213,
+        "min": -1.520425953343424e-06,
+        "max": 1.636181068648962e-06,
+        "median": 1.8113330281857576e-07,
+        "p95_abs": 1.3317826706056575e-06,
+        "max_abs": 1.636181068648962e-06
+      },
+      "max_skin_groups": 1,
+      "group_counts": [
+        0,
+        0,
+        213
+      ]
+    },
+    {
+      "edge": 20320,
+      "part": 0,
+      "probe_count": 213,
+      "solid_count": 213,
+      "water_count": 0,
+      "skin_count": 213,
+      "residual_skin": {
+        "n": 213,
+        "min": -1.2491245790884065e-06,
+        "max": 2.3181224768804853e-06,
+        "median": 5.462509029725837e-07,
+        "p95_abs": 2.0424419382165935e-06,
+        "max_abs": 2.3181224768804853e-06
+      },
+      "max_skin_groups": 1,
+      "group_counts": [
+        195,
+        0,
+        18
+      ]
+    },
+    {
+      "edge": 20320,
+      "part": 1,
+      "probe_count": 213,
+      "solid_count": 213,
+      "water_count": 0,
+      "skin_count": 213,
+      "residual_skin": {
+        "n": 213,
+        "min": -1.3331989088087581e-06,
+        "max": 1.5669752648946045e-06,
+        "median": 3.019012460199477e-07,
+        "p95_abs": 1.5096259936071831e-06,
+        "max_abs": 1.5669752648946045e-06
+      },
+      "max_skin_groups": 1,
+      "group_counts": [
+        195,
+        0,
+        18
+      ]
+    }
+  ],
+  "note": "No current legal-turn survey. For GDScript use yaw atan2(-dx,-dz). Straight runs start 18m before and goal 18m after, terminate at projected progress +10m beyond junction. Keep steering zero or slight corrective only if needed. Do not force unsupported steering physics. Recheck Jolt rays masks1 and32 as single terrain."
+}

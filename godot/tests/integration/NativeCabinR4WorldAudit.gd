@@ -133,5 +133,8 @@ func run()->void:
 	var output:=args[dump+1] if dump>=0 and dump+1<args.size() else ""
 	spy.report_cabin(output)
 	ck(spy.worst_knee_over_hip[0]<.10 and spy.worst_knee_over_hip[1]<.10,"seated knee cannot intersect torso")
+	# Sport97 carpet is 50 mm below the sill. Use actual skinned vertices.
+	var carpet:float = s.car.to_local(s.car.get_anchor("sill_left").origin).y - .050
+	ck(absf(spy.seated_sole_y-carpet)<.012,"seated footwear at carpet height")
 	ck(spy.max_wheel_error<.025,"actual wheel contact")
 	await done()

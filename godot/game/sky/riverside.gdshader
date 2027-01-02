@@ -6,6 +6,9 @@ uniform sampler2D hemisphere : filter_linear_mipmap, repeat_enable;
 uniform sampler2D ridges : filter_linear, repeat_enable;
 uniform bool use_ridges = true;
 global uniform float riverside_wind;
+global uniform vec4 weather_air;
+global uniform vec4 weather_flash;
+uniform sampler2D strata : filter_linear_mipmap, repeat_enable;
 uniform bool night = false;
 uniform bool morning = false;
 uniform float twilight = 0.0;
@@ -14,6 +17,27 @@ uniform float cloud_cover = 0.0;
 uniform int detail = 1;
 
 #include "cloud_plane.gdshaderinc"
+
+// A channel stays fixed to the lit cloud for the lifetime of a discharge.
+// The same seamless field provides both the coarse bends and fine breaks.
+float channel(float y, float seed) {
+	vec2 coarse = textureLod(strata,vec2(seed,y*.42),0.).rg-.5;
+	float fine = textureLod(strata,vec2(seed+.28,y*3.1),0.).r-.5;
+	return .12*coarse.x + .009*coarse.y + .023*fine;
+}
+
+float discharge(vec3 ray, vec3 centre) {
+	vec3 side = normalize(cross(centre,vec3(0.,1.,0.)));
+	float x = dot(ray,side);
+	float y = dot(ray,cross(side,centre));
+	float seed = centre.x + centre.z*.34;
+	float split = channel(0.,seed);
+	float trunk = x - .26*y - channel(y,seed);
+	float fork = x + .59*y - split - (channel(y,seed+.4)-channel(0.,seed+.4))*.61;
+	float hot = exp(-abs(trunk)*630.) + .13*exp(-abs(trunk)*76.);
+	hot += .52*exp(-abs(fork)*690.)*smoothstep(.0,.018,-y)*(1.-smoothstep(.06,.18,-y));
+	return hot*(1.-smoothstep(.09,.265,abs(y)))*smoothstep(.08,.2,ray.y);
+}
 
 void sky() {
 	vec3 v = EYEDIR;
@@ -114,6 +138,30 @@ void sky() {
 		// The storm deck stays blue-grey overhead, with residual warmth below.
 		vec3 rain_tint = mix(vec3(0.43,0.49,0.68), vec3(1.04,0.59,0.40), low);
 		overcast *= mix(mix(vec3(1.0),rain_tint,twilight),vec3(0.065,0.092,0.15),dark);
+		// Lower deck, projected onto a shallow dome. Seamless integer offsets
+		// keep both speeds continuous through the shared wind phase wrap.
+		float ceiling = smoothstep(.40,.98,storm);
+		if (ceiling > 0.0) {
+			vec2 plane = v.xz / (h+.16);
+			vec2 uv = plane*.107 - vec2(3.0,1.0)*phase;
+			float lod = 3.0*(1.0-smoothstep(.03,.38,h));
+			float mass = textureLod(strata,uv,lod).r;
+			if (detail > 0) {
+				vec2 curl = textureLod(strata,plane*.05-vec2(1.0,0.0)*phase+vec2(.21,.57),lod).rg-.5;
+				vec2 fold = plane*.246 - vec2(5.0,2.0)*phase + curl*.036;
+				mass = .74*mass + .26*textureLod(strata,fold,lod).r;
+				if (detail == 2) {
+					mass += .10*(textureLod(strata,fold*2.0,lod).r-.5);
+				}
+			}
+			float shadow = smoothstep(.14,.91,mass);
+			float underside = mix(1.22,.39,shadow);
+			vec3 sheet = mix(vec3(.145,.183,.245)*underside,vec3(.39,.46,.54),low);
+			sheet *= mix(mix(vec3(1.0),rain_tint,twilight),vec3(.063,.089,.147),dark);
+			result = mix(result,sheet,ceiling);
+			overcast = mix(overcast,sheet,ceiling*.88);
+			cloud = mix(cloud,1.0-shadow,ceiling);
+		}
 		result = mix(result,overcast,opacity);
 	}
 	// Keep sky fill and wet reflections visible under full moon occlusion.
@@ -143,6 +191,21 @@ void sky() {
 		haze=mix(haze,vec3(0.24,0.28,0.34),storm*0.72);
 		result=mix(result,haze,(1.0-smoothstep(0.005,0.055,h))*0.72);
 		ground=mix(ground,haze,0.35);
+	}
+	// Match the extinction colour of distant geometry at the horizon. Let
+	// the high cloud deck show through above shallow river mist.
+	float bank = weather_air.w;
+	float veil = bank * exp(-h * mix(9.0,.95,bank));
+	result = mix(result,weather_air.rgb,veil);
+	ground = mix(ground,weather_air.rgb,bank);
+	if (!AT_CUBEMAP_PASS && weather_flash.w > 0.0) {
+		float spread = max(dot(v,weather_flash.xyz),0.0);
+		float core = pow(spread,14.0) + 0.32*pow(spread,3.0);
+		result += vec3(.55,.72,1.0)*weather_flash.w*(.055+core*(.37+.66*cloud))*(1.0-veil);
+		if (detail == 2 && spread > .92 && weather_flash.w > .14) {
+			float bolt = discharge(v,weather_flash.xyz);
+			result += vec3(.74,.82,1.)*bolt*6.0*smoothstep(.14,.66,weather_flash.w);
+		}
 	}
 	COLOR = mix(ground,result,smoothstep(-0.07,-0.01,v.y));
 }

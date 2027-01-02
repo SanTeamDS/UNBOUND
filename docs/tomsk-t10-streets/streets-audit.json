@@ -1,0 +1,3720 @@
+{
+  "source_hashes": {
+    "TomskT7Roads.t5r": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "TomskT7Terrain.json": "fb0c77fcb132306df1c7f74fa73bf38759c05eebfa980b6bb1619cea1d0bb4a3",
+    "TomskT7Curbs.json": "47c4676e6485a8bc8ab9b2430aabbc7e7636e26388cc30796afa1d74b6cc40c7",
+    "TomskT7ExtraBuildingsVisual.json": "c975d3894b0a9db40c4ff01038eae883c55fac1352eed7a619224f6ed020aee4",
+    "TomskT7Courtyards.json": "c2ba209908d6c09044833b85b3f26a05a7cd020c3d5c78b556fc075df1bd1456",
+    "roads.osm.json.gz": "991a66f5b92caf903989bc1f1ff8e8c77a6a3cd9648ee962a5e35e5885b3e2b8",
+    "buildings-t6-integrated.odbl.json.gz": "694ea1ce84ea5d8386c2dbb64f509a4d4128884981af5470f8e6b1dceb8982f5",
+    "edges.json.gz": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "city-walk-probes.npz": "debed37a22d087f4249c5c6d896691bf728439709da8360193f517fbdeea0c94"
+  },
+  "beamng_earth_pin": "8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b",
+  "attribution": "© OpenStreetMap contributors; ODbL 1.0. No BeamNG game assets.",
+  "probes": {
+    "original_bad": 680,
+    "now_skinned": 0,
+    "outside_width": 549,
+    "remaining_in_width": 131
+  },
+  "sectors": 18,
+  "triangles": {
+    "curb": 1279,
+    "sidewalk": 1609
+  },
+  "backlog_considered": 88,
+  "skin_edges_changed": 0,
+  "side_edge_count": 67,
+  "side_edges_rendered": 61,
+  "side_instances_rendered": 89,
+  "area_m2": 6268.861,
+  "pack_bytes": 42129,
+  "rows": [
+    {
+      "id": "gap:6999",
+      "edge": 6999,
+      "way": 93728131,
+      "width_m": 0.5,
+      "original_bad": 6,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 6,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:9317",
+      "edge": 9317,
+      "way": 109763936,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:9341",
+      "edge": 9341,
+      "way": 109763963,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:9513",
+      "edge": 9513,
+      "way": 110175884,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:13927",
+      "edge": 13927,
+      "way": 126456263,
+      "width_m": 1.8,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:14763",
+      "edge": 14763,
+      "way": 135270623,
+      "width_m": 1.8,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:17365",
+      "edge": 17365,
+      "way": 146880546,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:17369",
+      "edge": 17369,
+      "way": 146880551,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:22122",
+      "edge": 22122,
+      "way": 165271685,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:22324",
+      "edge": 22324,
+      "way": 166367559,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:22627",
+      "edge": 22627,
+      "way": 167153227,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:23808",
+      "edge": 23808,
+      "way": 183245887,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:28548",
+      "edge": 28548,
+      "way": 276434032,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:29117",
+      "edge": 29117,
+      "way": 313710406,
+      "width_m": 0.5,
+      "original_bad": 4,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 4,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:29118",
+      "edge": 29118,
+      "way": 313710406,
+      "width_m": 0.5,
+      "original_bad": 14,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 14,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:34984",
+      "edge": 34984,
+      "way": 364197030,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:36852",
+      "edge": 36852,
+      "way": 403450997,
+      "width_m": 0.5,
+      "original_bad": 53,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 53,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:36853",
+      "edge": 36853,
+      "way": 403450997,
+      "width_m": 0.5,
+      "original_bad": 47,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 47,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:36854",
+      "edge": 36854,
+      "way": 403450997,
+      "width_m": 0.5,
+      "original_bad": 36,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 36,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:37288",
+      "edge": 37288,
+      "way": 419136109,
+      "width_m": 0.6,
+      "original_bad": 4,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 4,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:37352",
+      "edge": 37352,
+      "way": 420855809,
+      "width_m": 0.6,
+      "original_bad": 2,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:37353",
+      "edge": 37353,
+      "way": 420855809,
+      "width_m": 0.6,
+      "original_bad": 10,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 10,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:37356",
+      "edge": 37356,
+      "way": 420855809,
+      "width_m": 0.6,
+      "original_bad": 9,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 9,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:37357",
+      "edge": 37357,
+      "way": 420855809,
+      "width_m": 0.6,
+      "original_bad": 23,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 23,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:37514",
+      "edge": 37514,
+      "way": 440134158,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:38618",
+      "edge": 38618,
+      "way": 548113034,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:38619",
+      "edge": 38619,
+      "way": 548113034,
+      "width_m": 1.8,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:38620",
+      "edge": 38620,
+      "way": 548113034,
+      "width_m": 1.8,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:38621",
+      "edge": 38621,
+      "way": 548113034,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:39324",
+      "edge": 39324,
+      "way": 622365642,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:39337",
+      "edge": 39337,
+      "way": 623150886,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:39338",
+      "edge": 39338,
+      "way": 623156804,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:39615",
+      "edge": 39615,
+      "way": 628331528,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:40352",
+      "edge": 40352,
+      "way": 722577769,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:40830",
+      "edge": 40830,
+      "way": 794467076,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:40831",
+      "edge": 40831,
+      "way": 794467076,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:41561",
+      "edge": 41561,
+      "way": 802073057,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:41562",
+      "edge": 41562,
+      "way": 802073057,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:41960",
+      "edge": 41960,
+      "way": 804822527,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:42027",
+      "edge": 42027,
+      "way": 806414331,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:42523",
+      "edge": 42523,
+      "way": 821738242,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:43685",
+      "edge": 43685,
+      "way": 899979497,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:46677",
+      "edge": 46677,
+      "way": 992656706,
+      "width_m": 0.5,
+      "original_bad": 4,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 4,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:46678",
+      "edge": 46678,
+      "way": 992656706,
+      "width_m": 0.5,
+      "original_bad": 8,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 8,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:46679",
+      "edge": 46679,
+      "way": 992656706,
+      "width_m": 0.5,
+      "original_bad": 8,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 8,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:46680",
+      "edge": 46680,
+      "way": 992656706,
+      "width_m": 0.5,
+      "original_bad": 8,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 8,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:46681",
+      "edge": 46681,
+      "way": 992656706,
+      "width_m": 0.5,
+      "original_bad": 6,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 6,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:46682",
+      "edge": 46682,
+      "way": 992656706,
+      "width_m": 0.5,
+      "original_bad": 12,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 12,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:47496",
+      "edge": 47496,
+      "way": 1010280475,
+      "width_m": 0.5,
+      "original_bad": 8,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 8,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:47499",
+      "edge": 47499,
+      "way": 1010280480,
+      "width_m": 0.5,
+      "original_bad": 44,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 44,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:47503",
+      "edge": 47503,
+      "way": 1010471060,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:48294",
+      "edge": 48294,
+      "way": 1014571375,
+      "width_m": 1.8,
+      "original_bad": 3,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 3,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:49829",
+      "edge": 49829,
+      "way": 1024300876,
+      "width_m": 1.8,
+      "original_bad": 3,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 3,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:50889",
+      "edge": 50889,
+      "way": 1037396691,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:52084",
+      "edge": 52084,
+      "way": 1062355770,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:52931",
+      "edge": 52931,
+      "way": 1085133756,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:52939",
+      "edge": 52939,
+      "way": 1085133759,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:53463",
+      "edge": 53463,
+      "way": 1095367008,
+      "width_m": 0.5,
+      "original_bad": 61,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 61,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:53654",
+      "edge": 53654,
+      "way": 1099785197,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54328",
+      "edge": 54328,
+      "way": 1151211958,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54669",
+      "edge": 54669,
+      "way": 1164982613,
+      "width_m": 0.5,
+      "original_bad": 10,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 10,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54670",
+      "edge": 54670,
+      "way": 1164982614,
+      "width_m": 0.5,
+      "original_bad": 24,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 24,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54671",
+      "edge": 54671,
+      "way": 1164982615,
+      "width_m": 0.5,
+      "original_bad": 24,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 24,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54672",
+      "edge": 54672,
+      "way": 1164982616,
+      "width_m": 0.5,
+      "original_bad": 24,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 24,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54673",
+      "edge": 54673,
+      "way": 1164982616,
+      "width_m": 0.5,
+      "original_bad": 8,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 8,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54674",
+      "edge": 54674,
+      "way": 1164982616,
+      "width_m": 0.5,
+      "original_bad": 34,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 34,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54678",
+      "edge": 54678,
+      "way": 1164982635,
+      "width_m": 0.5,
+      "original_bad": 26,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 26,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54679",
+      "edge": 54679,
+      "way": 1164982635,
+      "width_m": 0.5,
+      "original_bad": 24,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 24,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:54680",
+      "edge": 54680,
+      "way": 1164982635,
+      "width_m": 0.5,
+      "original_bad": 22,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 22,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:55128",
+      "edge": 55128,
+      "way": 1188777665,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:55283",
+      "edge": 55283,
+      "way": 1190944672,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:55331",
+      "edge": 55331,
+      "way": 1193124651,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:56322",
+      "edge": 56322,
+      "way": 1200717421,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:56325",
+      "edge": 56325,
+      "way": 1200717423,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:57578",
+      "edge": 57578,
+      "way": 1207489192,
+      "width_m": 0.5,
+      "original_bad": 24,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 24,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:58636",
+      "edge": 58636,
+      "way": 1213311185,
+      "width_m": 0.5,
+      "original_bad": 10,
+      "width_source": "width",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 10,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 0,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:58704",
+      "edge": 58704,
+      "way": 1214054531,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:58714",
+      "edge": 58714,
+      "way": 1214054544,
+      "width_m": 1.8,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:58715",
+      "edge": 58715,
+      "way": 1214054545,
+      "width_m": 1.8,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:60571",
+      "edge": 60571,
+      "way": 1349902406,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:60950",
+      "edge": 60950,
+      "way": 1395027766,
+      "width_m": 1.8,
+      "original_bad": 3,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 3,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:61314",
+      "edge": 61314,
+      "way": 1446178846,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:61380",
+      "edge": 61380,
+      "way": 1450184276,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:61381",
+      "edge": 61381,
+      "way": 1450184276,
+      "width_m": 1.5,
+      "original_bad": 3,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 3,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:62031",
+      "edge": 62031,
+      "way": 1524879974,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:62038",
+      "edge": 62038,
+      "way": 1524882623,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:62227",
+      "edge": 62227,
+      "way": 1537597641,
+      "width_m": 1.5,
+      "original_bad": 1,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 1,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "gap:62237",
+      "edge": 62237,
+      "way": 1537609257,
+      "width_m": 1.5,
+      "original_bad": 2,
+      "width_source": "estimated_from_class",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "outside_mapped_width": 0,
+      "original_bad_now_skinned": 0,
+      "remaining_in_width": 2,
+      "skip": "outside_width_or_no_eligible_clear_area"
+    },
+    {
+      "id": "walk:47:right",
+      "edge": 47,
+      "way": 16603761,
+      "side": "right",
+      "triangles": 44,
+      "area_m2": 83.8697,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          734,
+          3,
+          0,
+          18
+        ],
+        [
+          734,
+          2,
+          0,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "walk:6058:left",
+      "edge": 6058,
+      "way": 75104633,
+      "side": "left",
+      "triangles": 43,
+      "area_m2": 130.7802,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          816,
+          3,
+          0,
+          20
+        ],
+        [
+          816,
+          2,
+          0,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "walk:6059:left",
+      "edge": 6059,
+      "way": 75104633,
+      "side": "left",
+      "triangles": 29,
+      "area_m2": 72.7667,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          816,
+          3,
+          20,
+          14
+        ],
+        [
+          816,
+          2,
+          23,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "walk:8135:right",
+      "edge": 8135,
+      "way": 104291521,
+      "side": "right",
+      "triangles": 17,
+      "area_m2": 39.5077,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          734,
+          3,
+          18,
+          6
+        ],
+        [
+          734,
+          2,
+          26,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "walk:8260:right",
+      "edge": 8260,
+      "way": 104372618,
+      "side": "right",
+      "triangles": 13,
+      "area_m2": 10.0267,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          539,
+          3,
+          0,
+          4
+        ],
+        [
+          539,
+          2,
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "walk:8261:right",
+      "edge": 8261,
+      "way": 104372618,
+      "side": "right",
+      "triangles": 19,
+      "area_m2": 12.0144,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          539,
+          3,
+          4,
+          8
+        ],
+        [
+          539,
+          2,
+          9,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "walk:8987:left",
+      "edge": 8987,
+      "way": 109380551,
+      "side": "left",
+      "triangles": 14,
+      "area_m2": 27.8592,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          621,
+          3,
+          0,
+          6
+        ],
+        [
+          621,
+          2,
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "walk:8987:right",
+      "edge": 8987,
+      "way": 109380551,
+      "side": "right",
+      "triangles": 10,
+      "area_m2": 32.9101,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          621,
+          3,
+          6,
+          6
+        ],
+        [
+          621,
+          2,
+          8,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:8988:left",
+      "edge": 8988,
+      "way": 109380551,
+      "side": "left",
+      "triangles": 57,
+      "area_m2": 148.2948,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          621,
+          3,
+          12,
+          28
+        ],
+        [
+          621,
+          2,
+          12,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "walk:8988:right",
+      "edge": 8988,
+      "way": 109380551,
+      "side": "right",
+      "triangles": 70,
+      "area_m2": 147.3114,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          621,
+          3,
+          40,
+          32
+        ],
+        [
+          621,
+          2,
+          41,
+          38
+        ]
+      ]
+    },
+    {
+      "id": "walk:8989:left",
+      "edge": 8989,
+      "way": 109380551,
+      "side": "left",
+      "triangles": 38,
+      "area_m2": 103.7065,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          621,
+          3,
+          72,
+          12
+        ],
+        [
+          621,
+          2,
+          79,
+          14
+        ],
+        [
+          661,
+          3,
+          0,
+          6
+        ],
+        [
+          661,
+          2,
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "walk:8989:right",
+      "edge": 8989,
+      "way": 109380551,
+      "side": "right",
+      "triangles": 51,
+      "area_m2": 102.4729,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          621,
+          3,
+          84,
+          16
+        ],
+        [
+          621,
+          2,
+          93,
+          16
+        ],
+        [
+          661,
+          3,
+          6,
+          6
+        ],
+        [
+          661,
+          2,
+          6,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "walk:10602:left",
+      "edge": 10602,
+      "way": 114504708,
+      "side": "left",
+      "triangles": 6,
+      "area_m2": 14.2333,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          0,
+          2
+        ],
+        [
+          694,
+          2,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:10602:right",
+      "edge": 10602,
+      "way": 114504708,
+      "side": "right",
+      "triangles": 6,
+      "area_m2": 14.0282,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          2,
+          2
+        ],
+        [
+          694,
+          2,
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:10603:left",
+      "edge": 10603,
+      "way": 114504708,
+      "side": "left",
+      "triangles": 23,
+      "area_m2": 50.0497,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          4,
+          10
+        ],
+        [
+          694,
+          2,
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "walk:10603:right",
+      "edge": 10603,
+      "way": 114504708,
+      "side": "right",
+      "triangles": 22,
+      "area_m2": 48.9231,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          14,
+          10
+        ],
+        [
+          694,
+          2,
+          21,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "walk:10760:left",
+      "edge": 10760,
+      "way": 114516477,
+      "side": "left",
+      "triangles": 9,
+      "area_m2": 16.8595,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          24,
+          4
+        ],
+        [
+          694,
+          2,
+          33,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "walk:10760:right",
+      "edge": 10760,
+      "way": 114516477,
+      "side": "right",
+      "triangles": 8,
+      "area_m2": 10.6178,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          28,
+          4
+        ],
+        [
+          694,
+          2,
+          38,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:10761:left",
+      "edge": 10761,
+      "way": 114516477,
+      "side": "left",
+      "triangles": 31,
+      "area_m2": 68.338,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          32,
+          12
+        ],
+        [
+          694,
+          2,
+          42,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "walk:10761:right",
+      "edge": 10761,
+      "way": 114516477,
+      "side": "right",
+      "triangles": 23,
+      "area_m2": 66.9714,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          44,
+          10
+        ],
+        [
+          694,
+          2,
+          61,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "walk:14377:left",
+      "edge": 14377,
+      "way": 130324525,
+      "side": "left",
+      "triangles": 26,
+      "area_m2": 53.2764,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          54,
+          8
+        ],
+        [
+          694,
+          2,
+          74,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "walk:14377:right",
+      "edge": 14377,
+      "way": 130324525,
+      "side": "right",
+      "triangles": 29,
+      "area_m2": 52.3323,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          62,
+          10
+        ],
+        [
+          694,
+          2,
+          92,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "walk:14378:left",
+      "edge": 14378,
+      "way": 130324525,
+      "side": "left",
+      "triangles": 18,
+      "area_m2": 38.7002,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          72,
+          6
+        ],
+        [
+          694,
+          2,
+          111,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "walk:14378:right",
+      "edge": 14378,
+      "way": 130324525,
+      "side": "right",
+      "triangles": 16,
+      "area_m2": 39.8347,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          78,
+          6
+        ],
+        [
+          694,
+          2,
+          123,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "walk:14379:left",
+      "edge": 14379,
+      "way": 130324525,
+      "side": "left",
+      "triangles": 26,
+      "area_m2": 52.5122,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          84,
+          10
+        ],
+        [
+          694,
+          2,
+          133,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "walk:14379:right",
+      "edge": 14379,
+      "way": 130324525,
+      "side": "right",
+      "triangles": 28,
+      "area_m2": 50.7636,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          94,
+          10
+        ],
+        [
+          694,
+          2,
+          149,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "walk:14385:left",
+      "edge": 14385,
+      "way": 130325796,
+      "side": "left",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=both",
+      "skip": "short"
+    },
+    {
+      "id": "walk:14385:right",
+      "edge": 14385,
+      "way": 130325796,
+      "side": "right",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=both",
+      "skip": "short"
+    },
+    {
+      "id": "walk:14386:left",
+      "edge": 14386,
+      "way": 130325796,
+      "side": "left",
+      "triangles": 21,
+      "area_m2": 44.0472,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          104,
+          10
+        ],
+        [
+          694,
+          2,
+          167,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "walk:14386:right",
+      "edge": 14386,
+      "way": 130325796,
+      "side": "right",
+      "triangles": 27,
+      "area_m2": 43.9365,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          114,
+          10
+        ],
+        [
+          694,
+          2,
+          178,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "walk:14387:left",
+      "edge": 14387,
+      "way": 130325796,
+      "side": "left",
+      "triangles": 22,
+      "area_m2": 45.1851,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          124,
+          10
+        ],
+        [
+          694,
+          2,
+          195,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "walk:14387:right",
+      "edge": 14387,
+      "way": 130325796,
+      "side": "right",
+      "triangles": 30,
+      "area_m2": 44.1159,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          134,
+          14
+        ],
+        [
+          694,
+          2,
+          207,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "walk:14388:left",
+      "edge": 14388,
+      "way": 130325796,
+      "side": "left",
+      "triangles": 4,
+      "area_m2": 11.6926,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          148,
+          2
+        ],
+        [
+          694,
+          2,
+          223,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:14388:right",
+      "edge": 14388,
+      "way": 130325796,
+      "side": "right",
+      "triangles": 6,
+      "area_m2": 11.7462,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          150,
+          2
+        ],
+        [
+          694,
+          2,
+          225,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:16682:left",
+      "edge": 16682,
+      "way": 144705784,
+      "side": "left",
+      "triangles": 13,
+      "area_m2": 15.4376,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          152,
+          6
+        ],
+        [
+          694,
+          2,
+          229,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "walk:16682:right",
+      "edge": 16682,
+      "way": 144705784,
+      "side": "right",
+      "triangles": 8,
+      "area_m2": 14.072,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          158,
+          4
+        ],
+        [
+          694,
+          2,
+          236,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:16683:left",
+      "edge": 16683,
+      "way": 144705784,
+      "side": "left",
+      "triangles": 14,
+      "area_m2": 23.0196,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          162,
+          6
+        ],
+        [
+          694,
+          2,
+          240,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "walk:16683:right",
+      "edge": 16683,
+      "way": 144705784,
+      "side": "right",
+      "triangles": 15,
+      "area_m2": 22.9253,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          168,
+          6
+        ],
+        [
+          694,
+          2,
+          248,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "walk:16684:left",
+      "edge": 16684,
+      "way": 144705784,
+      "side": "left",
+      "triangles": 8,
+      "area_m2": 10.9784,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          174,
+          2
+        ],
+        [
+          694,
+          2,
+          257,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "walk:16684:right",
+      "edge": 16684,
+      "way": 144705784,
+      "side": "right",
+      "triangles": 13,
+      "area_m2": 14.8436,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          176,
+          6
+        ],
+        [
+          694,
+          2,
+          263,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "walk:19717:right",
+      "edge": 19717,
+      "way": 160319164,
+      "side": "right",
+      "triangles": 15,
+      "area_m2": 19.6921,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1143,
+          3,
+          0,
+          3
+        ],
+        [
+          1143,
+          2,
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "walk:19718:right",
+      "edge": 19718,
+      "way": 160319164,
+      "side": "right",
+      "triangles": 109,
+      "area_m2": 305.1465,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1143,
+          3,
+          3,
+          50
+        ],
+        [
+          1143,
+          2,
+          12,
+          59
+        ]
+      ]
+    },
+    {
+      "id": "walk:19719:right",
+      "edge": 19719,
+      "way": 160319164,
+      "side": "right",
+      "triangles": 168,
+      "area_m2": 402.3058,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1142,
+          3,
+          0,
+          66
+        ],
+        [
+          1142,
+          2,
+          0,
+          75
+        ],
+        [
+          1143,
+          3,
+          53,
+          12
+        ],
+        [
+          1143,
+          2,
+          71,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "walk:19720:right",
+      "edge": 19720,
+      "way": 160319164,
+      "side": "right",
+      "triangles": 12,
+      "area_m2": 21.617,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1142,
+          3,
+          66,
+          6
+        ],
+        [
+          1142,
+          2,
+          75,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "walk:19721:right",
+      "edge": 19721,
+      "way": 160319164,
+      "side": "right",
+      "triangles": 323,
+      "area_m2": 553.1955,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1142,
+          3,
+          72,
+          152
+        ],
+        [
+          1142,
+          2,
+          81,
+          171
+        ]
+      ]
+    },
+    {
+      "id": "walk:19722:right",
+      "edge": 19722,
+      "way": 160319164,
+      "side": "right",
+      "triangles": 80,
+      "area_m2": 168.5691,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1102,
+          3,
+          0,
+          2
+        ],
+        [
+          1102,
+          2,
+          0,
+          5
+        ],
+        [
+          1142,
+          3,
+          224,
+          32
+        ],
+        [
+          1142,
+          2,
+          252,
+          41
+        ]
+      ]
+    },
+    {
+      "id": "walk:34831:right",
+      "edge": 34831,
+      "way": 359507017,
+      "side": "right",
+      "triangles": 8,
+      "area_m2": 8.3358,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          774,
+          3,
+          0,
+          4
+        ],
+        [
+          774,
+          2,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:34832:right",
+      "edge": 34832,
+      "way": 359507017,
+      "side": "right",
+      "triangles": 34,
+      "area_m2": 58.3625,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          774,
+          3,
+          4,
+          14
+        ],
+        [
+          774,
+          2,
+          4,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "walk:34833:right",
+      "edge": 34833,
+      "way": 359507017,
+      "side": "right",
+      "triangles": 24,
+      "area_m2": 35.7576,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          774,
+          3,
+          18,
+          10
+        ],
+        [
+          774,
+          2,
+          24,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "walk:34834:right",
+      "edge": 34834,
+      "way": 359507017,
+      "side": "right",
+      "triangles": 15,
+      "area_m2": 41.8389,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          774,
+          3,
+          28,
+          6
+        ],
+        [
+          774,
+          2,
+          38,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "walk:34835:right",
+      "edge": 34835,
+      "way": 359507017,
+      "side": "right",
+      "triangles": 23,
+      "area_m2": 49.0042,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          774,
+          3,
+          34,
+          10
+        ],
+        [
+          774,
+          2,
+          47,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "walk:34836:right",
+      "edge": 34836,
+      "way": 359507017,
+      "side": "right",
+      "triangles": 44,
+      "area_m2": 69.1373,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          774,
+          3,
+          44,
+          19
+        ],
+        [
+          774,
+          2,
+          60,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "walk:39583:left",
+      "edge": 39583,
+      "way": 627145929,
+      "side": "left",
+      "triangles": 10,
+      "area_m2": 1.6723,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          0,
+          2
+        ],
+        [
+          936,
+          2,
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "walk:39583:right",
+      "edge": 39583,
+      "way": 627145929,
+      "side": "right",
+      "triangles": 7,
+      "area_m2": 1.5117,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          2,
+          2
+        ],
+        [
+          936,
+          2,
+          8,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "walk:39584:left",
+      "edge": 39584,
+      "way": 627145929,
+      "side": "left",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "skip": "no_eligible_clear_area"
+    },
+    {
+      "id": "walk:39584:right",
+      "edge": 39584,
+      "way": 627145929,
+      "side": "right",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "skip": "no_eligible_clear_area"
+    },
+    {
+      "id": "walk:39585:left",
+      "edge": 39585,
+      "way": 627145929,
+      "side": "left",
+      "triangles": 4,
+      "area_m2": 3.8578,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          4,
+          2
+        ],
+        [
+          936,
+          2,
+          13,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:39585:right",
+      "edge": 39585,
+      "way": 627145929,
+      "side": "right",
+      "triangles": 4,
+      "area_m2": 3.8578,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          6,
+          2
+        ],
+        [
+          936,
+          2,
+          15,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:39586:left",
+      "edge": 39586,
+      "way": 627145929,
+      "side": "left",
+      "triangles": 4,
+      "area_m2": 2.746,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          8,
+          2
+        ],
+        [
+          936,
+          2,
+          17,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:39586:right",
+      "edge": 39586,
+      "way": 627145929,
+      "side": "right",
+      "triangles": 8,
+      "area_m2": 2.8844,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          10,
+          4
+        ],
+        [
+          936,
+          2,
+          19,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:42376:right",
+      "edge": 42376,
+      "way": 814006054,
+      "side": "right",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=right",
+      "skip": "grade/structure"
+    },
+    {
+      "id": "walk:43769:left",
+      "edge": 43769,
+      "way": 920026586,
+      "side": "left",
+      "triangles": 32,
+      "area_m2": 82.9413,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          734,
+          3,
+          24,
+          14
+        ],
+        [
+          734,
+          2,
+          37,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "walk:43769:right",
+      "edge": 43769,
+      "way": 920026586,
+      "side": "right",
+      "triangles": 31,
+      "area_m2": 78.8766,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          734,
+          3,
+          38,
+          14
+        ],
+        [
+          734,
+          2,
+          55,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "walk:43770:left",
+      "edge": 43770,
+      "way": 920026587,
+      "side": "left",
+      "triangles": 21,
+      "area_m2": 49.201,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          182,
+          2
+        ],
+        [
+          694,
+          2,
+          270,
+          2
+        ],
+        [
+          734,
+          3,
+          52,
+          8
+        ],
+        [
+          734,
+          2,
+          72,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "walk:43770:right",
+      "edge": 43770,
+      "way": 920026587,
+      "side": "right",
+      "triangles": 20,
+      "area_m2": 45.7886,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          184,
+          2
+        ],
+        [
+          694,
+          2,
+          272,
+          2
+        ],
+        [
+          734,
+          3,
+          60,
+          8
+        ],
+        [
+          734,
+          2,
+          81,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "walk:43771:left",
+      "edge": 43771,
+      "way": 920026588,
+      "side": "left",
+      "triangles": 4,
+      "area_m2": 5.928,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          186,
+          2
+        ],
+        [
+          694,
+          2,
+          274,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:43771:right",
+      "edge": 43771,
+      "way": 920026588,
+      "side": "right",
+      "triangles": 4,
+      "area_m2": 3.7724,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          188,
+          2
+        ],
+        [
+          694,
+          2,
+          276,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:43776:left",
+      "edge": 43776,
+      "way": 920026590,
+      "side": "left",
+      "triangles": 8,
+      "area_m2": 10.0945,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          190,
+          4
+        ],
+        [
+          694,
+          2,
+          278,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:43776:right",
+      "edge": 43776,
+      "way": 920026590,
+      "side": "right",
+      "triangles": 8,
+      "area_m2": 8.9476,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          694,
+          3,
+          194,
+          4
+        ],
+        [
+          694,
+          2,
+          282,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:43777:left",
+      "edge": 43777,
+      "way": 920026590,
+      "side": "left",
+      "triangles": 22,
+      "area_m2": 52.6071,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          654,
+          3,
+          0,
+          6
+        ],
+        [
+          654,
+          2,
+          0,
+          8
+        ],
+        [
+          694,
+          3,
+          198,
+          4
+        ],
+        [
+          694,
+          2,
+          286,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:43777:right",
+      "edge": 43777,
+      "way": 920026590,
+      "side": "right",
+      "triangles": 20,
+      "area_m2": 53.7698,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          654,
+          3,
+          6,
+          6
+        ],
+        [
+          654,
+          2,
+          8,
+          8
+        ],
+        [
+          694,
+          3,
+          202,
+          2
+        ],
+        [
+          694,
+          2,
+          290,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:43778:left",
+      "edge": 43778,
+      "way": 920026590,
+      "side": "left",
+      "triangles": 4,
+      "area_m2": 1.9284,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          654,
+          3,
+          12,
+          2
+        ],
+        [
+          654,
+          2,
+          16,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:43778:right",
+      "edge": 43778,
+      "way": 920026590,
+      "side": "right",
+      "triangles": 6,
+      "area_m2": 1.1599,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          654,
+          3,
+          14,
+          2
+        ],
+        [
+          654,
+          2,
+          18,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:44267:left",
+      "edge": 44267,
+      "way": 968914214,
+      "side": "left",
+      "triangles": 8,
+      "area_m2": 11.4114,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          14,
+          4
+        ],
+        [
+          936,
+          2,
+          23,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "walk:44267:right",
+      "edge": 44267,
+      "way": 968914214,
+      "side": "right",
+      "triangles": 12,
+      "area_m2": 11.2808,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          936,
+          3,
+          18,
+          6
+        ],
+        [
+          936,
+          2,
+          27,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "walk:44311:left",
+      "edge": 44311,
+      "way": 969296206,
+      "side": "left",
+      "triangles": 4,
+      "area_m2": 1.1751,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          856,
+          3,
+          0,
+          2
+        ],
+        [
+          856,
+          2,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "walk:44312:left",
+      "edge": 44312,
+      "way": 969296206,
+      "side": "left",
+      "triangles": 46,
+      "area_m2": 68.3438,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          856,
+          3,
+          2,
+          18
+        ],
+        [
+          856,
+          2,
+          2,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "walk:44313:left",
+      "edge": 44313,
+      "way": 969296206,
+      "side": "left",
+      "triangles": 16,
+      "area_m2": 24.1077,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          856,
+          3,
+          20,
+          8
+        ],
+        [
+          856,
+          2,
+          30,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "walk:44314:left",
+      "edge": 44314,
+      "way": 969296206,
+      "side": "left",
+      "triangles": 20,
+      "area_m2": 28.923,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          856,
+          3,
+          28,
+          10
+        ],
+        [
+          856,
+          2,
+          38,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "walk:44315:left",
+      "edge": 44315,
+      "way": 969296206,
+      "side": "left",
+      "triangles": 9,
+      "area_m2": 8.9819,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          856,
+          3,
+          38,
+          4
+        ],
+        [
+          856,
+          2,
+          48,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "walk:48138:left",
+      "edge": 48138,
+      "way": 1013651385,
+      "side": "left",
+      "triangles": 30,
+      "area_m2": 77.4021,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          776,
+          3,
+          0,
+          14
+        ],
+        [
+          776,
+          2,
+          0,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "walk:48139:left",
+      "edge": 48139,
+      "way": 1013651385,
+      "side": "left",
+      "triangles": 34,
+      "area_m2": 83.6183,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          776,
+          3,
+          14,
+          12
+        ],
+        [
+          776,
+          2,
+          16,
+          13
+        ],
+        [
+          816,
+          3,
+          34,
+          4
+        ],
+        [
+          816,
+          2,
+          38,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "walk:51435:right",
+      "edge": 51435,
+      "way": 1046743340,
+      "side": "right",
+      "triangles": 158,
+      "area_m2": 467.1046,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1064,
+          3,
+          0,
+          70
+        ],
+        [
+          1064,
+          2,
+          0,
+          88
+        ]
+      ]
+    },
+    {
+      "id": "walk:51436:right",
+      "edge": 51436,
+      "way": 1046743341,
+      "side": "right",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=right",
+      "skip": "short"
+    },
+    {
+      "id": "walk:51437:right",
+      "edge": 51437,
+      "way": 1046743341,
+      "side": "right",
+      "triangles": 5,
+      "area_m2": 6.506,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1064,
+          3,
+          70,
+          2
+        ],
+        [
+          1064,
+          2,
+          88,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "walk:51438:right",
+      "edge": 51438,
+      "way": 1046743341,
+      "side": "right",
+      "triangles": 21,
+      "area_m2": 57.6789,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1064,
+          3,
+          72,
+          10
+        ],
+        [
+          1064,
+          2,
+          91,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "walk:55186:left",
+      "edge": 55186,
+      "way": 1189538577,
+      "side": "left",
+      "triangles": 52,
+      "area_m2": 97.0379,
+      "source_tag": "sidewalk=left",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          738,
+          3,
+          0,
+          22
+        ],
+        [
+          738,
+          2,
+          0,
+          30
+        ]
+      ]
+    },
+    {
+      "id": "walk:55674:left",
+      "edge": 55674,
+      "way": 1196293255,
+      "side": "left",
+      "triangles": 92,
+      "area_m2": 252.2189,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          661,
+          3,
+          12,
+          40
+        ],
+        [
+          661,
+          2,
+          19,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "walk:55674:right",
+      "edge": 55674,
+      "way": 1196293255,
+      "side": "right",
+      "triangles": 90,
+      "area_m2": 247.6784,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          661,
+          3,
+          52,
+          40
+        ],
+        [
+          661,
+          2,
+          71,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "walk:55675:left",
+      "edge": 55675,
+      "way": 1196293255,
+      "side": "left",
+      "triangles": 93,
+      "area_m2": 253.1638,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          660,
+          3,
+          0,
+          22
+        ],
+        [
+          660,
+          2,
+          0,
+          27
+        ],
+        [
+          661,
+          3,
+          92,
+          20
+        ],
+        [
+          661,
+          2,
+          121,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "walk:55675:right",
+      "edge": 55675,
+      "way": 1196293255,
+      "side": "right",
+      "triangles": 98,
+      "area_m2": 246.5758,
+      "source_tag": "sidewalk=both",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          660,
+          3,
+          22,
+          27
+        ],
+        [
+          660,
+          2,
+          27,
+          30
+        ],
+        [
+          661,
+          3,
+          112,
+          18
+        ],
+        [
+          661,
+          2,
+          145,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "walk:57533:right",
+      "edge": 57533,
+      "way": 1206719131,
+      "side": "right",
+      "triangles": 50,
+      "area_m2": 113.1901,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1064,
+          3,
+          82,
+          22
+        ],
+        [
+          1064,
+          2,
+          102,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "walk:57534:right",
+      "edge": 57534,
+      "way": 1206719131,
+      "side": "right",
+      "triangles": 79,
+      "area_m2": 222.1169,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1064,
+          3,
+          104,
+          28
+        ],
+        [
+          1064,
+          2,
+          130,
+          31
+        ],
+        [
+          1104,
+          3,
+          0,
+          10
+        ],
+        [
+          1104,
+          2,
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "walk:57535:right",
+      "edge": 57535,
+      "way": 1206719131,
+      "side": "right",
+      "triangles": 31,
+      "area_m2": 50.3939,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1104,
+          3,
+          10,
+          14
+        ],
+        [
+          1104,
+          2,
+          10,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "walk:57536:right",
+      "edge": 57536,
+      "way": 1206719131,
+      "side": "right",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=right",
+      "skip": "short"
+    },
+    {
+      "id": "walk:57537:right",
+      "edge": 57537,
+      "way": 1206719131,
+      "side": "right",
+      "triangles": 11,
+      "area_m2": 4.4839,
+      "source_tag": "sidewalk=right",
+      "visual_width_m": 1.65,
+      "visual_width_is_estimated": true,
+      "sector_mesh_ranges": [
+        [
+          1104,
+          3,
+          24,
+          6
+        ],
+        [
+          1104,
+          2,
+          27,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "walk:57538:right",
+      "edge": 57538,
+      "way": 1206719131,
+      "side": "right",
+      "triangles": 0,
+      "area_m2": 0.0,
+      "source_tag": "sidewalk=right",
+      "skip": "source_direction_or_tag"
+    }
+  ]
+}

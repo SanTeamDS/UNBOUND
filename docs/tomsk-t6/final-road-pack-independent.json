@@ -1,0 +1,418 @@
+{
+  "status": "PASS",
+  "runtime_road_pack_sha256": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+  "frozen_baseline_road_pack_sha256": "4962b67f6be59c8aa5a5ac471cad4c685b8b62066d08d4ad83311da6faf5e1ea",
+  "runtime_building_db_sha256": "694ea1ce84ea5d8386c2dbb64f509a4d4128884981af5470f8e6b1dceb8982f5",
+  "runtime_graph_overlay_sha256": "4f2d0873eed6987624acd15baa762bfdd41d72caa451c5c27374148f997bced9",
+  "terrain_hashes": {
+    "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "TomskBoundarySmooth.tres": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+    "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "TomskBridgeData.tres": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769"
+  },
+  "changed_road_owner_payloads": 62,
+  "affected_rebaked_road_owners": 64,
+  "affected_rebaked_but_bytes_unchanged": [
+    548,
+    980
+  ],
+  "unchanged_road_owner_payloads": 736,
+  "road_counts": {
+    "sectors": 798,
+    "vertices": 1427018,
+    "triangles": 1451709,
+    "projected_degenerate": 0,
+    "vertex_probes": 1427018,
+    "centroid_probes": 1451709,
+    "vertex_support_missing": 1066,
+    "centroid_support_missing": 0,
+    "finite_residual_gt_5mm": 0,
+    "bridge_deck_sectors": 1
+  },
+  "groups": {
+    "0": 893279,
+    "3": 14483,
+    "2": 212347,
+    "1": 330232,
+    "4": 1368
+  },
+  "reviewed_level_edges": 6,
+  "reviewed_mapped_passages": 12,
+  "max_errors": {
+    "sector_overshoot_m": {
+      "value": 0.0,
+      "tile": 10
+    },
+    "vertex_and_centroid_support_y_abs_error_m": {
+      "value": 0.0025609617827619773,
+      "tile": 776
+    },
+    "road_triangle_projection_overlap_m2": {
+      "value": 0.00013205966190550818,
+      "tile": 793
+    }
+  },
+  "building_road_source_categories": {
+    "possible_solid_volume_overlap": 6385,
+    "buried_solid_below_road": 29,
+    "source_roof_projection": 883,
+    "raised_underside_above_road": 361
+  },
+  "building_road_source_area_m2": {
+    "possible_solid_volume_overlap": 0.03390095172600677,
+    "buried_solid_below_road": 0.00017419559396221235,
+    "source_roof_projection": 708.4197656980054,
+    "raised_underside_above_road": 271.09353325271974
+  },
+  "roof_top_clearance_upper_bounds": [
+    {
+      "osm_id": "w342073297",
+      "top_clearance_m": 0.9821555801335506,
+      "tile": 378,
+      "road_group": 2,
+      "xz": [
+        -767.70608,
+        -5687.21008
+      ],
+      "surface_top_y_m": 46.136
+    },
+    {
+      "osm_id": "w209431535",
+      "top_clearance_m": 2.795496965627592,
+      "tile": 863,
+      "road_group": 2,
+      "xz": [
+        1749.1515445994748,
+        22.576077756462283
+      ],
+      "surface_top_y_m": 81.786
+    },
+    {
+      "osm_id": "w321940875",
+      "top_clearance_m": 2.8035712431346766,
+      "tile": 706,
+      "road_group": 3,
+      "xz": [
+        3213.276677536401,
+        -2139.7967272412866
+      ],
+      "surface_top_y_m": 61.319
+    },
+    {
+      "osm_id": "w541921014",
+      "top_clearance_m": 2.839302681306428,
+      "tile": 498,
+      "road_group": 2,
+      "xz": [
+        -680.3758376996811,
+        -4628.319509225576
+      ],
+      "surface_top_y_m": 65.028
+    },
+    {
+      "osm_id": "w118671073",
+      "top_clearance_m": 2.8441829915807517,
+      "tile": 373,
+      "road_group": 2,
+      "xz": [
+        -3233.016748440906,
+        -5757.429941158553
+      ],
+      "surface_top_y_m": 22.3
+    },
+    {
+      "osm_id": "r16419396",
+      "top_clearance_m": 2.8892376423616497,
+      "tile": 862,
+      "road_group": 2,
+      "xz": [
+        1402.1524629572978,
+        203.51939939072864
+      ],
+      "surface_top_y_m": 86.391
+    },
+    {
+      "osm_id": "w107869076",
+      "top_clearance_m": 2.8946399654869595,
+      "tile": 616,
+      "road_group": 2,
+      "xz": [
+        -1726.3279399365506,
+        -3116.936023734115
+      ],
+      "surface_top_y_m": 40.077
+    },
+    {
+      "osm_id": "w125874458",
+      "top_clearance_m": 2.9032084842329766,
+      "tile": 823,
+      "road_group": 3,
+      "xz": [
+        1668.6630438941006,
+        -390.74865387559197
+      ],
+      "surface_top_y_m": 81.821
+    },
+    {
+      "osm_id": "w136163069",
+      "top_clearance_m": 2.9079938390760347,
+      "tile": 658,
+      "road_group": 3,
+      "xz": [
+        -424.90411722176384,
+        -2171.771928966263
+      ],
+      "surface_top_y_m": 64.972
+    },
+    {
+      "osm_id": "r16419400",
+      "top_clearance_m": 2.949117858886723,
+      "tile": 862,
+      "road_group": 2,
+      "xz": [
+        1358.0382671289062,
+        198.66026347460866
+      ],
+      "surface_top_y_m": 88.233
+    },
+    {
+      "osm_id": "w984158862",
+      "top_clearance_m": 2.9815524370625184,
+      "tile": 935,
+      "road_group": 2,
+      "xz": [
+        -2055.74691,
+        949.44914
+      ],
+      "surface_top_y_m": 59.773
+    },
+    {
+      "osm_id": "w982167311",
+      "top_clearance_m": 2.9815809213437916,
+      "tile": 936,
+      "road_group": 2,
+      "xz": [
+        -1418.12177,
+        964.85866
+      ],
+      "surface_top_y_m": 70.537
+    },
+    {
+      "osm_id": "w1026017453",
+      "top_clearance_m": 2.9816388692164395,
+      "tile": 1015,
+      "road_group": 2,
+      "xz": [
+        -2339.36455,
+        2193.6053
+      ],
+      "surface_top_y_m": 69.38
+    },
+    {
+      "osm_id": "w1012349067",
+      "top_clearance_m": 2.9816402571505023,
+      "tile": 895,
+      "road_group": 1,
+      "xz": [
+        -2378.10918,
+        424.87867
+      ],
+      "surface_top_y_m": 42.098
+    },
+    {
+      "osm_id": "w982167310",
+      "top_clearance_m": 2.982017869525464,
+      "tile": 937,
+      "road_group": 2,
+      "xz": [
+        -1213.72784,
+        970.12235
+      ],
+      "surface_top_y_m": 74.036
+    },
+    {
+      "osm_id": "w982167312",
+      "top_clearance_m": 2.9823983387414614,
+      "tile": 936,
+      "road_group": 2,
+      "xz": [
+        -1463.88513,
+        981.38223
+      ],
+      "surface_top_y_m": 69.887
+    },
+    {
+      "osm_id": "w1214293028",
+      "top_clearance_m": 2.982876672754898,
+      "tile": 818,
+      "road_group": 3,
+      "xz": [
+        -455.8681844230057,
+        -611.7261975009928
+      ],
+      "surface_top_y_m": 48.161
+    },
+    {
+      "osm_id": "w1214293027",
+      "top_clearance_m": 2.986084952477057,
+      "tile": 818,
+      "road_group": 3,
+      "xz": [
+        -459.6427968886859,
+        -556.4639591485038
+      ],
+      "surface_top_y_m": 51.159
+    },
+    {
+      "osm_id": "w125748438",
+      "top_clearance_m": 2.991462040196616,
+      "tile": 975,
+      "road_group": 2,
+      "xz": [
+        -2365.6928588320984,
+        1755.4196050535677
+      ],
+      "surface_top_y_m": 64.954
+    },
+    {
+      "osm_id": "w798267399",
+      "top_clearance_m": 2.99748924326866,
+      "tile": 977,
+      "road_group": 2,
+      "xz": [
+        -1347.7497181479775,
+        1655.5151595612135
+      ],
+      "surface_top_y_m": 80.733
+    },
+    {
+      "osm_id": "w109227208",
+      "top_clearance_m": 3.0108977050781256,
+      "tile": 776,
+      "road_group": 2,
+      "xz": [
+        -1418.637056357422,
+        -891.8972469013679
+      ],
+      "surface_top_y_m": 25.797
+    },
+    {
+      "osm_id": "w1319257783",
+      "top_clearance_m": 3.017380126953128,
+      "tile": 503,
+      "road_group": 2,
+      "xz": [
+        1954.8983745507812,
+        -4216.173232619141
+      ],
+      "surface_top_y_m": 101.959
+    },
+    {
+      "osm_id": "w1027293431",
+      "top_clearance_m": 3.0345809393752887,
+      "tile": 937,
+      "road_group": 3,
+      "xz": [
+        -1285.8144209015436,
+        1124.1327242241398
+      ],
+      "surface_top_y_m": 76.973
+    },
+    {
+      "osm_id": "w984158856",
+      "top_clearance_m": 3.054542437553309,
+      "tile": 895,
+      "road_group": 2,
+      "xz": [
+        -2316.984618685713,
+        653.8589629806113
+      ],
+      "surface_top_y_m": 44.847
+    },
+    {
+      "osm_id": "w1009548692",
+      "top_clearance_m": 3.056698604309034,
+      "tile": 863,
+      "road_group": 2,
+      "xz": [
+        1755.4665422400665,
+        -43.62985655120223
+      ],
+      "surface_top_y_m": 81.934
+    },
+    {
+      "osm_id": "w136178658",
+      "top_clearance_m": 3.069450681731297,
+      "tile": 1132,
+      "road_group": 2,
+      "xz": [
+        -3901.695113010398,
+        3562.2820561437925
+      ],
+      "surface_top_y_m": 27.011
+    },
+    {
+      "osm_id": "w626540953",
+      "top_clearance_m": 3.214484395504101,
+      "tile": 656,
+      "road_group": 2,
+      "xz": [
+        -1524.800842924495,
+        -2412.176532716713
+      ],
+      "surface_top_y_m": 59.067
+    },
+    {
+      "osm_id": "w166604072",
+      "top_clearance_m": 3.8661384655699536,
+      "tile": 745,
+      "road_group": 2,
+      "xz": [
+        3041.8087242001043,
+        -1230.2469989842352
+      ],
+      "surface_top_y_m": 67.5
+    },
+    {
+      "osm_id": "w792805630",
+      "top_clearance_m": 4.040269287109375,
+      "tile": 855,
+      "road_group": 2,
+      "xz": [
+        -2143.1775226660156,
+        147.90809672656178
+      ],
+      "surface_top_y_m": 42.308
+    },
+    {
+      "osm_id": "w799282542",
+      "top_clearance_m": 4.226548760321165,
+      "tile": 977,
+      "road_group": 2,
+      "xz": [
+        -1273.9337472242848,
+        1543.9376139206163
+      ],
+      "surface_top_y_m": 79.838
+    },
+    {
+      "osm_id": "w799104173",
+      "top_clearance_m": 12.669406372070313,
+      "tile": 977,
+      "road_group": 2,
+      "xz": [
+        -1023.0227680273438,
+        1743.738480027343
+      ],
+      "surface_top_y_m": 88.506
+    }
+  ],
+  "seam_difference_gt_25mm": [],
+  "errors": [],
+  "qualification": "Independent entire runtime road pack, all vertices+centroids vs actual T3 or bridge deck support, all sector planar triangle overlaps, all source T6 modes vs road intersections. Vertex boundary-only misses may be float32 boundary tolerance; source roof top is NOT actual underside or clear passage. Seam coverage differences are review, not all defects. No route/FPS claim.",
+  "elapsed_s": 116.88192486763,
+  "source_semantic_overrides_at_road_audit_start": 18,
+  "final_graph_semantic_overrides_exact": 80,
+  "final_graph_overlay_independent_gate": "final-graph-overlay-independent.json",
+  "graph_snapshot_note": "Road geometry hash remained unchanged while T6 writer expanded the original 18 semantic rows to 80. The separate final overlay gate checked all 80 exact rows; the road geometry scan is independent of route metadata."
+}

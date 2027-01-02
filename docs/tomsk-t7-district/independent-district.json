@@ -1,0 +1,361 @@
+{
+  "protected_features": [
+    {
+      "edge": 999,
+      "sector": 974,
+      "key": "edge-999-s10-sector-974",
+      "physics_protected_overlap_m2": 0,
+      "visual_protected_overlap_m2": 0
+    },
+    {
+      "edge": 2016,
+      "sector": 827,
+      "key": "edge-2016-s11-sector-827",
+      "physics_protected_overlap_m2": 0,
+      "visual_protected_overlap_m2": 0
+    },
+    {
+      "edge": 4565,
+      "sector": 1014,
+      "key": "edge-4565-s30-sector-1014",
+      "physics_protected_overlap_m2": 0,
+      "visual_protected_overlap_m2": 0
+    },
+    {
+      "edge": 60869,
+      "sector": 430,
+      "key": "edge-60869-s11-sector-430",
+      "physics_protected_overlap_m2": 0,
+      "visual_protected_overlap_m2": 0
+    },
+    {
+      "edge": 60869,
+      "sector": 431,
+      "key": "edge-60869-s296-sector-431",
+      "physics_protected_overlap_m2": 0,
+      "visual_protected_overlap_m2": 0
+    }
+  ],
+  "junction_nodes": [
+    {
+      "node": "n900064359",
+      "sector": 1419,
+      "xz": [
+        -202.3167,
+        7264.9597
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n3328639954",
+      "sector": 1419,
+      "xz": [
+        -185.9594,
+        7301.352
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n1270763486",
+      "sector": 974,
+      "xz": [
+        -2826.1353,
+        1375.7402
+      ],
+      "height_change_m": 1.3161041373166427e-05
+    },
+    {
+      "node": "n3237434736",
+      "sector": 974,
+      "xz": [
+        -2772.1295,
+        1385.5056
+      ],
+      "height_change_m": 1.5095712520007964e-05
+    },
+    {
+      "node": "n1431938856",
+      "sector": 974,
+      "xz": [
+        -2756.8376,
+        1388.3798
+      ],
+      "height_change_m": 1.4594210362872673e-05
+    },
+    {
+      "node": "n3698866081",
+      "sector": 827,
+      "xz": [
+        3761.1375,
+        -403.4961
+      ],
+      "height_change_m": 1.6093304836317657e-05
+    },
+    {
+      "node": "n250770196",
+      "sector": 827,
+      "xz": [
+        3823.4189,
+        -425.0657
+      ],
+      "height_change_m": 1.3200274409541635e-05
+    },
+    {
+      "node": "n364691732",
+      "sector": 458,
+      "xz": [
+        -851.4573,
+        -5121.2077
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n3276529317",
+      "sector": 458,
+      "xz": [
+        -836.8095,
+        -5117.4721
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n364691735",
+      "sector": 458,
+      "xz": [
+        -818.0504,
+        -5112.9668
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n6440572216",
+      "sector": 1061,
+      "xz": [
+        807.1454,
+        2779.6789
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n387181472",
+      "sector": 1061,
+      "xz": [
+        824.0166,
+        2762.3079
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n7930222138",
+      "sector": 1061,
+      "xz": [
+        850.8457,
+        2718.7691
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n4977751150",
+      "sector": 1015,
+      "xz": [
+        -2399.1517,
+        2207.8928
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n705008371",
+      "sector": 1013,
+      "xz": [
+        -2941.4999,
+        2225.0777
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n289743175",
+      "sector": 912,
+      "xz": [
+        6462.8749,
+        354.2109
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n1398297580",
+      "sector": 431,
+      "xz": [
+        5899.2512,
+        -5450.0858
+      ],
+      "height_change_m": 2.0430625085055e-05
+    },
+    {
+      "node": "n1626957637",
+      "sector": 431,
+      "xz": [
+        5909.9883,
+        -5452.2703
+      ],
+      "height_change_m": 2.0846422557951882e-05
+    },
+    {
+      "node": "n251588964",
+      "sector": 1013,
+      "xz": [
+        -3000.0317,
+        2232.2092
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n622032671",
+      "sector": 378,
+      "xz": [
+        -878.0567,
+        -6120.685
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n253724431",
+      "sector": 378,
+      "xz": [
+        -866.9453,
+        -6115.2915
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n1626957638",
+      "sector": 431,
+      "xz": [
+        5909.4451,
+        -5458.5833
+      ],
+      "height_change_m": 2.043062526979611e-05
+    },
+    {
+      "node": "n1410855068",
+      "sector": 1499,
+      "xz": [
+        -304.6622,
+        7874.5626
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n5126468340",
+      "sector": 1498,
+      "xz": [
+        -460.8952,
+        8034.0751
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n1676617452",
+      "sector": 507,
+      "xz": [
+        3610.1758,
+        -4302.785
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n255794422",
+      "sector": 507,
+      "xz": [
+        3615.1201,
+        -4292.7
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n925499671",
+      "sector": 823,
+      "xz": [
+        1729.3175,
+        -592.4656
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n11193833167",
+      "sector": 823,
+      "xz": [
+        1730.7404,
+        -594.4591
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n925499681",
+      "sector": 823,
+      "xz": [
+        1731.9956,
+        -626.9626
+      ],
+      "height_change_m": 0.0
+    },
+    {
+      "node": "n13452425068",
+      "sector": 430,
+      "xz": [
+        5460.9199,
+        -5225.9197
+      ],
+      "height_change_m": 1.2819107624295611e-05
+    }
+  ],
+  "routes": [
+    {
+      "label": "Иркутский тракт: переход 430↔431",
+      "status": "verified_geometry",
+      "length_m": 397.8602728786637,
+      "sectors": [
+        430,
+        431
+      ],
+      "probes": 4779,
+      "max_skin_error_m": 0.0017842008777641909
+    },
+    {
+      "label": "Аркадия Иванова: общий узел 999/1000",
+      "status": "verified_geometry",
+      "length_m": 69.94139711031669,
+      "sectors": [
+        974
+      ],
+      "probes": 843,
+      "max_skin_error_m": 2.5413730013950503e-05
+    },
+    {
+      "label": "Нахимова: общий узел 4565/28663",
+      "status": "verified_geometry",
+      "length_m": 397.726286060786,
+      "sectors": [
+        1013,
+        1014
+      ],
+      "probes": 4776,
+      "max_skin_error_m": 0.0018836747052042128
+    },
+    {
+      "label": "Иркутский тракт: конец ребра 60869/18079",
+      "status": "no_straight_geometry_chord"
+    }
+  ],
+  "owner_changed": [
+    430,
+    431,
+    827,
+    872,
+    974,
+    1014,
+    1459
+  ],
+  "unsafe": [],
+  "seam_probe_count": 6020,
+  "source_hashes_unchanged": true
+}

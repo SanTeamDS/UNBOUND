@@ -263,10 +263,17 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 	if is_zero_approx(target):
 		return move_toward(steer, 0.0, dt * center_rate)
 	var current := steer
+	# Don't spend the whole grip window crossing neutral on a button reversal.
+	# Only accelerate a command the driver is actually holding into the slide.
+	var counter := 0.0
+	if is_instance_valid(vehicle) and &"drive_mode" in vehicle and vehicle.drive_mode == 2:
+		var forward_speed := -vehicle.global_basis.z.dot(vehicle.linear_velocity)
+		var lateral := vehicle.global_basis.x.dot(vehicle.linear_velocity)
+		counter = smoothstep(13.0, 24.0, forward_speed) * smoothstep(0.06, 0.18, target * lateral / maxf(1.0, forward_speed))
 	if current * target < 0.0:
 		var reversal := maxf(center_rate, steer_rate * 2.0)
 		if is_instance_valid(vehicle) and &"drive_mode" in vehicle and vehicle.drive_mode == 2:
-			reversal *= 1.0 + 1.5 * (1.0 - smoothstep(10.0, 15.0, vehicle.linear_velocity.length()))
+			reversal *= 1.0 + 1.5 * maxf(counter, 1.0 - smoothstep(10.0, 15.0, vehicle.linear_velocity.length()))
 		else:
 			# Shorten only the trip to neutral. Keep the first tap on the
 			# new side and the player's configured turn rate unchanged.
@@ -279,6 +286,7 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 	# Keep short taps precise. Once a button is held through centre travel,
 	# bring in the remaining input faster as the speed-sensitive rack narrows.
 	var gain := 1.0 - 0.5 * blend * (1.0 - smoothstep(0.0, 0.45, absf(current)))
+	gain += 0.4 * counter
 	gain += 0.90 * blend * smoothstep(0.08, 0.32, absf(current))
 	# Keep the first tap unchanged, then wind on lock sooner in tight streets.
 	if is_instance_valid(vehicle):
@@ -286,6 +294,8 @@ func _digital_steer(target: float, dt: float, blend := 0.0) -> float:
 		gain += 0.52 * (1.0 - smoothstep(10.0, 16.0, speed)) * smoothstep(0.15, 0.35, absf(current))
 		if &"drive_mode" in vehicle and vehicle.drive_mode in [1, 3]:
 			gain += 0.55 * smoothstep(0.13, 0.30, absf(current))
+		elif &"drive_mode" in vehicle and vehicle.drive_mode == 0:
+			gain += 0.85 * blend * smoothstep(0.32, 0.70, absf(current))
 	return move_toward(current, target, dt * steer_rate * 1.25 * gain)
 
 func _key_down(action:String, fallback:int) -> bool:

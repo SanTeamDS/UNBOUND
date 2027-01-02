@@ -1,0 +1,85 @@
+{
+  "artifacts": {
+    "baseline.json": {
+      "sha256": "b6ac050197ae91722652f99d11cace03e8ffe66813d93009753e83463dabb363",
+      "bytes": 376362
+    },
+    "baseline.log": {
+      "sha256": "43a5aacaf8ef124dd918919b38c631ae9825dfbd45f62fb603edda8a51ca0842",
+      "bytes": 1149
+    },
+    "gpu-base-end.png": {
+      "sha256": "1dfdf293d5f1de135aa7a5092f6fa6a24b7edfb2665ff21a097c0d961e998dcd",
+      "bytes": 2209766
+    },
+    "gpu-base.json": {
+      "sha256": "d50c3751b26fb7d4011eeff5151ad0b54809177d9a496175a3fb45df1490a8e1",
+      "bytes": 488358
+    },
+    "gpu-base.log": {
+      "sha256": "24d6d65b63e6d365926e9cbd9a40220a88576b9da4f760d68871bb8ecd797dee",
+      "bytes": 1154
+    },
+    "gpu-opt-end.png": {
+      "sha256": "065b53e26564b815a583e2b07159172a4996f3c26b77cdfd6565845a010b2c24",
+      "bytes": 2209626
+    },
+    "gpu-opt.json": {
+      "sha256": "072dbdcf05be291df1a6ee0942eaf3a38546f7d1ac842bd6c2b67ff049c80e73",
+      "bytes": 493417
+    },
+    "gpu-opt.log": {
+      "sha256": "13c56abffd721a7c340e77ab2f619458b1b8b96b26febb56d76c36c0ac34d04d",
+      "bytes": 421
+    },
+    "headless-base.json": {
+      "sha256": "a12c572811bb1a57a605c96cc28d02cd4d4306d1dae189858ced06299d3a64bd",
+      "bytes": 64595
+    },
+    "headless-base.log": {
+      "sha256": "4bd463c88c940fd096b7dca257e6da3cf90dc6ad9755eab73ec9b63949345611",
+      "bytes": 332
+    },
+    "headless-opt.json": {
+      "sha256": "ea0cb8dbe38afc9cef03b528fa10f7db283f1d24520599195f2d02bdfe2d6ea8",
+      "bytes": 64593
+    },
+    "headless-opt.log": {
+      "sha256": "8ef09b823727cb48f854b21739118024d143edf09490e4dfecdcd7035c818497",
+      "bytes": 331
+    },
+    "performance-comparison.json": {
+      "sha256": "137327f114965d5a42b236b68c33dbc717afebfefedf3efe18b2f67edf9bba0f",
+      "bytes": 7179
+    },
+    "README.md": {
+      "sha256": "4084893d211923a02d0c42fe4a5711bfb2423d745c20880ded33403d4a238da1",
+      "bytes": 12727
+    },
+    "route.json": {
+      "sha256": "56040dbbb389e5fca55b863179fd7ac055bae679b96421494ab2ca87b8261595",
+      "bytes": 3650
+    },
+    "TomskT20PerformanceProbe.gd": {
+      "sha256": "f00ccdf4d2a82818c490f0bcbf6463f6fbae3c9261307838c5b9dbb7aa783c01",
+      "bytes": 9582
+    },
+    "TomskT20TerrainSlots.gd": {
+      "sha256": "ad6745c099da58520127d886ef6620fad78351cb9ee5ecb52039714d1c36aecc",
+      "bytes": 2770
+    }
+  },
+  "source_digests": {
+    "tools/tomsk_t20_performance_analysis.py": "eef176dc3939ba7554b675051f37adb75399fe895fee06067e1c35ee2ea1335a",
+    "tools/tomsk_t20_performance_install.py": "62ba8b1646161b999fb6584af2b3ea9f87888feb51cfc2b3efd6f08e8037b1e4",
+    "tools/tomsk_t20_performance_probe.gd": "f00ccdf4d2a82818c490f0bcbf6463f6fbae3c9261307838c5b9dbb7aa783c01",
+    "tools/tomsk_t20_performance_slots.gd": "ad6745c099da58520127d886ef6620fad78351cb9ee5ecb52039714d1c36aecc",
+    "tools/tomsk_t20_performance_stage.py": "1b4857a6002d1a0852d492989ce2aee919465486977338829c5e1fa008d155cd",
+    "tools/tomsk_t20_performance_test.ps1": "e7ea40f9ba3e766e71840e1f75f1c697f4e1d60125efe0e775d2cb5db90d6a87",
+    "godot/game/world/TomskFlat.gd": "92c5449f07e78dd8dcb280e1555d80bc9d869d3b771f9bd5eef46a3488fd49b1",
+    "staged/game/world/TomskFlat.gd": "b032bdcf248223fd88f095588b189cfacc72987acdab2ec66cae93c1a71e677f",
+    "godot/game/world/tomsk/TomskRuntimeFlags.gd": "c41613b6dd01433158bbedeedbab4e9e7535c25c2be1d7398ce82d9c66c1d037"
+  },
+  "physical_prefix_sha256": "b2979a251923541c8c52d515d249c6a7d9fc9989092e16629793953b848e69fb",
+  "flag": "--unbound-t20-terrain-slots"
+}

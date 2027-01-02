@@ -1,0 +1,62 @@
+[
+  {
+    "name": "t14-apartment",
+    "xz": [
+      -1650.2603087331868,
+      1801.722077074621
+    ],
+    "yaw": -0.17800381938958093,
+    "camera_height": 2.7,
+    "source": "w110485912",
+    "distance": 30.68,
+    "facade_normal": [
+      -0.013062180019915104,
+      0.9999147057533264
+    ],
+    "height": 17.5,
+    "source_type": "apartments",
+    "material": "plaster",
+    "levels": 4.0,
+    "entrance_geometry": "decorative only"
+  },
+  {
+    "name": "t14-wood",
+    "xz": [
+      -3079.2932770303028,
+      511.83210472062757
+    ],
+    "yaw": 2.8838850797309896,
+    "camera_height": 2.7,
+    "source": "w110905159",
+    "distance": 15.09,
+    "facade_normal": [
+      0.10164358466863632,
+      -0.9948208928108215
+    ],
+    "height": 3.0,
+    "source_type": "house",
+    "material": "wood",
+    "levels": 1.0,
+    "entrance_geometry": "decorative only"
+  },
+  {
+    "name": "t14-commercial",
+    "xz": [
+      -2302.2677292698695,
+      2115.3157440241384
+    ],
+    "yaw": -1.2005355395308654,
+    "camera_height": 2.7,
+    "source": "w39662381",
+    "distance": 17.3,
+    "facade_normal": [
+      -0.9997694492340088,
+      0.021472737193107605
+    ],
+    "height": 10.5,
+    "source_type": "retail",
+    "material": "brick",
+    "levels": 3.0,
+    "entrance_geometry": "decorative only"
+  }
+]

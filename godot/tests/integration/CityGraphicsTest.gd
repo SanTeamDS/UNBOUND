@@ -76,7 +76,7 @@ func run() -> void:
 		if forward:
 			check(world.get_node("Sun").light_volumetric_fog_energy > 1.0, "sun scattering")
 			check(not world.view.beams.is_empty() and world.view.beams[0].light_volumetric_fog_energy > 1.0, "beam scattering")
-		check(is_equal_approx(sky.get_shader_parameter("cloud_cover"),world.RAIN_RATE[mode[1]]), "cloud cover")
+		check(is_equal_approx(sky.get_shader_parameter("cloud_cover"),world.Weather.AIR[mode[1]].x), "cloud cover")
 		if not output.is_empty():
 			witness.position = Vector3(6, 2.3, 10)
 			witness.look_at(witness.position + (Vector3(-1,0.42,0.42) if mode[0] == 0 else Vector3(-0.15,0.22,-1)))

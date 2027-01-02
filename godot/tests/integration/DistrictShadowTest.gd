@@ -28,7 +28,12 @@ func run() -> void:
 			depth_batches += 1
 			shadow_count += mm.instance_count
 			valid = valid and not district.reflection_batches.has(node) and node.layers == 1
-		elif district.reflection_batches.has(node) and mm.mesh in [district.geometry.box, district.geometry.tube] and district.reflection_batches[node] not in ["asphalt","setts","bark"]:
+		elif district.reflection_batches.has(node) and mm.mesh in [district.geometry.box, district.geometry.tube]:
+			# Mobile draws road lines with boxes. They keep their own shadow pass.
+			var material: String = district.reflection_batches[node]
+			if material not in district.SHARED_DEPTH:
+				valid = valid and node.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				continue
 			visible_batches += 1
 			source_count += mm.instance_count
 			valid = valid and node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

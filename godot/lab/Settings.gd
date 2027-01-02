@@ -1,4 +1,42 @@
 extends Control
+const Catalog := preload("res://shared/SettingsCatalog.gd")
+# Preserve callers of Settings.ROWS, menu.CATEGORIES and existing saved profiles.
+const VERSION = Catalog.VERSION
+const MODES = Catalog.MODES
+const MODE_HINTS = Catalog.MODE_HINTS
+const AID_NAMES = Catalog.AID_NAMES
+const LEGACY_PATH = Catalog.LEGACY_PATH
+const CUSTOM = Catalog.CUSTOM
+const ULTRA_PLUS = Catalog.ULTRA_PLUS
+const RT_BALANCE = Catalog.RT_BALANCE
+const RT_QUALITY_PROFILE = Catalog.RT_QUALITY_PROFILE
+const NAMES = Catalog.NAMES
+const PROFILE_KEYS = Catalog.PROFILE_KEYS
+const PROFILES = Catalog.PROFILES
+const ADVANCED = Catalog.ADVANCED
+const FORWARD_ONLY = Catalog.FORWARD_ONLY
+const RT_QUALITY = Catalog.RT_QUALITY
+const RT_PARENT = Catalog.RT_PARENT
+const ASSIST_KEYS = Catalog.ASSIST_KEYS
+const DETAILS = Catalog.DETAILS
+const CATEGORY_HINTS = Catalog.CATEGORY_HINTS
+const OFF_ON = Catalog.OFF_ON
+const LEVELS = Catalog.LEVELS
+const LOOK_SPEED = Catalog.LOOK_SPEED
+const AID = Catalog.AID
+const ROWS = Catalog.ROWS
+const DEFAULTS = Catalog.DEFAULTS
+static var GROUPS := Catalog.GROUPS
+static var CATEGORIES := Catalog.CATEGORIES
+
+static func profile_for(is_mobile: bool) -> String:
+	return Catalog.profile_for(is_mobile)
+
+static func migration_keys(cfg: ConfigFile, is_mobile: bool) -> Array:
+	return Catalog.migration_keys(cfg, is_mobile)
+
+static func _fx_defaults() -> Dictionary:
+	return Catalog.defaults()
 
 const Motion := preload("res://game/ui/shell/MenuMotion.gd")
 
@@ -17,24 +55,7 @@ var safe_rect := Rect2()
 
 const Hud = preload("res://lab/Hud.gd")
 const Vehicle = preload("res://vehicles/unbound/core/VehicleController.gd")
-const VERSION := 2
-const MODES := ["Комфорт","Спорт","Дрифт","Normal"]
-const MODE_HINTS := [
-	"Плавная тяга, мягкий руль и ранние переключения.",
-	"Быстрый отклик, точный руль и поздние переключения.",
-	"Дозируемая тяга и свободное контрруление в заносе.",
-	"Сбалансированная тяга и стандартные переключения.",
-]
-const AID_NAMES := ["ABS","TCS","ESC","Контрруль","Руль","Занос","Ручник","Передача","Старт","AWD"]
-const LEGACY_PATH := "user://settings.cfg"
-const CUSTOM := 7
-const ULTRA_PLUS := 8
-const RT_BALANCE := 9
-const RT_QUALITY_PROFILE := 10
 var mobile := OS.has_feature("mobile") or RenderingServer.get_current_rendering_method() == "mobile"
-static func profile_for(is_mobile: bool) -> String:
-	return "user://settings_mobile.cfg" if is_mobile else "user://settings_pc.cfg"
-
 var profile_path: String:
 	get: return profile_for(mobile)
 var PATH: String:
@@ -42,210 +63,6 @@ var PATH: String:
 		if not FileAccess.file_exists(profile_path) and FileAccess.file_exists(LEGACY_PATH):
 			return LEGACY_PATH
 		return profile_path
-const NAMES := ["Телефон · Экономия","Телефон · Баланс","Телефон · Качество","ПК · Низкий","ПК · Средний","ПК · Высокий","ПК · Ультра","Пользовательский","ПК · Ультра+","RT · Баланс","RT · Качество"]
-const PROFILE_KEYS := ["fps","scale","aa","shadow","distance","split","ao","ssr","glow","soft","lod","coat"]
-const PROFILES := [
-	[0,1,1,0,0,0,0,0,0,0,0,0],
-	[2,3,2,1,0,1,0,0,0,0,1,0],
-	[2,3,3,2,2,1,0,0,1,0,2,1],
-	[5,2,1,1,1,1,0,0,0,0,1,0],
-	[5,3,3,3,1,2,1,0,0,0,3,1],
-	[5,3,3,3,2,2,1,1,1,0,3,1],
-	[5,3,3,3,3,2,2,1,1,1,3,1],
-	[], # Custom settings never overwrite user choices.
-	[5,3,3,3,5,2,2,1,1,1,3,1],
-	[5,3,1,3,2,2,2,0,1,0,3,1],
-	[5,3,1,3,2,2,2,0,1,0,3,1]]
-const ADVANCED := ["gi","ssil","probe","fog","auto_exposure","motion_blur","color_grade"]
-const FORWARD_ONLY := ["ao","ssr","soft","filter","sharpness"] + ADVANCED
-const RT_QUALITY := ["Быстродействие","Баланс","Качество"]
-const RT_PARENT := {"rtao_quality":"rtao","rtgi_quality":"rtgi","rt_shadow_quality":"rt_shadows","rt_reflection_quality":"rt_wet_road"}
-const ASSIST_KEYS := ["aid_abs","aid_tcs","aid_esc","aid_counter","aid_speed","aid_drift","aid_parking","aid_shift","aid_start","aid_split"]
-const GROUPS := {
-	"Экран":{
-		"Частота кадров":["fps","vsync","stats"],
-		"Камера":["fov"],
-	},
-	"Графика":{
-		"Разрешение и сглаживание":["scale","adaptive","filter","sharpness","aa"],
-		"Трассировка лучей":["rt_master","rt_shadows","rt_shadow_quality","rtao","rtao_quality","rtgi","rtgi_quality","rt_wet_road","rt_reflection_quality"],
-		"Детализация мира":["lod","af","city_density","city_detail","surface_detail"],
-		"Автомобили и зеркала":["finish","coat","dirt","mirrors"],
-		"Освещение и отражения":["night","gi","ssil","ao","probe","ssr"],
-		"Тени":["shadow","distance","split","soft","contact"],
-		"Погода и эффекты":["weather","weather_cycle","wipers","weather_fx","fog","tracks"],
-		"Постобработка":["exposure","auto_exposure","glow","color_grade","motion_blur"],
-	},
-	"Управление":{
-		"Обзор и камера":["sens","pad_sens","touch_sens","motion"],
-		"Сенсорные кнопки":["touch","left","size","opacity"],
-		"Рулевое управление":["steering","steer","return"],
-		"Телеметрия":["telemetry"],
-	},
-	"Помощники":{
-		"Торможение и устойчивость":["aid_abs","aid_tcs","aid_esc"],
-		"Руление и занос":["aid_counter","aid_speed","aid_drift","aid_parking"],
-		"Трансмиссия и старт":["aid_shift","aid_start","aid_split"],
-	},
-	"Звук":{
-		"Автомобиль":["engine_volume"],
-		"Дорога и столкновения":["road_volume","effects_volume"],
-	},
-	"Автомобиль":{
-		"Машина и загрузка":["physics_model","camera_model","vehicle","passengers","cargo"],
-		"Вождение и трансмиссия":["drive","manual","ackermann"],
-	},
-}
-static var CATEGORIES := _category_keys()
-
-static func _category_keys() -> Dictionary:
-	var result := {}
-	for section in GROUPS:
-		result[section] = []
-		for keys in GROUPS[section].values():
-			result[section].append_array(keys)
-	return result
-
-const DETAILS := {
-	"gi":"Отражённый свет окрашивает соседние поверхности.",
-	"rtao":"Лучи проверяют, сколько света окружения перекрыто геометрией города, машин и персонажей. В Riverside заменяет SSAO.",
-	"rtao_quality":"На выборку затенения используется 4, 8 или 16 лучей.",
-	"rtgi":"В Riverside RTGI заменяет SDFGI. Лучи переносят рассеянный свет от поверхностей и витрин.",
-	"rtgi_quality":"Число лучей на выборку непрямого света — 4, 6 или 8.",
-	"rt_shadow_quality":"Меняет дальность RT-теней и число лучей для сглаживания краёв тени.",
-	"rt_reflection_quality":"Дальность отражений на мокром асфальте — 32, 38,5 или 45 м.",
-	"ssil":"Добавляет рассеянный свет от видимых объектов.",
-	"probe":"Отражает окружение на лаке и металле.",
-	"fog":"Свет рассеивается в объёме тумана.",
-	"auto_exposure":"Адаптирует яркость при въезде в тень.",
-	"motion_blur":"Размывает движение. Выключите для чёткой картинки.",
-	"color_grade":"Корректирует оттенки и контраст сцены.",
-	"finish":"Меняет качество отделки кузова.",
-	"surface_detail":"Уточняет фактуру поверхностей вблизи.",
-	"dirt":"Задаёт степень загрязнения кузова.",
-	"af":"Сохраняет чёткость дороги под острым углом.",
-	"scale":"Масштаб 3D не меняет чёткость интерфейса.",
-	"adaptive":"Снижает разрешение при нехватке времени кадра.",
-	"filter":"FSR 1 работает ниже 100%. FSR 2 заменяет сглаживание до 100% включительно.",
-	"sharpness":"Усиливает контуры после реконструкции FSR.",
-	"aa":"MSAA сглаживает края, TAA уменьшает мерцание в движении.",
-	"shadow":"Большая карта делает край тени чётче.",
-	"rt_shadows":"В Riverside трассируются тени солнца, луны, ближнего света и уличных фонарей. Под колёсами и ногами добавляются контактные тени.",
-	"distance":"Дальние тени снижают плотность деталей вблизи.",
-	"split":"Каскады повышают чёткость ближних теней.",
-	"soft":"Смягчает тени вдали от объекта.",
-	"ao":"Усиливает затенение под машиной и в углах. Работает и с RT.",
-	"ssr":"Отражает объекты, которые видны на экране.",
-	"rt_wet_road":"Мокрый асфальт отражает город, машины и персонажа. Пока работает RT, SSR отключены для всей сцены.",
-	"mirrors":"Дополнительные ракурсы в салоне.",
-	"lod":"Определяет детализацию удалённых моделей.",
-	"weather_fx":"Управляет детализацией дождя и брызг.",
-	"tracks":"Добавляет следы и дым при скольжении.",
-	"exposure":"Повышает или снижает яркость кадра.",
-	"glow":"Создаёт ореол вокруг ярких источников.",
-	"fps":"Ограничение частоты кадров экономит заряд.",
-	"vsync":"Синхронизация с экраном устраняет разрывы кадра.",
-	"fov":"Широкий угол показывает больше окружения.",
-}
-const CATEGORY_HINTS := [
-	"Задайте частоту кадров и угол обзора.",
-	"Настройте качество изображения, освещение, погоду и эффекты.",
-	"Настройте руль, камеру, геймпад и кнопки.",
-	"«По режиму» следует выбранному стилю вождения.",
-	"Громкость каждой группы меняется независимо.",
-	"Смена машины или загрузки перезапускает заезд.",
-]
-const OFF_ON := ["Выкл.","Вкл."]
-const LEVELS := [0,10,20,30,40,50,60,70,80,90,100]
-const LOOK_SPEED := [0.5,0.75,1.0,1.25,1.5,2.0]
-# Every helper can follow the driving mode, be disabled, or use a selectable
-# intervention strength.  The old first three values remain compatible with
-# saved profiles and existing controller tests.
-const AID := ["По режиму","Выкл.","Полностью","Мягко"]
-const ROWS := {
-	"city_density":["Плотность города",["Обычная","Высокая","Максимальная"]],
-	"city_detail":["Детализация города",["Низкая","Средняя","Высокая"]],
-	"gi":["Глобальное освещение SDFGI",OFF_ON],
-	"rt_master":["Трассировка лучей",OFF_ON],
-	"rtao":["Затенение с трассировкой (RTAO)",OFF_ON],
-	"rtao_quality":["Качество RTAO",RT_QUALITY],
-	"rtgi":["Глобальное освещение RTGI",OFF_ON],
-	"rtgi_quality":["Качество RTGI",RT_QUALITY],
-	"rt_shadow_quality":["Качество RT-теней",RT_QUALITY],
-	"rt_reflection_quality":["Качество RT-отражений",RT_QUALITY],
-	"ssil":["Непрямой свет SSIL",OFF_ON],
-	"probe":["Локальные отражения",OFF_ON],
-	"fog":["Объёмный туман",OFF_ON],
-	"auto_exposure":["Автоэкспозиция",OFF_ON],
-	"motion_blur":["Размытие в движении",OFF_ON],
-	"color_grade":["Цветокоррекция",OFF_ON],
-	"finish":["Отделка кузова",["Базовая","Детальная","Максимальная"]],
-	"surface_detail":["Фактура поверхностей",["Базовая","Детальная","Максимальная"]],
-	"dirt":["Загрязнение",["Чисто","Лёгкое","Среднее","Сильное"]],
-	"af":["Анизотропная фильтрация",["Выкл.","2×","4×","8×","16×"]],
-	"night":["Время суток",["День","Ночь","Рассвет","Закат","Цикл"]],
-	"weather":["Погода",["Сухо","После дождя","Дождь","Ливень"]],
-	"weather_cycle":["Смена погоды в городе",["Выкл.","Авто"]],
-	"wipers":["Дворники",["Авто","Выкл.","Медленно","Быстро"]],
-	"weather_fx":["Эффекты погоды",["Минимум","Средние","Высокие"]],
-	"fps":["Лимит FPS",[30,45,60,90,120,0]],
-	"stats":["Счётчик FPS",OFF_ON],
-	"scale":["Разрешение 3D",[50,70,85,100,125,150]],
-	"adaptive":["Автонастройка",["Выкл.","Разрешение","Профиль и 3D"]],
-	"aa":["Сглаживание",["Выкл.","FXAA","MSAA 2×","MSAA 4×","TAA"]],
-	"shadow":["Карта теней",["Выкл.",1024,2048,4096]],
-	"rt_shadows":["RT-тени",OFF_ON],
-	"distance":["Дальность теней, м",[35,45,55,70,100,150]],
-	"split":["Каскады",[1,2,4]],
-	"ao":["Затенение (SSAO)",["Выкл.","Среднее","Высокое"]],
-	"ssr":["Отражения SSR",OFF_ON],
-	"rt_wet_road":["RT-отражения на мокрой дороге",OFF_ON],
-	"glow":["Свечение",OFF_ON],
-	"soft":["Мягкие тени PCSS",OFF_ON],
-	"lod":["Детализация",["Минимум","Низкая","Средняя","Высокая"]],
-	"coat":["Лак кузова",OFF_ON],
-	"mirrors":["Зеркала в салоне",["Выкл.","Экономия","Высокое"]],
-	"tracks":["Следы шин",["Выкл.","Следы","Следы и частицы"]],
-	"filter":["Масштабирование",["Билинейное","FSR 1.0","FSR 2"]],
-	"sharpness":["Резкость FSR",["Низкая","Средняя","Высокая","Максимальная"]],
-	"vsync":["V-Sync",OFF_ON],
-	"contact":["Тень под машиной",OFF_ON],
-	"exposure":["Экспозиция",[0.85,1.0,1.12,1.25,1.4]],
-	"fov":["Обзор по вертикали, °",[42,45,47,50,55,60]],
-	"sens":["Обзор мышью",LOOK_SPEED],
-	"pad_sens":["Обзор правым стиком",LOOK_SPEED],
-	"touch_sens":["Обзор касанием",LOOK_SPEED],
-	"motion":["Динамика камеры",LEVELS],
-	"engine_volume":["Двигатель и выхлоп",LEVELS],
-	"road_volume":["Дорога и ветер",LEVELS],
-	"effects_volume":["Скольжение и удары",LEVELS],
-	"passengers":["Пассажиры · по 75 кг",[0,1,2,3]],
-	"cargo":["Груз в багажнике, кг",[0,30,60,90,120,150,200,250,300]],
-	"camera_model":["Камера автомобиля",["UNBOUND","RC12"]],
-	"physics_model":["Физика автомобиля",["UNBOUND · основная","RC12 · альтернативная"]],
-	"vehicle":["Автомобиль при продолжении",["Sport · RWD","Hatch · FWD","Offroad · AWD"]],
-	"drive":["Режим вождения",MODES],
-	"aid_abs":["ABS · антиблокировка",AID],
-	"aid_tcs":["TCS · контроль тяги",AID],
-	"aid_esc":["ESC · стабилизация",AID],
-	"aid_counter":["Контрруление",AID],
-	"aid_speed":["Адаптивный руль",AID],
-	"aid_drift":["Помощь при заносе",AID],
-	"aid_parking":["Ослабление ручника",AID],
-	"aid_shift":["Удержание передачи в заносе · АКПП",AID],
-	"aid_start":["Смягчение старта",AID],
-	"aid_split":["Смещение тяги назад · AWD",AID],
-	"telemetry":["Телеметрия  ·  F3",["Выкл.","Динамика","Колёса"]],
-	"manual":["Коробка передач",["Автомат","Ручная"]],
-	"steering":["Сенсорный руль",["Кнопки","Аналоговый"]],
-	"touch":["Сенсорные кнопки",["Авто","Показывать","Скрыть с геймпадом"]],
-	"left":["Леворукая раскладка",OFF_ON],
-	"size":["Размер кнопок",[0.7,0.85,1.0,1.15,1.3]],
-	"opacity":["Видимость кнопок",[0.35,0.55,0.76,1.0]],
-	"ackermann":["Геометрия Аккермана",[0,25,50,75,100]],
-	"steer":["Скорость руля",[2.0,3.2,4.5,6.0]],
-	"return":["Возврат руля",[3.0,5.5,7.5,10.0]],
-}
 var pad_rows: Array[Node] = []
 var picker := ColorRect.new()
 var items := ItemList.new()
@@ -261,21 +78,7 @@ const FootBindings := preload("res://game/ui/FootBindings.gd")
 var bindings: FootBindings
 var lab: Node
 var stats := preload("res://lab/FrameStats.gd").new()
-const DEFAULTS := {
-	"city_density":1,"city_detail":2,
-	"rt_master":0,"rtao":0,"rtao_quality":1,"rt_wet_road":0,"rt_shadows":0,"rtgi":0,
-	"rtgi_quality":1,"rt_shadow_quality":1,"rt_reflection_quality":1,
-	"gi":0,"ssil":0,"probe":0,"fog":0,"auto_exposure":0,"motion_blur":0,"color_grade":0,
-	"finish":1,"surface_detail":1,"dirt":0,"af":2,
-	"aid_abs":0,"aid_tcs":0,"aid_esc":0,"aid_counter":0,"aid_speed":0,"aid_drift":0,"aid_parking":0,"aid_shift":0,"aid_start":0,"aid_split":0,
-	"wipers":0,"adaptive":0,"mirrors":1,
-	"night":0,"weather":0,"weather_cycle":0,"weather_fx":1,
-	"motion":10,"engine_volume":8,"road_volume":7,"effects_volume":8,
-	"camera_model":0,"physics_model":0,"vehicle":0,"passengers":0,"cargo":0,"drive":0,"telemetry":0,"manual":0,"steering":0,"tracks":2,"stats":0,"filter":1,"sharpness":2,
-	"vsync":1,"contact":1,"exposure":2,"fov":2,"sens":2,"pad_sens":2,"touch_sens":2,"touch":0,
-	"left":0,"size":2,"opacity":2,"steer":1,"ackermann":4,"return":1
-}
-var state := DEFAULTS.duplicate()
+var state := _fx_defaults()
 var custom_assists: Dictionary = {}
 var before: Dictionary
 var previous_lights := false
@@ -326,6 +129,7 @@ var replaced_realism := false
 var assignments_panel: Control
 var device_buttons: Array[Button] = []
 var device_origin: Button
+var device_column := 0
 
 func setup(scene: Node) -> void:
 	lab = scene
@@ -352,6 +156,9 @@ func setup(scene: Node) -> void:
 		bindings.assign("jump",profile.keys.jump)
 	profile.import_legacy_pad(cfg)
 	profile.changed.connect(_sync_pad_profile)
+	if lab.driver and lab.driver.has_signal("pad_changed"):
+		lab.driver.pad_changed.connect(_clear_pad_navigation)
+	_sync_pad_profile()
 	_apply()
 	if replaced_realism:
 		_show_migration()
@@ -361,15 +168,10 @@ func setup(scene: Node) -> void:
 		get_tree().remove_meta("resume_csv")
 		lab.telemetry.toggle_recording()
 
-static func migration_keys(cfg: ConfigFile, is_mobile: bool) -> Array:
-	var saved = cfg.get_value("lab", "preset", -1)
-	if not (saved is int and saved >= 0 and saved < PROFILES.size() and saved != CUSTOM) or (saved < 3) == is_mobile:
-		return []
-	var keys := ["stats","night","weather","wipers","fov"]
-	for section in ["Управление","Помощники","Звук","Автомобиль"]:
-		if CATEGORIES.has(section):
-			keys.append_array(CATEGORIES[section])
-	return keys
+func options_for(key: String) -> Array:
+	if key == "weather" and lab and lab.has_method("_advance_weather_cycle"):
+		return preload("res://game/services/WeatherProfile.gd").LABELS
+	return ROWS[key][1]
 
 func _restore(cfg: ConfigFile, legacy := false) -> void:
 	var version = cfg.get_value("lab","version",0)
@@ -388,7 +190,7 @@ func _restore(cfg: ConfigFile, legacy := false) -> void:
 	for key in keys:
 		var fallback = cfg.get_value("lab","sens",state[key]) if key in ["pad_sens","touch_sens"] else state[key]
 		var value = cfg.get_value("lab",key,fallback)
-		var limit: int = NAMES.size()-1 if key=="preset" else ROWS[key][1].size()-1
+		var limit: int = NAMES.size()-1 if key=="preset" else options_for(key).size()-1
 		if value is int and value>=0 and value<=limit:
 			state[key] = value
 	for key in ASSIST_KEYS:
@@ -638,6 +440,7 @@ func _build() -> void:
 				button.size_flags_horizontal = SIZE_EXPAND_FILL
 				button.custom_minimum_size.y = 52
 				button.pressed.connect(_open_device.bind(button,device_buttons.size()))
+				button.focus_entered.connect(func(): device_column = button.get_index())
 				button.focus_entered.connect(_action_help.bind("Выберите устройство, чтобы настроить управление."))
 				devices.add_child(button)
 				device_buttons.append(button)
@@ -720,8 +523,13 @@ func _build() -> void:
 	_section(CATEGORIES.size() - 1)
 
 func _sync_pad_profile() -> void:
-	if not lab.driver: return
 	var profile = assignments_panel.profile
+	if lab.has_method("_profile_action") and controls.has("telemetry"):
+		var toggle:String = profile.key_name("telemetry_panel")
+		var record:String = profile.key_name("record_csv")
+		controls.telemetry.caption.text = "Телеметрия" + ("  ·  " + toggle if profile.keys.telemetry_panel >= 0 else "")
+		csv.text = "Запись CSV" + ("  ·  " + record if profile.keys.record_csv >= 0 else "") + "  ·  до 5 минут"
+	if not lab.driver: return
 	lab.driver.bumper_pedals = profile.bumper_pedals
 	lab.driver.deadzone = profile.left_deadzone
 	lab.driver.trigger_zone = profile.trigger_deadzone
@@ -799,7 +607,7 @@ func _request_exit() -> void:
 		_continue_editing()
 	elif comparing:
 		_compare()
-	elif state == before and csv.button_pressed == lab.telemetry.recording and (not bindings or bindings.keys==bindings.saved):
+	elif state == before and csv.button_pressed == lab.telemetry.recording and (not bindings or bindings.keys==bindings.saved) and not assignments_panel.profile.has_edits():
 		_cancel()
 	else:
 		return_focus = get_viewport().gui_get_focus_owner()
@@ -892,7 +700,7 @@ func _build_rows(list: VBoxContainer, order: Array) -> void:
 		option.configure(label, ROWS[key][1] == OFF_ON)
 		if list==rt_list: option.custom_minimum_size.y = 52
 		row.add_child(option)
-		for v in ROWS[key][1]:
+		for v in options_for(key):
 			option.add_item(_value_caption(key,v))
 			if key=="scale" and v>100 and mobile:
 				option.set_item_disabled(option.item_count-1,true)
@@ -1000,7 +808,7 @@ func _section(index: int) -> void:
 		if remembered is Field: _describe(controls.find_key(remembered))
 		return
 	if pages[index].is_ancestor_of(device_buttons[0]):
-		device_buttons[0].grab_focus()
+		device_buttons[device_column].grab_focus()
 		return
 	for key in CATEGORIES.values()[index]:
 		if controls.has(key) and not controls[key].disabled:
@@ -1232,7 +1040,7 @@ func _change(index: int,key: String) -> void:
 		controls[key].select(index)
 		lab.apply_weather()
 		return
-	if key.ends_with("_volume") or key == "motion":
+	if key.ends_with("_volume") or key in ["motion","field_fx","room_fx"]:
 		controls[key].select(index)
 		_apply_feedback()
 		if key == "road_volume":
@@ -1243,7 +1051,7 @@ func _change(index: int,key: String) -> void:
 	_apply()
 
 func _reset_state() -> void:
-	state = DEFAULTS.duplicate()
+	state = _fx_defaults()
 	custom_assists.clear()
 	for key in ASSIST_KEYS: custom_assists[key] = DEFAULTS[key]
 	state.vsync = int(mobile)
@@ -1259,9 +1067,11 @@ func _defaults() -> void:
 	_apply()
 
 func _value(key: String):
-	return ROWS[key][1][state[key]]
+	return options_for(key)[state[key]]
 
 func _apply_feedback() -> void:
+	var field_mix:=get_node_or_null("/root/CityAudioFX")
+	if field_mix!=null and state.has("ambience_volume"):field_mix.apply_mix(state)
 	lab.set_camera_model(state.camera_model)
 	lab.camera_motion = _value("motion") * 0.01
 	lab.vehicle_audio.set_levels(_value("engine_volume") * 0.01, _value("road_volume") * 0.01, _value("effects_volume") * 0.01)
@@ -1310,27 +1120,7 @@ func _apply() -> void:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if state.vsync else DisplayServer.VSYNC_DISABLED)
 	var scale_3d: float = _value("scale")*0.01
 	apply_scale(scale_3d)
-	get_viewport().mesh_lod_threshold = [4.0,2.0,1.0,0.5][state.lod]
-	var sun: DirectionalLight3D = lab.get_node("Sun")
-	sun.shadow_enabled = state.shadow>0
-	preload("res://lab/LightingQuality.gd").configure_local_shadows(get_viewport(),forward,_value("shadow") if state.shadow else 0)
-	if sun.shadow_enabled:
-		RenderingServer.directional_shadow_atlas_set_size(_value("shadow"),true)
-	sun.directional_shadow_max_distance = _value("distance")
-	sun.directional_shadow_mode = state.split
-	sun.directional_shadow_split_1 = 0.18 if state.split==2 else 0.32
-	sun.directional_shadow_split_2 = 0.36
-	sun.directional_shadow_split_3 = 0.64
-	sun.directional_shadow_blend_splits = state.split>0
-	sun.light_angular_distance = 0.6 if state.soft else 0.0
-	var env: Environment = lab.get_node("World").environment
-	env.tonemap_exposure = _value("exposure")
-	env.glow_enabled = bool(state.glow)
-	preload("res://lab/LightingQuality.gd").configure_contrast(env, sun, forward)
-	if forward:
-		env.ssao_enabled = state.ao>0
-		env.ssao_intensity = 2.4 if state.ao==2 else 1.4
-		env.ssr_enabled = bool(state.ssr)
+	lab.apply_environment(state, forward)
 	lab.get_node("Contact").visible = bool(state.contact)
 	lab.get_node("Contact").mesh.material.set_shader_parameter("strength",0.36 if state.shadow else 0.72)
 	lab.view.paint.set_shader_parameter("detailed",forward and state.lod == 3)
@@ -1347,6 +1137,9 @@ func _apply() -> void:
 	lab.apply_quality(scale_3d, _value("fps"))
 	if lab.tire_effects:
 		lab.tire_effects.call("set_quality", state.tracks)
+	_apply_driver()
+
+func _apply_driver() -> void:
 	var driver: Node = lab.driver
 	if lab.car.has_method("set_manual"):
 		lab.car.set_manual(state.manual == 1)
@@ -1366,6 +1159,7 @@ func _apply() -> void:
 
 func open() -> void:
 	if visible: return
+	if lab.has_method("_profile_action"): assignments_panel.profile.begin_edit()
 	touch_id = -1
 	held.clear()
 	pad_direction = Vector2i.ZERO
@@ -1389,16 +1183,19 @@ func open() -> void:
 	preset.grab_focus()
 	_describe("preset")
 
+func _clear_pad_navigation(_device := -1) -> void:
+	wait_vertical_release = false
+	stick_x = 0
+	pad_direction = Vector2i.ZERO
+	held.clear()
+
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT]:
-		wait_vertical_release = false
-		stick_x = 0
+		_clear_pad_navigation()
 		preview.pointer = -1
-		pad_direction = Vector2i.ZERO
 		touch_id = -1
 		mouse_field = null
 		touch_field = null
-		held.clear()
 	if what == NOTIFICATION_APPLICATION_PAUSED and visible:
 		csv.button_pressed = false
 
@@ -1497,11 +1294,22 @@ func _navigate(dir: Vector2i) -> void:
 	if dir.x and focus is Field:
 		focus.step(dir.x)
 		return
+	# All four hit targets stay in pad_rows for touch and activation, but
+	# vertical navigation treats the device picker as a single row.
+	var on_devices := device_buttons.has(focus)
+	if on_devices and dir.x:
+		var column := clampi(device_column + dir.x,0,device_buttons.size()-1)
+		device_buttons[column].grab_focus()
+		return
 	for i in pad_rows.size():
 		index = posmod(index + dir.x + dir.y,pad_rows.size())
 		var row := pad_rows[index] as BaseButton
+		if dir.y and device_buttons.has(row):
+			if on_devices: continue
+			row = device_buttons[device_column]
 		if row.is_visible_in_tree() and not row.disabled and row.focus_mode != FOCUS_NONE:
 			if dir.y < 0 and scroll.is_ancestor_of(focus) and not scroll.is_ancestor_of(row):
+				if on_devices: last_focus[section_index] = focus
 				tabs.get_child(section_index).grab_focus()
 				wait_vertical_release = pad_direction.y!=0
 				pad_direction = Vector2i.ZERO
@@ -1727,9 +1535,14 @@ func _accept() -> void:
 		if focus.toggle_mode: focus.button_pressed = not focus.button_pressed
 		focus.pressed.emit()
 
+func _exit_tree() -> void:
+	if is_instance_valid(assignments_panel) and is_instance_valid(assignments_panel.profile) and bindings:
+		assignments_panel.profile.discard_edits()
+
 func _cancel() -> void:
 	_finish_pick(false)
 	confirmation.hide()
+	assignments_panel.profile.discard_edits()
 	if comparing: _compare()
 	state = before.duplicate()
 	if bindings:
@@ -1768,8 +1581,8 @@ func _config() -> ConfigFile:
 func _save() -> void:
 	if comparing: _compare()
 	var profile = assignments_panel.profile
-	var saved: bool = not profile.legacy_pad_pending or profile.save_profile()
-	if saved: saved = _config().save(profile_path) == OK
+	var saved: bool = _config().save(profile_path) == OK
+	if saved: saved = profile.commit_edits()
 	if not saved:
 		_continue_editing()
 		info.text = "Не удалось сохранить настройки. Повторите попытку."
@@ -1790,4 +1603,3 @@ func _save() -> void:
 		get_tree().call_deferred("reload_current_scene")
 	elif csv.button_pressed != lab.telemetry.recording:
 		lab.telemetry.toggle_recording()
-

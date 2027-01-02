@@ -1,0 +1,194 @@
+{
+  "material_sectors": 37,
+  "asphalt_vertices": 69891,
+  "stone_vertices": 7942,
+  "geometry_unchanged": true,
+  "visual_boundary_tolerance_m": 0.05,
+  "stats": [
+    {
+      "sector": 392,
+      "asphalt_vertices": 109,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 430,
+      "asphalt_vertices": 3862,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 431,
+      "asphalt_vertices": 7576,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 432,
+      "asphalt_vertices": 69,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 469,
+      "asphalt_vertices": 555,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 470,
+      "asphalt_vertices": 310,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 471,
+      "asphalt_vertices": 307,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 472,
+      "asphalt_vertices": 715,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 788,
+      "asphalt_vertices": 183,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 826,
+      "asphalt_vertices": 787,
+      "stone_vertices": 88
+    },
+    {
+      "sector": 827,
+      "asphalt_vertices": 2653,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 828,
+      "asphalt_vertices": 1456,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 831,
+      "asphalt_vertices": 1186,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 832,
+      "asphalt_vertices": 113,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 866,
+      "asphalt_vertices": 1205,
+      "stone_vertices": 271
+    },
+    {
+      "sector": 867,
+      "asphalt_vertices": 1113,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 868,
+      "asphalt_vertices": 484,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 872,
+      "asphalt_vertices": 3491,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 912,
+      "asphalt_vertices": 98,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 913,
+      "asphalt_vertices": 365,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 933,
+      "asphalt_vertices": 838,
+      "stone_vertices": 14
+    },
+    {
+      "sector": 934,
+      "asphalt_vertices": 315,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 935,
+      "asphalt_vertices": 3075,
+      "stone_vertices": 1943
+    },
+    {
+      "sector": 973,
+      "asphalt_vertices": 901,
+      "stone_vertices": 155
+    },
+    {
+      "sector": 974,
+      "asphalt_vertices": 4498,
+      "stone_vertices": 48
+    },
+    {
+      "sector": 975,
+      "asphalt_vertices": 3893,
+      "stone_vertices": 1405
+    },
+    {
+      "sector": 1013,
+      "asphalt_vertices": 694,
+      "stone_vertices": 239
+    },
+    {
+      "sector": 1014,
+      "asphalt_vertices": 20631,
+      "stone_vertices": 520
+    },
+    {
+      "sector": 1015,
+      "asphalt_vertices": 2847,
+      "stone_vertices": 1965
+    },
+    {
+      "sector": 1053,
+      "asphalt_vertices": 7,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 1054,
+      "asphalt_vertices": 894,
+      "stone_vertices": 521
+    },
+    {
+      "sector": 1055,
+      "asphalt_vertices": 1799,
+      "stone_vertices": 773
+    },
+    {
+      "sector": 1419,
+      "asphalt_vertices": 317,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 1458,
+      "asphalt_vertices": 207,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 1459,
+      "asphalt_vertices": 1832,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 1498,
+      "asphalt_vertices": 422,
+      "stone_vertices": 0
+    },
+    {
+      "sector": 1499,
+      "asphalt_vertices": 84,
+      "stone_vertices": 0
+    }
+  ]
+}

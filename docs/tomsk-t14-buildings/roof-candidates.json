@@ -1,0 +1,418 @@
+[
+  {
+    "source": "w109091903",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.79,
+    "peak": 31.79,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2395.366438512269,
+      -3392.297699135109
+    ]
+  },
+  {
+    "source": "w109091633",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.441,
+    "peak": 31.441,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2363.13500287761,
+      -3419.2375434879173
+    ]
+  },
+  {
+    "source": "w109090837",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.329,
+    "peak": 31.329,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2392.327132476018,
+      -3448.7643492709035
+    ]
+  },
+  {
+    "source": "w109091400",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.437,
+    "peak": 31.437,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2394.9528911770904,
+      -3418.938133864562
+    ]
+  },
+  {
+    "source": "w109090838",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.332,
+    "peak": 31.332,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2365.47491983221,
+      -3448.9599189593255
+    ]
+  },
+  {
+    "source": "w1042360990",
+    "owner": 657,
+    "shape": "hipped",
+    "roof_height": 1.5,
+    "eave": 63.517,
+    "peak": 65.017,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1163.3064871692015,
+      -2437.3166022413056
+    ]
+  },
+  {
+    "source": "w103380424",
+    "owner": 657,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 75.265,
+    "peak": 78.265,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1227.1023102803126,
+      -2567.3635546053615
+    ]
+  },
+  {
+    "source": "w1016236011",
+    "owner": 781,
+    "shape": "gabled",
+    "roof_height": 1.5,
+    "eave": 76.124,
+    "peak": 77.624,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      802.7499402526541,
+      -703.1066879390903
+    ]
+  },
+  {
+    "source": "w110699628",
+    "owner": 814,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 35.897,
+    "peak": 37.897,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2672.4928203995396,
+      -421.66733359673964
+    ]
+  },
+  {
+    "source": "w114626347",
+    "owner": 855,
+    "shape": "hipped",
+    "roof_height": 4.0,
+    "eave": 46.568,
+    "peak": 50.568,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2043.5157777680706,
+      322.11467039645686
+    ]
+  },
+  {
+    "source": "w110640662",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 64.362,
+    "peak": 66.362,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1293.8918025608832,
+      212.5949249529439
+    ]
+  },
+  {
+    "source": "w110642072",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 67.016,
+    "peak": 69.016,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1204.8673664813473,
+      286.05062137560645
+    ]
+  },
+  {
+    "source": "w110640659",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 65.974,
+    "peak": 68.974,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1287.4789357185903,
+      238.19372838942755
+    ]
+  },
+  {
+    "source": "w97111467",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 71.127,
+    "peak": 74.127,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1223.515573983416,
+      347.27999729336756
+    ]
+  },
+  {
+    "source": "w110641945",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 67.636,
+    "peak": 70.636,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1242.7587356697352,
+      219.71913140034647
+    ]
+  },
+  {
+    "source": "w87592421",
+    "owner": 894,
+    "shape": "gabled",
+    "roof_height": 1.5,
+    "eave": 52.936,
+    "peak": 54.436,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2464.8666178029794,
+      840.2852700378401
+    ]
+  },
+  {
+    "source": "w105471483",
+    "owner": 895,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 57.023,
+    "peak": 59.023,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1914.1025002821675,
+      468.1934653607724
+    ]
+  },
+  {
+    "source": "w105471234",
+    "owner": 895,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 54.356,
+    "peak": 57.356,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1969.1466340992256,
+      500.6359999196458
+    ]
+  },
+  {
+    "source": "w92028426",
+    "owner": 895,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 58.299,
+    "peak": 61.299,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1916.7987533757675,
+      502.9164471189141
+    ]
+  },
+  {
+    "source": "w990254582",
+    "owner": 896,
+    "shape": "hipped",
+    "roof_height": 2.5,
+    "eave": 64.087,
+    "peak": 66.587,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1701.8500502184675,
+      768.4046904972321
+    ]
+  },
+  {
+    "source": "w203700334",
+    "owner": 896,
+    "shape": "hipped",
+    "roof_height": 1.0,
+    "eave": 50.084,
+    "peak": 51.084,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1828.1796903067197,
+      443.85140395725483
+    ]
+  },
+  {
+    "source": "w97111445",
+    "owner": 896,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 67.176,
+    "peak": 69.176,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1468.3709361674562,
+      578.2892723745854
+    ]
+  },
+  {
+    "source": "w994947561",
+    "owner": 897,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 65.819,
+    "peak": 67.819,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1205.3314981195633,
+      410.4213204124491
+    ]
+  },
+  {
+    "source": "w96923773",
+    "owner": 897,
+    "shape": "hipped",
+    "roof_height": 5.0,
+    "eave": 75.748,
+    "peak": 80.748,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1167.2722248469336,
+      736.507815117773
+    ]
+  },
+  {
+    "source": "w989693482",
+    "owner": 979,
+    "shape": "gabled",
+    "roof_height": 3.0,
+    "eave": 90.285,
+    "peak": 93.285,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -344.7746996697862,
+      1412.3777958325254
+    ]
+  },
+  {
+    "source": "w138007155",
+    "owner": 1018,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 80.495,
+    "peak": 82.495,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -901.1529216416739,
+      1994.431995947018
+    ]
+  }
+]

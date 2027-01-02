@@ -1,0 +1,36 @@
+{
+  "release": "2026-12-16.0",
+  "source_files": [
+    "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00447-e4d46fe8-1c08-55a7-a108-42293720b9b2-c000.zstd.parquet",
+    "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00479-6f86a48b-bff1-5067-b6db-41bcd59730bb-c000.zstd.parquet"
+  ],
+  "bbox": [
+    84.93323284698278,
+    56.449261345519965,
+    84.96589660710605,
+    56.46743587641273
+  ],
+  "sectors": [
+    933,
+    934,
+    935,
+    936,
+    973,
+    974,
+    975,
+    976,
+    1013,
+    1014,
+    1015,
+    1016,
+    1053,
+    1054,
+    1055,
+    1056
+  ],
+  "records": 1802,
+  "sha256": "56e9a44e9d373d3ff0075cfab932f9062a97c8e7adbd26a2dfcd499ac77a74ea",
+  "retrieved_utc": "2027-01-01T13:27:35.214289+00:00",
+  "license": "ODbL 1.0; Overture Maps Foundation and per-feature source attribution",
+  "license_url": "https://docs.overturemaps.org/attribution/"
+}

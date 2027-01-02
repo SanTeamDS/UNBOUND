@@ -23,18 +23,22 @@ func paint(driver: Node, face: Font) -> void:
 			_pedal(canvas, rect, i, face, driver.LABELS[i], bg, fg)
 
 
-func _plate(c: Control, rect: Rect2, radius: float, bg: Color, fg: Color) -> void:
+func _plate(c: Control, rect: Rect2, bg: Color, fg: Color) -> void:
 	var style := _plate_style
 	style.bg_color = bg
 	style.border_color = Color(fg, fg.a * 0.55)
 	style.set_border_width_all(maxi(1, roundi(rect.size.y * 0.014)))
-	style.set_corner_radius_all(roundi(radius))
-	c.draw_style_box(style, rect)
+	var cut := minf(rect.size.x * 0.1,rect.size.y * 0.18)
+	style.skew = Vector2(cut / rect.size.y,0)
+	c.draw_style_box(style, rect.grow_individual(-cut*.5,0,-cut*.5,0))
 
 
 func _arrow(c: Control, rect: Rect2, direction: int, bg: Color, fg: Color) -> void:
 	var p := rect.get_center()
-	var r := rect.size.x * 0.49
+	var down := fg == INK
+	var r := rect.size.x * (0.445 if down else 0.49)
+	if down:
+		c.draw_circle(p, rect.size.x * 0.49, bg, false, r * 0.04, true)
 	c.draw_circle(p, r, bg, true, -1, true)
 	c.draw_circle(p, r * 0.97, Color(fg, fg.a * 0.55), false, r * 0.032, true)
 	var angle := PI if direction < 0 else 0.0
@@ -52,9 +56,11 @@ func _pedal(c: Control, rect: Rect2, id: int, face: Font, label: String, bg: Col
 	var mid := rect.get_center()
 	var icon := mid - Vector2.DOWN * w * 0.12
 	var accent := INK if fg == INK else Color(ORANGE,fg.a)
-	_plate(c, rect, w * 0.17, bg, fg)
+	_plate(c, rect, bg, fg)
+	if fg == INK:
+		c.draw_line(Vector2(mid.x-w*.25,rect.end.y-w*.08),Vector2(mid.x+w*.25,rect.end.y-w*.08),INK,w*.04,true)
 	for side in [-1, 1]:
-		var x: float = mid.x + side * w * 0.386
+		var x: float = mid.x + side * w * 0.34
 		var rows := floori((rect.size.y / w - 0.35) / 0.09)
 		for row in rows:
 			var y := mid.y + (row - (rows - 1) * 0.5) * w * 0.09
@@ -84,7 +90,7 @@ func _slider(c: Control, rect: Rect2, fraction: float, axis: float, down: bool, 
 	var span := Vector2.RIGHT * rect.size.x * fraction
 	var thumb := p + span * axis
 	var fg := Color(PAPER, sqrt(opacity))
-	_plate(c, rect, h * 0.32, Color(INK, opacity), fg)
+	_plate(c, rect, Color(INK, opacity), fg)
 	for i in range(-8, 9):
 		var tick := p + span * (i / 8.0)
 		var length := h * (0.15 if i % 4 == 0 else 0.075)
@@ -92,6 +98,8 @@ func _slider(c: Control, rect: Rect2, fraction: float, axis: float, down: bool, 
 	c.draw_line(p - span, p + span, fg, h * 0.032, true)
 	if not is_zero_approx(axis):
 		c.draw_line(p, thumb, ORANGE, h * 0.065, true)
+	if down:
+		c.draw_circle(thumb,h*.28,ORANGE,false,h*.025,true)
 	c.draw_circle(thumb, h * 0.23, ORANGE if down else PAPER, true, -1, true)
 	for i in range(-1, 2):
 		var grip := thumb + Vector2.RIGHT * i * h * 0.057

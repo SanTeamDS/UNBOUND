@@ -17,6 +17,9 @@ const SOFT_ORANGE := Color("#ffc9a9")
 
 var _controls: MenuInput
 var _navigator := MenuNavigator.new()
+var stats := preload("res://game/services/SessionStats.gd").new()
+var _statistics := preload("res://game/ui/shell/Statistics.gd").new()
+var _stats_button: Button
 var _shade := ColorRect.new()
 var _sheet := PanelContainer.new()
 var _title := Label.new()
@@ -71,14 +74,18 @@ func _ready() -> void:
 	column.add_child(_title)
 
 	# Both pages fill a common space so the modal stays in the same position.
-	_navigator.custom_minimum_size = Vector2(0, 262)
+	_navigator.custom_minimum_size = Vector2(0, 318)
 	column.add_child(_navigator)
 	_actions = _page()
 	_resume_button = _button(_actions, "Resume", "Продолжить", resume_requested.emit)
 	_settings_button = _button(_actions, "Settings", "Настройки", settings_requested.emit)
+	_stats_button = _button(_actions, "Statistics", "Статистика", _show_stats)
 	_maps_button = _button(_actions, "Maps", "Сменить карту", maps_requested.emit)
 	var home := _button(_actions, "Home", "В главное меню", _show_confirmation)
-	_link_focus([_resume_button, _settings_button, _maps_button, home])
+	_link_focus([_resume_button, _settings_button, _stats_button, _maps_button, home])
+	add_child(_statistics)
+	_statistics.back.pressed.connect(_back)
+	_buttons.append(_statistics.back)
 
 	_confirm = _page()
 	var warning := Label.new()
@@ -137,6 +144,8 @@ func close() -> void:
 	if _entrance != null:
 		_entrance.kill()
 	_held_start.clear()
+	_statistics.hide()
+	_sheet.show()
 	_navigator.clear()
 	remove_child(_controls)
 	_controls.queue_free()
@@ -173,7 +182,20 @@ func _on_joy_connection_changed(device: int, connected: bool) -> void:
 		_held_start.erase(device)
 
 
+func _show_stats() -> void:
+	_controls.clear_touch()
+	_sheet.hide()
+	_statistics.present(stats)
+
+
 func _back() -> void:
+	if _statistics.visible:
+		_controls.clear_touch()
+		_statistics.hide()
+		_sheet.show()
+		_stats_button.grab_focus()
+		Motion.fade(_sheet)
+		return
 	if _open and not _navigator.request_back():
 		resume_requested.emit()
 
@@ -190,6 +212,7 @@ func _show_page(page: Control) -> void:
 
 
 func _update_hint(device: StringName) -> void:
+	_statistics.back.text = "Назад" + {MenuInput.KEYBOARD_MOUSE:"    Esc", MenuInput.GAMEPAD:"    B", MenuInput.TOUCH:""}[device]
 	_hint.text = {
 		MenuInput.KEYBOARD_MOUSE: "Enter   Выбрать     Esc   Назад",
 		MenuInput.GAMEPAD: "A   Выбрать     B   Назад",

@@ -1,0 +1,79 @@
+{
+  "artifacts": {
+    "accessibility-review.json": {
+      "sha256": "1e180047796e8620c92f1d7f24451681b4ce3e58d3316b6f0385cfbdc9755fc2",
+      "bytes": 1604
+    },
+    "feature-review.json": {
+      "sha256": "b227e380bdd57a53d934c6cb1be01100d6a8534e6f2a3e7162a3b73c9d425c45",
+      "bytes": 4498350
+    },
+    "framework-report.json": {
+      "sha256": "1818dc4d72fddb478ddb85bffd8aeead042d7301fa525797f6290a8aabf3d6b4",
+      "bytes": 46059
+    },
+    "independent-qa.json": {
+      "sha256": "79a8ff3b0e22b1af1d8ef873fdafa9f8f8b713b65088232dfcfa4b52d13f3866",
+      "bytes": 404
+    },
+    "priority-repairs.json.gz": {
+      "sha256": "b9563222c3e809326a9b98af5f61113a5d32da944206ccb10fe284a0479be5b0",
+      "bytes": 153319
+    },
+    "README.md": {
+      "sha256": "b6e883eb6c17bd8c278638413eca4f313d19884eec40c330ec87f6dbb8357019",
+      "bytes": 16797
+    },
+    "repair-proposals.json": {
+      "sha256": "b14067f19b94dd6e5188c1b5d39baf41e0fc3fde5442bb250b79543a7a0482e7",
+      "bytes": 47343
+    },
+    "runtime-fixture.json": {
+      "sha256": "a6ca1c1a498665c8a66225ef882410ed9a2fc652ea66ead9816904ed43fc9433",
+      "bytes": 9057
+    },
+    "runtime-qa.json": {
+      "sha256": "6e8bb69516db91d5721629b85651f33ff63d44e14b1d1dd903f7921c0d8197e0",
+      "bytes": 671
+    },
+    "runtime.log": {
+      "sha256": "4375361a642d6230e7d67cfe2608b71f72be4ec2c2d39423b3350fa932bb989c",
+      "bytes": 771
+    },
+    "TomskT23Walk.index.json": {
+      "sha256": "4375155ab1d0c453fb291a88cfe50fc816686694c953a45bf807f010afe8d0f8",
+      "bytes": 122127
+    },
+    "TomskT23Walk.pack": {
+      "sha256": "9c0551ec91163ed1ab76fe516c66edcef07b11358134b0c6efa87127ed579b5d",
+      "bytes": 16000636
+    },
+    "TomskT23WalkFramework.gd": {
+      "sha256": "1f1f01fc4a3a1c09b6fc1f5be9f51b5dc8278db6330f7f25ecdafd412d989e12",
+      "bytes": 6709
+    },
+    "TomskT23WalkTest.gd": {
+      "sha256": "9f53c28db7871f281a62c15ae2b1dad6804dbd5888266283b74f6e374a2a46c9",
+      "bytes": 6210
+    },
+    "walk-central-detail.png": {
+      "sha256": "5424cb1be3ce528fdd66f1d2456595a09ac801ff01566dd4051c64948e5bb74e",
+      "bytes": 208352
+    },
+    "walk-coverage.png": {
+      "sha256": "ff572c42d79c98a608b5b6f91a69d37e685a2169e3d0ce6cdaf343b4c18a24c0",
+      "bytes": 269621
+    }
+  },
+  "generator_sources": {
+    "tools/tomsk_t23_walk_framework.gd": "1f1f01fc4a3a1c09b6fc1f5be9f51b5dc8278db6330f7f25ecdafd412d989e12",
+    "tools/tomsk_t23_walk_framework.py": "76587df3fefe5083725167959b5b999d9e90c8a4540bf0f8aacb744d5c8b8471",
+    "tools/tomsk_t23_walk_framework_access.py": "e6cfdf5c0eb9ac1fd8f153cd6187c5e44556f37b40022977cb9561ee72f0150a",
+    "tools/tomsk_t23_walk_framework_install.py": "38df4376c14683b5b5ed547aa300bd56ea2add557a35c0453a38c850c03cc1be",
+    "tools/tomsk_t23_walk_framework_preview.py": "0f5250f2d6410ca795d6da65739ef09e3bf4d670a9f16e2b8185ced6d01facc8",
+    "tools/tomsk_t23_walk_framework_qa.py": "88b56915d318c6d74b6f82fbb55d679de046d4bb6f06fabfc996a87717c1e121",
+    "tools/tomsk_t23_walk_framework_stage.py": "7e513424f37fa27b4df8a907b0aa3497ddc5be9f58cae672a9b77b02bc9e7adb",
+    "tools/tomsk_t23_walk_framework_test.gd": "9f53c28db7871f281a62c15ae2b1dad6804dbd5888266283b74f6e374a2a46c9",
+    "tools/tomsk_t23_walk_framework_test.ps1": "e8cecb8914ae54dc9d77fc821e5d0d1f80a6b7382673a240abc1eae82c305ee7"
+  }
+}

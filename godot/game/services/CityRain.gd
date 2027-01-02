@@ -17,6 +17,7 @@ var _glass: MultiMeshInstance3D
 var _wipers: MultiMeshInstance3D
 var _spray: MultiMeshInstance3D
 var _sound: AudioStreamPlayer
+var _envelope := preload("res://game/audio_fx/RainEnvelope.gd").new()
 var _rain := 0.0
 var _wet := 0.0
 var _night := false
@@ -92,7 +93,8 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	elif _fall:
 		_fall.hide()
 		_glass.hide()
-		_stop_sound()
+		if _sound.bus == &"UF Ambience": _envelope.release(_sound)
+		else: _stop_sound()
 	if _wipers:
 		_wipers.material_override.set_shader_parameter("night", _night)
 	_set_water(clampf(wet,0,1))
@@ -212,7 +214,10 @@ func _process(dt: float) -> void:
 		var velocity := _car.linear_velocity if cabin and is_instance_valid(_car) else Vector3.ZERO
 		_fall.material_override.set_shader_parameter("velocity",velocity)
 		var gain: float = _host.road_volume
-		if gain > 0 and DisplayServer.get_name() != "headless":
+		if _sound.bus == &"UF Ambience" and DisplayServer.get_name() != "headless":
+			if not _sound.stream: _sound.stream = load(SOUND)
+			_envelope.update(_sound, _rain*(.16 if cabin else .26), dt)
+		elif gain > 0 and DisplayServer.get_name() != "headless":
 			_sound.volume_linear = gain*_rain*(0.23 if cabin else 0.37)
 			if not _sound.playing:
 				if not _sound.stream: _sound.stream = load(SOUND)

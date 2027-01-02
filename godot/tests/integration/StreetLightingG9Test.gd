@@ -1,6 +1,7 @@
 extends SceneTree
 
 var failures := 0
+var warmup: WeakRef
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -9,18 +10,22 @@ func check(ok: bool, label: String) -> void:
 	print("PASS " if ok else "FAIL ", label)
 	failures += int(not ok)
 
+func _observe_warmup(child: Node) -> void:
+	if child is SubViewport and child.get_script() == preload("res://game/services/CityPipelineWarmup.gd"):
+		check(warmup == null, "Single lighting warmup")
+		warmup = weakref(child)
+		check(child.own_world_3d and child.render_target_update_mode == SubViewport.UPDATE_ONCE,
+				"Lighting warmup isolated from the city")
+
 func run() -> void:
 	var w = load("res://game/World.tscn").instantiate()
+	# World can prepare synchronously or defer construction past the first frame.
+	w.child_entered_tree.connect(_observe_warmup)
 	root.add_child(w)
 	w.vehicle_audio.bind_vehicle(null)
-	var warmup: WeakRef
-	for child in w.get_children():
-		if child is SubViewport and child.get_script() == preload("res://game/services/CityPipelineWarmup.gd"):
-			warmup = weakref(child)
-			check(child.own_world_3d and child.render_target_update_mode == SubViewport.UPDATE_ONCE,
-					"Lighting warmup isolated from the city")
 	for i in 20:
 		await physics_frame
+	w.child_entered_tree.disconnect(_observe_warmup)
 	if RenderingServer.get_current_rendering_method() == "forward_plus" and DisplayServer.get_name() != "headless":
 		check(warmup != null and warmup.get_ref() == null, "Warmup viewport released after first draw")
 		var lit: StandardMaterial3D = w.presentation.lamp_variant
@@ -87,6 +92,27 @@ func run() -> void:
 	check((not mist or not mist.visible) and w.presentation.env.fog_depth_end == 145.0, "Dry visibility restored")
 	check(tex==s.texture and not beams[0].visible and not s.halos.visible and d.mat.setts.next_pass==null, "Day and atlas reuse")
 	check(s.shop_lights.all(func(light): return not light.visible), "Shop fill off by day")
+	var intact: PackedByteArray = s.image.get_data()
+	for index in [4, 0, 0, -1, 6, 2, 1, 3]:
+		s.extinguish(index)
+	check(s.disabled.size() == 5 and not s.disabled.has(5), "Duplicate and invalid impacts ignored")
+	check(s.image.get_data() == intact, "Impacts queue one atlas update")
+	await process_frame
+	var rebuilt := preload("res://game/world/slice_district/StreetLighting.gd").new()
+	rebuilt.emitters.assign(s.emitters)
+	rebuilt.main_lamps.assign(s.main_lamps)
+	rebuilt.disabled = s.disabled.duplicate()
+	rebuilt.image = s.windows.duplicate()
+	rebuilt._bake_lamps()
+	check(s.image.get_data() != intact and s.image.get_data() == rebuilt.image.get_data(), "Batched atlas matches full rebuild byte for byte")
+	check(s.halos.multimesh.visible_instance_count == 1, "Only one halo remains")
+	if DisplayServer.get_name() != "headless":
+		s.halos.show()
+		await RenderingServer.frame_post_draw
+		var remaining: Vector3 = s.halos.multimesh.get_instance_transform(0).origin
+		check(remaining.is_equal_approx(s.emitters[5]), "Intact halo at %s, expected %s" % [remaining, s.emitters[5]])
+		check(s.texture.get_image().get_data() == rebuilt.image.get_data(), "Uploaded atlas matches full rebuild")
+	rebuilt.halos.free()
 	w.vehicle_audio.bind_vehicle(null)
 	w.queue_free()
 	await process_frame

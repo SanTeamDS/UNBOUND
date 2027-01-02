@@ -14,6 +14,7 @@ var ray := PhysicsRayQueryParameters3D.new()
 const TREAD_HALF_M := 0.108
 var offset := Vector3.ZERO
 var contact_point: Vector3 = Vector3.ZERO
+var contact_collider_id := 0
 var cornering_stiffness := 8.0
 # Calibration measured at nominal static axle load; payload fade is separate
 # from the existing transient per-tire load sensitivity.
@@ -300,6 +301,7 @@ func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, f
 			hub.free=false
 	load_n = 0
 	surface = "air"
+	contact_collider_id = hit.collider_id if grounded else 0
 	if not grounded:
 		hub.release_contact()
 		contact_point = Vector3.ZERO

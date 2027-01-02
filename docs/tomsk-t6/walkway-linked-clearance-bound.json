@@ -1,0 +1,110 @@
+{
+  "status": "necessary bound from actual same-bridge footway graph continues to an existing fixed grade split node; not a full profile or foundation",
+  "source_walkway_edge": 34547,
+  "source_continuation_edge": 19192,
+  "source_continuation_length_m": 17.59286856797384,
+  "far_walkway_anchor_center_y": 22.396977100957496,
+  "far_walkway_anchor_max_y_over_width": 22.42658148490255,
+  "far_anchor_node": "n1704238159",
+  "branches": [
+    "edge19193 ordinary footway",
+    "edge56315 steps down to genuine lower route"
+  ],
+  "lateral_distance_m": 8.599949633365258,
+  "sA": 695.2520628100548,
+  "curb_envelope_m": 0.2,
+  "road_long_grade_limit_pct": 8,
+  "actual_neighbor_walkway_width_m": 1.8,
+  "road_cross_grade_limit_pct": 5,
+  "underpass_clearance_policy_m": 2.2,
+  "underpass_depth_sensitivity": [
+    {
+      "footway_grade_limit_pct": 8.0,
+      "footway_bridge_end_y_upper": 23.834010970340458,
+      "genuine_underpass_edge": 23314,
+      "way": 174246322,
+      "zero_depth_margin_min_m": 0.7773258656879598,
+      "depth_margin_m": {
+        "0.2": 0.5773258656879598,
+        "0.5": 0.2773258656879598,
+        "1.0": -0.2226741343120402,
+        "1.5": -0.7226741343120402,
+        "2.0": -1.2226741343120402,
+        "2.5": -1.7226741343120402
+      },
+      "worst_xz": [
+        -3198.233563205665,
+        2316.3189854785073
+      ],
+      "worst_station_m": 689.7037254037766,
+      "upper_bound_top_y": 24.50787544451097,
+      "existing_lower_T3_y": 21.51254957882301
+    },
+    {
+      "footway_grade_limit_pct": 10.0,
+      "footway_bridge_end_y_upper": 24.185868341699933,
+      "genuine_underpass_edge": 23314,
+      "way": 174246322,
+      "zero_depth_margin_min_m": 1.1291832370474353,
+      "depth_margin_m": {
+        "0.2": 0.9291832370474353,
+        "0.5": 0.6291832370474353,
+        "1.0": 0.12918323704743528,
+        "1.5": -0.3708167629525647,
+        "2.0": -0.8708167629525647,
+        "2.5": -1.3708167629525647
+      },
+      "worst_xz": [
+        -3198.233563205665,
+        2316.3189854785073
+      ],
+      "worst_station_m": 689.7037254037766,
+      "upper_bound_top_y": 24.859732815870444,
+      "existing_lower_T3_y": 21.51254957882301
+    },
+    {
+      "footway_grade_limit_pct": 12.0,
+      "footway_bridge_end_y_upper": 24.53772571305941,
+      "genuine_underpass_edge": 23314,
+      "way": 174246322,
+      "zero_depth_margin_min_m": 1.4810406084069108,
+      "depth_margin_m": {
+        "0.2": 1.2810406084069108,
+        "0.5": 0.9810406084069108,
+        "1.0": 0.48104060840691076,
+        "1.5": -0.018959391593089236,
+        "2.0": -0.5189593915930892,
+        "2.5": -1.0189593915930892
+      },
+      "worst_xz": [
+        -3198.233563205665,
+        2316.3189854785073
+      ],
+      "worst_station_m": 689.7037254037766,
+      "upper_bound_top_y": 25.21159018722992,
+      "existing_lower_T3_y": 21.51254957882301
+    },
+    {
+      "footway_grade_limit_pct": 15.0,
+      "footway_bridge_end_y_upper": 25.065511770098624,
+      "genuine_underpass_edge": 23314,
+      "way": 174246322,
+      "zero_depth_margin_min_m": 2.0088266654461258,
+      "depth_margin_m": {
+        "0.2": 1.8088266654461258,
+        "0.5": 1.5088266654461258,
+        "1.0": 1.0088266654461258,
+        "1.5": 0.5088266654461258,
+        "2.0": 0.008826665446125759,
+        "2.5": -0.49117333455387424
+      },
+      "worst_xz": [
+        -3198.233563205665,
+        2316.3189854785073
+      ],
+      "worst_station_m": 689.7037254037766,
+      "upper_bound_top_y": 25.739376244269135,
+      "existing_lower_T3_y": 21.51254957882301
+    }
+  ]
+}

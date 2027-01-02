@@ -1,0 +1,133 @@
+{
+  "sectors": 16,
+  "vertices": 49895,
+  "matched": 48941,
+  "ambiguous": 954,
+  "unmatched": 0,
+  "style_counts": {
+    "0": 661,
+    "2": 141,
+    "4": 138,
+    "3": 193,
+    "1": 197,
+    "6": 11,
+    "5": 1
+  },
+  "stats": [
+    {
+      "sector": 933,
+      "vertices": 4545,
+      "matched": 4537,
+      "ambiguous": 8,
+      "unmatched": 0
+    },
+    {
+      "sector": 934,
+      "vertices": 1845,
+      "matched": 1845,
+      "ambiguous": 0,
+      "unmatched": 0
+    },
+    {
+      "sector": 935,
+      "vertices": 5175,
+      "matched": 5097,
+      "ambiguous": 78,
+      "unmatched": 0
+    },
+    {
+      "sector": 936,
+      "vertices": 4568,
+      "matched": 4540,
+      "ambiguous": 28,
+      "unmatched": 0
+    },
+    {
+      "sector": 973,
+      "vertices": 2999,
+      "matched": 2927,
+      "ambiguous": 72,
+      "unmatched": 0
+    },
+    {
+      "sector": 974,
+      "vertices": 5278,
+      "matched": 5266,
+      "ambiguous": 12,
+      "unmatched": 0
+    },
+    {
+      "sector": 975,
+      "vertices": 5374,
+      "matched": 5350,
+      "ambiguous": 24,
+      "unmatched": 0
+    },
+    {
+      "sector": 976,
+      "vertices": 5238,
+      "matched": 4978,
+      "ambiguous": 260,
+      "unmatched": 0
+    },
+    {
+      "sector": 1013,
+      "vertices": 1255,
+      "matched": 1255,
+      "ambiguous": 0,
+      "unmatched": 0
+    },
+    {
+      "sector": 1014,
+      "vertices": 3277,
+      "matched": 3074,
+      "ambiguous": 203,
+      "unmatched": 0
+    },
+    {
+      "sector": 1015,
+      "vertices": 5402,
+      "matched": 5189,
+      "ambiguous": 213,
+      "unmatched": 0
+    },
+    {
+      "sector": 1016,
+      "vertices": 2930,
+      "matched": 2902,
+      "ambiguous": 28,
+      "unmatched": 0
+    },
+    {
+      "sector": 1053,
+      "vertices": 325,
+      "matched": 325,
+      "ambiguous": 0,
+      "unmatched": 0
+    },
+    {
+      "sector": 1054,
+      "vertices": 65,
+      "matched": 65,
+      "ambiguous": 0,
+      "unmatched": 0
+    },
+    {
+      "sector": 1055,
+      "vertices": 204,
+      "matched": 196,
+      "ambiguous": 8,
+      "unmatched": 0
+    },
+    {
+      "sector": 1056,
+      "vertices": 1415,
+      "matched": 1395,
+      "ambiguous": 20,
+      "unmatched": 0
+    }
+  ],
+  "geometry_unchanged": true,
+  "source_pack_sha": "474ed90cc8f7acf0ce86998072414bddb74a44064c2ade97ff1ad95aaa491bc0",
+  "policy": "Type/explicit material/colour/levels where available; procedural generic windows, roofs not survey. Construction volumes never given finished windows. Ambiguous source vertex keeps whitebox."
+}

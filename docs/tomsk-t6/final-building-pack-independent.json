@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "runtime_pack_sha256": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+  "baseline_pack_sha256": "30031022a51e2f35b807cd8592b12452f97f6b2fe53acce10c25f0c3aed242c9",
+  "correction_manifest_sha256": "24ebcf253d5d3a930f24e9e055e8425e0950807db82b471292ba12bf6a305b27",
+  "final_derivative_sha256": "694ea1ce84ea5d8386c2dbb64f509a4d4128884981af5470f8e6b1dceb8982f5",
+  "runtime_records": 36574,
+  "baseline_source_records": 36600,
+  "changed_source_records": 88,
+  "corrected_actions": {
+    "open_roof_surface_only": 57,
+    "quarantine_above_ground": 26,
+    "split_spans_unresolved": 4,
+    "remove_documented_demolished_span": 1
+  },
+  "unchanged_source_records": 36512,
+  "changed_owner_payloads": 52,
+  "unchanged_owner_payloads": 574,
+  "roof_only_verified_source_records": 57,
+  "quarantine_record_count": 31,
+  "packed_counts": {
+    "owners": 626,
+    "triangles": 552773,
+    "vertices": 1040495,
+    "roof_faces": 135443,
+    "cap_faces": 506,
+    "wall_faces": 416824
+  },
+  "CSR_refs": 2026,
+  "cross_owner_faces": 33007,
+  "cross_owner_pairs": 1387,
+  "max_error_per_sector": {
+    "normal_length_abs_error": {
+      "error": 4.186539204198425e-08,
+      "owner": "26-10"
+    },
+    "winding_one_minus_min_dot": {
+      "error": 4.186539193096195e-08,
+      "owner": "26-10"
+    },
+    "roof_area_abs_m2": {
+      "error": 0.007080773386405781,
+      "owner": "19-10"
+    },
+    "roof_area_rel": {
+      "error": 5.814642737635305e-06,
+      "owner": "23-32"
+    },
+    "cap_area_abs_m2": {
+      "error": 0.0010627131332512363,
+      "owner": "14-18"
+    },
+    "cap_area_rel": {
+      "error": 4.383650850252687e-06,
+      "owner": "14-19"
+    },
+    "wall_area_abs_m2": {
+      "error": 0.024178673833375797,
+      "owner": "22-14"
+    },
+    "wall_area_rel": {
+      "error": 3.1104892359647296e-06,
+      "owner": "37-13"
+    },
+    "roof_height_abs_m": {
+      "error": 7.568359364995558e-06,
+      "owner": "35-07"
+    },
+    "direct_surface_only_source_top_area_miss_m2": {
+      "error": 0.00042015238977910485,
+      "owner": "26-16"
+    },
+    "cap_height_abs_m": {
+      "error": 2.990722663298584e-06,
+      "owner": "17-16"
+    }
+  },
+  "errors": [],
+  "qualification": "Independent runtime-file whole pack header/indices/normals/CSR and per-owner decoded roof/cap/wall area & elevations compared with exact T6 derivative. Source roof-only areas individually matched; no claimed dimensional survey. No geometry modified."
+}

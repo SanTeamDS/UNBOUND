@@ -1,0 +1,23 @@
+{
+  "changed_owner_payloads": [
+    872,
+    1459
+  ],
+  "unchanged_owner_payloads": 1718,
+  "seams": [
+    {
+      "sector": 1459,
+      "queries": 1204,
+      "max_error_m": 6.784777249180252e-05
+    },
+    {
+      "sector": 872,
+      "queries": 1204,
+      "max_error_m": 2.1840257787175688e-05
+    }
+  ],
+  "long_chord_probes": 1203,
+  "long_chord_max_skin_error_m": 1.1129395715441665e-05,
+  "long_chord_length_m": 179.84734599737422,
+  "qa_probes": 129
+}

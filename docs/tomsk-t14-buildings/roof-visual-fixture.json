@@ -1,0 +1,730 @@
+[
+  {
+    "source": "w109091903",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.79,
+    "peak": 31.79,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2395.366438512269,
+      -3392.297699135109
+    ],
+    "center": [
+      18.202285766601562,
+      27.446853637695312,
+      254.6678924560547
+    ],
+    "extent": [
+      17.26194953918457,
+      9.701000213623047,
+      13.939727783203125
+    ],
+    "first_vertex": 4255,
+    "vertex_count": 42
+  },
+  {
+    "source": "w109091633",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.441,
+    "peak": 31.441,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2363.13500287761,
+      -3419.2375434879173
+    ],
+    "center": [
+      50.433807373046875,
+      27.1249942779541,
+      227.7276153564453
+    ],
+    "extent": [
+      17.971248626708984,
+      9.606000900268555,
+      13.419586181640625
+    ],
+    "first_vertex": 4297,
+    "vertex_count": 42
+  },
+  {
+    "source": "w109090837",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.329,
+    "peak": 31.329,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2392.327132476018,
+      -3448.7643492709035
+    ],
+    "center": [
+      21.24226188659668,
+      27.0629940032959,
+      198.20135498046875
+    ],
+    "extent": [
+      13.268449783325195,
+      9.430999755859375,
+      18.463668823242188
+    ],
+    "first_vertex": 4339,
+    "vertex_count": 42
+  },
+  {
+    "source": "w109091400",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.437,
+    "peak": 31.437,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2394.9528911770904,
+      -3418.938133864562
+    ],
+    "center": [
+      18.6158390045166,
+      27.129289627075195,
+      228.0273895263672
+    ],
+    "extent": [
+      18.390050888061523,
+      9.57699966430664,
+      13.4200439453125
+    ],
+    "first_vertex": 4381,
+    "vertex_count": 42
+  },
+  {
+    "source": "w109090838",
+    "owner": 575,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 28.332,
+    "peak": 31.332,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2365.47491983221,
+      -3448.9599189593255
+    ],
+    "center": [
+      48.09388732910156,
+      27.053726196289062,
+      198.00637817382812
+    ],
+    "extent": [
+      13.483779907226562,
+      9.474000930786133,
+      18.808700561523438
+    ],
+    "first_vertex": 4423,
+    "vertex_count": 42
+  },
+  {
+    "source": "w1042360990",
+    "owner": 657,
+    "shape": "hipped",
+    "roof_height": 1.5,
+    "eave": 63.517,
+    "peak": 65.017,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1163.3064871692015,
+      -2437.3166022413056
+    ],
+    "center": [
+      250.26022338867188,
+      62.826148986816406,
+      209.65890502929688
+    ],
+    "extent": [
+      8.011947631835938,
+      4.917999267578125,
+      7.9606170654296875
+    ],
+    "first_vertex": 5670,
+    "vertex_count": 42
+  },
+  {
+    "source": "w103380424",
+    "owner": 657,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 75.265,
+    "peak": 78.265,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1227.1023102803126,
+      -2567.3635546053615
+    ],
+    "center": [
+      186.4664306640625,
+      71.74297332763672,
+      79.60200500488281
+    ],
+    "extent": [
+      25.904922485351562,
+      17.32699966430664,
+      28.204757690429688
+    ],
+    "first_vertex": 5712,
+    "vertex_count": 42
+  },
+  {
+    "source": "w1016236011",
+    "owner": 781,
+    "shape": "gabled",
+    "roof_height": 1.5,
+    "eave": 76.124,
+    "peak": 77.624,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      802.7499402526541,
+      -703.1066879390903
+    ],
+    "center": [
+      216.3186798095703,
+      75.0017318725586,
+      443.8588562011719
+    ],
+    "extent": [
+      7.1653289794921875,
+      6.428001403808594,
+      20.34356689453125
+    ],
+    "first_vertex": 4830,
+    "vertex_count": 42
+  },
+  {
+    "source": "w110699628",
+    "owner": 814,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 35.897,
+    "peak": 37.897,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2672.4928203995396,
+      -421.66733359673964
+    ],
+    "center": [
+      241.07772827148438,
+      32.85736846923828,
+      225.29808044433594
+    ],
+    "extent": [
+      28.158737182617188,
+      13.972000122070312,
+      14.152679443359375
+    ],
+    "first_vertex": 4785,
+    "vertex_count": 42
+  },
+  {
+    "source": "w114626347",
+    "owner": 855,
+    "shape": "hipped",
+    "roof_height": 4.0,
+    "eave": 46.568,
+    "peak": 50.568,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2043.5157777680706,
+      322.11467039645686
+    ],
+    "center": [
+      370.0531005859375,
+      45.11247253417969,
+      469.08026123046875
+    ],
+    "extent": [
+      22.819549560546875,
+      11.761001586914062,
+      16.61676025390625
+    ],
+    "first_vertex": 4291,
+    "vertex_count": 42
+  },
+  {
+    "source": "w110640662",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 64.362,
+    "peak": 66.362,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1293.8918025608832,
+      212.5949249529439
+    ],
+    "center": [
+      119.67701721191406,
+      62.162696838378906,
+      359.5597229003906
+    ],
+    "extent": [
+      19.83892822265625,
+      11.030998229980469,
+      22.9041748046875
+    ],
+    "first_vertex": 5411,
+    "vertex_count": 42
+  },
+  {
+    "source": "w110642072",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 67.016,
+    "peak": 69.016,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1204.8673664813473,
+      286.05062137560645
+    ],
+    "center": [
+      208.70191955566406,
+      64.88154602050781,
+      433.01654052734375
+    ],
+    "extent": [
+      22.595184326171875,
+      10.803997039794922,
+      24.37322998046875
+    ],
+    "first_vertex": 5453,
+    "vertex_count": 42
+  },
+  {
+    "source": "w110640659",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 65.974,
+    "peak": 68.974,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1287.4789357185903,
+      238.19372838942755
+    ],
+    "center": [
+      126.08980560302734,
+      63.724586486816406,
+      385.1592712402344
+    ],
+    "extent": [
+      26.53094482421875,
+      12.872997283935547,
+      22.686798095703125
+    ],
+    "first_vertex": 5495,
+    "vertex_count": 42
+  },
+  {
+    "source": "w97111467",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 71.127,
+    "peak": 74.127,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1223.515573983416,
+      347.27999729336756
+    ],
+    "center": [
+      190.0528106689453,
+      68.31526947021484,
+      494.2452697753906
+    ],
+    "extent": [
+      28.168304443359375,
+      14.840999603271484,
+      27.4549560546875
+    ],
+    "first_vertex": 5537,
+    "vertex_count": 42
+  },
+  {
+    "source": "w110641945",
+    "owner": 857,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 67.636,
+    "peak": 70.636,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1242.7587356697352,
+      219.71913140034647
+    ],
+    "center": [
+      170.80996704101562,
+      65.01628112792969,
+      366.68463134765625
+    ],
+    "extent": [
+      30.271087646484375,
+      14.169002532958984,
+      33.8497314453125
+    ],
+    "first_vertex": 5579,
+    "vertex_count": 42
+  },
+  {
+    "source": "w87592421",
+    "owner": 894,
+    "shape": "gabled",
+    "roof_height": 1.5,
+    "eave": 52.936,
+    "peak": 54.436,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -2464.8666178029794,
+      840.2852700378401
+    ],
+    "center": [
+      448.7021484375,
+      50.83344268798828,
+      487.2508850097656
+    ],
+    "extent": [
+      53.13018798828125,
+      9.859001159667969,
+      12.276031494140625
+    ],
+    "first_vertex": 2972,
+    "vertex_count": 42
+  },
+  {
+    "source": "w105471483",
+    "owner": 895,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 57.023,
+    "peak": 59.023,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1914.1025002821675,
+      468.1934653607724
+    ],
+    "center": [
+      499.4661865234375,
+      53.90336227416992,
+      115.15902709960938
+    ],
+    "extent": [
+      15.85552978515625,
+      14.251998901367188,
+      16.95671844482422
+    ],
+    "first_vertex": 7241,
+    "vertex_count": 42
+  },
+  {
+    "source": "w105471234",
+    "owner": 895,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 54.356,
+    "peak": 57.356,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1969.1466340992256,
+      500.6359999196458
+    ],
+    "center": [
+      444.42205810546875,
+      52.17197799682617,
+      147.60006713867188
+    ],
+    "extent": [
+      14.80999755859375,
+      12.643997192382812,
+      39.28143310546875
+    ],
+    "first_vertex": 7283,
+    "vertex_count": 42
+  },
+  {
+    "source": "w92028426",
+    "owner": 895,
+    "shape": "hipped",
+    "roof_height": 3.0,
+    "eave": 58.299,
+    "peak": 61.299,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1916.7987533757675,
+      502.9164471189141
+    ],
+    "center": [
+      496.76995849609375,
+      55.07299041748047,
+      149.8820037841797
+    ],
+    "extent": [
+      15.672332763671875,
+      16.291000366210938,
+      39.52622985839844
+    ],
+    "first_vertex": 7325,
+    "vertex_count": 42
+  },
+  {
+    "source": "w990254582",
+    "owner": 896,
+    "shape": "hipped",
+    "roof_height": 2.5,
+    "eave": 64.087,
+    "peak": 66.587,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1701.8500502184675,
+      768.4046904972321
+    ],
+    "center": [
+      211.71946716308594,
+      63.431182861328125,
+      415.37115478515625
+    ],
+    "extent": [
+      8.123977661132812,
+      6.461997985839844,
+      10.37786865234375
+    ],
+    "first_vertex": 5625,
+    "vertex_count": 42
+  },
+  {
+    "source": "w203700334",
+    "owner": 896,
+    "shape": "hipped",
+    "roof_height": 1.0,
+    "eave": 50.084,
+    "peak": 51.084,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1828.1796903067197,
+      443.85140395725483
+    ],
+    "center": [
+      85.38984680175781,
+      48.95160675048828,
+      90.817138671875
+    ],
+    "extent": [
+      9.404983520507812,
+      5.630001068115234,
+      10.65045166015625
+    ],
+    "first_vertex": 5667,
+    "vertex_count": 42
+  },
+  {
+    "source": "w97111445",
+    "owner": 896,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 67.176,
+    "peak": 69.176,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1468.3709361674562,
+      578.2892723745854
+    ],
+    "center": [
+      445.19573974609375,
+      64.98868560791016,
+      225.25457763671875
+    ],
+    "extent": [
+      33.034332275390625,
+      10.989002227783203,
+      17.34124755859375
+    ],
+    "first_vertex": 5709,
+    "vertex_count": 42
+  },
+  {
+    "source": "w994947561",
+    "owner": 897,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 65.819,
+    "peak": 67.819,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1205.3314981195633,
+      410.4213204124491
+    ],
+    "center": [
+      208.23623657226562,
+      64.90996551513672,
+      57.386573791503906
+    ],
+    "extent": [
+      6.7574310302734375,
+      6.5149993896484375,
+      5.904590606689453
+    ],
+    "first_vertex": 6150,
+    "vertex_count": 42
+  },
+  {
+    "source": "w96923773",
+    "owner": 897,
+    "shape": "hipped",
+    "roof_height": 5.0,
+    "eave": 75.748,
+    "peak": 80.748,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -1167.2722248469336,
+      736.507815117773
+    ],
+    "center": [
+      246.2965087890625,
+      74.0498275756836,
+      383.4734191894531
+    ],
+    "extent": [
+      17.478729248046875,
+      14.277000427246094,
+      25.9295654296875
+    ],
+    "first_vertex": 6192,
+    "vertex_count": 42
+  },
+  {
+    "source": "w989693482",
+    "owner": 979,
+    "shape": "gabled",
+    "roof_height": 3.0,
+    "eave": 90.285,
+    "peak": 93.285,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -344.7746996697862,
+      1412.3777958325254
+    ],
+    "center": [
+      68.79353332519531,
+      87.99725341796875,
+      59.342430114746094
+    ],
+    "extent": [
+      31.74565887451172,
+      13.007003784179688,
+      31.74787139892578
+    ],
+    "first_vertex": 3000,
+    "vertex_count": 42
+  },
+  {
+    "source": "w138007155",
+    "owner": 1018,
+    "shape": "hipped",
+    "roof_height": 2.0,
+    "eave": 80.495,
+    "peak": 82.495,
+    "direction_basis": "outline orientation (approximation)",
+    "original_faces": 10,
+    "visual_faces": 14,
+    "collision": "unchanged physical envelope",
+    "centroid": [
+      -901.1529216416739,
+      1994.431995947018
+    ],
+    "center": [
+      12.404622077941895,
+      79.56570434570312,
+      141.4193572998047
+    ],
+    "extent": [
+      11.189619064331055,
+      6.586006164550781,
+      10.588180541992188
+    ],
+    "first_vertex": 3584,
+    "vertex_count": 42
+  }
+]

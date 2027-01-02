@@ -1,0 +1,335 @@
+{
+	"checks": 41,
+	"errors": 0,
+	"failures": [],
+	"results": [
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_lamp_eu_concrete.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 168
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_lamp_eu_concrete_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 84
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_lamp_eu_steel.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 184
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_lamp_eu_steel_lod1.glb",
+			"materials": 2,
+			"pass": true,
+			"triangles": 80
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_brick.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 96
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_brick_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 96
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_dark_stone.glb",
+			"materials": 1,
+			"pass": true,
+			"triangles": 24
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_dark_stone_lod1.glb",
+			"materials": 1,
+			"pass": true,
+			"triangles": 24
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_iron.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 408
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_iron_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 240
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_limestone.glb",
+			"materials": 1,
+			"pass": true,
+			"triangles": 24
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_limestone_lod1.glb",
+			"materials": 1,
+			"pass": true,
+			"triangles": 24
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_mesh.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 528
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_mesh_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 360
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_rails.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 120
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_rails_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 120
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_slats.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 312
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_slats_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 240
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_wood.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 252
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_fence_wood_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 240
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_j1.glb",
+			"materials": 2,
+			"pass": true,
+			"triangles": 240
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_j1_lod1.glb",
+			"materials": 2,
+			"pass": true,
+			"triangles": 80
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_j3.glb",
+			"materials": 2,
+			"pass": true,
+			"triangles": 240
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_j3_lod1.glb",
+			"materials": 2,
+			"pass": true,
+			"triangles": 80
+		},
+		{
+			"aabb_error_m": 0.00000999867916107178,
+			"collision_nodes": 0,
+			"file": "bne_fr_j4_l.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 86
+		},
+		{
+			"aabb_error_m": 0.00000999867916107178,
+			"collision_nodes": 0,
+			"file": "bne_fr_j4_l_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 46
+		},
+		{
+			"aabb_error_m": 0.00000999867916107178,
+			"collision_nodes": 0,
+			"file": "bne_fr_j4_r.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 86
+		},
+		{
+			"aabb_error_m": 0.00000999867916107178,
+			"collision_nodes": 0,
+			"file": "bne_fr_j4_r_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 46
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_j6.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 20
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_j6_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 20
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_lantern.glb",
+			"materials": 2,
+			"pass": true,
+			"triangles": 290
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_lantern_lod1.glb",
+			"materials": 2,
+			"pass": true,
+			"triangles": 158
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_signpost.glb",
+			"materials": 1,
+			"pass": true,
+			"triangles": 12
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_signpost_lod1.glb",
+			"materials": 1,
+			"pass": true,
+			"triangles": 12
+		},
+		{
+			"aabb_error_m": 0.0000000298023223876953,
+			"collision_nodes": 0,
+			"file": "bne_fr_wood_neutral.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 80
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_wood_neutral_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 52
+		},
+		{
+			"aabb_error_m": 0.0000000298023223876953,
+			"collision_nodes": 0,
+			"file": "bne_fr_wood_pole.glb",
+			"materials": 5,
+			"pass": true,
+			"triangles": 152
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "bne_fr_wood_pole_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 52
+		},
+		{
+			"aabb_error_m": 0.0000000333200098623365,
+			"collision_nodes": 0,
+			"file": "bne_pole_concrete_recessed.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 940
+		},
+		{
+			"aabb_error_m": 0.0000000298023223876953,
+			"collision_nodes": 0,
+			"file": "bne_pole_concrete_recessed_lod1.glb",
+			"materials": 3,
+			"pass": true,
+			"triangles": 64
+		},
+		{
+			"aabb_error_m": 0.0,
+			"collision_nodes": 0,
+			"file": "unbound_park_bench.glb",
+			"materials": 4,
+			"pass": true,
+			"triangles": 276
+		}
+	]
+}

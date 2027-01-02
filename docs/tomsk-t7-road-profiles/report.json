@@ -1,0 +1,1112 @@
+{
+  "status": "diagnostic_profiles_no_runtime_changes",
+  "upstream_commit": "8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b",
+  "chains": 15,
+  "selected_unique_chains": 2,
+  "selected_unique_source_edges": 9,
+  "selected_names": [
+    "turgenev_full_same_way",
+    "basandayskaya_bridge_dry_approach"
+  ],
+  "changed_unique_source_edges": 7,
+  "changed_length_m_approx": 1074.7844305154292,
+  "inputs_sha256": {
+    "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "TomskBoundarySmooth.tres": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+    "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "TomskBridgeData.tres": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769",
+    "TomskBuildings.t4b": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "TomskRoads.t5r": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+    "TomskRoadGraph.t5g": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "TomskT6GraphOverlay.json": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b",
+    "road-grade-major-chain-local-qa.json": "0b7c7c9ddeb3244fcc219bd6d967a4bc26f1796b19fc32dd6518b4c9b9bb3108",
+    "edges.json.gz": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "buildings-attributes.json.gz": "f9c8eb448e79cceef198bb9716fa4fad77e7885c2efb42dfd58c3b5478dcca09"
+  },
+  "results": [
+    {
+      "name": "turgenev_full_same_way",
+      "label": "Тургенева · полная цепочка",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.9983834154915743,
+      "length_m": 1330.9233547173885,
+      "source_edges": [
+        5759,
+        5760,
+        5761,
+        5762,
+        5763,
+        5764,
+        5765
+      ],
+      "changed_source_edges": [
+        5759,
+        5760,
+        5761,
+        5763,
+        5764,
+        5765
+      ],
+      "changed_length_m_approx": 1013.1803916542281,
+      "status": "guarded_pass_diagnostic",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 25.64775486534684,
+          "grade_change_rms_pp": 0.41445496253204683,
+          "grade_change_max_pp": 2.9236662196907357,
+          "grade_p95_pct": 20.31555700745428
+        },
+        "after": {
+          "max_grade_pct": 23.467553504226245,
+          "grade_change_rms_pp": 0.15012084546929355,
+          "grade_change_max_pp": 0.794355480814918,
+          "grade_p95_pct": 19.581376073676076
+        },
+        "rms_reduction_pct": 63.77873133617364,
+        "peak_grade_increase_pp": -2.180201361120595,
+        "max_local_grade_increase_pp": 1.3700208180064806,
+        "peak_grade_change_increase_pp": -2.1293107388758177,
+        "max_abs_shift_m": 1.247518479997396
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 25.64775486534684,
+          "grade_change_rms_pp": 0.41445496253204683,
+          "grade_change_max_pp": 2.9236662196907357,
+          "grade_p95_pct": 20.31555700745428
+        },
+        "after": {
+          "max_grade_pct": 25.355724669842534,
+          "grade_change_rms_pp": 0.37558655953193887,
+          "grade_change_max_pp": 3.0582580847828247,
+          "grade_p95_pct": 20.35644202368127
+        },
+        "rms_reduction_pct": 9.378197033194546,
+        "peak_grade_increase_pp": -0.29203019550430653,
+        "max_local_grade_increase_pp": 0.4796506947968986,
+        "peak_grade_change_increase_pp": 0.13459186509208898,
+        "max_abs_shift_m": 0.1031651405589713
+      },
+      "alpha": 0.25,
+      "mask": {
+        "building": 0,
+        "other_road": 166,
+        "terrain_or_water": 5,
+        "any": 166,
+        "lateral_probes": 4669
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 973.1765695956542,
+      "selection": "candidate_only",
+      "corridor_trial": {
+        "status": "dry_nonfolded_strip_diagnostic",
+        "start_s_m": 55.95473563376408,
+        "end_s_m": 169.8625903167838,
+        "grid_rows": 58,
+        "cross_samples": 65,
+        "modified_grid_nodes": 3528,
+        "max_shift_m": 0.1031651405589713,
+        "max_cross_slope_increase_pp": 1.9315620632405626,
+        "boundary_delta_m": 0.0,
+        "min_projected_triangle_area_m2": 0.17730124070540884
+      }
+    },
+    {
+      "name": "turgenev_steep_185m",
+      "label": "Тургенева · крутой отрезок",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.9949919940977492,
+      "length_m": 185.53425545109067,
+      "source_edges": [
+        5759,
+        5760
+      ],
+      "changed_source_edges": [
+        5759,
+        5760
+      ],
+      "changed_length_m_approx": 121.69451163996271,
+      "status": "guarded_pass_diagnostic",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 25.64775486535388,
+          "grade_change_rms_pp": 0.8797004077302517,
+          "grade_change_max_pp": 2.9743255813504383,
+          "grade_p95_pct": 25.109156243688552
+        },
+        "after": {
+          "max_grade_pct": 23.46759325605435,
+          "grade_change_rms_pp": 0.4028616202782518,
+          "grade_change_max_pp": 0.7930243303685209,
+          "grade_p95_pct": 23.362711023856253
+        },
+        "rms_reduction_pct": 54.20467960021864,
+        "peak_grade_increase_pp": -2.180161609299528,
+        "max_local_grade_increase_pp": 1.4012835058053028,
+        "peak_grade_change_increase_pp": -2.1813012509819174,
+        "max_abs_shift_m": 1.2475211222841196
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 25.64775486535388,
+          "grade_change_rms_pp": 0.8797004077302517,
+          "grade_change_max_pp": 2.9743255813504383,
+          "grade_p95_pct": 25.109156243688552
+        },
+        "after": {
+          "max_grade_pct": 25.36096786132949,
+          "grade_change_rms_pp": 0.8500487900541494,
+          "grade_change_max_pp": 2.9743255813504383,
+          "grade_p95_pct": 25.109156243672455
+        },
+        "rms_reduction_pct": 3.3706495319932417,
+        "peak_grade_increase_pp": -0.2867870040243865,
+        "max_local_grade_increase_pp": 0.47912016883185515,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.10383873848775238
+      },
+      "alpha": 0.25,
+      "mask": {
+        "building": 0,
+        "other_road": 35,
+        "terrain_or_water": 5,
+        "any": 35,
+        "lateral_probes": 658
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 973.1765695956542,
+      "selection": "overlap_example_only"
+    },
+    {
+      "name": "irkutsk_directional_short_chain",
+      "label": "Иркутский тракт · короткий участок",
+      "classes": [
+        "primary"
+      ],
+      "rough": false,
+      "sigma_m": 40.0,
+      "step_m": 1.97378750144492,
+      "length_m": 92.76801256791124,
+      "source_edges": [
+        18078,
+        18079,
+        18080,
+        54929
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 10.911537369210972,
+          "grade_change_rms_pp": 2.5468271042721446,
+          "grade_change_max_pp": 15.672544873247608,
+          "grade_p95_pct": 10.831039819355059
+        },
+        "after": {
+          "max_grade_pct": 1.5061828879906265,
+          "grade_change_rms_pp": 0.07451007244739312,
+          "grade_change_max_pp": 0.11111195334661923,
+          "grade_p95_pct": 1.5001152797300157
+        },
+        "rms_reduction_pct": 97.07439612518624,
+        "peak_grade_increase_pp": -9.405354481220346,
+        "max_local_grade_increase_pp": -1.8172220334804507,
+        "peak_grade_change_increase_pp": -15.561432919900989,
+        "max_abs_shift_m": 2.1912475162610434
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 10.911537369210972,
+          "grade_change_rms_pp": 2.5468271042721446,
+          "grade_change_max_pp": 15.672544873247608,
+          "grade_p95_pct": 10.831039819355059
+        },
+        "after": {
+          "max_grade_pct": 10.911537369210972,
+          "grade_change_rms_pp": 2.5468271042721446,
+          "grade_change_max_pp": 15.672544873247608,
+          "grade_p95_pct": 10.831039819355059
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 0,
+        "other_road": 48,
+        "terrain_or_water": 0,
+        "any": 48,
+        "lateral_probes": 336
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1959.5692650627104,
+      "selection": "overlap_example_only"
+    },
+    {
+      "name": "irkutsk_main_approach",
+      "label": "Иркутский тракт · основной подход",
+      "classes": [
+        "primary"
+      ],
+      "rough": false,
+      "sigma_m": 40.0,
+      "step_m": 1.9972571028103048,
+      "length_m": 746.974156451054,
+      "source_edges": [
+        3649,
+        18079,
+        18080,
+        60869
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 14.680273816688468,
+          "grade_change_rms_pp": 0.4924062191467766,
+          "grade_change_max_pp": 3.117291162362128,
+          "grade_p95_pct": 13.08855276630307
+        },
+        "after": {
+          "max_grade_pct": 10.841545326850548,
+          "grade_change_rms_pp": 0.12214545183410164,
+          "grade_change_max_pp": 0.23569106353846347,
+          "grade_p95_pct": 10.336025803997508
+        },
+        "rms_reduction_pct": 75.19416955257982,
+        "peak_grade_increase_pp": -3.8387284898379193,
+        "max_local_grade_increase_pp": 2.082856174553032,
+        "peak_grade_change_increase_pp": -2.8816000988236645,
+        "max_abs_shift_m": 1.3083773117298705
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 14.680273816688468,
+          "grade_change_rms_pp": 0.4924062191467766,
+          "grade_change_max_pp": 3.117291162362128,
+          "grade_p95_pct": 13.08855276630307
+        },
+        "after": {
+          "max_grade_pct": 14.680273816688468,
+          "grade_change_rms_pp": 0.4924062191467766,
+          "grade_change_max_pp": 3.117291162362128,
+          "grade_p95_pct": 13.08855276630307
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 0,
+        "other_road": 59,
+        "terrain_or_water": 0,
+        "any": 59,
+        "lateral_probes": 2625
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1986.1528299011104,
+      "selection": "not_selected"
+    },
+    {
+      "name": "zerkalnaya_full_chain",
+      "label": "Зеркальная · плохое покрытие",
+      "classes": [
+        "residential"
+      ],
+      "rough": true,
+      "sigma_m": 16.0,
+      "step_m": 1.9942290896279466,
+      "length_m": 424.77079609075264,
+      "source_edges": [
+        26277,
+        26278,
+        26687,
+        26688,
+        26689
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rough_surface_review_only",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 29.366785318938287,
+          "grade_change_rms_pp": 0.9077966757181897,
+          "grade_change_max_pp": 5.244831828782356,
+          "grade_p95_pct": 26.265817103235953
+        },
+        "after": {
+          "max_grade_pct": 25.83862748202351,
+          "grade_change_rms_pp": 0.30340614479409705,
+          "grade_change_max_pp": 0.564985451447285,
+          "grade_p95_pct": 25.28486502194945
+        },
+        "rms_reduction_pct": 66.5777422511421,
+        "peak_grade_increase_pp": -3.528157836914776,
+        "max_local_grade_increase_pp": 2.230298534829739,
+        "peak_grade_change_increase_pp": -4.679846377335071,
+        "max_abs_shift_m": 0.41902344159363736
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 29.366785318938287,
+          "grade_change_rms_pp": 0.9077966757181897,
+          "grade_change_max_pp": 5.244831828782356,
+          "grade_p95_pct": 26.265817103235953
+        },
+        "after": {
+          "max_grade_pct": 29.366785318938287,
+          "grade_change_rms_pp": 0.9077966757181897,
+          "grade_change_max_pp": 5.244831828782356,
+          "grade_p95_pct": 26.265817103235953
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 0,
+        "other_road": 79,
+        "terrain_or_water": 200,
+        "any": 212,
+        "lateral_probes": 1498
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 2331.0022177059313,
+      "selection": "not_selected"
+    },
+    {
+      "name": "basandayskaya_full_chain",
+      "label": "Басандайская · полная цепочка",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.9928162471832533,
+      "length_m": 320.8434157965038,
+      "source_edges": [
+        55801,
+        55802,
+        55803,
+        55804
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 19.74991594993659,
+          "grade_change_rms_pp": 0.7278172464805283,
+          "grade_change_max_pp": 4.6893514900877165,
+          "grade_p95_pct": 18.919586852408692
+        },
+        "after": {
+          "max_grade_pct": 17.905058406145994,
+          "grade_change_rms_pp": 0.2693771357496052,
+          "grade_change_max_pp": 0.6142645640354001,
+          "grade_p95_pct": 17.62279756070286
+        },
+        "rms_reduction_pct": 62.98835496792366,
+        "peak_grade_increase_pp": -1.8448575437905959,
+        "max_local_grade_increase_pp": 3.5232623001095345,
+        "peak_grade_change_increase_pp": -4.075086926052316,
+        "max_abs_shift_m": 0.8602210601142417
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 19.74991594993659,
+          "grade_change_rms_pp": 0.7278172464805283,
+          "grade_change_max_pp": 4.6893514900877165,
+          "grade_p95_pct": 18.919586852408692
+        },
+        "after": {
+          "max_grade_pct": 19.74991594993659,
+          "grade_change_rms_pp": 0.7278172464805283,
+          "grade_change_max_pp": 4.6893514900877165,
+          "grade_p95_pct": 18.919586852408692
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 71,
+        "other_road": 54,
+        "terrain_or_water": 154,
+        "any": 162,
+        "lateral_probes": 1134
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 3710.7531648502795,
+      "selection": "not_selected"
+    },
+    {
+      "name": "basandayskaya_bridge_dry_approach",
+      "label": "Басандайская · подход к мосту",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.9872270600387483,
+      "length_m": 180.8376624635261,
+      "source_edges": [
+        329,
+        330
+      ],
+      "changed_source_edges": [
+        330
+      ],
+      "changed_length_m_approx": 61.604038861201204,
+      "status": "guarded_pass_diagnostic",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 16.530594517215135,
+          "grade_change_rms_pp": 0.7086703989461107,
+          "grade_change_max_pp": 2.7018642529375327,
+          "grade_p95_pct": 15.178542918782519
+        },
+        "after": {
+          "max_grade_pct": 13.957300618058348,
+          "grade_change_rms_pp": 0.2765398089115946,
+          "grade_change_max_pp": 0.5194129005500967,
+          "grade_p95_pct": 13.887879367038654
+        },
+        "rms_reduction_pct": 60.977654869901876,
+        "peak_grade_increase_pp": -2.5732938991567877,
+        "max_local_grade_increase_pp": 2.056529231408362,
+        "peak_grade_change_increase_pp": -2.182451352387436,
+        "max_abs_shift_m": 0.9087204937059425
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 16.530594517215135,
+          "grade_change_rms_pp": 0.7086703989461107,
+          "grade_change_max_pp": 2.7018642529375327,
+          "grade_p95_pct": 15.178542918782519
+        },
+        "after": {
+          "max_grade_pct": 16.530594517215135,
+          "grade_change_rms_pp": 0.6657727511746142,
+          "grade_change_max_pp": 2.7018642529375327,
+          "grade_p95_pct": 15.178542918782519
+        },
+        "rms_reduction_pct": 6.053258021682739,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 1.0282646157043598,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.17550509058489183
+      },
+      "alpha": 0.5,
+      "mask": {
+        "building": 0,
+        "other_road": 37,
+        "terrain_or_water": 52,
+        "any": 62,
+        "lateral_probes": 644
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 3180.553546812279,
+      "selection": "candidate_only",
+      "corridor_trial": {
+        "status": "dry_nonfolded_strip_diagnostic",
+        "start_s_m": 101.34858006197616,
+        "end_s_m": 162.95261892317737,
+        "grid_rows": 32,
+        "cross_samples": 65,
+        "modified_grid_nodes": 1890,
+        "max_shift_m": 0.17550509058489183,
+        "max_cross_slope_increase_pp": 3.285983744533951,
+        "boundary_delta_m": 0.0,
+        "min_projected_triangle_area_m2": 0.18731329698691473
+      }
+    },
+    {
+      "name": "arkady_ivanov",
+      "label": "Аркадия Иванова",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.9804277067416962,
+      "length_m": 170.31678277978588,
+      "source_edges": [
+        998,
+        999,
+        1000,
+        1001
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 13.055093985213283,
+          "grade_change_rms_pp": 0.3341894121957713,
+          "grade_change_max_pp": 1.447534317416209,
+          "grade_p95_pct": 12.96549471287507
+        },
+        "after": {
+          "max_grade_pct": 12.63810165532556,
+          "grade_change_rms_pp": 0.22987469250047468,
+          "grade_change_max_pp": 0.48877240251723464,
+          "grade_p95_pct": 12.615793617848922
+        },
+        "rms_reduction_pct": 31.21425032884886,
+        "peak_grade_increase_pp": -0.41699232988772295,
+        "max_local_grade_increase_pp": 0.49733644125425513,
+        "peak_grade_change_increase_pp": -0.9587619148989743,
+        "max_abs_shift_m": 0.9149972014986858
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 13.055093985213283,
+          "grade_change_rms_pp": 0.3341894121957713,
+          "grade_change_max_pp": 1.447534317416209,
+          "grade_p95_pct": 12.96549471287507
+        },
+        "after": {
+          "max_grade_pct": 13.055093985213283,
+          "grade_change_rms_pp": 0.3341894121957713,
+          "grade_change_max_pp": 1.447534317416209,
+          "grade_p95_pct": 12.96549471287507
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 7,
+        "other_road": 87,
+        "terrain_or_water": 9,
+        "any": 87,
+        "lateral_probes": 609
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1351.2161347584904,
+      "selection": "not_selected"
+    },
+    {
+      "name": "ring_street",
+      "label": "Кольцевая",
+      "classes": [
+        "residential",
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 14.0,
+      "step_m": 1.989032957344859,
+      "length_m": 119.34197744069155,
+      "source_edges": [
+        506,
+        2015,
+        2016
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 12.96311539441923,
+          "grade_change_rms_pp": 1.0691246271979933,
+          "grade_change_max_pp": 5.398439363798888,
+          "grade_p95_pct": 12.720400154659115
+        },
+        "after": {
+          "max_grade_pct": 12.110695489112576,
+          "grade_change_rms_pp": 0.36485701680630234,
+          "grade_change_max_pp": 0.6727989708911633,
+          "grade_p95_pct": 12.100748669238232
+        },
+        "rms_reduction_pct": 65.87329413947418,
+        "peak_grade_increase_pp": -0.8524199053066539,
+        "max_local_grade_increase_pp": 4.986124369278401,
+        "peak_grade_change_increase_pp": -4.725640392907724,
+        "max_abs_shift_m": 0.5892811965996287
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 12.96311539441923,
+          "grade_change_rms_pp": 1.0691246271979933,
+          "grade_change_max_pp": 5.398439363798888,
+          "grade_p95_pct": 12.720400154659115
+        },
+        "after": {
+          "max_grade_pct": 12.96311539441923,
+          "grade_change_rms_pp": 1.0691246271979933,
+          "grade_change_max_pp": 5.398439363798888,
+          "grade_p95_pct": 12.720400154659115
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 0,
+        "other_road": 61,
+        "terrain_or_water": 0,
+        "any": 61,
+        "lateral_probes": 427
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1907.407350521169,
+      "selection": "not_selected"
+    },
+    {
+      "name": "svetly_lane",
+      "label": "Светлый переулок",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.9922411233217807,
+      "length_m": 207.1930768254652,
+      "source_edges": [
+        2731,
+        2732,
+        2733,
+        2734
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 14.037784802512645,
+          "grade_change_rms_pp": 0.4257467509623058,
+          "grade_change_max_pp": 2.2760382728505366,
+          "grade_p95_pct": 13.91366081179735
+        },
+        "after": {
+          "max_grade_pct": 13.199323568600036,
+          "grade_change_rms_pp": 0.20532103135182841,
+          "grade_change_max_pp": 0.4920164459821317,
+          "grade_p95_pct": 13.132945755456769
+        },
+        "rms_reduction_pct": 51.77390528812118,
+        "peak_grade_increase_pp": -0.838461233912609,
+        "max_local_grade_increase_pp": 0.7635819877801797,
+        "peak_grade_change_increase_pp": -1.784021826868405,
+        "max_abs_shift_m": 0.8800716589587694
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 14.037784802512645,
+          "grade_change_rms_pp": 0.4257467509623058,
+          "grade_change_max_pp": 2.2760382728505366,
+          "grade_p95_pct": 13.91366081179735
+        },
+        "after": {
+          "max_grade_pct": 14.037784802512645,
+          "grade_change_rms_pp": 0.4257467509623058,
+          "grade_change_max_pp": 2.2760382728505366,
+          "grade_p95_pct": 13.91366081179735
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 94,
+        "other_road": 105,
+        "terrain_or_water": 0,
+        "any": 105,
+        "lateral_probes": 735
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 2160.4723404444444,
+      "selection": "not_selected"
+    },
+    {
+      "name": "botanichesky_lane",
+      "label": "Ботанический переулок",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.987888427923868,
+      "length_m": 182.88573536899585,
+      "source_edges": [
+        3590,
+        3591,
+        3592,
+        3593
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 15.450388281385788,
+          "grade_change_rms_pp": 0.477488411934451,
+          "grade_change_max_pp": 2.119171066989363,
+          "grade_p95_pct": 14.201227270799063
+        },
+        "after": {
+          "max_grade_pct": 12.908165613122938,
+          "grade_change_rms_pp": 0.21879851420333388,
+          "grade_change_max_pp": 0.5411045388782592,
+          "grade_p95_pct": 12.821295270167814
+        },
+        "rms_reduction_pct": 54.17720959616288,
+        "peak_grade_increase_pp": -2.54222266826285,
+        "max_local_grade_increase_pp": 0.9507073462513951,
+        "peak_grade_change_increase_pp": -1.578066528111104,
+        "max_abs_shift_m": 0.992566552732697
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 15.450388281385788,
+          "grade_change_rms_pp": 0.477488411934451,
+          "grade_change_max_pp": 2.119171066989363,
+          "grade_p95_pct": 14.201227270799063
+        },
+        "after": {
+          "max_grade_pct": 15.450388281385788,
+          "grade_change_rms_pp": 0.477488411934451,
+          "grade_change_max_pp": 2.119171066989363,
+          "grade_p95_pct": 14.201227270799063
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 19,
+        "other_road": 55,
+        "terrain_or_water": 0,
+        "any": 65,
+        "lateral_probes": 651
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 221.54495149730795,
+      "selection": "not_selected"
+    },
+    {
+      "name": "nakhimov_chain",
+      "label": "Нахимова",
+      "classes": [
+        "primary"
+      ],
+      "rough": false,
+      "sigma_m": 40.0,
+      "step_m": 1.994729098066013,
+      "length_m": 642.3027695772562,
+      "source_edges": [
+        4565,
+        28663,
+        53993
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 17.744201259597922,
+          "grade_change_rms_pp": 0.46370835696532475,
+          "grade_change_max_pp": 2.958405534788678,
+          "grade_p95_pct": 16.364974680675054
+        },
+        "after": {
+          "max_grade_pct": 13.775275258624673,
+          "grade_change_rms_pp": 0.09611217055609778,
+          "grade_change_max_pp": 0.29942708600601264,
+          "grade_p95_pct": 13.428299029778977
+        },
+        "rms_reduction_pct": 79.2731424585292,
+        "peak_grade_increase_pp": -3.9689260009732497,
+        "max_local_grade_increase_pp": 2.482711144192825,
+        "peak_grade_change_increase_pp": -2.6589784487826655,
+        "max_abs_shift_m": 1.847776556212544
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 17.744201259597922,
+          "grade_change_rms_pp": 0.46370835696532475,
+          "grade_change_max_pp": 2.958405534788678,
+          "grade_p95_pct": 16.364974680675054
+        },
+        "after": {
+          "max_grade_pct": 17.744201259597922,
+          "grade_change_rms_pp": 0.46370835696532475,
+          "grade_change_max_pp": 2.958405534788678,
+          "grade_p95_pct": 16.364974680675054
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 6,
+        "other_road": 323,
+        "terrain_or_water": 44,
+        "any": 323,
+        "lateral_probes": 2261
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1185.407297595978,
+      "selection": "not_selected"
+    },
+    {
+      "name": "smirnov_chain",
+      "label": "Смирнова",
+      "classes": [
+        "primary"
+      ],
+      "rough": false,
+      "sigma_m": 40.0,
+      "step_m": 1.9961155050631898,
+      "length_m": 167.67370242530794,
+      "source_edges": [
+        40360,
+        40361,
+        40362
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 10.774409187080876,
+          "grade_change_rms_pp": 0.4899076483744654,
+          "grade_change_max_pp": 1.7542494451435422,
+          "grade_p95_pct": 10.71911499212912
+        },
+        "after": {
+          "max_grade_pct": 8.06423477854929,
+          "grade_change_rms_pp": 0.12755052300751463,
+          "grade_change_max_pp": 0.17388926822262984,
+          "grade_p95_pct": 8.042322463402401
+        },
+        "rms_reduction_pct": 73.96437401401413,
+        "peak_grade_increase_pp": -2.7101744085315858,
+        "max_local_grade_increase_pp": 1.0198315240239668,
+        "peak_grade_change_increase_pp": -1.5803601769209124,
+        "max_abs_shift_m": 1.121960997092124
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 10.774409187080876,
+          "grade_change_rms_pp": 0.4899076483744654,
+          "grade_change_max_pp": 1.7542494451435422,
+          "grade_p95_pct": 10.71911499212912
+        },
+        "after": {
+          "max_grade_pct": 10.774409187080876,
+          "grade_change_rms_pp": 0.4899076483744654,
+          "grade_change_max_pp": 1.7542494451435422,
+          "grade_p95_pct": 10.71911499212912
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 22,
+        "other_road": 85,
+        "terrain_or_water": 0,
+        "any": 85,
+        "lateral_probes": 595
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1376.4048836619534,
+      "selection": "not_selected"
+    },
+    {
+      "name": "lazarev_link",
+      "label": "Лазарева · примыкание",
+      "classes": [
+        "tertiary"
+      ],
+      "rough": false,
+      "sigma_m": 20.0,
+      "step_m": 1.9808741341255582,
+      "length_m": 65.36884642614342,
+      "source_edges": [
+        6527,
+        56999,
+        57000,
+        57001
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 14.127756724095526,
+          "grade_change_rms_pp": 0.880179219131788,
+          "grade_change_max_pp": 2.9088788404513934,
+          "grade_p95_pct": 14.127756724094809
+        },
+        "after": {
+          "max_grade_pct": 5.697311548440221,
+          "grade_change_rms_pp": 0.1900861699748702,
+          "grade_change_max_pp": 0.25792865242919705,
+          "grade_p95_pct": 5.676507018238666
+        },
+        "rms_reduction_pct": 78.4036971285948,
+        "peak_grade_increase_pp": -8.430445175655304,
+        "max_local_grade_increase_pp": 1.3239905104163925,
+        "peak_grade_change_increase_pp": -2.6509501880221964,
+        "max_abs_shift_m": 0.8217946975436377
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 14.127756724095526,
+          "grade_change_rms_pp": 0.880179219131788,
+          "grade_change_max_pp": 2.9088788404513934,
+          "grade_p95_pct": 14.127756724094809
+        },
+        "after": {
+          "max_grade_pct": 14.127756724095526,
+          "grade_change_rms_pp": 0.880179219131788,
+          "grade_change_max_pp": 2.9088788404513934,
+          "grade_p95_pct": 14.127756724094809
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 0,
+        "other_road": 34,
+        "terrain_or_water": 0,
+        "any": 34,
+        "lateral_probes": 238
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1273.5629867802422,
+      "selection": "not_selected"
+    },
+    {
+      "name": "sibirskaya_link",
+      "label": "Сибирская · примыкание",
+      "classes": [
+        "secondary_link"
+      ],
+      "rough": false,
+      "sigma_m": 12.0,
+      "step_m": 1.9838849169435437,
+      "length_m": 124.98474976744326,
+      "source_edges": [
+        57118,
+        57119,
+        57120
+      ],
+      "changed_source_edges": [],
+      "changed_length_m_approx": 0.0,
+      "status": "rejected_by_profile_gate",
+      "qa_previous_max_residual_m": 0.0,
+      "naive": {
+        "before": {
+          "max_grade_pct": 13.990207005885901,
+          "grade_change_rms_pp": 0.852854857520637,
+          "grade_change_max_pp": 4.89255254555153,
+          "grade_p95_pct": 13.368379845077706
+        },
+        "after": {
+          "max_grade_pct": 11.605444033259726,
+          "grade_change_rms_pp": 0.3050413765883411,
+          "grade_change_max_pp": 0.8031728611044011,
+          "grade_p95_pct": 11.467543685003383
+        },
+        "rms_reduction_pct": 64.23290857776936,
+        "peak_grade_increase_pp": -2.3847629726261754,
+        "max_local_grade_increase_pp": 2.4332084225711723,
+        "peak_grade_change_increase_pp": -4.089379684447129,
+        "max_abs_shift_m": 0.49800439382617157
+      },
+      "guarded": {
+        "before": {
+          "max_grade_pct": 13.990207005885901,
+          "grade_change_rms_pp": 0.852854857520637,
+          "grade_change_max_pp": 4.89255254555153,
+          "grade_p95_pct": 13.368379845077706
+        },
+        "after": {
+          "max_grade_pct": 13.990207005885901,
+          "grade_change_rms_pp": 0.852854857520637,
+          "grade_change_max_pp": 4.89255254555153,
+          "grade_p95_pct": 13.368379845077706
+        },
+        "rms_reduction_pct": 0.0,
+        "peak_grade_increase_pp": 0.0,
+        "max_local_grade_increase_pp": 0.0,
+        "peak_grade_change_increase_pp": 0.0,
+        "max_abs_shift_m": 0.0
+      },
+      "alpha": 0,
+      "mask": {
+        "building": 0,
+        "other_road": 64,
+        "terrain_or_water": 0,
+        "any": 64,
+        "lateral_probes": 448
+      },
+      "max_pin_delta_m": 0.0,
+      "nearest_prior_altimetry_m": 1652.3491129974398,
+      "selection": "not_selected"
+    }
+  ],
+  "limits": "Existing T6 ground, not measured road elevation. Mask and grid gate do not establish drivable road or a final 3D terrain modifier. No T6 files touched."
+}

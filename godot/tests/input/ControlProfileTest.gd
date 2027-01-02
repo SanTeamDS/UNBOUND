@@ -2,6 +2,7 @@ extends SceneTree
 ## Headless regression test for arbitrary keyboard and gamepad remapping.
 func _init() -> void:
     var profile := preload("res://game/ui/ControlProfile.gd").new()
+    profile.storage_path = "user://qa-control-profile.cfg"
     profile.reset_defaults(false)
     var legacy := ConfigFile.new()
     legacy.set_value("lab","bumpers",1)

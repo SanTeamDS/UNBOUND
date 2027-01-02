@@ -6,7 +6,7 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   GODOT_VERSION: 4.8-stable
@@ -53,8 +53,10 @@ jobs:
           mkdir -p "$HOME/.android"
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000 || true
 
-      - name: Prepare build directory
-        run: mkdir -p build
+      - name: Prepare isolated CI package
+        run: |
+          mkdir -p build
+          sed -i 's|^package/unique_name=.*|package/unique_name="org.teamds.unbound.ci"|' export_presets.cfg
 
       - name: Disable icon metadata for headless export
         run: sed -i 's|^config/icon=.*|config/icon=""|' project.godot
@@ -78,13 +80,8 @@ jobs:
           name: unbound-builds
           path: godot/build/
 
-      - name: Attach binaries to tagged release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            godot/build/UNBOUND.exe
-            godot/build/UNBOUND-debug.apk
+      # Public releases use the verified Windows archive and separately signed
+      # Android preview. Never append CI debug binaries to a published release.
 
   runtime-test:
     name: Godot 4.8 headless runtime test

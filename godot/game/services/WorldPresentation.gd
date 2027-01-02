@@ -1,6 +1,6 @@
 extends Node3D
 ## Single owner for the city atmosphere, settings and active camera/vehicle presentation.
-## DrivingLab and its original modules remain unchanged in the repository.
+## The driving stage supplies the active camera, time of day and physical road film.
 
 signal settings_changed(state: Dictionary)
 signal weather_changed(night: bool, rain: float, wet: float)
@@ -144,8 +144,19 @@ const CYCLE_SECONDS := 180.0
 const DRY_SECONDS := 150.0
 const SCENERY := 1 << 15
 const FORWARD_ONLY := ["gi","ssil","ssao","ssr","fog","auto_exposure","motion_blur","color_grade","ssao_quality","ssr_quality","shadow_softness","motion_blur_strength"]
-const RAIN_RATE := [0.0,0.0,0.48,1.0]
-const ROAD_WATER := [0.0,0.85,0.65,1.0]
+const Weather := preload("WeatherProfile.gd")
+var climate := Weather.new()
+const StormEffects := preload("StormEffects.gd")
+var _storm: StormEffects
+const RainImpacts := preload("RainImpacts.gd")
+var _impacts: RainImpacts
+var _drift := Vector2.ZERO
+var _fall_distance := 0.0
+var _stage_rain: Node
+var _wind_time := 0.0
+var _weather_detail := 1
+var _terrain: Node
+var _mist_anchor := Vector3.INF
 const DEFAULTS := {
 	"fps":60,"vsync":true,"scale":1.0,"aa":"fxaa","filter":"bilinear","sharpness":0.5,
 	"shadow":2048,"distance":55.0,"cascades":2,"af":2,
@@ -205,6 +216,9 @@ var _slow := 0
 var _fast := 0
 var _settle := 1.0
 
+func apply_stage_environment(vp: Viewport, state: Dictionary, use_forward: bool) -> void:
+	LightingQuality.apply_environment(vp, sun, env, state, use_forward)
+
 ## Bind before Night caches the sky material. Isolate the inherited scene's resources.
 func bind_atmosphere(node: WorldEnvironment, light: DirectionalLight3D) -> void:
 	_stage_bound = true
@@ -234,6 +248,7 @@ func _install_sky() -> void:
 	sky.shader = SKY_SHADER
 	sky.set_shader_parameter("ridges",_horizon())
 	sky.set_shader_parameter("hemisphere", HEMISPHERE)
+	sky.set_shader_parameter("strata", preload("res://game/world/tomsk/GroundNoise.png"))
 	env.sky.sky_material = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
@@ -246,28 +261,69 @@ func _install_sky() -> void:
 	env.fog_enabled = true
 
 func _sync_mist(active: bool) -> void:
-	if not active or rain_rate <= 0.0:
+	var moisture := .0038*rain_rate + .011*climate.mist*climate.mist
+	if not active or moisture <= 0.0:
 		if _road_mist: _road_mist.hide()
 		return
 	if not _road_mist:
 		_road_mist = FogVolume.new()
 		_road_mist.name = "RoadMist"
-		_road_mist.size = Vector3(112,10,80)
-		_road_mist.position = Vector3(0,3,0)
+		_road_mist.size = Vector3(144,16,144)
+		_road_mist.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		var mist := ShaderMaterial.new()
 		mist.shader = preload("road_mist.gdshader")
 		_road_mist.material = mist
 		add_child(_road_mist)
-	_road_mist.material.set_shader_parameter("moisture",0.0045*rain_rate)
+	_road_mist.material.set_shader_parameter("moisture",moisture)
 	_road_mist.show()
+	_place_mist()
+
+func _place_mist() -> void:
+	var cam := get_viewport().get_camera_3d()
+	if not cam: return
+	var eye := cam.global_position
+	if _mist_anchor.distance_squared_to(eye) < 9.0: return
+	_mist_anchor = eye
+	var ground: float = _terrain.height_at(eye) if is_instance_valid(_terrain) else 0.0
+	_road_mist.global_position = Vector3(eye.x,ground+4.0,eye.z)
+	_road_mist.material.set_shader_parameter("ground",ground)
+
+func _sync_visibility() -> void:
+	# Depth fog is available on both renderers. Preserve the near field around
+	# the avatar and cockpit. The distant Tomsk terrain has a kilometre-scale sky.
+	var fog := climate.mist
+	var far_range := lerpf(145,87,rain_rate)
+	if _geographic_horizon:
+		far_range += 3150.0 * pow(1.0-rain_rate,4) * pow(1.0-fog,7)
+	env.fog_depth_begin = lerpf(12,2.4,fog)
+	env.fog_depth_end = lerpf(far_range,47,smoothstep(.18,1,fog))
+	env.fog_depth_curve = lerpf(lerpf(1.35,1.08,rain_rate),.77,fog)
+	env.fog_aerial_perspective = lerpf(lerpf(.30,.52,rain_rate),.06,fog)
+	_atmosphere_key = Vector4.INF
+	RenderingServer.global_shader_parameter_set(&"weather_surface", Vector4(wetness,rain_rate,climate.mist,_weather_detail))
+	if rain_rate > 0 and _weather_detail > 0 and not _impacts and DisplayServer.get_name() != "headless":
+		_impacts = RainImpacts.new()
+		add_child(_impacts)
+	if _impacts:
+		var roofs: Texture2D
+		if is_instance_valid(world) and world.is_inside_tree() and "district" in world:
+			roofs = world.district.cover.texture
+		_impacts.configure(rain_rate,_weather_detail,dark,roofs)
+	if climate.storm > .01 and not _storm:
+		_storm = StormEffects.new()
+		add_child(_storm)
+	if _storm:
+		_storm.configure(climate.storm,_weather_detail)
+	_update_atmosphere(0.0)
 
 func _sync_beams(stage: Node, forward_fog: bool) -> void:
-	_sync_mist(stage.in_city and forward_fog)
+	var outdoors: bool = stage.in_city or _geographic_horizon
+	_sync_mist(outdoors and forward_fog)
 	# Use native scattering where available. Otherwise integrate over a short
 	# headlight volume. Visibility follows the actual light, including manual L.
-	var use_slices: bool = stage.in_city and not forward_fog and stage.menu.state.weather_fx > 0
-	var active := use_slices and dark
-	if use_slices and _beam_nodes.is_empty() and (dark or RenderingServer.get_current_rendering_method() == "forward_plus"):
+	var use_slices: bool = outdoors and not forward_fog and stage.menu.state.weather_fx > 0
+	var active := use_slices and (dark or climate.mist > .4)
+	if use_slices and _beam_nodes.is_empty() and (dark or climate.mist > .4 or RenderingServer.get_current_rendering_method() == "forward_plus"):
 		_beam_volume.shader = preload("beam_volume.gdshader")
 		# Overlapping soft sections with denser spacing near the light.
 		# Ordinary depth testing handles occlusion without a screen copy.
@@ -292,7 +348,7 @@ func _sync_beams(stage: Node, forward_fog: bool) -> void:
 			beam.add_child(volume)
 			_beam_nodes.append(volume)
 	if active:
-		_beam_volume.set_shader_parameter("scattering",lerpf(0.045,0.15,rain_rate))
+		_beam_volume.set_shader_parameter("scattering",lerpf(0.045,0.15,rain_rate)+.16*climate.mist)
 	for volume in _beam_nodes:
 		volume.visible = active
 
@@ -312,16 +368,18 @@ func sync_driving_stage(stage: Node) -> void:
 	dark = stage.night_active
 	wetness = stage.road_water
 	rain_rate = stage.current_rain()
+	_stage_rain = stage.get_node("Rain")
 	stage.view.rain_rate = rain_rate
-	env.fog_enabled = stage.in_city
-	# Apply immediately, including while the settings menu pauses the world.
-	env.fog_depth_end = lerpf(145.0,87.0,rain_rate)
-	env.fog_depth_curve = lerpf(1.35,1.08,rain_rate)
-	env.fog_aerial_perspective = lerpf(0.30,0.52,rain_rate)
+	if _terrain != stage.tomsk:
+		_terrain = stage.tomsk
+		_mist_anchor = Vector3.INF
+	env.fog_enabled = stage.in_city or _geographic_horizon or climate.mist > .35
+	_weather_detail = stage.menu.state.weather_fx
 	# Settings applies weather before LightingQuality updates the environment.
 	var use_forward := RenderingServer.get_current_rendering_method() == "forward_plus"
-	_optics = stage.in_city and use_forward and stage.menu.state.weather_fx > 0
+	_optics = (stage.in_city or _geographic_horizon) and use_forward and stage.menu.state.weather_fx > 0
 	_shafts = use_forward and stage.menu.state.weather_fx == 2
+	_sync_visibility()
 	if _glare: _glare_material.set_shader_parameter("shafts",_shafts)
 	_sync_beams(stage,use_forward and bool(stage.menu.state.get("fog",0)))
 	if _stage_bound and use_forward:
@@ -329,10 +387,10 @@ func sync_driving_stage(stage: Node) -> void:
 		# from illumination so road exposure stays stable with fog disabled.
 		sun.light_volumetric_fog_energy = lerpf(1.6, 2.8, rain_rate)
 		for beam: SpotLight3D in vehicle_view.beams:
-			beam.light_volumetric_fog_energy = lerpf(1.25, 3.65, rain_rate) if stage.in_city else 1.0
+			beam.light_volumetric_fog_energy = lerpf(1.25, 3.65, rain_rate) if env.fog_enabled else 1.0
 		if stage.in_city:
 			for lamp in stage.city.district.lanterns:
-				lamp.light_volumetric_fog_energy = lerpf(1.0,2.1,rain_rate)
+				lamp.light_volumetric_fog_energy = lerpf(1.0,2.1,rain_rate)+1.2*climate.mist
 	if stage.in_city:
 		if world.district.density != stage.menu.state.city_density:
 			world.set_density(stage.menu.state.city_density)
@@ -464,7 +522,7 @@ func allowed_values(key: String) -> Array:
 		"shadow": return [0,1024,2048,4096]
 		"cascades": return [1,2,4]
 		"time": return [0,1,2,3,4]
-		"weather": return [0,1,2,3]
+		"weather": return range(Weather.LABELS.size())
 		"rtgi_quality","rt_shadow_quality","rt_reflection_quality": return [0,1,2]
 		"ssao_quality","ssr_quality","shadow_softness": return [0,1,2]
 		"density","detail","quality","finish": return [0,1,2]
@@ -522,8 +580,9 @@ func apply_settings(request: Dictionary) -> Dictionary:
 	if not is_instance_valid(world_environment): return rejected
 	if old_weather != state.weather or rain_module == null:
 		_dry_tick = 0.0
-		wetness = ROAD_WATER[state.weather]
-		rain_rate = RAIN_RATE[state.weather]
+		var rates := Weather.rates(state.weather)
+		wetness = rates.y
+		rain_rate = rates.x
 	if old_time != state.time:
 		_phase = 0.0
 		_light_tick = 0.0
@@ -666,8 +725,12 @@ func _apply_vehicle_finish() -> void:
 
 func _update_weather() -> void:
 	if env == null: return
+	climate.sample(state.weather)
+	_weather_detail = state.quality if state.effects else 0
 	dark = state.time == 1 or state.time in [2,3] or (state.time == 4 and _phase >= .20 and _phase < .80)
 	_update_light()
+	_sync_visibility()
+	_sync_mist(env.volumetric_fog_enabled)
 	if is_instance_valid(world):
 		if world.has_method("set_weather_state"):
 			world.set_weather_state(dark,rain_rate,wetness,state.quality)
@@ -697,19 +760,19 @@ func _update_light() -> void:
 	sun.rotation = _day_rotation.lerp(low_sun,evening).lerp(moon_rot,moon)
 	var warm := Color("ffbe91") if morning else Color("ff8545")
 	var twilight := Color("9096c3") if morning else Color("aa7d9e")
-	var direct := _day_color.lerp(warm,evening).lerp(Color("d4e4ff"),rain_rate)
+	var direct := _day_color.lerp(warm,evening).lerp(Color("d4e4ff"),climate.cloud)
 	sun.light_color = direct.lerp(Color("99bcff"),moon)
-	sun.light_energy = lerpf(lerpf(_day_energy,1.10,evening),0.23,moon)*(1.0-0.84*rain_rate)
-	var diffuse := _ambient.lerp(twilight,evening).lerp(Color("b2c2d4"),rain_rate*(1.0-0.5*evening))
+	sun.light_energy = lerpf(lerpf(_day_energy,1.10,evening),0.23,moon)*(1.0-0.84*climate.cloud)
+	var diffuse := _ambient.lerp(twilight,evening).lerp(Color("b2c2d4"),climate.cloud*(1.0-0.5*evening))
 	env.ambient_light_color = diffuse.lerp(Color("68789b"),moon)
-	env.ambient_light_energy = lerpf(lerpf(_ambient_energy,.44,evening)+rain_rate*.11,.29,moon)
+	env.ambient_light_energy = lerpf(lerpf(_ambient_energy,.44,evening)+climate.cloud*.11,.29,moon)
 	env.ambient_light_sky_contribution = lerpf(lerpf(_sky_mix,.40,evening),.32,moon)
 	_vehicle_night.apply(diffuse,lamps,rain_rate,dark)
 	if env.volumetric_fog_enabled:
 		env.volumetric_fog_density = 0.00022+0.00055*evening+0.0032*rain_rate
 		env.volumetric_fog_albedo = Color("e4edff").lerp(twilight,.24*evening)
 	sky.set_shader_parameter("night",dark)
-	sky.set_shader_parameter("cloud_cover",rain_rate)
+	sky.set_shader_parameter("cloud_cover",climate.cloud)
 	sky.set_shader_parameter("detail",state.quality)
 	sky.set_shader_parameter("morning",morning)
 	sky.set_shader_parameter("twilight",evening*(1.0-moon))
@@ -826,11 +889,31 @@ func _adaptive(dt: float) -> void:
 		_apply_scale(minf(state.scale,_scale_actual+.05));_reset_sampler()
 
 func _update_atmosphere(dt: float) -> void:
-	_gust = move_toward(_gust, rain_rate, dt * 0.4)
+	if _road_mist and _road_mist.visible: _place_mist()
+	_wind_time += dt
+	var pulse := .84 + .11*sin(_wind_time*1.35) + .05*sin(_wind_time*3.1)
+	_gust = move_toward(_gust, climate.wind*pulse, dt * 0.4)
+	if _storm and climate.storm > .01:
+		var inside := cabin_view
+		if _stage_bound:
+			var stage := get_parent()
+			inside = stage.camera_mode == stage.rig.CABIN and stage._driving()
+		_storm.advance(dt,get_viewport().get_camera_3d(),inside)
+	if rain_rate > 0.0:
+		# Integrate the offset. Multiplying elapsed time by a changing gust
+		# would teleport every raindrop whenever the wind changes.
+		var speed := Vector2(.94,.34)*(1.0+5.2*_gust+2.3*climate.storm)
+		var fall_speed := lerpf(6.0,14.0,smoothstep(.04,.48,rain_rate))
+		_fall_distance += fall_speed*dt
+		_drift += speed*dt
+		var drops: Node = _stage_rain if _stage_bound else rain_module
+		if drops and drops._fall:
+			var material: ShaderMaterial = drops._fall.material_override
+			material.set_shader_parameter("drift",Vector4(_drift.x,_drift.y,speed.x,speed.y))
+			material.set_shader_parameter("descent",Vector2(_fall_distance,fall_speed))
 	_wind = fposmod(_wind + dt * (0.0015 + _gust * 0.002), 1.0)
 	RenderingServer.global_shader_parameter_set(&"riverside_wind", _wind)
-	# Wind moves continuously. Gust and sun are constant between weather
-	# transitions unless the day cycle is running. Keep exact float changes.
+	# Keep global shader writes out of the steady, calm path.
 	if _gust != _sent_gust:
 		RenderingServer.global_shader_parameter_set(&"riverside_gust", _gust)
 		_sent_gust = _gust
@@ -838,7 +921,7 @@ func _update_atmosphere(dt: float) -> void:
 	# Night updates the same sky during the cycle. Fade out the projection
 	# before the directional light switches from the sun to the moon.
 	var moon := clampf(float(sky.get_shader_parameter("moon_weight")),0.0,1.0)
-	var shade := 0.24 * smoothstep(0.10,0.40,direction.y) * (1.0-moon) * (1.0-rain_rate)
+	var shade := 0.24 * smoothstep(0.10,0.40,direction.y) * (1.0-moon) * (1.0-climate.cloud)
 	var sunlight := Vector4(direction.x,direction.y,direction.z,shade)
 	if sunlight != _sent_sun:
 		RenderingServer.global_shader_parameter_set(&"riverside_sun", sunlight)
@@ -854,14 +937,19 @@ func _update_atmosphere(dt: float) -> void:
 	if key == _atmosphere_key: return
 	_atmosphere_key = key
 	if is_instance_valid(world) and "district" in world and is_instance_valid(world.district):
-		world.district.skyline.material.set_shader_parameter("cycle",Vector3(dusk,moon,rain_rate))
-	var warm := dusk * (1.0 - rain_rate)
+		world.district.skyline.material.set_shader_parameter("cycle",Vector3(dusk,moon,climate.cloud))
+	var warm := dusk * (1.0 - climate.cloud)
 	if env.volumetric_fog_enabled:
 		env.volumetric_fog_anisotropy = lerpf(0.38,0.26,rain_rate)
 		env.volumetric_fog_temporal_reprojection_amount = lerpf(0.72,0.55,rain_rate)
 	var haze := Color("f6c6ab") if morning else Color("ef9e79")
 	env.fog_light_color = Color("b0c8db").lerp(haze,warm).lerp(Color("445475"),moon)
-	env.fog_light_energy = lerpf(0.78,0.18+0.12*rain_rate,moon)
+	var fog := climate.mist
+	var bank := Color("c3cfda").lerp(haze,.32*dusk).lerp(Color("526489"),moon)
+	env.fog_light_color = env.fog_light_color.lerp(bank,fog)
+	env.fog_light_energy = lerpf(.78-.24*climate.cloud,.18+.12*rain_rate,moon)
+	var tint := env.fog_light_color.srgb_to_linear() * env.fog_light_energy
+	RenderingServer.global_shader_parameter_set(&"weather_air",Vector4(tint.r,tint.g,tint.b,fog))
 	# Reserve highlight range for overlapping beams on pale receivers.
 	env.tonemap_white = lerpf(4.8,16.0,moon)
 	# Keep manual exposure independent. Native metering remains per viewport.
@@ -873,13 +961,14 @@ func _update_atmosphere(dt: float) -> void:
 		_meter.auto_exposure_scale = 0.245 - 0.045*warm - 0.055*moon
 	if env.adjustment_enabled:
 		env.adjustment_contrast = lerpf(1.025 + 0.035*warm,1.0,moon)
-		env.adjustment_saturation = 1.0 - 0.08*warm - 0.10*rain_rate
+		env.adjustment_saturation = 1.0 - 0.08*warm - 0.10*rain_rate - .15*fog
 	env.fog_sun_scatter = warm * 0.32
-	env.fog_density = (lerpf(0.19,0.46,rain_rate) + 0.10*warm) * (0.58 if env.volumetric_fog_enabled else 1.0)
+	var base := (lerpf(.19,.46,rain_rate) + .10*warm) * (.58 if env.volumetric_fog_enabled else 1.0)
+	env.fog_density = lerpf(base,.985,pow(fog,1.18))
 
 func _update_glare(direction: Vector3, moon: float, dusk: float) -> void:
 	var cam := get_viewport().get_camera_3d()
-	var active := _optics and moon < 0.08 and rain_rate < 1.0 and is_instance_valid(cam)
+	var active := _optics and moon < 0.08 and climate.cloud < .90 and climate.mist < .8 and is_instance_valid(cam)
 	if active:
 		active = cam.is_position_in_frustum(cam.global_position + direction * 10.0)
 	if not active:
@@ -909,7 +998,7 @@ func _update_glare(direction: Vector3, moon: float, dusk: float) -> void:
 		_glare_material.set_shader_parameter("eye",eye)
 		_glare_eye = eye
 	var tint := Vector3(1.0,0.86,0.65).lerp(Vector3(1.0,0.43,0.16),dusk)
-	tint = tint * (1.0-rain_rate) * (1.0-smoothstep(0.0,0.08,moon))
+	tint = tint * (1.0-climate.cloud) * (1.0-climate.mist) * (1.0-smoothstep(0.0,0.08,moon))
 	if tint != _glare_tint:
 		_glare_material.set_shader_parameter("tint",tint)
 		_glare_tint = tint
@@ -936,12 +1025,13 @@ func _process(dt: float) -> void:
 		# Sub-percent wetness change: throttle presentation and material changes
 		# to avoid updating all city batches on every render frame.
 		if _dry_tick>=1.0:
-			wetness=maxf(0.0,wetness-_dry_tick*ROAD_WATER[1]/DRY_SECONDS)
+			wetness=maxf(0.0,wetness-_dry_tick*Weather.rates(Weather.WET).y/DRY_SECONDS)
 			_dry_tick=0.0
 			if is_instance_valid(world) and world.has_method("set_weather_state"):
 				world.set_weather_state(dark,rain_rate,wetness,state.quality)
 			if is_instance_valid(vehicle) and vehicle.has_method("set_road_wetness"):vehicle.set_road_wetness(wetness)
 			if is_instance_valid(vehicle_view) and "paint" in vehicle_view:vehicle_view.paint.set_shader_parameter("wetness",wetness)
+			_sync_visibility()
 			if rain_module: rain_module.set_wetness(wetness if state.effects else 0.0)
 	_update_probe(dt)
 	_adaptive(dt)
@@ -964,6 +1054,8 @@ func load_settings() -> Error:
 	return OK
 
 func _exit_tree() -> void:
+	for key in [&"weather_air",&"weather_surface",&"weather_flash"]:
+		RenderingServer.global_shader_parameter_set(key,Vector4.ZERO)
 	# Another world may own the global uniforms before this node re-enters.
 	_sent_gust = INF
 	_sent_sun = Vector4.INF

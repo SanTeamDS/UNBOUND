@@ -1,0 +1,63 @@
+{
+  "both_sides_endpoint_regression": 60,
+  "verified_triangles": 2888,
+  "verified_sectors": 18,
+  "covered_area_m2": 6268.864,
+  "max_height_error_m": 5e-06,
+  "witnesses": 680,
+  "reason_counts": {
+    "outside_source_width": 549,
+    "existing_skin_within_3cm": 17,
+    "existing_skin_within_2mm": 58,
+    "outside_city_boundary": 56
+  },
+  "max_in_scope_distance_to_existing_skin_m": 0.02002,
+  "largest_sector_examples": [
+    [
+      981.7,
+      1142,
+      [
+        1579.7070700260417,
+        77.09399668375652,
+        3590.7679854391267
+      ]
+    ],
+    [
+      885.5,
+      694,
+      [
+        -2506.5327879654947,
+        25.17318852742513,
+        -1858.8714442890632
+      ]
+    ],
+    [
+      759.4,
+      661,
+      [
+        614.832852674764,
+        63.059478759765625,
+        -2483.9108323098967
+      ]
+    ],
+    [
+      742.1,
+      1064,
+      [
+        2257.405235919596,
+        59.030584971110024,
+        2627.6859084127595
+      ]
+    ],
+    [
+      463.9,
+      621,
+      [
+        667.8325176171875,
+        84.09208424886067,
+        -2779.0972947122405
+      ]
+    ]
+  ],
+  "source_side_orientation_test": "passed"
+}

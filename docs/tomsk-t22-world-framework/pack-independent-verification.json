@@ -1,0 +1,13 @@
+{
+  "city_tiles": 838,
+  "triangles": 3569065,
+  "decode_sample_points": 33985,
+  "misses": 0,
+  "overlaps": 0,
+  "decoded_total_area_m2": 176800833.60993174,
+  "absolute_tile_area_error_m2": 27.608785198881414,
+  "city_area_m2": 176800856.68528962,
+  "source_rows": 48202,
+  "fixtures": 39,
+  "precision_note": "float32 local tile coordinates, random interior samples; vector partition QA separately checks every exact polygon union"
+}

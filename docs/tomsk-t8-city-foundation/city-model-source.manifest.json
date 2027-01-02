@@ -1,0 +1,8 @@
+{
+  "source": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:100];(\n nwr[\"natural\"~\"^(tree|tree_row)$\"](56.378,84.826,56.572,85.152);\n nwr[\"amenity\"~\"^(bench|shelter|waste_basket|waste_disposal|bus_station|bicycle_parking|drinking_water|fountain)$\"](56.378,84.826,56.572,85.152);\n nwr[\"highway\"~\"^(street_lamp|bus_stop|traffic_signals|traffic_sign|crossing)$\"](56.378,84.826,56.572,85.152);\n nwr[\"public_transport\"~\"^(platform|stop_position)$\"](56.378,84.826,56.572,85.152);\n nwr[\"barrier\"~\"^(bollard|fence|hedge|guard_rail|gate)$\"](56.378,84.826,56.572,85.152);\n nwr[\"leisure\"~\"^(playground|picnic_table)$\"](56.378,84.826,56.572,85.152);\n);out geom;",
+  "timestamp": "2027-01-01T17:00:05Z",
+  "raw_sha256": "493cd3e165588465963771fea9f1e14f8a824df56343a1f29baf3a1607a78367",
+  "elements": 14055,
+  "license": "OpenStreetMap contributors, ODbL 1.0"
+}

@@ -1,4 +1,4 @@
-extends "res://tests/integration/NativeSeatCabinR4PoseDriver.gd"
+extends "res://game/interaction/vehicle_seat_pose.gd"
 ## Test-only passive witness for the last posed frame before the real handoff.
 var last_root:=Vector3.INF
 var last_camera:=Transform3D.IDENTITY

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "mapped_anchors": 10697,
+  "mapped_by_kind": {
+    "crossing": 1179,
+    "bench": 972,
+    "gate": 1278,
+    "bicycle_parking": 92,
+    "drinking_water": 200,
+    "waste_disposal": 419,
+    "bus_stop": 562,
+    "traffic_signals": 211,
+    "tree": 289,
+    "transport_stop_position": 631,
+    "transport_platform": 18,
+    "street_lamp": 40,
+    "waste_basket": 122,
+    "fountain": 20,
+    "playground": 648,
+    "bollard": 81,
+    "shelter": 26,
+    "picnic_table": 1,
+    "fence": 3596,
+    "hedge": 127,
+    "tree_row": 173,
+    "guard_rail": 11,
+    "bus_station": 1
+  },
+  "proposed_anchors": 107789,
+  "proposed_by_kind": {
+    "tree": 87917,
+    "shrub": 13210,
+    "park_tree": 1090,
+    "bench": 797,
+    "street_lamp": 4775
+  },
+  "sectors": 735,
+  "total_anchors": 118486,
+  "mapped_need_support_review": {},
+  "excluded": {
+    "outside_city": 3439,
+    "rejected_proposal_on_mapped_surface": 81
+  },
+  "unresolved_geometry": [],
+  "input_sha256": {
+    "docs\\tomsk-t8-city-foundation\\city-model-source.osm.json.gz": "e98fa08e843a7fa85cda635f39930f4ac2d7313334b6bf356701dfd6ffff0680",
+    "docs\\tomsk-t5\\roads.osm.json.gz": "991a66f5b92caf903989bc1f1ff8e8c77a6a3cd9648ee962a5e35e5885b3e2b8",
+    "build\\tomsk_t7_urban\\urban-osm.json.gz": "ae356d99153fcc04491d75c6623561491d8da6efde787ad3f4b757d89b6fbd8f",
+    "docs\\tomsk-t8-city-foundation\\city-landcover.osm.json.gz": "5d6fe910f4a26a47c3e91d398fadbe2a59e6314cd468caaeb3ab6d0e46aea4c6",
+    "docs\\tomsk-t8-city-foundation\\TomskT7CityLandcover.png": "37d6ff697d9e1e1e19adade0c69cbd1f27ff9826051e34a5e8f2077d14a041f0",
+    "build\\tomsk_t7_patch_world\\patch-district-opt\\TomskT7Terrain.json": "fb0c77fcb132306df1c7f74fa73bf38759c05eebfa980b6bb1619cea1d0bb4a3",
+    "build\\tomsk_t5_prep\\graph\\edges.json.gz": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "build\\tomsk_t5_prep\\graph\\source-way-tags.json.gz": "cde5631561ec0402e839f7129e4431cc5e6d3b73d30e1b2cea8f24ea77784526",
+    "docs\\tomsk-t6\\buildings-t6-integrated.odbl.json.gz": "694ea1ce84ea5d8386c2dbb64f509a4d4128884981af5470f8e6b1dceb8982f5",
+    "docs\\tomsk-t8-city-foundation\\TomskT8CitySurfaces.png": "9ba399abac1bbd88eaed4fa8da34a551c22c14ed3a8e6f825f301152b378b099"
+  },
+  "anchor_sha256": "05ed6882cdf91eafda7e0a52e90ca65c27dda07be850d78bb7e234ca0bda6699",
+  "coverage_existing": {
+    "buildings": {
+      "grid_sectors": 1720,
+      "selected_city_area_km2": 176.800855,
+      "city_intersecting_cells": 838,
+      "city_cells_with_owner_payload": 626,
+      "city_cells_without_owner_payload": 212,
+      "building_owner_payloads": 626,
+      "actual_query_cells_with_references": 634,
+      "footprint_union_km2": 13.308855197179549,
+      "mapped_land_footprint_coverage_pct": 7.527596612392512,
+      "t4_selected_valid_features": 36699,
+      "t4_emitted": 36600,
+      "t6_runtime_osm_records": 36574,
+      "t7_runtime_records": 36575,
+      "limitations": "Grid owner counts are not true real-world building census; source selected area versus runtime and quarantined/consumed geometry differ. A city cell without owner payload may still have building CSR references due cross-owner geometry, or may simply be unbuilt."
+    },
+    "roads": {
+      "edges": 39286,
+      "public_candidates": 37341,
+      "strict_candidates": 37043,
+      "source_length_m": 2174458.7232,
+      "structure_counts": {
+        "at_grade": 38970,
+        "bridge_unknown": 52,
+        "area_not_line": 44,
+        "covered_unknown": 145,
+        "building_passage_unknown": 7,
+        "tunnel_unknown": 32,
+        "explicit_layer_unknown": 27,
+        "ford_unknown": 9
+      },
+      "public_structure_counts": {
+        "at_grade": 37104,
+        "bridge_unknown": 49,
+        "covered_unknown": 121,
+        "building_passage_unknown": 5,
+        "tunnel_unknown": 26,
+        "explicit_layer_unknown": 27,
+        "ford_unknown": 9
+      },
+      "width_sources": {
+        "estimated_from_osm_lanes": 6968,
+        "estimated_from_class": 32121,
+        "width": 197
+      },
+      "overlay_blocked_motor_count": 75,
+      "explicit_bridge_candidate_unresolved_count": 49,
+      "width_candidate_m": {
+        "n": 39286,
+        "p50": 4.0,
+        "p95": 7.0,
+        "p99": 13.0,
+        "max": 22.75
+      }
+    },
+    "road_coverage": {
+      "center_probes": 361865,
+      "center_no_skin": 31,
+      "center_motor_skin": 321567,
+      "center_pedestrian_skin": 0,
+      "center_review_skin": 40267,
+      "center_dry_inside_missing_skin": 3,
+      "center_no_physical_support": 19,
+      "center_residual_gt35mm": 0,
+      "center_outside_city": 0,
+      "center_inland_wet": 28,
+      "lateral_40pct_probes": 723730,
+      "lateral_40pct_no_skin": 929,
+      "lateral_40pct_motor_skin": 643637,
+      "lateral_40pct_pedestrian_skin": 0,
+      "lateral_40pct_review_skin": 79164,
+      "lateral_40pct_dry_inside_missing_skin": 687,
+      "lateral_40pct_no_physical_support": 40,
+      "lateral_40pct_residual_gt35mm": 0,
+      "lateral_40pct_outside_city": 129,
+      "lateral_40pct_inland_wet": 113
+    },
+    "walk": {
+      "edges": 23423,
+      "old_allowed": 21469,
+      "strict_allowed": 20939,
+      "old_newly_blocked": 530,
+      "old_newly_blocked_overlay": 12,
+      "reasons": {
+        "major_road_shared_node_without_crossing_evidence": 228,
+        "stairs_or_elevator_unverified": 866,
+        "source_building_conflict": 470,
+        "unmarked_or_conflicting_crossing_review": 148,
+        "source_grade_unresolved": 125,
+        "structure_unverified:explicit_layer_unknown": 26,
+        "source_water_conflict": 43,
+        "structure_unverified:bridge_unknown": 104,
+        "access_not_public": 554,
+        "no_public_foot_arc": 549,
+        "structure_unverified:area_not_line": 277,
+        "structure_unverified:tunnel_unknown": 25,
+        "T6_semantic_clearance_uncertified": 73,
+        "endpoint_barrier_access_review": 72,
+        "structure_unverified:covered_unknown": 61,
+        "structure_unverified:building_passage_unknown": 5,
+        "structure_unverified:ford_unknown": 4,
+        "structure_unverified:elevator_unknown": 9
+      },
+      "old_newly_blocked_reasons": {
+        "major_road_shared_node_without_crossing_evidence": 219,
+        "unmarked_or_conflicting_crossing_review": 148,
+        "source_grade_unresolved": 104,
+        "endpoint_barrier_access_review": 60,
+        "T6_semantic_clearance_uncertified": 12,
+        "source_water_conflict": 3
+      }
+    },
+    "landcover_source_polygons": {
+      "2": 160,
+      "1": 2330,
+      "0": 1038
+    },
+    "landcover_rendered_area_m2": [
+      12442001.2,
+      38865695.6,
+      1157939.7
+    ]
+  },
+  "policy": "Stable OSM type+id and deterministic grid proposal IDs; no models, no collisions, no automatic route approval. Explicit source provenance and proposed sites separated. No extrapolation onto unknown bare land; proposed tree anchors limited to green polygons; lamps only explicit lit=yes corridors; benches only public footways in mapped parks; clearance checks applied."
+}

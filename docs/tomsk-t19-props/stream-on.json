@@ -1,0 +1,29 @@
+{
+  "errors": 0,
+  "views": [
+    {
+      "active": 18,
+      "far": 4,
+      "instances": 9,
+      "near": 5
+    },
+    {
+      "active": 13,
+      "far": 9,
+      "instances": 16,
+      "near": 7
+    },
+    {
+      "active": 14,
+      "far": 12,
+      "instances": 17,
+      "near": 5
+    },
+    {
+      "active": 8,
+      "far": 8,
+      "instances": 11,
+      "near": 3
+    }
+  ]
+}

@@ -55,6 +55,22 @@ func _initialize() -> void:
 			var difference := wheels[0].omega - wheels[1].omega
 			assert(is_equal_approx(common, dt * (1000 - brake) / (3 + inertia)))
 			assert(is_equal_approx(difference, dt * (400 - brake) / 1.5))
+	# Substep clutch impulses dissipate relative motion, preserve the
+	# mean speed and replace (rather than stack with) the brake estimate.
+	for direction in [-1, 1]:
+		for i in 2:
+			var w := wheels[i]
+			w.omega = 40.0 + direction * (2 * i - 1) * 2.0
+			w.longitudinal = w.omega * w.rest.y
+			w.brake_request_nm = 0.0
+			w.diff_nm = (2 * i - 1) * 30.0
+			w.axle_torque_nm = w.diff_nm
+		Allocator.integrate_pair(wheels[0], wheels[1], 1.0/720, 1.5, 0, false, 50.0, true)
+		assert(is_equal_approx(wheels[0].omega + wheels[1].omega, 80.0))
+		var gap := (wheels[1].omega - wheels[0].omega) * float(direction)
+		assert(gap > 0 and gap < 4.0)
+		assert(is_equal_approx(wheels[0].diff_nm * direction, 50.0))
+		assert(is_zero_approx(wheels[0].axle_torque_nm + wheels[1].axle_torque_nm))
 	hub.free()
 	print("Driver response PASS")
 	quit()

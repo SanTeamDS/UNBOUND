@@ -4,6 +4,8 @@ extends Node3D
 const CHASSIS = preload("res://vehicles/unbound/core/Sport.tscn")
 const ADAPTER = preload("res://game/interaction/VehicleAdapter.gd")
 const VIEW = preload("res://vehicles/unbound/view/VehicleView.gd")
+const QUIET_TICKS := 60
+const LEVEL_NORMAL_Y := 0.99999
 
 ## Parking profiles only. Steering positions are from the respective GLB nodes,
 ## in vehicle-local metres. Neither shell has an articulated door or validated
@@ -23,41 +25,94 @@ const PROFILES := {
 var cars: Dictionary = {}
 var _profiles := PROFILES
 var _wetness := -1.0
-var _settled: Dictionary[String, int] = {}
+var _rest: Dictionary[String, RestState] = {}
+var _support_ray := PhysicsRayQueryParameters3D.create(Vector3.ZERO, Vector3.ZERO, ADAPTER.SUPPORT_LAYER)
+
+class RestState:
+	var quiet_ticks := 0
+	var next_wheel := 0
+	var support_ids := PackedInt64Array([0, 0, 0, 0])
+	var support_poses: Array[Transform3D] = [Transform3D.IDENTITY, Transform3D.IDENTITY, Transform3D.IDENTITY, Transform3D.IDENTITY]
 
 # The suspension applies forces every tick, preventing automatic sleep.
-# Only rest on the permanent, level parking slab after a full quiet second.
+# Require a quiet second on the same level, stationary support at each wheel.
 # Keep the dynamic collider in Jolt so any contact impulse can wake it.
 func _physics_process(_dt: float) -> void:
 	for model: String in cars:
 		var adapter = cars[model]
 		var body: RigidBody3D = adapter.body
-		if adapter.is_occupied():
-			if body.sleeping: body.sleeping = false
-			_settled[model] = 0
-			continue
+		var rest := _rest[model]
+		if body.sleeping and not adapter.is_occupied() and body.pending_reset == null:
+			# Suspension probes stop when asleep. Recheck one contact per tick
+			# so ray-only support can disappear without stranding a chassis.
+			var index := rest.next_wheel
+			if rest.quiet_ticks == QUIET_TICKS and _wheel_support_matches(body.wheels[index], rest, index, false) \
+					and _support_still_present(body.wheels[index]):
+				rest.next_wheel = (index + 1) % 4
+				continue
 		if body.sleeping:
+			body.sleeping = false
+		if body.can_sleep:
+			body.can_sleep = false
+		if rest.quiet_ticks == QUIET_TICKS:
+			rest.quiet_ticks = 0
+		if adapter.is_occupied() or body.pending_reset != null or not _at_rest(body):
+			rest.quiet_ticks = 0
 			continue
-		if not _at_rest(body, _profiles[model].bay):
-			_settled[model] = 0
+		if not _all_wheel_supports_match(body.wheels, rest):
+			rest.quiet_ticks = 0
 			continue
-		var ticks: int = _settled.get(model, 0) + 1
-		_settled[model] = ticks
-		if ticks >= 60:
-			_settled[model] = 0
-			body.sleeping = true
+		rest.quiet_ticks += 1
+		if rest.quiet_ticks != QUIET_TICKS:
+			continue
+		if not body.wheels.all(_support_still_present):
+			rest.quiet_ticks = 0
+			continue
+		rest.next_wheel = 0
+		body.can_sleep = true
+		body.sleeping = true
 
-func _at_rest(body: RigidBody3D, bay: Vector3) -> bool:
-	if body.position.distance_squared_to(bay) > 0.09 or body.global_basis.y.y < 0.999:
+func _at_rest(body: RigidBody3D) -> bool:
+	if body.global_basis.y.y < 0.999:
 		return false
 	if body.linear_velocity.length_squared() > 0.000001 or body.angular_velocity.length_squared() > 0.000001:
 		return false
 	if body.wheels.size() != 4:
 		return false
 	for wheel in body.wheels:
-		if not wheel.grounded or wheel.normal.y < 0.999 or wheel.load_n <= 0.0:
+		if not wheel.grounded or wheel.normal.y < LEVEL_NORMAL_Y or wheel.load_n <= 0.0:
 			return false
 	return true
+
+func _all_wheel_supports_match(wheels: Array, rest: RestState) -> bool:
+	var record := rest.quiet_ticks == 0
+	for index in 4:
+		if not _wheel_support_matches(wheels[index], rest, index, record):
+			return false
+	return true
+
+func _wheel_support_matches(wheel, rest: RestState, index: int, record: bool) -> bool:
+	if not is_instance_id_valid(wheel.contact_collider_id):
+		return false
+	var support := instance_from_id(wheel.contact_collider_id) as StaticBody3D
+	if support == null or support.get_class() != "StaticBody3D" or not support.is_inside_tree() \
+			or support.is_queued_for_deletion() or (support.collision_layer & ADAPTER.SUPPORT_LAYER) == 0 \
+			or support.constant_linear_velocity != Vector3.ZERO or support.constant_angular_velocity != Vector3.ZERO:
+		return false
+	var pose := support.global_transform
+	if record:
+		rest.support_ids[index] = wheel.contact_collider_id
+		rest.support_poses[index] = pose
+		return true
+	return rest.support_ids[index] == wheel.contact_collider_id and rest.support_poses[index] == pose
+
+func _support_still_present(wheel) -> bool:
+	var point: Vector3 = wheel.contact_point
+	_support_ray.from = point + Vector3.UP * 0.02
+	_support_ray.to = point - Vector3.UP * 0.02
+	var hit := get_world_3d().direct_space_state.intersect_ray(_support_ray)
+	return not hit.is_empty() and hit.collider_id == wheel.contact_collider_id \
+		and hit.normal.y >= LEVEL_NORMAL_Y and absf(hit.position.y - point.y) <= 0.002
 
 func setup(rc12_physics := false, active_model := -1) -> void:
 	if active_model >= 0:
@@ -71,7 +126,7 @@ func setup(rc12_physics := false, active_model := -1) -> void:
 	for model: String in _profiles:
 		var body: RigidBody3D = CHASSIS.instantiate()
 		body.name = model
-		body.can_sleep = true
+		body.can_sleep = false
 		body.spec = _profiles[model].spec
 		if rc12_physics:
 			preload("res://vehicles/unbound/rc12/Comparison.gd").use_rc12(body)
@@ -98,6 +153,7 @@ func setup(rc12_physics := false, active_model := -1) -> void:
 		body.add_child(adapter)
 		adapter.bind(body, null, view)
 		cars[model] = adapter
+		_rest[model] = RestState.new()
 
 func _use_shadow_lod(shell: MeshInstance3D, mobile: bool, glass: StandardMaterial3D) -> void:
 	var caster := MeshInstance3D.new()
@@ -133,8 +189,8 @@ func _bay(model: String) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, _profiles[model].bay)
 
 func reset_cars() -> void:
-	_settled.clear()
 	for model: String in cars:
+		_rest[model].quiet_ticks = 0
 		cars[model].body.sleeping = false
 		cars[model].reset_at(global_transform * _bay(model))
 

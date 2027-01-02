@@ -1,0 +1,49 @@
+{
+  "main_promoted": true,
+  "T22_city_area_km2": 176.800857,
+  "T22_unknown_km2": 24.75201,
+  "T22_unknown_pct": 13.99994,
+  "T22_categories": 39,
+  "T22_source_rows": 48202,
+  "T22_fragments": 55950,
+  "T22_cells": 838,
+  "T22_pack_bytes": 52957574,
+  "T22_independent_probes": 33985,
+  "T22_misses": 0,
+  "T22_probe_overlaps": 0,
+  "T22_GIS_micro_gap_m2": 0.227,
+  "T22_GIS_overlap_m2": 1.597,
+  "T22_main_fixtures": 39,
+  "T23_edges": 52624,
+  "T23_supported_km": 765.148,
+  "T23_conditional_shared_km": 1386.832,
+  "T23_features": 7589,
+  "T23_review_proposals": 46,
+  "T23_pack_bytes": 16000636,
+  "T23_combined_qa_checks": 54407,
+  "T23_combined_qa_errors": 0,
+  "join_main": {
+    "checks": 365,
+    "failed": [],
+    "inside": 60,
+    "note": "co-location and query compatibility only; no topology joins or invented routes",
+    "outside": 0,
+    "road_like": 13,
+    "samples": 60,
+    "zone_categories": {
+      "pedestrian_surface": 38,
+      "road_surface": 13,
+      "rough_transport_surface": 9
+    }
+  },
+  "added_files": 13,
+  "backups": 3,
+  "other_main_edits_preserved": [
+    "game/audio_fx/CityAudioFX.gd",
+    "lab/Settings.gd"
+  ],
+  "visual_or_physics_changes": false,
+  "T22_optional_flag": "--tomsk-t22-zones",
+  "T23_auto_routing": false,
+  "public_release_changed": false
+}

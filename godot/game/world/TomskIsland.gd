@@ -23,6 +23,7 @@ var _coast_focus: Array = []
 var _query_offsets: Array[PackedInt32Array] = []
 var _query_refs: Array[PackedInt32Array] = []
 var _wet_rings_cache: Dictionary = {}
+var _shore_ring_index:RingIndex
 var _wet_memo: Dictionary = {}
 var _level_memo: Dictionary = {}
 var _coast_shape_cache: Dictionary = {}
@@ -79,9 +80,38 @@ func _rings(id:int)->Array:
 	if _wet_rings_cache.size()>=48:_wet_rings_cache.clear()
 	var result:=[]
 	for k in range(ISLAND.wet_tile_offsets[id],ISLAND.wet_tile_offsets[id+1]):
-		result.append([ISLAND.wet_roles[k],ISLAND.wet_points.slice(ISLAND.wet_ring_offsets[k],ISLAND.wet_ring_offsets[k+1])])
+		var ring:=ISLAND.wet_points.slice(ISLAND.wet_ring_offsets[k],ISLAND.wet_ring_offsets[k+1])
+		if ring.size()<3:continue
+		var lo:=ring[0];var hi:=ring[0]
+		for v:Vector2 in ring:
+			lo=lo.min(v);hi=hi.max(v)
+		result.append([ISLAND.wet_roles[k],ring,lo,hi])
 	_wet_rings_cache[id]=result
 	return result
+
+## Scalar float (64-bit) ray parity in query-local coordinates. The generic
+## Geometry2D polygon predicate accepts dry points centimetres outside some
+## large-coordinate river rings. A fixed micron tolerance on the actual edge
+## avoids that false wet/unsafe state without moving any mapped boundary.
+static func precise_ring_contains(point:Vector2,ring:PackedVector2Array)->bool:
+	var n:=ring.size()
+	if n<3:return false
+	var px:float=point.x;var pz:float=point.y
+	var ax:float=float(ring[n-1].x)-px;var az:float=float(ring[n-1].y)-pz
+	var inside:=false
+	for i in n:
+		var bx:float=float(ring[i].x)-px;var bz:float=float(ring[i].y)-pz
+		var ex:float=bx-ax;var ez:float=bz-az
+		var ll:float=ex*ex+ez*ez
+		if ll>1e-15:
+			var cross:float=ax*bz-az*bx
+			var dot:float=-(ax*ex+az*ez)
+			if cross*cross<=1e-12*ll and dot>=0.0 and dot<=ll:return true
+		if (az>0.0)!=(bz>0.0):
+			var x_at:float=ax+(bx-ax)*(-az)/(bz-az)
+			if x_at>0.0:inside=not inside
+		ax=bx;az=bz
+	return inside
 
 func water_contains(point: Vector3) -> bool:
 	var cell:=ext_cell(point)
@@ -91,7 +121,9 @@ func water_contains(point: Vector3) -> bool:
 	var id:=ext_id(cell)
 	var winding:=0
 	for item:Array in _rings(id):
-		if Geometry2D.is_point_in_polygon(loc,item[1]):winding += 1 if item[0]==0 else -1
+		var lo:Vector2=item[2];var hi:Vector2=item[3]
+		if loc.x<lo.x or loc.x>hi.x or loc.y<lo.y or loc.y>hi.y:continue
+		if precise_ring_contains(loc,item[1]):winding += 1 if item[0]==0 else -1
 	var wet:=winding>0
 	if _wet_memo.size()>=16:_wet_memo.clear()
 	_wet_memo[loc]=wet
@@ -161,7 +193,9 @@ func fall_reference(point:Vector3)->float:
 
 func water_height_at(point:Vector3)->float:
 	if water_contains(point):return _inland_water_height(point)
-	if outside(point) and not Geometry2D.is_point_in_polygon(Vector2(point.x,point.z),ISLAND.shore_ring):return SEA
+	if outside(point):
+		if _shore_ring_index==null:_shore_ring_index=RingIndex.new(ISLAND.shore_ring)
+		if not _shore_ring_index.contains(Vector2(point.x,point.z)):return SEA
 	return NAN
 
 func prepare_focus(foot: Vector3, vehicle: Vector3) -> void:
@@ -197,7 +231,7 @@ func prepare_focus(foot: Vector3, vehicle: Vector3) -> void:
 		var old:CollisionShape3D=_coast_support[cell]
 		_coast_shape_cache[cell]=old.shape
 		_coast_shape_order.append(cell)
-		var limit:=8 if OS.has_feature("mobile") else 16
+		var limit:=8 if (OS.has_feature("mobile") or RuntimeFlags.args().has("--tomsk-t7-mobile-budget")) else 16
 		while _coast_shape_order.size()>limit:_coast_shape_cache.erase(_coast_shape_order.pop_front())
 		_coast_body.remove_child(old);old.queue_free()
 		_coast_support.erase(cell)
@@ -228,7 +262,7 @@ func _mesh_chunks(verts:PackedVector3Array,offsets:PackedInt32Array,mat:Material
 			var view:=MeshInstance3D.new()
 			view.name="%s_%s_%s"%[label,gx,gz]
 			view.mesh=mesh
-			view.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow and not OS.has_feature("mobile") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			view.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow and not (OS.has_feature("mobile") or RuntimeFlags.args().has("--tomsk-t7-mobile-budget")) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(view)
 
 func _setup_water_and_coast()->void:

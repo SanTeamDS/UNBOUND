@@ -1,0 +1,15 @@
+{
+  "capture_frames": 0,
+  "capture_peak": 0.0,
+  "checks": {
+    "expected_flag": true,
+    "main_menu_entry": true,
+    "map_tomsk": true,
+    "no_audio_bus": true,
+    "no_ui_or_saved_keys": true,
+    "world": true
+  },
+  "failures": 0,
+  "phases": {},
+  "sample_rate": 44100.0
+}

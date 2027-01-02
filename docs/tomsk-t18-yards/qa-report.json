@@ -1,0 +1,70 @@
+{
+  "triangles": 147786,
+  "cells": 332,
+  "physical_geometry_added": 0,
+  "road_building_water_prior_area_overlap_over_0_00015_m2": 0,
+  "ground_max_height_error_m": 2.43e-05,
+  "wall_panel_anchors_checked": 14555,
+  "object_proposal_anchors_checked": 2529,
+  "fixtures_xyz": {
+    "asphalt": [
+      1049.973,
+      70.328,
+      -714.674
+    ],
+    "earth": [
+      -1217.069,
+      76.199,
+      1177.368
+    ],
+    "gatepost": [
+      -1684.019,
+      42.091,
+      116.168
+    ],
+    "gravel": [
+      1436.101,
+      73.34,
+      -517.102
+    ],
+    "paved": [
+      -2423.986,
+      21.511,
+      2608.243
+    ],
+    "pavers": [
+      -1746.902,
+      38.194,
+      -324.049
+    ],
+    "rubber": [
+      -926.401,
+      77.264,
+      1516.909
+    ],
+    "sand": [
+      -17.735,
+      46.764,
+      -891.757
+    ],
+    "wall_brick": [
+      -2193.859,
+      40.145,
+      326.015
+    ],
+    "wall_neutral": [
+      -1548.834,
+      75.327,
+      2314.231
+    ]
+  },
+  "headless": {
+    "off": [
+      "T18_YARDS_QA off failures=0"
+    ],
+    "on": [
+      "T18_YARDS_QA on cells=332 triangles=147786 failures=0"
+    ]
+  },
+  "sha256": "193d162d1c5cf99ce6ec290bfdf42edfdbcebfda8295b56eb2735385b0f78233"
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "name": "city",
+    "xz": [
+      -3170.9927,
+      -5280.956366666666
+    ],
+    "edge": 3166,
+    "height": 3.0,
+    "yaw": -1.0909554652745883,
+    "target": "w118791749",
+    "nearby": [
+      {
+        "id": "w118791749",
+        "distance": 41.2,
+        "type": "apartments",
+        "height": 30.0,
+        "mat": null,
+        "rgb": null,
+        "style": 2
+      },
+      {
+        "id": "w388396098",
+        "distance": 79.1,
+        "type": "detached",
+        "height": 3.0,
+        "mat": null,
+        "rgb": null,
+        "style": 1
+      },
+      {
+        "id": "w633152390",
+        "distance": 91.7,
+        "type": "detached",
+        "height": 6.0,
+        "mat": null,
+        "rgb": null,
+        "style": 1
+      }
+    ]
+  },
+  {
+    "name": "wood",
+    "xz": [
+      -3302.7968752537126,
+      567.6124520885132
+    ],
+    "edge": 7239,
+    "height": 3.0,
+    "yaw": 2.3279970079316104,
+    "target": "w110913257",
+    "nearby": [
+      {
+        "id": "w110913257",
+        "distance": 29.7,
+        "type": "house",
+        "height": 3.0,
+        "mat": "wood",
+        "rgb": null,
+        "style": 4
+      },
+      {
+        "id": "w356238758",
+        "distance": 55.2,
+        "type": "yes",
+        "height": 3.1,
+        "mat": null,
+        "rgb": null,
+        "style": 1
+      },
+      {
+        "id": "w355882537",
+        "distance": 79.2,
+        "type": "yes",
+        "height": 3.1,
+        "mat": null,
+        "rgb": null,
+        "style": 1
+      }
+    ]
+  },
+  {
+    "name": "mixed",
+    "xz": [
+      -2805.7832,
+      2166.9058
+    ],
+    "edge": 37151,
+    "height": 3.0,
+    "yaw": 0.21366131870448585,
+    "target": "w203554135",
+    "nearby": [
+      {
+        "id": "w203554135",
+        "distance": 44.3,
+        "type": "semidetached_house",
+        "height": 3.0,
+        "mat": "wood",
+        "rgb": null,
+        "style": 4
+      },
+      {
+        "id": "w105471504",
+        "distance": 57.9,
+        "type": "detached",
+        "height": 3.0,
+        "mat": null,
+        "rgb": null,
+        "style": 1
+      },
+      {
+        "id": "w203554128",
+        "distance": 78.1,
+        "type": "detached",
+        "height": 3.0,
+        "mat": null,
+        "rgb": null,
+        "style": 1
+      }
+    ]
+  },
+  {
+    "name": "rich",
+    "xz": [
+      -2283.54825,
+      1648.3575999999998
+    ],
+    "edge": 7959,
+    "height": 3.0,
+    "yaw": -2.842281007965753,
+    "target": "w159498829",
+    "nearby": [
+      {
+        "id": "w159498829",
+        "distance": 33.5,
+        "type": "government",
+        "height": 7.0,
+        "mat": null,
+        "rgb": null,
+        "style": 5
+      },
+      {
+        "id": "w39662669",
+        "distance": 37.2,
+        "type": "yes",
+        "height": 12.4,
+        "mat": null,
+        "rgb": null,
+        "style": 2
+      },
+      {
+        "id": "w39662580",
+        "distance": 65.0,
+        "type": "residential",
+        "height": 6.0,
+        "mat": null,
+        "rgb": null,
+        "style": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,1606 @@
+{
+  "scope": "12 OSM tunnel=building_passage ways already explicitly represented by T4 provisional apertures, no new geometry cut. Serialized actual T4 slab footprints/undersides and actual final T3/T5 terrain sampled. This is a geometric QA proposal, not measured width, universal navigability or Jolt validation.",
+  "source_hashes": {
+    "T4_integrated_DB": "8bdd042dca86000ac7a1f7120b3129354ceb81cda3593a150476481704ea8718",
+    "source_passages": "d8c5d92809c0da746ea0bfa9f0b759967f11ed2e9a23e1af782ca5dcffbb6ee2",
+    "terrain": {
+      "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+      "TomskBoundarySmooth.tres": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+      "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+      "TomskBridgeData.tres": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769"
+    }
+  },
+  "statistics": {
+    "mapped_passages": 12,
+    "centerline_pass": 12,
+    "80pct_width_pass": 12,
+    "total_samples": 3165,
+    "blocked": 0,
+    "insufficient_clearance": 0,
+    "unsupported": 0
+  },
+  "passages": [
+    {
+      "osm_way": "w93568645",
+      "source_tags": {
+        "covered": "yes",
+        "highway": "service",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 24.50164695712823,
+      "accepted_T4_policy_width_m": 3.8,
+      "accepted_T4_policy_clearance_m": 3.4,
+      "graph_edges": [
+        {
+          "edge_id": 6955,
+          "kind": "motor",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 4.0,
+          "motor_public_candidate": true,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -1.52,
+        1.52,
+        -0.95,
+        0.95
+      ],
+      "sample_count": 620,
+      "supported_dry_count": 620,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 3.5903811937680175,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2368.91225218226,
+              -1034.6508462947031
+            ],
+            [
+              -2364.7052914070196,
+              -1058.7886213505642
+            ],
+            [
+              -2364.3618891220544,
+              -1060.7589195185276
+            ],
+            [
+              -2368.105455641185,
+              -1061.4113838599612
+            ],
+            [
+              -2368.44885792615,
+              -1059.4410856919976
+            ],
+            [
+              -2372.6558187013907,
+              -1035.3033106361365
+            ],
+            [
+              -2372.999220986356,
+              -1033.3330124681731
+            ],
+            [
+              -2369.255654467225,
+              -1032.6805481267395
+            ],
+            [
+              -2368.91225218226,
+              -1034.6508462947031
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2365.1732372219108,
+              -1058.8701793932432
+            ],
+            [
+              -2367.980912111259,
+              -1059.3595276493184
+            ],
+            [
+              -2372.1878728864995,
+              -1035.2217525934575
+            ],
+            [
+              -2369.3801979971513,
+              -1034.7324043373824
+            ],
+            [
+              -2365.1732372219108,
+              -1058.8701793932432
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 2.8499999999999996,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -2370.7498325086935,
+          -1035.1733205390449
+        ],
+        "ground_y": 26.03801516283069,
+        "underside_y": 29.643,
+        "roof_clearance_m": 3.6049848371693116,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -2370.7498325086935,
+          26.23801516283069,
+          -1035.1733205390449
+        ],
+        "ray_to_xyz": [
+          -2370.7498325086935,
+          29.743000000000002,
+          -1035.1733205390449
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w107141385",
+      "source_tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "lit": "no",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 4.2452543360623025,
+      "accepted_T4_policy_width_m": 2.2,
+      "accepted_T4_policy_clearance_m": 2.55,
+      "graph_edges": [
+        {
+          "edge_id": 8425,
+          "kind": "walk",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 1.8,
+          "motor_public_candidate": false,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -0.8800000000000001,
+        0.8800000000000001,
+        -0.55,
+        0.55
+      ],
+      "sample_count": 115,
+      "supported_dry_count": 115,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 2.6730519669320003,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2421.318518791458,
+              -966.7981463755094
+            ],
+            [
+              -2425.563505504923,
+              -966.8458137685636
+            ],
+            [
+              -2427.563379424092,
+              -966.8682705587961
+            ],
+            [
+              -2427.5880818933474,
+              -964.6684092477102
+            ],
+            [
+              -2425.588207974178,
+              -964.6459524574777
+            ],
+            [
+              -2421.343221260713,
+              -964.5982850644235
+            ],
+            [
+              -2419.343347341544,
+              -964.575828274191
+            ],
+            [
+              -2419.3186448722886,
+              -966.775689585277
+            ],
+            [
+              -2421.318518791458,
+              -966.7981463755094
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2425.5665933135797,
+              -966.570831104678
+            ],
+            [
+              -2425.5851201655214,
+              -964.9209351213634
+            ],
+            [
+              -2421.3401334520563,
+              -964.8732677283092
+            ],
+            [
+              -2421.3216066001146,
+              -966.5231637116237
+            ],
+            [
+              -2425.5665933135797,
+              -966.570831104678
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 1.6500000000000001,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -2421.5238239676064,
+          -965.7003824196507
+        ],
+        "ground_y": 27.271834113832988,
+        "underside_y": 29.946,
+        "roof_clearance_m": 2.674165886167014,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -2421.5238239676064,
+          27.471834113832987,
+          -965.7003824196507
+        ],
+        "ray_to_xyz": [
+          -2421.5238239676064,
+          30.046000000000003,
+          -965.7003824196507
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w182275119",
+      "source_tags": {
+        "highway": "service",
+        "service": "driveway",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 18.096046390943272,
+      "accepted_T4_policy_width_m": 3.8,
+      "accepted_T4_policy_clearance_m": 3.4,
+      "graph_edges": [
+        {
+          "edge_id": 23699,
+          "kind": "motor",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 3.0,
+          "motor_public_candidate": true,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -1.52,
+        1.52,
+        -0.95,
+        0.95
+      ],
+      "sample_count": 460,
+      "supported_dry_count": 460,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 3.52316147539225,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2348.887843233012,
+              -120.32474395734789
+            ],
+            [
+              -2348.66050915926,
+              -102.2301255805465
+            ],
+            [
+              -2348.635383883955,
+              -100.23028340663846
+            ],
+            [
+              -2344.8356837535302,
+              -100.2780214297181
+            ],
+            [
+              -2344.8608090288353,
+              -102.27786360362603
+            ],
+            [
+              -2345.0881431025873,
+              -120.37248198042742
+            ],
+            [
+              -2345.1132683778924,
+              -122.37232415433546
+            ],
+            [
+              -2348.912968508317,
+              -122.32458613125583
+            ],
+            [
+              -2348.887843233012,
+              -120.32474395734789
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2348.185546642957,
+              -102.23609283343143
+            ],
+            [
+              -2345.3357715451384,
+              -102.271896350741
+            ],
+            [
+              -2345.5631056188904,
+              -120.3665147275425
+            ],
+            [
+              -2348.412880716709,
+              -120.33071121023292
+            ],
+            [
+              -2348.185546642957,
+              -102.23609283343143
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 2.8499999999999996,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -2346.930535105203,
+          -115.77524788464117
+        ],
+        "ground_y": 40.71229904374079,
+        "underside_y": 44.251,
+        "roof_clearance_m": 3.5387009562592056,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -2346.930535105203,
+          40.912299043740795,
+          -115.77524788464117
+        ],
+        "ray_to_xyz": [
+          -2346.930535105203,
+          44.351,
+          -115.77524788464117
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w432867257",
+      "source_tags": {
+        "highway": "footway",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 7.442491882783888,
+      "accepted_T4_policy_width_m": 2.2,
+      "accepted_T4_policy_clearance_m": 2.55,
+      "graph_edges": [
+        {
+          "edge_id": 37445,
+          "kind": "walk",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 1.8,
+          "motor_public_candidate": false,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -0.8800000000000001,
+        0.8800000000000001,
+        -0.55,
+        0.55
+      ],
+      "sample_count": 195,
+      "supported_dry_count": 195,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 2.7347933915115163,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              327.9179888325534,
+              -2948.082947381161
+            ],
+            [
+              335.3571288290153,
+              -2947.8596056288025
+            ],
+            [
+              337.3562280859913,
+              -2947.7995876251885
+            ],
+            [
+              337.42224788996674,
+              -2949.998596807862
+            ],
+            [
+              335.42314863299066,
+              -2950.058614811476
+            ],
+            [
+              327.98400863652876,
+              -2950.2819565638347
+            ],
+            [
+              325.9849093795528,
+              -2950.3419745674487
+            ],
+            [
+              325.91888957557734,
+              -2948.142965384775
+            ],
+            [
+              327.9179888325534,
+              -2948.082947381161
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              335.3653813045122,
+              -2948.1344817766367
+            ],
+            [
+              335.4148961574937,
+              -2949.783738663642
+            ],
+            [
+              327.9757561610319,
+              -2950.0070804160005
+            ],
+            [
+              327.9262413080504,
+              -2948.357823528995
+            ],
+            [
+              335.3653813045122,
+              -2948.1344817766367
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 1.6500000000000001,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          335.39013873100293,
+          -2948.9591102201393
+        ],
+        "ground_y": 85.97295264490833,
+        "underside_y": 88.718,
+        "roof_clearance_m": 2.745047355091671,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          335.39013873100293,
+          86.17295264490834,
+          -2948.9591102201393
+        ],
+        "ray_to_xyz": [
+          335.39013873100293,
+          88.818,
+          -2948.9591102201393
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w697605120",
+      "source_tags": {
+        "highway": "service",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 10.545370856696147,
+      "accepted_T4_policy_width_m": 3.8,
+      "accepted_T4_policy_clearance_m": 3.4,
+      "graph_edges": [
+        {
+          "edge_id": 40146,
+          "kind": "motor",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 4.0,
+          "motor_public_candidate": true,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -1.52,
+        1.52,
+        -0.95,
+        0.95
+      ],
+      "sample_count": 270,
+      "supported_dry_count": 270,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 3.527016404637891,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              840.4181163748859,
+              -3324.5421289416595
+            ],
+            [
+              850.9354878033702,
+              -3323.774180544588
+            ],
+            [
+              852.9301775248425,
+              -3323.628534003085
+            ],
+            [
+              853.2069059536984,
+              -3327.4184444738826
+            ],
+            [
+              851.2122162322258,
+              -3327.5640910153857
+            ],
+            [
+              840.6948448037416,
+              -3328.332039412457
+            ],
+            [
+              838.7001550822692,
+              -3328.47768595396
+            ],
+            [
+              838.4234266534133,
+              -3324.6877754831626
+            ],
+            [
+              840.4181163748859,
+              -3324.5421289416595
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              850.9700788569771,
+              -3324.2479193534377
+            ],
+            [
+              851.1776251786187,
+              -3327.090352206536
+            ],
+            [
+              840.6602537501346,
+              -3327.8583006036074
+            ],
+            [
+              840.4527074284931,
+              -3325.015867750509
+            ],
+            [
+              850.9700788569771,
+              -3324.2479193534377
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 2.8499999999999996,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          849.6847652253566,
+          -3325.77056292677
+        ],
+        "ground_y": 93.5557188285469,
+        "underside_y": 97.086,
+        "roof_clearance_m": 3.5302811714530975,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          849.6847652253566,
+          93.7557188285469,
+          -3325.77056292677
+        ],
+        "ray_to_xyz": [
+          849.6847652253566,
+          97.18599999999999,
+          -3325.77056292677
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w875747419",
+      "source_tags": {
+        "highway": "service",
+        "motor_vehicle": "no",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 10.75814611871221,
+      "accepted_T4_policy_width_m": 2.2,
+      "accepted_T4_policy_clearance_m": 2.55,
+      "graph_edges": [
+        {
+          "edge_id": 43455,
+          "kind": "motor",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 4.0,
+          "motor_public_candidate": false,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -0.8800000000000001,
+        0.8800000000000001,
+        -0.55,
+        0.55
+      ],
+      "sample_count": 275,
+      "supported_dry_count": 275,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 2.728009341161709,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -893.0174004533601,
+              156.66498883305647
+            ],
+            [
+              -893.2124782095957,
+              167.42136613122636
+            ],
+            [
+              -893.2487442640038,
+              169.42103729751787
+            ],
+            [
+              -891.0491059810831,
+              169.46092995736674
+            ],
+            [
+              -891.012839926675,
+              167.46125879107524
+            ],
+            [
+              -890.8177621704394,
+              156.70488149290534
+            ],
+            [
+              -890.7814961160313,
+              154.70521032661384
+            ],
+            [
+              -892.981134398952,
+              154.66531766676496
+            ],
+            [
+              -893.0174004533601,
+              156.66498883305647
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -892.9375234242307,
+              167.42635271370747
+            ],
+            [
+              -891.2877947120401,
+              167.45627220859413
+            ],
+            [
+              -891.0927169558045,
+              156.69989491042423
+            ],
+            [
+              -892.7424456679951,
+              156.66997541553758
+            ],
+            [
+              -892.9375234242307,
+              167.42635271370747
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 1.6500000000000001,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -892.1090465170939,
+          167.24212028896247
+        ],
+        "ground_y": 63.532261922691134,
+        "underside_y": 66.268,
+        "roof_clearance_m": 2.7357380773088664,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -892.1090465170939,
+          63.73226192269114,
+          167.24212028896247
+        ],
+        "ray_to_xyz": [
+          -892.1090465170939,
+          66.368,
+          167.24212028896247
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w876668658",
+      "source_tags": {
+        "access": "private",
+        "highway": "service",
+        "service": "driveway",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 3.6461684723188523,
+      "accepted_T4_policy_width_m": 3.8,
+      "accepted_T4_policy_clearance_m": 3.4,
+      "graph_edges": [
+        {
+          "edge_id": 43488,
+          "kind": "motor",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 3.0,
+          "motor_public_candidate": false,
+          "foot_public_candidate": false
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -1.52,
+        1.52,
+        -0.95,
+        0.95
+      ],
+      "sample_count": 100,
+      "supported_dry_count": 100,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 3.556359700498426,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -969.0857757510137,
+              -364.35283059765516
+            ],
+            [
+              -969.2782277921119,
+              -360.7117446689233
+            ],
+            [
+              -969.383791779382,
+              -358.7145325508468
+            ],
+            [
+              -965.5890887550366,
+              -358.51396097503357
+            ],
+            [
+              -965.4835247677665,
+              -360.5111730931101
+            ],
+            [
+              -965.2910727266683,
+              -364.1522590218419
+            ],
+            [
+              -965.1855087393982,
+              -366.14947113991843
+            ],
+            [
+              -968.9802117637436,
+              -366.35004271573166
+            ],
+            [
+              -969.0857757510137,
+              -364.35283059765516
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -968.8038899140687,
+              -360.68667322194665
+            ],
+            [
+              -965.9578626458098,
+              -360.5362445400867
+            ],
+            [
+              -965.7654106047115,
+              -364.1773304688186
+            ],
+            [
+              -968.6114378729704,
+              -364.3277591506785
+            ],
+            [
+              -968.8038899140687,
+              -360.68667322194665
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 2.8499999999999996,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -967.3707472251446,
+          -360.8030949825289
+        ],
+        "ground_y": 46.74694498631544,
+        "underside_y": 50.321,
+        "roof_clearance_m": 3.574055013684557,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -967.3707472251446,
+          46.946944986315444,
+          -360.8030949825289
+        ],
+        "ray_to_xyz": [
+          -967.3707472251446,
+          50.421,
+          -360.8030949825289
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w967827551",
+      "source_tags": {
+        "highway": "footway",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 18.863816748150015,
+      "accepted_T4_policy_width_m": 2.2,
+      "accepted_T4_policy_clearance_m": 2.55,
+      "graph_edges": [
+        {
+          "edge_id": 44200,
+          "kind": "walk",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 1.8,
+          "motor_public_candidate": false,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -0.8800000000000001,
+        0.8800000000000001,
+        -0.55,
+        0.55
+      ],
+      "sample_count": 480,
+      "supported_dry_count": 480,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 2.764621413713968,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1187.7473072630944,
+              -795.4938314265793
+            ],
+            [
+              -1187.5417490862021,
+              -814.356528162298
+            ],
+            [
+              -1187.519955174648,
+              -816.3564094151277
+            ],
+            [
+              -1189.7198245527604,
+              -816.3803827178372
+            ],
+            [
+              -1189.7416184643146,
+              -814.3805014650076
+            ],
+            [
+              -1189.9471766412069,
+              -795.5178047292889
+            ],
+            [
+              -1189.968970552761,
+              -793.5179234764591
+            ],
+            [
+              -1187.7691011746485,
+              -793.4939501737497
+            ],
+            [
+              -1187.7473072630944,
+              -795.4938314265793
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1187.816732758466,
+              -814.3595248251368
+            ],
+            [
+              -1189.4666347920506,
+              -814.3775048021689
+            ],
+            [
+              -1189.672192968943,
+              -795.5148080664501
+            ],
+            [
+              -1188.0222909353583,
+              -795.4968280894179
+            ],
+            [
+              -1187.816732758466,
+              -814.3595248251368
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 1.6500000000000001,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -1188.8450781818676,
+          -795.7043727804153
+        ],
+        "ground_y": 32.60400873890131,
+        "underside_y": 35.434,
+        "roof_clearance_m": 2.829991261098691,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -1188.8450781818676,
+          32.80400873890131,
+          -795.7043727804153
+        ],
+        "ray_to_xyz": [
+          -1188.8450781818676,
+          35.534,
+          -795.7043727804153
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w970406803",
+      "source_tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "lit": "no",
+        "surface": "paving_stones",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 8.120861838013893,
+      "accepted_T4_policy_width_m": 2.2,
+      "accepted_T4_policy_clearance_m": 2.55,
+      "graph_edges": [
+        {
+          "edge_id": 44329,
+          "kind": "walk",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 1.8,
+          "motor_public_candidate": false,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -0.8800000000000001,
+        0.8800000000000001,
+        -0.55,
+        0.55
+      ],
+      "sample_count": 210,
+      "supported_dry_count": 210,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 2.6761184087695042,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2425.5629785800124,
+              -966.8458077254405
+            ],
+            [
+              -2433.683283861551,
+              -966.9408820475654
+            ],
+            [
+              -2435.6831467932234,
+              -966.9642968830893
+            ],
+            [
+              -2435.7089031122996,
+              -964.7644476582497
+            ],
+            [
+              -2433.709040180627,
+              -964.7410328227257
+            ],
+            [
+              -2425.5887348990886,
+              -964.6459585006008
+            ],
+            [
+              -2423.5888719674163,
+              -964.6225436650769
+            ],
+            [
+              -2423.56311564834,
+              -966.8223928899166
+            ],
+            [
+              -2425.5629785800124,
+              -966.8458077254405
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2433.6865034014354,
+              -966.6659008944605
+            ],
+            [
+              -2433.705820640743,
+              -965.0160139758307
+            ],
+            [
+              -2425.5855153592042,
+              -964.9209396537058
+            ],
+            [
+              -2425.566198119897,
+              -966.5708265723356
+            ],
+            [
+              -2433.6865034014354,
+              -966.6659008944605
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 1.6500000000000001,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -2427.7544752297194,
+          -965.771390857981
+        ],
+        "ground_y": 27.263768642498853,
+        "underside_y": 29.941,
+        "roof_clearance_m": 2.677231357501146,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -2427.7544752297194,
+          27.463768642498852,
+          -965.771390857981
+        ],
+        "ray_to_xyz": [
+          -2427.7544752297194,
+          30.041,
+          -965.771390857981
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w970406804",
+      "source_tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "lit": "no",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 9.618172915806628,
+      "accepted_T4_policy_width_m": 2.2,
+      "accepted_T4_policy_clearance_m": 2.55,
+      "graph_edges": [
+        {
+          "edge_id": 44330,
+          "kind": "walk",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 1.8,
+          "motor_public_candidate": false,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -0.8800000000000001,
+        0.8800000000000001,
+        -0.55,
+        0.55
+      ],
+      "sample_count": 250,
+      "supported_dry_count": 250,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 2.681148277870072,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2433.682613019576,
+              -966.9408739885977
+            ],
+            [
+              -2443.3000562959946,
+              -967.0593436607692
+            ],
+            [
+              -2445.2999045749984,
+              -967.0839782089746
+            ],
+            [
+              -2445.327002578025,
+              -964.8841451020704
+            ],
+            [
+              -2443.327154299021,
+              -964.859510553865
+            ],
+            [
+              -2433.7097110226023,
+              -964.7410408816935
+            ],
+            [
+              -2431.7098627435985,
+              -964.7164063334881
+            ],
+            [
+              -2431.682764740572,
+              -966.9162394403922
+            ],
+            [
+              -2433.682613019576,
+              -966.9408739885977
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2443.3034435463733,
+              -966.7843645224061
+            ],
+            [
+              -2443.3237670486424,
+              -965.134489692228
+            ],
+            [
+              -2433.7063237722236,
+              -965.0160200200565
+            ],
+            [
+              -2433.6860002699545,
+              -966.6658948502346
+            ],
+            [
+              -2443.3034435463733,
+              -966.7843645224061
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 1.6500000000000001,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          -2435.855179899469,
+          -965.8675526676739
+        ],
+        "ground_y": 27.24475334032498,
+        "underside_y": 29.927,
+        "roof_clearance_m": 2.6822466596750196,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          -2435.855179899469,
+          27.44475334032498,
+          -965.8675526676739
+        ],
+        "ray_to_xyz": [
+          -2435.855179899469,
+          30.027,
+          -965.8675526676739
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w1198961289",
+      "source_tags": {
+        "highway": "service",
+        "living_street": "yes",
+        "service": "driveway",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 3.0180309520429267,
+      "accepted_T4_policy_width_m": 3.8,
+      "accepted_T4_policy_clearance_m": 3.4,
+      "graph_edges": [
+        {
+          "edge_id": 56058,
+          "kind": "motor",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 3.0,
+          "motor_public_candidate": true,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -1.52,
+        1.52,
+        -0.95,
+        0.95
+      ],
+      "sample_count": 85,
+      "supported_dry_count": 85,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 3.5509392834751594,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3651.851554314695,
+              203.08528935460447
+            ],
+            [
+              3650.349649326783,
+              205.7030731949499
+            ],
+            [
+              3649.3543613315455,
+              207.43783594718323
+            ],
+            [
+              3652.6504105607887,
+              209.32888313813456
+            ],
+            [
+              3653.645698556026,
+              207.59412038590133
+            ],
+            [
+              3655.147603543938,
+              204.9763365455559
+            ],
+            [
+              3656.1428915391757,
+              203.24157379332257
+            ],
+            [
+              3652.8468423099325,
+              201.35052660237125
+            ],
+            [
+              3651.851554314695,
+              203.08528935460447
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3650.7616554804385,
+              205.93945409381885
+            ],
+            [
+              3653.2336924023707,
+              207.3577394870325
+            ],
+            [
+              3654.7355973902827,
+              204.73995564668695
+            ],
+            [
+              3652.2635604683505,
+              203.32167025347331
+            ],
+            [
+              3650.7616554804385,
+              205.93945409381885
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 2.8499999999999996,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          3653.4995789293166,
+          204.03081295008013
+        ],
+        "ground_y": 106.53333475389347,
+        "underside_y": 110.093,
+        "roof_clearance_m": 3.5596652461065332,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          3653.4995789293166,
+          106.73333475389347,
+          204.03081295008013
+        ],
+        "ray_to_xyz": [
+          3653.4995789293166,
+          110.193,
+          204.03081295008013
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    },
+    {
+      "osm_way": "w1198961291",
+      "source_tags": {
+        "highway": "service",
+        "living_street": "yes",
+        "service": "driveway",
+        "surface": "asphalt",
+        "tunnel": "building_passage"
+      },
+      "source_way_length_m": 3.8991212588162485,
+      "accepted_T4_policy_width_m": 3.8,
+      "accepted_T4_policy_clearance_m": 3.4,
+      "graph_edges": [
+        {
+          "edge_id": 56062,
+          "kind": "motor",
+          "source_structure": "building_passage_unknown",
+          "candidate_width_m": 3.0,
+          "motor_public_candidate": true,
+          "foot_public_candidate": true
+        }
+      ],
+      "sample_spacing_m_max": 0.2,
+      "tested_lateral_offsets_m": [
+        0.0,
+        -1.52,
+        1.52,
+        -0.95,
+        0.95
+      ],
+      "sample_count": 105,
+      "supported_dry_count": 105,
+      "centerline_policy_pass": true,
+      "interior_width_80_percent_policy_pass": true,
+      "current_actual_serialized_cap_clearance_min_m": 3.569953631875208,
+      "blocked_samples": 0,
+      "insufficient_clearance_samples": 0,
+      "unsupported_samples": 0,
+      "errors": [],
+      "actual_T4_cut_corridor_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3614.976324430798,
+              185.49740562129776
+            ],
+            [
+              3616.8289648773375,
+              182.0665354741195
+            ],
+            [
+              3617.7792510180166,
+              180.30671836690829
+            ],
+            [
+              3614.435598514315,
+              178.50117469961816
+            ],
+            [
+              3613.485312373636,
+              180.2609918068295
+            ],
+            [
+              3611.6326719270965,
+              183.69186195400778
+            ],
+            [
+              3610.6823857864174,
+              185.45167906121898
+            ],
+            [
+              3614.026038290119,
+              187.2572227285091
+            ],
+            [
+              3614.976324430798,
+              185.49740562129776
+            ]
+          ]
+        ]
+      },
+      "candidate_narrow_skin_geojson_xz": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3616.411008314375,
+              181.84084251570826
+            ],
+            [
+              3613.9032689365986,
+              180.48668476524088
+            ],
+            [
+              3612.050628490059,
+              183.917554912419
+            ],
+            [
+              3614.5583678678354,
+              185.2717126628864
+            ],
+            [
+              3616.411008314375,
+              181.84084251570826
+            ]
+          ]
+        ]
+      },
+      "candidate_skin_width_m": 2.8499999999999996,
+      "recommended_action": "restore narrow QA road skin on true T3 support within known mapped T4 opening, preserve tunnel/access and note provisional width/clearance; no new road collider or route promotion",
+      "upward_cap_ray_fixture": {
+        "xz": [
+          3615.157138625487,
+          181.16376364047457
+        ],
+        "ground_y": 106.3653315543716,
+        "underside_y": 109.958,
+        "roof_clearance_m": 3.592668445628405,
+        "expected_downward_normal_y_below_cap": -1.0,
+        "ray_from_xyz": [
+          3615.157138625487,
+          106.5653315543716,
+          181.16376364047457
+        ],
+        "ray_to_xyz": [
+          3615.157138625487,
+          110.05799999999999,
+          181.16376364047457
+        ],
+        "fixture_note": "Existing T4 provisional cap, not survey; current T3 support and exact serialized T4 prism underside."
+      }
+    }
+  ]
+}

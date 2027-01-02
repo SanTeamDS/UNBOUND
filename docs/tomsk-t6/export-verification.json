@@ -1,0 +1,24 @@
+[
+  {
+    "sha256": "004c65a95a7ebff0f01d6c428826c6501a202cff4b15005bf8ccb4dc810489e6",
+    "overlay_exact_sha256": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b",
+    "verify_exit": 0,
+    "preset": "Windows Desktop",
+    "residual_failclosed_entries": 71,
+    "scope": "PCK only, no APK/device installation",
+    "export_exit": 0,
+    "bytes": 190569884,
+    "overlay_entries": 148
+  },
+  {
+    "sha256": "5650057fb5ad2e66b11c553cb8eb3b0adb6ce36ebdfbd9220e2cfb78f231d538",
+    "overlay_exact_sha256": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b",
+    "verify_exit": 0,
+    "preset": "Android",
+    "residual_failclosed_entries": 71,
+    "scope": "PCK only, no APK/device installation",
+    "export_exit": 0,
+    "bytes": 190569884,
+    "overlay_entries": 148
+  }
+]

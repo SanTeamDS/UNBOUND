@@ -1,0 +1,49 @@
+{
+  "hashes": {
+    "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "TomskBoundarySmooth.tres": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+    "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "TomskBridgeData.tres": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769",
+    "TomskBuildings.t4b": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "TomskRoads.t5r": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd"
+  },
+  "building_triangles": 552773,
+  "building_vertices": 1040495,
+  "cross_owner_faces": 33007,
+  "missing_CSR": 0,
+  "changed_building_owners": 52,
+  "changed_road_owners": 64,
+  "untouched_payloads_exact": true,
+  "road_group_triangles": {
+    "0": 893279,
+    "3": 14483,
+    "2": 212347,
+    "1": 330232,
+    "4": 1368
+  },
+  "road_counts": {
+    "road_projected_degen": 0,
+    "road_wrong_winding": 0,
+    "road_centroid_probes": 1435858,
+    "road_centroid_no_support": 0,
+    "road_centroid_residual_gt_5cm": 0,
+    "possible_solid_volume_overlap": 1970,
+    "buried_solid_below_road": 11,
+    "expected_roof_projection": 443,
+    "raised_underside_above_road": 208
+  },
+  "road_max_centroid_skin_offset_residual_m": 8.145754777161979e-06,
+  "exact_changed_projection_areas_m2": {
+    "possible_solid_volume_overlap": 0.010790302695605273,
+    "buried_solid_below_road": 0.0001317465570219975,
+    "expected_roof_projection": 648.8690669412837,
+    "raised_underside_above_road": 271.092804603514
+  },
+  "minimum_top_only_roof_clearance_m": 0.9821555801335506,
+  "minimum_raised_cap_clearance_m": 1.2406097510198038,
+  "bridge_deck_group_payload_unchanged": true,
+  "overlap_candidates": [],
+  "errors": [],
+  "elapsed_s": 13.467815399169922,
+  "qualification": "Projected canopy/raised cap overlap is not solid volume; review skin not certified. Tiny float32 overlap <0.003m² per triangle is numerical review."
+}

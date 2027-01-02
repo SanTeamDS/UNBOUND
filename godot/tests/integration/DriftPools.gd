@@ -5,6 +5,7 @@ const Lab := preload("res://lab/DrivingLab.tscn")
 var output: FileAccess
 var folder: String
 var capture := false
+var counter := false
 var failures := 0
 
 func _initialize() -> void:
@@ -17,6 +18,7 @@ func run() -> void:
 		return
 	folder = args[0]
 	capture = args.has("capture")
+	counter = args.has("counter")
 	output = FileAccess.open(folder.path_join("pools.csv"), FileAccess.WRITE)
 	if not output:
 		quit(2)
@@ -76,7 +78,10 @@ func drive(lab, speed: int, pool: String, side: int) -> void:
 	var lift := 0.0
 	var settled := true
 	for i in 300:
-		lab.driver.held_mask = (4 if i < 90 else 0) | ((2 if side == 1 else 1) if i < 36 else 0) | (16 if i >= 18 and i < 27 else 0)
+		var turn := (2 if side == 1 else 1) if i < 36 else 0
+		if counter and i >= 36 and i < 60:
+			turn = 1 if side == 1 else 2
+		lab.driver.held_mask = (4 if i < 90 else 0) | turn | (16 if i >= 18 and i < 27 else 0)
 		await physics_frame
 		var v: Vector3 = car.global_basis.inverse() * car.linear_velocity
 		var beta := -side * rad_to_deg(atan2(v.x, -v.z))

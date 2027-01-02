@@ -1,0 +1,10 @@
+{
+  "paint_polygons": 16838,
+  "paint_points_checked": 84223,
+  "paint_unsupported": 0,
+  "max_residual_m_from_road_plus_27mm": 5.705295497193674e-05,
+  "lamp_ids_and_pose_matched": 4815,
+  "pole_origins_on_motor_skin": 0,
+  "skipped_anchors": 1240,
+  "runtime_data_sha256": "eca166419f178810cc5790052d58e1fb351a5cb2ff2f965c51d252796f0bd858"
+}

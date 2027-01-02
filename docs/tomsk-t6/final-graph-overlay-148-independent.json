@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "semantic_overlay_sha256": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b",
+  "runtime_geometry_source_hashes_unchanged": {
+    "TomskBuildings.t4b": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "TomskRoads.t5r": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+    "TomskRoadGraph.t5g": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "TomskBoundarySmooth.tres": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+    "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "TomskBridgeData.tres": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769"
+  },
+  "semantic_count": 148,
+  "base_semantic_count": 80,
+  "residual_conflict_count": 71,
+  "merged_existing_count": 3,
+  "new_residual_ids_count": 68,
+  "residual_classification_counts": {
+    "likely_map_or_representation_error_unresolved": 42,
+    "source_supported_access_or_vertical_feature": 16,
+    "unknown_access_or_structure": 13
+  },
+  "access_evidence_exact_three": {
+    "47620": "source_customer_garage_doors_no_public_through",
+    "11232": "source_private_gate_no_public_through",
+    "5923": "source_school_entrance_not_public_through"
+  },
+  "source_way_graph_tags_and_ids_verified": true,
+  "vehicle_clearance_certified_true": 0,
+  "pedestrian_clearance_certified_true": 0,
+  "automatic_route_allowed_true": 0,
+  "qualification": "Independent final actual JSON all 148 source semantics, exact 71 final conflict intervals/building IDs/classifications/access and unchanged raw graph/geometry hash. No additional physical geometry or source mutation."
+}

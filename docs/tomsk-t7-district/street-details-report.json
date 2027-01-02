@@ -1,0 +1,122 @@
+{
+  "status": "visual_only_design_prototype",
+  "district_stage": "patch-district-opt",
+  "curb_triangles": 8784,
+  "curb_length_m": 1094.1578270067346,
+  "tagged_material_vertices": 32088,
+  "sidewalks": [
+    {
+      "main_edge": 999,
+      "sidewalk_edge": 18396,
+      "way": 152093360,
+      "surface": null,
+      "width_m": 1.8,
+      "width_source": "estimated_from_class",
+      "curb_length_m": 43.98348309439358,
+      "curb_height_design_m": 0.1,
+      "accepted_cells": 59,
+      "rejected": {
+        "end_or_alignment": 14
+      }
+    },
+    {
+      "main_edge": 999,
+      "sidewalk_edge": 8419,
+      "way": 106734226,
+      "surface": null,
+      "width_m": 1.8,
+      "width_source": "estimated_from_class",
+      "curb_length_m": 5.945232604579179,
+      "curb_height_design_m": 0.1,
+      "accepted_cells": 8,
+      "rejected": {
+        "end_or_alignment": 42
+      }
+    },
+    {
+      "main_edge": 999,
+      "sidewalk_edge": 8420,
+      "way": 106734226,
+      "surface": null,
+      "width_m": 1.8,
+      "width_source": "estimated_from_class",
+      "curb_length_m": 0.0,
+      "curb_height_design_m": 0.1,
+      "accepted_cells": 0,
+      "rejected": {
+        "end_or_alignment": 218
+      }
+    },
+    {
+      "main_edge": 2016,
+      "sidewalk_edge": 42984,
+      "way": 849311049,
+      "surface": null,
+      "width_m": 1.8,
+      "width_source": "estimated_from_class",
+      "curb_length_m": 54.566836238191094,
+      "curb_height_design_m": 0.1,
+      "accepted_cells": 73,
+      "rejected": {
+        "end_or_alignment": 248
+      }
+    },
+    {
+      "main_edge": 4565,
+      "sidewalk_edge": 19191,
+      "way": 158193371,
+      "surface": "paving_stones",
+      "width_m": 1.8,
+      "width_source": "estimated_from_class",
+      "curb_length_m": 23.200910371987113,
+      "curb_height_design_m": 0.1,
+      "accepted_cells": 31,
+      "rejected": {
+        "end_or_alignment": 116
+      }
+    },
+    {
+      "main_edge": 4565,
+      "sidewalk_edge": 19190,
+      "way": 158193371,
+      "surface": "paving_stones",
+      "width_m": 1.8,
+      "width_source": "estimated_from_class",
+      "curb_length_m": 467.7238007321353,
+      "curb_height_design_m": 0.1,
+      "accepted_cells": 624,
+      "rejected": {
+        "end_or_alignment": 18
+      }
+    },
+    {
+      "main_edge": 4565,
+      "sidewalk_edge": 22559,
+      "way": 167031170,
+      "surface": "paving_stones",
+      "width_m": 1.8,
+      "width_source": "estimated_from_class",
+      "curb_length_m": 498.7375639654484,
+      "curb_height_design_m": 0.1,
+      "accepted_cells": 665,
+      "rejected": {
+        "end_or_alignment": 58
+      }
+    }
+  ],
+  "building_approaches": [],
+  "explicit_entrance_count": 0,
+  "material_sectors": [
+    430,
+    431,
+    827,
+    974,
+    1014
+  ],
+  "curb_sectors": [
+    827,
+    974,
+    1014
+  ],
+  "limitations": "Curb width/height are design proxy, not measured. No added collision. Original mapped sidewalk surfaces are unchanged; only source-tagged materials on existing vertices. No invented entrance/access."
+}

@@ -59,6 +59,7 @@ func preview() -> void:
 	key(KEY_ENTER)
 
 func run() -> void:
+	root.get_node("ControlProfile").storage_path = "user://qa-settings-menu.cfg"
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	var lab := LAB.instantiate()
 	root.add_child(lab)

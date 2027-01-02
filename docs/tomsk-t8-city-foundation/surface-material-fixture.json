@@ -1,0 +1,115 @@
+[
+  {
+    "name": "nw_outskirts",
+    "kind": "road",
+    "xz": [
+      -7657.49525,
+      -7117.433950000001
+    ],
+    "yaw": -1.9180481147035877,
+    "camera_height": 2.2
+  },
+  {
+    "name": "sw_outskirts",
+    "kind": "road",
+    "xz": [
+      -3877.274499143696,
+      3817.06873358305
+    ],
+    "yaw": 1.703453658594419,
+    "camera_height": 2.2
+  },
+  {
+    "name": "se_outskirts",
+    "kind": "road",
+    "xz": [
+      6598.975850000001,
+      9154.1665
+    ],
+    "yaw": -0.6363948906805843,
+    "camera_height": 2.2
+  },
+  {
+    "name": "verified_walk_61182",
+    "kind": "road",
+    "xz": [
+      -2727.759419755149,
+      2208.9455960783685
+    ],
+    "yaw": 1.598367437929095,
+    "camera_height": 2.2
+  },
+  {
+    "name": "grass_nw",
+    "kind": "grass",
+    "xz": [
+      -8115.282212721558,
+      -5643.203669884156
+    ],
+    "yaw": 0.7,
+    "camera_height": 2.1
+  },
+  {
+    "name": "grass_south",
+    "kind": "grass",
+    "xz": [
+      -2146.810415354614,
+      3901.634596267212
+    ],
+    "yaw": 0.7,
+    "camera_height": 2.1
+  },
+  {
+    "name": "wood_nw",
+    "kind": "grass",
+    "xz": [
+      -4475.143695592651,
+      -3610.5066317222904
+    ],
+    "yaw": 0.7,
+    "camera_height": 2.1
+  },
+  {
+    "name": "park_center",
+    "kind": "grass",
+    "xz": [
+      -2538.8998035028076,
+      1099.527937522339
+    ],
+    "yaw": 0.7,
+    "camera_height": 2.1
+  },
+  {
+    "name": "mapped_hard",
+    "kind": "source_surface",
+    "xz": [
+      5157.669667554322,
+      -4587.864798408814
+    ],
+    "yaw": 0.3,
+    "camera_height": 3.2,
+    "interior_pixels": 8.595000267028809
+  },
+  {
+    "name": "mapped_loose",
+    "kind": "source_surface",
+    "xz": [
+      -3874.9080890448,
+      3334.974808135132
+    ],
+    "yaw": 0.3,
+    "camera_height": 3.2,
+    "interior_pixels": 3.819999933242798
+  },
+  {
+    "name": "neutral_parking",
+    "kind": "source_surface",
+    "xz": [
+      -3787.777113900757,
+      -5159.723300193482
+    ],
+    "yaw": 0.3,
+    "camera_height": 3.2,
+    "interior_pixels": 6.017899990081787
+  }
+]

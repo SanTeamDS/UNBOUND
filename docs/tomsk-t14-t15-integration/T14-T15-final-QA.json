@@ -1,0 +1,40 @@
+{
+  "baseline_files_verified": 9,
+  "baseline_changed": [],
+  "citywide_checks": 1015,
+  "citywide_failures": 0,
+  "anchors_failures": 0,
+  "visual_frames": 13,
+  "visual_failures": 0,
+  "visual_p95_ms_range": [
+    2.782,
+    5.183
+  ],
+  "visual_device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "walk_passed": 3,
+  "walk_identical_to_T9": true,
+  "crosscheck": {
+    "street_triangles": 2888,
+    "yard_triangles": 21363,
+    "surface_overlap_pairs": 0,
+    "surface_overlap_m2": 0.0,
+    "max_intersection_m2": 0.0,
+    "overlap_by_yard_material": {},
+    "t15_non_degenerate_surface_triangles": 130463,
+    "t15_old_surface_overlap_pairs": 0,
+    "t15_old_surface_overlap_m2": 0.0,
+    "t15_old_surface_max_overlap": 0.0,
+    "T9_vegetation_checked": 333091,
+    "T9_visual_exclusions": 127,
+    "exclusions_by_kind": {
+      "tree": 1,
+      "verge_grass": 126
+    },
+    "source_T9_pack_sha256": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "source_baseline_preserved": true
+  },
+  "new_people": 0,
+  "new_vehicles": 0,
+  "lane_proposals_default": false,
+  "audio_status": "separate agent testing, not yet installed"
+}

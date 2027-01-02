@@ -1,0 +1,29 @@
+{
+  "checks": 54407,
+  "entry": "actual MainMenu -> World map radial -> Tomsk -> RefCounted query; no runtime physics edits",
+  "errors": [],
+  "features": 7589,
+  "owner_tiles": 762,
+  "physics_points": 60,
+  "proposals": 46,
+  "query": {
+    "cache_entries": 8,
+    "cached_raw_bytes": 1797579,
+    "errors": 0,
+    "hits": 447,
+    "owner_tiles": 762,
+    "reads": 884,
+    "ready": true,
+    "reference_tiles": 720
+  },
+  "reference_tiles": 720,
+  "runtime_sites": 20,
+  "states": {
+    "conditional_shared_local": 27226,
+    "review": 3287,
+    "review_vertical": 1530,
+    "supported_crossing": 1660,
+    "supported_sidewalk": 100,
+    "supported_walk": 18821
+  }
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "name": "verified_walk_61182",
+    "kind": "road",
+    "xz": [
+      -2727.759419755149,
+      2208.9455960783685
+    ],
+    "yaw": 1.598367437929095,
+    "camera_height": 2.2
+  },
+  {
+    "name": "marked_reverse",
+    "kind": "road",
+    "xz": [
+      -2727.759419755149,
+      2208.9455960783685
+    ],
+    "yaw": 4.739960087929095,
+    "camera_height": 2.2
+  },
+  {
+    "name": "park_center",
+    "kind": "grass",
+    "xz": [
+      -2538.8998035028076,
+      1099.527937522339
+    ],
+    "yaw": 0.7,
+    "camera_height": 2.1
+  },
+  {
+    "name": "wood_nw",
+    "kind": "grass",
+    "xz": [
+      -4475.143695592651,
+      -3610.5066317222904
+    ],
+    "yaw": 0.7,
+    "camera_height": 2.1
+  },
+  {
+    "name": "mapped_hard",
+    "kind": "source_surface",
+    "xz": [
+      5157.669667554322,
+      -4587.864798408814
+    ],
+    "yaw": 0.3,
+    "camera_height": 3.2,
+    "interior_pixels": 8.595000267028809
+  },
+  {
+    "name": "nw_outskirts",
+    "kind": "road",
+    "xz": [
+      -7657.49525,
+      -7117.433950000001
+    ],
+    "yaw": -1.9180481147035877,
+    "camera_height": 2.2
+  }
+]

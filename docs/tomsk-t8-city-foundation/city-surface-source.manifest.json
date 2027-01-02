@@ -1,0 +1,8 @@
+{
+  "source": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:100];(wr[\"amenity\"=\"parking\"](56.378,84.826,56.572,85.152);wr[\"highway\"=\"pedestrian\"][\"area\"=\"yes\"](56.378,84.826,56.572,85.152);wr[\"leisure\"~\"^(pitch|playground|sports_centre)$\"](56.378,84.826,56.572,85.152);wr[\"landuse\"=\"recreation_ground\"](56.378,84.826,56.572,85.152););out geom;",
+  "timestamp": "2027-01-01T17:06:17Z",
+  "raw_sha256": "dfd581d301e370faf09a770bfedc5ee52c0283b07d771a3b2394fc88df1fe922",
+  "elements": 2969,
+  "license": "OSM contributors, ODbL 1.0"
+}

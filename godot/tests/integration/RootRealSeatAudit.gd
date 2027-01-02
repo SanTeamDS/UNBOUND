@@ -74,8 +74,16 @@ func run()->void:
 	print("drive moved ",moved," local hip error ",local_error," speed ",s.car.get_speed_mps()," state ",s.state)
 	ck(moved>1.5 and s.car.get_speed_mps()>.5,"actual gas moves real rigid body")
 	ck(local_error<.04 and s.stream_focus()==car,"seated actor follows moving car")
-	tap("EXIT");await ticks(4)
-	ck(s.state=="drive","exit rejected while rolling")
+	# Stationary transitions must reject rolling. UI taps opt into a separate
+	# checked departure, covered at normal speed by DriveGesturesTest.
+	s.try_exit()
+	ck(s.state=="drive" and not s.moving_exit,"stationary exit rejected while rolling")
+	var saved_velocity := car.linear_velocity
+	car.linear_velocity = -car.global_basis.z * (s.MOVING_EXIT_MAX_SPEED + 1.0)
+	ck(tap("EXIT"),"toolbar exit action while rolling")
+	car.linear_velocity = saved_velocity
+	await ticks(4)
+	ck(s.state=="drive" and not s.moving_exit,"toolbar rejects exit above speed limit")
 	pedal("BRAKE",true);await ticks(140);pedal("BRAKE",false);await ticks(5)
 	ck(s.car.can_transition(),"actual braking stops enough to exit")
 	print("Exit clear ",s.door_clear()," floor ",s.exit_floor()," vehicle ",car.global_position)

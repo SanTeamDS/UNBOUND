@@ -10,6 +10,18 @@ __pycache__/
 /build/
 /review/
 /godot/tests/physics/results*.translation
+/godot/gpu.csv*
+/godot/gpu.*.translation
+/godot/gi-*.png*
+/godot/rtgi-*.png*
+/godot/off-*.png*
+# Local QA profiles, editor caches and intermediate audio captures
+/docs/**/Godot/
+/docs/**/*.pcm
+/docs/tomsk-main-promotion/pre-promotion/
+/docs/tomsk-t14-t15-integration/pre-audio/
+/docs/tomsk-t17-t20-integration/main-before-t21/
+/docs/tomsk-t22-t23-integration/main-before-t22-t23/
 # Android build outputs and credentials
 *.apk
 *.aab
@@ -31,6 +43,7 @@ keystores/
 !/tools/**/*.py
 !/tools/lighting/*.ies
 !/tools/**/*.ps1
+!/tools/windows/PadFeedback.cpp
 !/tools/bake_surface_detail.gd
 !/tools/**/*.md
 /tools/**/Godot/
@@ -52,3 +65,21 @@ keystores/
 /docs/qa-integration/
 /godot/game/player/provenance/qa_logs/
 /godot/game/player/provenance/SOURCE_MAP.json
+
+#! T7 isolated World QA source templates
+!/tools/tomsk_t7_patch_runtime.gd
+!/tools/tomsk_t7_world_test.gd
+!/tools/tomsk_t7_ride_bench.gd
+!/tools/tomsk_t7_long_ride_bench.gd
+!/tools/tomsk_t7_perf_bench.gd
+!/tools/tomsk_t7_render_perf.gd
+!/tools/tomsk_t7_district_ride.gd
+!/tools/tomsk_t7_district_world_test.gd
+!/tools/tomsk_t7_district_stream.gd
+!/tools/tomsk_t7_network_ride.gd
+!/tools/tomsk_t7_street_detail.gd
+!/tools/tomsk_t7_surface.gdshader
+!/tools/tomsk_t7_street_detail_test.gd
+!/tools/tomsk_t7_extra_buildings_visual.gd
+!/tools/tomsk_t7_walk_test.gd
+!/tools/tomsk_t7_extra_building_test.gd

@@ -1,0 +1,475 @@
+{
+  "material_sectors": 41,
+  "pilot_sectors": 16,
+  "source_edges": {
+    "asphalt": 719,
+    "paving": 839,
+    "concrete": 44,
+    "earth": 31,
+    "grass": 3,
+    "gravel": 25
+  },
+  "vertices": {
+    "asphalt": 75162,
+    "paving": 11902,
+    "gravel": 408,
+    "earth": 783,
+    "concrete": 690,
+    "grass": 26
+  },
+  "geometry_unchanged": true,
+  "ambiguous_overlaps": "retain previous mask",
+  "stats": [
+    {
+      "sector": 392,
+      "counts": {
+        "asphalt": 109,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 430,
+      "counts": {
+        "asphalt": 3862,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 431,
+      "counts": {
+        "asphalt": 7576,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 432,
+      "counts": {
+        "asphalt": 69,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 469,
+      "counts": {
+        "asphalt": 555,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 470,
+      "counts": {
+        "asphalt": 310,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 471,
+      "counts": {
+        "asphalt": 307,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 472,
+      "counts": {
+        "asphalt": 715,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 788,
+      "counts": {
+        "asphalt": 183,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 826,
+      "counts": {
+        "asphalt": 787,
+        "paving": 88,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 827,
+      "counts": {
+        "asphalt": 2653,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 828,
+      "counts": {
+        "asphalt": 1456,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 831,
+      "counts": {
+        "asphalt": 1186,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 832,
+      "counts": {
+        "asphalt": 113,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 866,
+      "counts": {
+        "asphalt": 1205,
+        "paving": 271,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 867,
+      "counts": {
+        "asphalt": 1113,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 868,
+      "counts": {
+        "asphalt": 484,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 872,
+      "counts": {
+        "asphalt": 3491,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 912,
+      "counts": {
+        "asphalt": 98,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 913,
+      "counts": {
+        "asphalt": 365,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 933,
+      "counts": {
+        "asphalt": 838,
+        "paving": 14,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 934,
+      "counts": {
+        "asphalt": 311,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 376,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 935,
+      "counts": {
+        "asphalt": 3064,
+        "paving": 1942,
+        "gravel": 0,
+        "earth": 22,
+        "concrete": 44,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 936,
+      "counts": {
+        "asphalt": 1791,
+        "paving": 1725,
+        "gravel": 75,
+        "earth": 11,
+        "concrete": 86,
+        "grass": 26
+      }
+    },
+    {
+      "sector": 973,
+      "counts": {
+        "asphalt": 901,
+        "paving": 155,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 974,
+      "counts": {
+        "asphalt": 4504,
+        "paving": 42,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 975,
+      "counts": {
+        "asphalt": 3886,
+        "paving": 1405,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 39,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 976,
+      "counts": {
+        "asphalt": 1356,
+        "paving": 662,
+        "gravel": 0,
+        "earth": 20,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1013,
+      "counts": {
+        "asphalt": 685,
+        "paving": 248,
+        "gravel": 0,
+        "earth": 28,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1014,
+      "counts": {
+        "asphalt": 20629,
+        "paving": 520,
+        "gravel": 23,
+        "earth": 46,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1015,
+      "counts": {
+        "asphalt": 2817,
+        "paving": 1990,
+        "gravel": 126,
+        "earth": 0,
+        "concrete": 24,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1016,
+      "counts": {
+        "asphalt": 523,
+        "paving": 1123,
+        "gravel": 0,
+        "earth": 28,
+        "concrete": 102,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1053,
+      "counts": {
+        "asphalt": 7,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1054,
+      "counts": {
+        "asphalt": 880,
+        "paving": 524,
+        "gravel": 46,
+        "earth": 523,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1055,
+      "counts": {
+        "asphalt": 1794,
+        "paving": 773,
+        "gravel": 138,
+        "earth": 80,
+        "concrete": 19,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1056,
+      "counts": {
+        "asphalt": 1677,
+        "paving": 420,
+        "gravel": 0,
+        "earth": 25,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1419,
+      "counts": {
+        "asphalt": 317,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1458,
+      "counts": {
+        "asphalt": 207,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1459,
+      "counts": {
+        "asphalt": 1832,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1498,
+      "counts": {
+        "asphalt": 422,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1499,
+      "counts": {
+        "asphalt": 84,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    }
+  ]
+}

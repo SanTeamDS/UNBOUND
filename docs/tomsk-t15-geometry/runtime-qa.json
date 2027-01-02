@@ -1,0 +1,9 @@
+{
+  "checks": 1131,
+  "errors": [],
+  "no_new_traffic_people_or_physics": true,
+  "physics_points": 292,
+  "route": "MainMenu -> World -> map radial -> Tomsk -> actual focus",
+  "runtime_sites": 16,
+  "sectors": 510
+}

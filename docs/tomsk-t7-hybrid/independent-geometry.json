@@ -1,0 +1,41 @@
+{
+  "hybrid": true,
+  "runtime_road_pack": "build\\tomsk_t7_patch_world\\patch-compact\\TomskT7Roads.t5r",
+  "sectors": [
+    {
+      "skin_samples": 3804,
+      "max_skin_error_m": 0.0019296776789950072,
+      "sector": 1459,
+      "dense_triangles": 22010,
+      "compact_triangles": 13696,
+      "dense_comparison_samples": 32704,
+      "max_dense_height_error_m": 0.0019141397927811,
+      "p95_dense_height_error_m": 0.0008985954611667067,
+      "seam_samples": 1204,
+      "max_seam_error_m": 6.784777249180252e-05,
+      "dense_road_triangles": 7707,
+      "compact_road_triangles": 3804,
+      "dense_road_payload_bytes": 73125,
+      "compact_road_payload_bytes": 40810
+    },
+    {
+      "skin_samples": 6023,
+      "max_skin_error_m": 0.001533293606939195,
+      "sector": 872,
+      "dense_triangles": 59229,
+      "compact_triangles": 34012,
+      "dense_comparison_samples": 87255,
+      "max_dense_height_error_m": 0.001992358379609982,
+      "p95_dense_height_error_m": 0.0008823658381075461,
+      "seam_samples": 1204,
+      "max_seam_error_m": 2.1840257787175688e-05,
+      "dense_road_triangles": 24943,
+      "compact_road_triangles": 6023,
+      "dense_road_payload_bytes": 217430,
+      "compact_road_payload_bytes": 60809
+    }
+  ],
+  "unchanged_owner_payloads": 1718,
+  "qa_probes": 129,
+  "source_hashes_unchanged": true
+}

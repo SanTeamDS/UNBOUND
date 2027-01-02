@@ -1,0 +1,344 @@
+{
+  "type": "FeatureCollection",
+  "name": "T7 extra building verification targets; Overture Microsoft ML Buildings ODbL 1.0; not surveyed",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.964071,
+              56.4555002
+            ],
+            [
+              84.9640697,
+              56.4553898
+            ],
+            [
+              84.9643068,
+              56.4553889
+            ],
+            [
+              84.9643081,
+              56.4554994
+            ],
+            [
+              84.964071,
+              56.4555002
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "rank": 1,
+        "id": "9b9b6eea-dbe9-42df-8a6b-8c3aeac36919",
+        "sector": 1016,
+        "centroid_wgs84": {
+          "lon": 84.9641889178877,
+          "lat": 56.45544457492033
+        },
+        "area_m2": 179.7996543526121,
+        "nearest_road_or_path_m": 3.528687,
+        "nearest_current_building_m": 20.652479,
+        "nearest_tested_route_m": 705.239794,
+        "foundation_range_m": 0.060671,
+        "historical_hoith_candidate": {
+          "id": "1516354",
+          "iou": 0.425923,
+          "candidate_coverage": 0.904338,
+          "source_coverage": 0.446018,
+          "edge_distance_m": 0.0,
+          "centroid_distance_m": 4.271086,
+          "floors": 2,
+          "year": 1954.0,
+          "credit": null,
+          "height_m": null,
+          "address": "Томск, Промышленный переулок, 2"
+        },
+        "globfp_height_proxy_m": 7.0856442,
+        "globfp_height_evidence": "modeled proxy, not verified",
+        "requires": [
+          "Check whether the HOITH candidate actually refers to the same building or a wider/multipart historic footprint. Candidate/source coverage differs substantially; do not copy floors until identity established.",
+          "Verify current existence using dated independent ground photograph or orthophoto; confirm exact independent footprint/extent, not just a neighboring address or roof outline.",
+          "Verify exact floor count or actual measured height in official record/site survey; document source date and attribution.",
+          "Check ground building type, entrance/ramp and footprint offset; only then repeat road/building/water clearance and collision review."
+        ],
+        "status": "survey_only_no_mesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.9597377,
+              56.4615856
+            ],
+            [
+              84.9599373,
+              56.4615854
+            ],
+            [
+              84.9599377,
+              56.4616995
+            ],
+            [
+              84.959663,
+              56.4616998
+            ],
+            [
+              84.9596627,
+              56.4616174
+            ],
+            [
+              84.9597378,
+              56.4616173
+            ],
+            [
+              84.9597377,
+              56.4615856
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "rank": 2,
+        "id": "968292e8-b0dd-4648-bc7e-c2dd46f8e401",
+        "sector": 976,
+        "centroid_wgs84": {
+          "lon": 84.95980836003307,
+          "lat": 56.461645972969194
+        },
+        "area_m2": 198.8331622448467,
+        "nearest_road_or_path_m": 1.683626,
+        "nearest_current_building_m": 13.86778,
+        "nearest_tested_route_m": 964.950075,
+        "foundation_range_m": 0.652207,
+        "historical_hoith_candidate": {
+          "id": "1515044",
+          "iou": 0.412706,
+          "candidate_coverage": 0.943054,
+          "source_coverage": 0.423253,
+          "edge_distance_m": 0.0,
+          "centroid_distance_m": 0.437408,
+          "floors": 2,
+          "year": null,
+          "credit": null,
+          "height_m": null,
+          "address": "Томск, улица Пирогова, 14/1"
+        },
+        "globfp_height_proxy_m": 8.0624495,
+        "globfp_height_evidence": "modeled proxy, not verified",
+        "requires": [
+          "Check whether the HOITH candidate actually refers to the same building or a wider/multipart historic footprint. Candidate/source coverage differs substantially; do not copy floors until identity established.",
+          "Verify current existence using dated independent ground photograph or orthophoto; confirm exact independent footprint/extent, not just a neighboring address or roof outline.",
+          "Verify exact floor count or actual measured height in official record/site survey; document source date and attribution.",
+          "Check ground building type, entrance/ramp and footprint offset; only then repeat road/building/water clearance and collision review."
+        ],
+        "status": "survey_only_no_mesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.9483086,
+              56.4561761
+            ],
+            [
+              84.9483126,
+              56.4560656
+            ],
+            [
+              84.948569,
+              56.4560684
+            ],
+            [
+              84.948565,
+              56.4561789
+            ],
+            [
+              84.9483086,
+              56.4561761
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "rank": 3,
+        "id": "75758ca2-db52-4f71-9b1f-3dc4dbb91216",
+        "sector": 1014,
+        "centroid_wgs84": {
+          "lon": 84.94843879999911,
+          "lat": 56.456122250039726
+        },
+        "area_m2": 194.58867955287585,
+        "nearest_road_or_path_m": 7.156553,
+        "nearest_current_building_m": 3.737907,
+        "nearest_tested_route_m": 95.115576,
+        "foundation_range_m": 0.223398,
+        "historical_hoith_candidate": {
+          "id": "1514884",
+          "iou": 0.0,
+          "candidate_coverage": 0.0,
+          "source_coverage": 0.0,
+          "edge_distance_m": 28.176005,
+          "centroid_distance_m": 45.711206,
+          "floors": 1,
+          "year": null,
+          "credit": null,
+          "height_m": null,
+          "address": null
+        },
+        "globfp_height_proxy_m": 6.526666000000001,
+        "globfp_height_evidence": "modeled proxy, not verified",
+        "requires": [
+          "No overlapping HOITH outline; independently confirm both outline and height. Nearby HOITH addresses are NOT assigned to this target.",
+          "Verify current existence using dated independent ground photograph or orthophoto; confirm exact independent footprint/extent, not just a neighboring address or roof outline.",
+          "Verify exact floor count or actual measured height in official record/site survey; document source date and attribution.",
+          "Check ground building type, entrance/ramp and footprint offset; only then repeat road/building/water clearance and collision review."
+        ],
+        "status": "survey_only_no_mesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.9448747,
+              56.4565788
+            ],
+            [
+              84.9448689,
+              56.4566839
+            ],
+            [
+              84.9447698,
+              56.4566823
+            ],
+            [
+              84.9447755,
+              56.4565771
+            ],
+            [
+              84.9448747,
+              56.4565788
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "rank": 4,
+        "id": "afa9b956-1ef9-4291-97c6-457a21be3043",
+        "sector": 1014,
+        "centroid_wgs84": {
+          "lon": 84.94482221779344,
+          "lat": 56.456630515545086
+        },
+        "area_m2": 71.64021970106631,
+        "nearest_road_or_path_m": 19.375273,
+        "nearest_current_building_m": 4.396795,
+        "nearest_tested_route_m": 158.190729,
+        "foundation_range_m": 0.248899,
+        "historical_hoith_candidate": {
+          "id": "1514623",
+          "iou": 0.0,
+          "candidate_coverage": 0.0,
+          "source_coverage": 0.0,
+          "edge_distance_m": 9.755708,
+          "centroid_distance_m": 19.173887,
+          "floors": 1,
+          "year": null,
+          "credit": null,
+          "height_m": null,
+          "address": null
+        },
+        "globfp_height_proxy_m": 7.346977,
+        "globfp_height_evidence": "modeled proxy, not verified",
+        "requires": [
+          "No overlapping HOITH outline; independently confirm both outline and height. Nearby HOITH addresses are NOT assigned to this target.",
+          "Verify current existence using dated independent ground photograph or orthophoto; confirm exact independent footprint/extent, not just a neighboring address or roof outline.",
+          "Verify exact floor count or actual measured height in official record/site survey; document source date and attribution.",
+          "Check ground building type, entrance/ramp and footprint offset; only then repeat road/building/water clearance and collision review."
+        ],
+        "status": "survey_only_no_mesh"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.9437093,
+              56.4559263
+            ],
+            [
+              84.9436365,
+              56.4559693
+            ],
+            [
+              84.9435751,
+              56.4559375
+            ],
+            [
+              84.9436479,
+              56.4558945
+            ],
+            [
+              84.9437093,
+              56.4559263
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "rank": 5,
+        "id": "850f6a25-6b4d-44b2-8bb6-1b8fd1dd3ca2",
+        "sector": 1014,
+        "centroid_wgs84": {
+          "lon": 84.94364220000939,
+          "lat": 56.45593190000601
+        },
+        "area_m2": 34.01985812986662,
+        "nearest_road_or_path_m": 19.853788,
+        "nearest_current_building_m": 4.668979,
+        "nearest_tested_route_m": 84.18674,
+        "foundation_range_m": 0.364705,
+        "historical_hoith_candidate": {
+          "id": "1516294",
+          "iou": 0.0,
+          "candidate_coverage": 0.0,
+          "source_coverage": 0.0,
+          "edge_distance_m": 4.702205,
+          "centroid_distance_m": 14.661751,
+          "floors": 1,
+          "year": 1960.0,
+          "credit": null,
+          "height_m": null,
+          "address": "Томск, Южный переулок, 50"
+        },
+        "globfp_height_proxy_m": 7.0209155,
+        "globfp_height_evidence": "modeled proxy, not verified",
+        "requires": [
+          "No overlapping HOITH outline; independently confirm both outline and height. Nearby HOITH addresses are NOT assigned to this target.",
+          "Verify current existence using dated independent ground photograph or orthophoto; confirm exact independent footprint/extent, not just a neighboring address or roof outline.",
+          "Verify exact floor count or actual measured height in official record/site survey; document source date and attribution.",
+          "Check ground building type, entrance/ramp and footprint offset; only then repeat road/building/water clearance and collision review."
+        ],
+        "status": "survey_only_no_mesh"
+      }
+    }
+  ]
+}

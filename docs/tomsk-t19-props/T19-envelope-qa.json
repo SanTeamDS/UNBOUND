@@ -1,0 +1,57 @@
+{
+  "anchor_counts": {
+    "bench": 1769,
+    "fence_iron": 5069,
+    "fence_mesh": 130111,
+    "street_lamp": 4815,
+    "fence_wood": 429,
+    "give_way": 115,
+    "bus_shelter": 184,
+    "stop_marker": 356,
+    "signal": 55,
+    "stop": 1
+  },
+  "anchors": 142904,
+  "new_placement_ids": 0,
+  "max_new_union_footprint_minus_old_m2": 7.404334064718226e-13,
+  "unique_anchor_ids": 142904,
+  "actual_t7_motor_old_footprint_hits": {
+    "fence_mesh": 617,
+    "street_lamp": 2967,
+    "fence_iron": 30,
+    "fence_wood": 2,
+    "bench": 6,
+    "give_way": 3
+  },
+  "actual_t7_motor_new_footprint_hits": {
+    "fence_mesh": 549,
+    "street_lamp": 2967,
+    "fence_iron": 25,
+    "fence_wood": 2,
+    "bench": 6,
+    "give_way": 3
+  },
+  "new_exclusive_motor_hits": 0,
+  "t6_building_old_hits": {
+    "fence_mesh": 1595,
+    "fence_iron": 76,
+    "fence_wood": 36,
+    "bench": 10
+  },
+  "t6_building_new_hits": {
+    "fence_mesh": 1577,
+    "fence_iron": 63,
+    "fence_wood": 36,
+    "bench": 10
+  },
+  "new_exclusive_building_hits": 0,
+  "old_hits_note": "Pre-existing static visual footprints are unchanged/shrunk; lamp canopy may project over road. This is footprint audit, not a claim that base city has zero overlap. New T18 placements not in this audit.",
+  "checked_classes": 10,
+  "checked_lods_per_class": 2,
+  "source_hashes": {
+    "TomskT9Cells.pack": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "TomskT11Data.json.gz": "eca166419f178810cc5790052d58e1fb351a5cb2ff2f965c51d252796f0bd858",
+    "TomskT7Roads.t5r": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "TomskT10T13T9Excluded.json": "8aaee70040d7b3623741c0271f28c93cfd771cb94ad533349f6e857ac0ceeb4d"
+  }
+}

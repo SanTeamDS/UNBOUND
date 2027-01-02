@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNBOUND · Карта исходников</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--muted:#51656b;--green:#006552;--line:#d3deda;--wash:#edf3f0}
+body{margin:0;color:var(--ink);background:var(--wash);font:15px/1.5 system-ui,sans-serif}
+header{background:#102e35;color:white;border-top:4px solid #65e1b5}
+header>div,main{max-width:1510px;margin:auto;padding:20px 3vw}
+header>div,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{letter-spacing:.13em;color:#8ef1ca}
+header span{margin-left:auto;font-size:14px}
+main{padding-top:16px}
+h1,h2,h3,p{margin:0}
+h1{font-size:20px;font-weight:550}
+h2{font-size:25px;overflow-wrap:anywhere;letter-spacing:-.03em}
+h3{font-size:15px;margin-top:20px;margin-bottom:8px}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{margin:12px 0 16px;gap:6px;color:var(--muted)}
+nav a,.tag{font-size:13px;border:1px solid #bbcfca;border-radius:20px;padding:4px 11px;background:white}
+input,select,button{font:inherit;color:inherit;padding:10px 12px;border:1px solid #afbfbb;border-radius:7px;background:white;min-width:0}
+button{cursor:pointer}
+button:hover{background:#e2f6ec}
+:focus-visible{outline:3px solid #009478;outline-offset:-2px}
+input{flex:1 1 270px}select{max-width:100%}
+.columns{display:grid;grid-template-columns: minmax(270px,30%) minmax(0,1fr);gap:16px}
+article,aside{background:white;border:1px solid var(--line);border-radius:11px;overflow:auto;max-height:calc(100vh - 213px);min-height:380px}
+article{padding:18px 22px 26px}
+aside a{display:block;color:inherit;padding:9px 15px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+aside a:hover,.ref:hover{background:var(--wash);text-decoration:none}
+aside a.on{background:#d7f4e7;border-left:4px solid var(--green);padding-left:11px}
+small,.muted,summary{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+small{display:block}
+#count{position:sticky;top:0;background:#f7faf9;padding:9px 15px;border-bottom:1px solid var(--line)}
+.row{justify-content:space-between}
+.path,code,.num{font-family:Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+.num{color:var(--muted);float:right;font-size:13px}
+.path{color:var(--muted);margin:7px 0 12px}
+.stat{color:var(--green);font-size:14px}
+details{margin-top:12px}
+summary{cursor:pointer}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref{display:block;overflow-wrap:anywhere;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
+.method{display:grid;grid-template-columns:80px minmax(0,1fr) 60px;gap:9px;border-top:1px solid var(--line);padding:9px 0;align-items:baseline}
+.method:target,.chosen{background:#fff3d4}
+.method .tag{display:inline-block;margin:4px 4px 0 0;padding:1px 6px;font:12px Consolas,monospace}
+.method b{color:#174939}
+.method>a:last-child{text-align:right;font-size:13px}
+#empty{padding:20px}
+@media(max-width:850px){
+  .columns,.links{grid-template-columns:minmax(0,1fr)}
+  article,aside{min-width:0}
+  aside{min-height:0;max-height:205px}article{max-height:none;padding:14px}
+  header span{margin:0}header>div{gap:6px}
+  .method{grid-template-columns:54px minmax(0,1fr) 44px;gap:6px}
+  .method code{font-size:13px}
+  .row{gap:6px}
+}
+@media(max-width:560px){
+  #app>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  input{grid-column:span 2}
+  select,button{padding:9px 5px;font-size:13px}
+}
+</style>
+<header><div><strong>UNBOUND</strong><h1>Карта исходников</h1><span id="totals"></span></div></header>
+<main>
+<p id="empty">Соберите локальный индекс из корня проекта командой <code>python tools/architecture_map.py</code> и обновите страницу.</p>
+<section id="app" hidden>
+  <div class="row">
+    <input id="query" type="search" aria-label="Поиск" placeholder="Файл или метод, например _powertrain" autocomplete="off">
+    <select id="scope" aria-label="Область"><option value="">Весь проект</option><option value="game">Игра</option><option value="tests">Тесты</option><option value="tools">Инструменты</option></select>
+    <select id="group" aria-label="Модуль"></select>
+    <select id="sort" aria-label="Сортировка"><option value="size">По размеру файла</option><option value="long">По длине функции</option><option value="refs">По числу ссылок на файл</option><option value="name">По пути</option></select>
+    <button id="clear">Сбросить</button>
+  </div>
+  <nav id="shortcuts">Перейти</nav>
+  <div class="columns">
+    <aside><div id="count" class="muted" aria-live="polite"></div><div id="files"></div></aside>
+    <article id="detail"></article>
+  </div>
+  <details><summary>Как читать карту</summary>
+    <p>Путь откроет исходник. Ссылка «Код» открывает строку в VS Code для локального файла. Номер строки даёт ссылку на метод в карте. Диапазон включает сигнатуру и тело. Для шейдеров, PowerShell и C++ указан только старт.</p>
+    <p>Связи файлов показывают первое упоминание пути в Godot, включая ссылки на ресурсы и чтение исходников в тестах. Метки под функцией показывают вероятные прямые вызовы внутри того же класса GDScript. Динамические пути, сигналы, наследуемые и внешние вызовы требуют проверки в коде. Отсутствие ссылки не доказывает, что файл не используется.</p>
+    <p>После изменений обновите индекс командой <code>python tools/architecture_map.py</code> и перезагрузите страницу.</p>
+  </details>
+</section>
+</main>
+<script src="../../build/architecture/map.js"></script>
+<script>
+if (window.UNBOUND) {
+  const data = window.UNBOUND, paths = Object.keys(data)
+  const el = id => document.getElementById(id)
+  const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const base = name => name.split('/').pop()
+  const go = (path,line=0) => '#' + encodeURIComponent(path) + (line ? ':' + line : '')
+  const source = path => new URL('../../' + path.split('/').map(encodeURIComponent).join('/'),location.href)
+  const editor = (path,line) => 'vscode://file/' + source(path).pathname.replace(/^\//,'') + ':' + line
+  const length = f => (f.end || f.line) - f.line + 1
+  const query = el('query'), scope = el('scope'), group = el('group'), sort = el('sort')
+  let selected, anchor, visible
+  for (const [path,file] of Object.entries(data)) {
+    file.incoming = []
+    file.longest = Math.max(0,...file.methods.map(length))
+    file.search = [path,file.module,...file.methods.map(f=>f.name)].join(' ').toLowerCase()
+  }
+  for (const path of paths) for (const target of Object.keys(data[path].refs)) data[target].incoming.push(path)
+  const game = paths.filter(p=>data[p].kind==='game' && p.endsWith('.gd'))
+  el('totals').textContent = 'Скриптов игры '+game.length+' · Методов '+game.reduce((n,p)=>n+data[p].methods.length,0)+' · Файлов в индексе '+paths.length
+  const home = 'godot/game/World.gd'
+  const quick = {
+    'Запуск':'game/ui/shell/MainMenu.gd', 'Мир':'game/World.gd', 'Физика':'vehicles/unbound/core/VehicleController.gd',
+    'Колесо':'vehicles/unbound/core/Wheel.gd', 'Персонаж':'game/player/player_controller.gd',
+    'Посадка':'game/interaction/VehicleSession.gd','Настройки':'lab/Settings.gd',
+    'Графика':'game/services/WorldPresentation.gd','Томск':'game/world/TomskRoaded.gd'
+  }
+  for (const [title,path] of Object.entries(quick)) if (data['godot/'+path]) el('shortcuts').insertAdjacentHTML('beforeend','<a href="'+go('godot/'+path)+'">'+title+'</a>')
+  function groups() {
+    const names = new Set(paths.filter(p=>!scope.value||data[p].kind===scope.value).map(p=>data[p].module))
+    group.innerHTML='<option value="">Все модули</option>'+[...names].sort().map(m=>'<option>'+esc(m)+'</option>').join('')
+  }
+  function words() {return query.value.toLowerCase().trim().split(/\s+/).filter(Boolean)}
+  function matches(f) {return words().some(w=>f.name.toLowerCase().includes(w))}
+  function list(autoSelect=false) {
+    const terms=words()
+    visible=paths.filter(p=>(!scope.value || scope.value===data[p].kind) && (!group.value || group.value===data[p].module) && terms.every(w=>data[p].search.includes(w)))
+    const score = f => ({size:f.lines,long:f.longest,refs:f.incoming.length,name:0})[sort.value]
+    visible.sort((a,b)=>score(data[b])-score(data[a]) || a.localeCompare(b))
+    if (autoSelect) {
+      selected=visible[0]
+      anchor=data[selected]?.methods.find(matches)?.line||0
+      history.replaceState(null,'',selected?go(selected,anchor):'#')
+    }
+    el('count').textContent='Файлов '+visible.length+' / '+paths.length+' · '+({size:'строк',long:'строк в функции',refs:'ссылок',name:'по пути'})[sort.value]
+    el('files').innerHTML=visible.map(p=>{
+      const f=data[p], hit=terms.length && f.methods.find(matches)
+      return '<a '+(p===selected?'class="on" aria-current="true"':'')+' href="'+go(p,hit?.line)+'">'+
+        '<span class="num">'+(sort.value==='name'?'':score(f))+'</span><b>'+esc(base(p))+'</b><small>'+esc(p.slice(0,-base(p).length))+'</small>'+
+        (hit?'<code>'+esc(hit.name)+'</code>':'')+'</a>'
+    }).join('')
+  }
+  function refs(label,targets,incoming) {
+    if (!targets.length) return ''
+    return '<details><summary>'+label+' · '+targets.length+'</summary>'+targets.map(p=>{
+      const line=incoming ? data[p].refs[selected] : data[selected].refs[p]
+      return '<a class="ref" href="'+go(p,incoming?line:0)+'">'+esc(p.replace(/^godot\//,''))+' <small>стр. '+line+(incoming?'':' в текущем файле')+'</small></a>'
+    }).join('')+'</details>'
+  }
+  function detail() {
+    const view=el('detail'), f=data[selected]
+    if (!f) {view.innerHTML='<p>Совпадений нет. Измените запрос или сбросьте фильтры.</p>';return}
+    const tests=f.incoming.filter(p=>data[p].kind==='tests')
+    const others=f.incoming.filter(p=>data[p].kind!=='tests')
+    const local=Object.fromEntries(f.methods.map(m=>[m.name,m.line]))
+    view.innerHTML='<div class="row"><h2>'+esc(base(selected))+'</h2><span class="tag">'+esc(f.module)+'</span></div>'+
+      '<div class="path"><a href="'+source(selected).href+'">'+esc(selected)+'</a></div>'+
+      '<div class="stat">Строк '+f.lines+' · Функций '+f.methods.length+(f.longest>1?' · Самая длинная '+f.longest+' стр.':'')+'</div>'+
+      '<div class="links">'+refs('Ссылается на',Object.keys(f.refs),false)+refs('Используется в',others,true)+refs('Прямые ссылки из тестов',tests,true)+'</div>'+
+      (f.methods.length?'<h3>Функции по порядку в файле</h3>':'<h3>Нет именованных функций</h3>')+
+      f.methods.map(m=>{
+        const active=anchor>=m.line && anchor<=(m.end||m.line)
+        const calls=(m.calls||[]).map(c=>'<a class="tag" href="'+go(selected,local[c])+'">'+esc(c)+'</a>').join('')
+        return '<div class="method '+(active||(!anchor&&matches(m))?'chosen':'')+'" id="L'+m.line+'"><a href="'+go(selected,m.line)+'"><small>'+m.line+(m.end&&m.end!==m.line?'–'+m.end:'')+'</small></a>'+
+          '<div><code><b>'+esc(m.name)+'</b>'+esc(m.signature.includes('(')?m.signature.slice(m.signature.indexOf('(')):'')+'</code>'+
+          (calls?'<div>'+calls+'</div>':'')+'</div>'+
+          (location.protocol==='file:'?'<a href="'+editor(selected,m.line)+'">Код ↗</a>':'')+'</div>'
+      }).join('')
+    view.scrollTop=0
+    const focus=view.querySelector('.chosen')
+    if (focus && anchor && view.scrollHeight>view.clientHeight) view.scrollTop=focus.getBoundingClientRect().top-view.getBoundingClientRect().top-10
+  }
+  function reset() {query.value='';scope.value='';groups()}
+  function route() {
+    const [path,line]=location.hash.slice(1).split(':')
+    selected=data[decodeURIComponent(path)] ? decodeURIComponent(path) : data[home]?home:paths[0]
+    anchor=Number(line)||0
+    if (visible && !visible.includes(selected)) reset()
+    list();detail()
+    const active=el('files').querySelector('.on')
+    if (active) el('files').parentElement.scrollTop=Math.max(0,active.offsetTop-el('files').offsetTop-240)
+  }
+  function filter() {
+    list(true);detail();el('files').parentElement.scrollTop=0
+  }
+  el('empty').hidden=true;el('app').hidden=false
+  query.oninput=filter;scope.onchange=()=>{groups();filter()};group.onchange=filter;sort.onchange=filter
+  el('clear').onclick=()=>{reset();sort.value='size';history.replaceState(null,'',go(home));route()}
+  window.onhashchange=route
+  groups();route()
+}
+</script>
+</html>

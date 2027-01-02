@@ -1,0 +1,8 @@
+{
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:60];(\n nwr[\"amenity\"=\"parking\"](56.44926,84.93323,56.46744,84.96590);\n nwr[\"leisure\"~\"^(playground|pitch|park|garden)$\"](56.44926,84.93323,56.46744,84.96590);\n nwr[\"landuse\"~\"^(grass|meadow|recreation_ground)$\"](56.44926,84.93323,56.46744,84.96590);\n nwr[\"natural\"~\"^(tree|tree_row|wood|scrub)$\"](56.44926,84.93323,56.46744,84.96590);\n nwr[\"barrier\"~\"^(fence|hedge|bollard)$\"](56.44926,84.93323,56.46744,84.96590);\n node[\"highway\"=\"street_lamp\"](56.44926,84.93323,56.46744,84.96590);\n node[\"amenity\"=\"bench\"](56.44926,84.93323,56.46744,84.96590);\n);out geom;",
+  "license": "ODbL 1.0, OpenStreetMap contributors",
+  "source_timestamp": "2027-01-01T14:14:10Z",
+  "elements": 962,
+  "raw_sha": "6a2f5a18b40fdb8c6705ef5d5bdf0532c68a2bb6d675ec821b2ccbd61923f1d5"
+}

@@ -37,6 +37,10 @@ func _run() -> void:
 	await process_frame
 	_check(world.pause_panel.visible and paused, "Back from map menu restores pause")
 	world._resume()
+	world.vehicle_audio.bind_vehicle(null)
 	world.queue_free()
-	await process_frame
+	var deadline := Time.get_ticks_msec()+120
+	while Time.get_ticks_msec()<deadline:
+		OS.delay_msec(4)
+		await process_frame
 	quit(0 if failures == 0 else 1)

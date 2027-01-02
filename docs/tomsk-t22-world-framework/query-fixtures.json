@@ -1,0 +1,509 @@
+[
+  {
+    "xz": [
+      -4763.415330893555,
+      -10509.220003350749
+    ],
+    "id": "osm:r149426",
+    "zone_id": "osm:r149426",
+    "source_id": "r149426",
+    "category": "water",
+    "confidence": "mapped_osm",
+    "surface_hint": "water",
+    "sector": 10
+  },
+  {
+    "xz": [
+      -4415.317333863932,
+      -10298.704340203776
+    ],
+    "id": "building:w668939002",
+    "zone_id": "building:w668939002",
+    "source_id": "w668939002",
+    "category": "building_exclusion",
+    "confidence": "source_footprint",
+    "surface_hint": "none",
+    "sector": 10
+  },
+  {
+    "xz": [
+      -4670.176337566732,
+      -10151.147658888673
+    ],
+    "id": "runtime:T7Roads:10:0",
+    "zone_id": "runtime:T7Roads:10:0",
+    "source_id": "runtime:T7Roads:10:0",
+    "category": "road_surface",
+    "confidence": "runtime_geometry_derived",
+    "surface_hint": "none",
+    "sector": 10
+  },
+  {
+    "xz": [
+      -4454.663667685547,
+      -10256.208002313151
+    ],
+    "id": "osm:w252255335",
+    "zone_id": "osm:w252255335",
+    "source_id": "w252255335",
+    "category": "mapped_woodland",
+    "confidence": "mapped_osm",
+    "surface_hint": "woodland_context",
+    "sector": 10
+  },
+  {
+    "xz": [
+      -4625.749996827799,
+      -10401.174010817384
+    ],
+    "id": "osm:w23748929",
+    "zone_id": "osm:w23748929",
+    "source_id": "w23748929",
+    "category": "industrial",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 10
+  },
+  {
+    "xz": [
+      -4746.947338746744,
+      -10450.623005771811
+    ],
+    "id": "unknown:osm:r7261645",
+    "zone_id": "unknown:osm:r7261645",
+    "source_id": "unknown:osm:r7261645",
+    "category": "unknown_unspecified",
+    "confidence": "unknown",
+    "surface_hint": "none",
+    "sector": 10
+  },
+  {
+    "xz": [
+      -4251.297004070639,
+      -10156.637659295573
+    ],
+    "id": "runtime:T7Roads:11:2",
+    "zone_id": "runtime:T7Roads:11:2",
+    "source_id": "runtime:T7Roads:11:2",
+    "category": "rough_transport_surface",
+    "confidence": "runtime_geometry_derived",
+    "surface_hint": "none",
+    "sector": 11
+  },
+  {
+    "xz": [
+      -4341.105666485189,
+      -9776.724329217448
+    ],
+    "id": "osm:w125002412",
+    "zone_id": "osm:w125002412",
+    "source_id": "w125002412",
+    "category": "parking_mapped",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 51
+  },
+  {
+    "xz": [
+      869.7686646712245,
+      -8658.846338494792
+    ],
+    "id": "osm:w1429181370",
+    "zone_id": "osm:w1429181370",
+    "source_id": "w1429181370",
+    "category": "cemetery",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 141
+  },
+  {
+    "xz": [
+      -9072.43933296875,
+      -8224.55232197461
+    ],
+    "id": "osm:w1000963770",
+    "zone_id": "osm:w1000963770",
+    "source_id": "w1000963770",
+    "category": "mapped_grass",
+    "confidence": "mapped_osm",
+    "surface_hint": "grass_context",
+    "sector": 161
+  },
+  {
+    "xz": [
+      -1941.7686684993496,
+      -8168.117660109376
+    ],
+    "id": "osm:w1092651728",
+    "zone_id": "osm:w1092651728",
+    "source_id": "w1092651728",
+    "category": "commercial",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 175
+  },
+  {
+    "xz": [
+      78.73667207682229,
+      -8288.381667677735
+    ],
+    "id": "runtime:T7Roads:179:1",
+    "zone_id": "runtime:T7Roads:179:1",
+    "source_id": "runtime:T7Roads:179:1",
+    "category": "pedestrian_surface",
+    "confidence": "runtime_geometry_derived",
+    "surface_hint": "none",
+    "sector": 179
+  },
+  {
+    "xz": [
+      481.14032808268166,
+      -8267.976658725913
+    ],
+    "id": "osm:w398632833",
+    "zone_id": "osm:w398632833",
+    "source_id": "w398632833",
+    "category": "residential_unspecified",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 180
+  },
+  {
+    "xz": [
+      1065.2386658919277,
+      -8194.253320916667
+    ],
+    "id": "osm:w1526899540",
+    "zone_id": "osm:w1526899540",
+    "source_id": "w1526899540",
+    "category": "mapped_scrub",
+    "confidence": "mapped_osm",
+    "surface_hint": "scrub_context",
+    "sector": 181
+  },
+  {
+    "xz": [
+      -1052.5256671972656,
+      -7699.685663445964
+    ],
+    "id": "osm:w548114193",
+    "zone_id": "osm:w548114193",
+    "source_id": "w548114193",
+    "category": "wetland",
+    "confidence": "mapped_osm",
+    "surface_hint": "wetland_context",
+    "sector": 217
+  },
+  {
+    "xz": [
+      -561.5526549088536,
+      -7658.276656691407
+    ],
+    "id": "osm:w398317979",
+    "zone_id": "osm:w398317979",
+    "source_id": "w398317979",
+    "category": "health_social",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 218
+  },
+  {
+    "xz": [
+      -875.5306663580322,
+      -7695.4736680032565
+    ],
+    "id": "osm:w126065633",
+    "zone_id": "osm:w126065633",
+    "source_id": "w126065633",
+    "category": "garages",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 218
+  },
+  {
+    "xz": [
+      -592.9993305273438,
+      -7739.1913295429695
+    ],
+    "id": "osm:w255011776",
+    "zone_id": "osm:w255011776",
+    "source_id": "w255011776",
+    "category": "allotment_garden",
+    "confidence": "mapped_osm",
+    "surface_hint": "garden_context",
+    "sector": 218
+  },
+  {
+    "xz": [
+      1037.1760031315098,
+      -7810.992670281901
+    ],
+    "id": "osm:w164211446",
+    "zone_id": "osm:w164211446",
+    "source_id": "w164211446",
+    "category": "other_mapped_landuse",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 221
+  },
+  {
+    "xz": [
+      -3219.8833306697597,
+      -7259.50665750521
+    ],
+    "id": "osm:w218056342",
+    "zone_id": "osm:w218056342",
+    "source_id": "w218056342",
+    "category": "residential_private_inferred",
+    "confidence": "mapped_boundary_derived_use",
+    "surface_hint": "none",
+    "sector": 253
+  },
+  {
+    "xz": [
+      -973.4633299576817,
+      -7167.949671014323
+    ],
+    "id": "osm:w256267865",
+    "zone_id": "osm:w256267865",
+    "source_id": "w256267865",
+    "category": "playground",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 257
+  },
+  {
+    "xz": [
+      -994.4043394791661,
+      -7159.728662713542
+    ],
+    "id": "osm:w1544636245",
+    "zone_id": "osm:w1544636245",
+    "source_id": "w1544636245",
+    "category": "sports",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 257
+  },
+  {
+    "xz": [
+      -916.4710000423183,
+      -7150.17999734896
+    ],
+    "id": "osm:w226843035",
+    "zone_id": "osm:w226843035",
+    "source_id": "w226843035",
+    "category": "park_recreation",
+    "confidence": "mapped_osm",
+    "surface_hint": "mixed_park_context",
+    "sector": 257
+  },
+  {
+    "xz": [
+      -592.4223346777344,
+      -7309.343998813803
+    ],
+    "id": "osm:w398317980",
+    "zone_id": "osm:w398317980",
+    "source_id": "w398317980",
+    "category": "education",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 258
+  },
+  {
+    "xz": [
+      -1459.0253315039063,
+      -6650.463993930991
+    ],
+    "id": "osm:w553678477",
+    "zone_id": "osm:w553678477",
+    "source_id": "w553678477",
+    "category": "mapped_other_unspecified",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 296
+  },
+  {
+    "xz": [
+      -772.9339974788418,
+      -7112.657001082276
+    ],
+    "id": "runtime:T18:surface:w1544037867",
+    "zone_id": "runtime:T18:surface:w1544037867",
+    "source_id": "w1544037867",
+    "category": "pedestrian_area",
+    "confidence": "runtime_geometry_derived",
+    "surface_hint": "paving_stones",
+    "sector": 298
+  },
+  {
+    "xz": [
+      -2142.781668987631,
+      -6178.4759975117195
+    ],
+    "id": "osm:w143832886",
+    "zone_id": "osm:w143832886",
+    "source_id": "w143832886",
+    "category": "transport_facility",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 335
+  },
+  {
+    "xz": [
+      -1418.4116738704433,
+      -6262.492995802735
+    ],
+    "id": "osm:w143445106",
+    "zone_id": "osm:w143445106",
+    "source_id": "w143445106",
+    "category": "residential_private_mapped",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 336
+  },
+  {
+    "xz": [
+      -1020.8570067154942,
+      -6446.299000644858
+    ],
+    "id": "osm:w115234159",
+    "zone_id": "osm:w115234159",
+    "source_id": "w115234159",
+    "category": "civic_institution",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 337
+  },
+  {
+    "xz": [
+      -2920.1993325618496,
+      -5692.528996372397
+    ],
+    "id": "osm:w55412405",
+    "zone_id": "osm:w55412405",
+    "source_id": "w55412405",
+    "category": "residential_multi_inferred",
+    "confidence": "mapped_boundary_derived_use",
+    "surface_hint": "none",
+    "sector": 373
+  },
+  {
+    "xz": [
+      6981.970660520834,
+      -5930.272669061198
+    ],
+    "id": "osm:w136167843",
+    "zone_id": "osm:w136167843",
+    "source_id": "w136167843",
+    "category": "fuel_service",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 393
+  },
+  {
+    "xz": [
+      5776.269997272135,
+      -4916.688338820313
+    ],
+    "id": "osm:w1374439337",
+    "zone_id": "osm:w1374439337",
+    "source_id": "w1374439337",
+    "category": "residential_multi_mapped",
+    "confidence": "mapped_osm",
+    "surface_hint": "none",
+    "sector": 471
+  },
+  {
+    "xz": [
+      5105.128666553141,
+      -4608.355333550944
+    ],
+    "id": "runtime:TomskT10Yards:19:-19:lot_asphalt",
+    "zone_id": "runtime:TomskT10Yards:19:-19:lot_asphalt",
+    "source_id": "runtime:TomskT10Yards:19:-19:lot_asphalt",
+    "category": "parking_mapped_runtime",
+    "confidence": "runtime_geometry_derived",
+    "surface_hint": "asphalt",
+    "sector": 510
+  },
+  {
+    "xz": [
+      -4012.21266874349,
+      -2732.1606695494793
+    ],
+    "id": "osm:w93726417",
+    "zone_id": "osm:w93726417",
+    "source_id": "w93726417",
+    "category": "agriculture",
+    "confidence": "mapped_osm",
+    "surface_hint": "agricultural_context",
+    "sector": 611
+  },
+  {
+    "xz": [
+      -3661.8963387874355,
+      -2700.925663852866
+    ],
+    "id": "osm:w93704132",
+    "zone_id": "osm:w93704132",
+    "source_id": "w93704132",
+    "category": "natural_open",
+    "confidence": "mapped_osm",
+    "surface_hint": "pebblestone",
+    "sector": 612
+  },
+  {
+    "xz": [
+      -1136.6450011002598,
+      -1714.8746588072918
+    ],
+    "id": "runtime:TomskT10Yards:-5:-7:asphalt",
+    "zone_id": "runtime:TomskT10Yards:-5:-7:asphalt",
+    "source_id": "runtime:TomskT10Yards:-5:-7:asphalt",
+    "category": "sport_or_yard_runtime_surface",
+    "confidence": "runtime_geometry_derived",
+    "surface_hint": "none",
+    "sector": 697
+  },
+  {
+    "xz": [
+      -1133.3546772070313,
+      -1743.5860032083347
+    ],
+    "id": "osm:r6663310",
+    "zone_id": "osm:r6663310",
+    "source_id": "r6663310",
+    "category": "vehicle_area",
+    "confidence": "mapped_osm",
+    "surface_hint": "asphalt",
+    "sector": 697
+  },
+  {
+    "xz": [
+      -1863.4856675533047,
+      -1121.7463330270602
+    ],
+    "id": "runtime:T7Roads:776:4",
+    "zone_id": "runtime:T7Roads:776:4",
+    "source_id": "runtime:T7Roads:776:4",
+    "category": "bridge_surface",
+    "confidence": "runtime_geometry_derived",
+    "surface_hint": "none",
+    "sector": 776
+  },
+  {
+    "xz": [
+      -3142.264335003256,
+      884.3993337311604
+    ],
+    "id": "building_provisional:ovt:7e01eb32-6065-4847-9268-cafecaa16a73",
+    "zone_id": "building_provisional:ovt:7e01eb32-6065-4847-9268-cafecaa16a73",
+    "source_id": "ovt:7e01eb32-6065-4847-9268-cafecaa16a73",
+    "category": "provisional_building_exclusion",
+    "confidence": "derived_provisional",
+    "surface_hint": "none",
+    "sector": 933
+  }
+]

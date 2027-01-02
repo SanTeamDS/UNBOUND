@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "graph_sha256": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+  "overlay_sha256": "4f2d0873eed6987624acd15baa762bfdd41d72caa451c5c27374148f997bced9",
+  "correction_source_sha256": "24ebcf253d5d3a930f24e9e055e8425e0950807db82b471292ba12bf6a305b27",
+  "semantic_override_count": 80,
+  "source_exact_tags_verified": true,
+  "effective_structure_counts": {
+    "explicit_nonzero_level_unresolved": 6,
+    "mapped_provisional_aperture_review": 12,
+    "open_roof_clearance_unverified": 47,
+    "elevated_source_span_unresolved_clearance": 12,
+    "documented_demolished_span_removed_ground_review": 3
+  },
+  "vehicle_clearance_certified_true": 0,
+  "modeled_upper_surface_below_policy_count": 19,
+  "qualification": "All 80 derived semantic rows match actual source IDs and exact review data; no route is falsely certified; source graph SHA unchanged. Does not verify signage/turn legality or surveyed clearance."
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "mode": "forward_plus",
+    "variant": "base",
+    "sector": 974,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 3.758,
+    "p95_ms": 3.85,
+    "draw_calls_median": 487.0,
+    "primitives_median": 2442057.0
+  },
+  {
+    "mode": "forward_plus",
+    "variant": "base",
+    "sector": 1014,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 2.844,
+    "p95_ms": 2.892,
+    "draw_calls_median": 280.0,
+    "primitives_median": 1721167.0
+  },
+  {
+    "mode": "forward_plus",
+    "variant": "urban",
+    "sector": 974,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 3.808,
+    "p95_ms": 3.903,
+    "draw_calls_median": 546.0,
+    "primitives_median": 2498336.0
+  },
+  {
+    "mode": "forward_plus",
+    "variant": "urban",
+    "sector": 1014,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 2.784,
+    "p95_ms": 2.831,
+    "draw_calls_median": 288.0,
+    "primitives_median": 1747768.0
+  },
+  {
+    "mode": "mobile",
+    "variant": "base",
+    "sector": 974,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 1.615,
+    "p95_ms": 1.924,
+    "draw_calls_median": 231.0,
+    "primitives_median": 1640128.0
+  },
+  {
+    "mode": "mobile",
+    "variant": "base",
+    "sector": 1014,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 1.38,
+    "p95_ms": 1.428,
+    "draw_calls_median": 82.0,
+    "primitives_median": 999188.0
+  },
+  {
+    "mode": "mobile",
+    "variant": "urban",
+    "sector": 974,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 1.699,
+    "p95_ms": 1.73,
+    "draw_calls_median": 259.0,
+    "primitives_median": 1677888.0
+  },
+  {
+    "mode": "mobile",
+    "variant": "urban",
+    "sector": 1014,
+    "viewport": [
+      1920,
+      1129
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "samples": 180,
+    "median_ms": 1.329,
+    "p95_ms": 1.388,
+    "draw_calls_median": 90.0,
+    "primitives_median": 1025789.0
+  }
+]

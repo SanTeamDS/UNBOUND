@@ -1,0 +1,372 @@
+{
+  "hashes": {
+    "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "TomskBoundarySmooth.tres": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+    "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "TomskBridgeData.tres": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769",
+    "TomskBuildings.t4b": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "TomskRoads.t5r": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd"
+  },
+  "building_triangles": 552773,
+  "building_vertices": 1040495,
+  "cross_owner_faces": 33007,
+  "missing_CSR": 0,
+  "changed_building_owners": 52,
+  "changed_road_owners": 64,
+  "untouched_payloads_exact": true,
+  "road_group_triangles": {
+    "0": 893279,
+    "3": 14483,
+    "2": 212347,
+    "1": 330232,
+    "4": 1368
+  },
+  "road_counts": {
+    "road_projected_degen": 0,
+    "road_wrong_winding": 0,
+    "road_centroid_probes": 1435858,
+    "road_centroid_no_support": 0,
+    "road_centroid_residual_gt_5cm": 0,
+    "possible_solid_volume_overlap": 1970,
+    "buried_solid_below_road": 11,
+    "expected_roof_projection": 443,
+    "raised_nonemitting_base_projection": 29,
+    "raised_underside_above_road": 179
+  },
+  "road_max_centroid_skin_offset_residual_m": 8.145754777161979e-06,
+  "exact_changed_projection_areas_m2": {
+    "possible_solid_volume_overlap": 0.010790302695605273,
+    "buried_solid_below_road": 0.0001317465570219975,
+    "expected_roof_projection": 648.8690669412837,
+    "raised_nonemitting_base_projection": 0.00014725361276711864,
+    "raised_underside_above_road": 271.09265734990123
+  },
+  "minimum_top_only_roof_clearance_m": 0.9821555801335506,
+  "minimum_actual_emitted_raised_cap_clearance_m": 2.6548336915213966,
+  "bridge_deck_group_payload_unchanged": true,
+  "overlap_candidates": [],
+  "uncertified_low_clearance_candidates": [
+    {
+      "osm_id": "w118671073",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.8441829915807517,
+      "area_m2_below_3_4m": 12.449907145026948,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -3233.1658663631397,
+        -5757.499543236492
+      ]
+    },
+    {
+      "osm_id": "w342073297",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 0.9821555801335506,
+      "area_m2_below_3_4m": 0.8805475578820587,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -767.7453629857741,
+        -5686.975548880653
+      ]
+    },
+    {
+      "osm_id": "w541921014",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.839302681306428,
+      "area_m2_below_3_4m": 68.12637571306571,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -679.5797018241537,
+        -4630.568611851693
+      ]
+    },
+    {
+      "osm_id": "w1319257783",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 3.017380126953128,
+      "area_m2_below_3_4m": 13.673330758715338,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        1955.1972528757171,
+        -4216.406615797852
+      ]
+    },
+    {
+      "osm_id": "w107869076",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.8946399654869595,
+      "area_m2_below_3_4m": 12.595126616738332,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1726.5896700509325,
+        -3116.5468585919725
+      ]
+    },
+    {
+      "osm_id": "w432867264",
+      "state": "raised_underside_above_road",
+      "minimum_modeled_clearance_m": 2.713071445602395,
+      "area_m2_below_3_4m": 12.273541476185432,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        333.22217909803766,
+        -2948.6108714917464
+      ]
+    },
+    {
+      "osm_id": "w136163069",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.9081726685277474,
+      "area_m2_below_3_4m": 12.244878096939207,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -425.084172635354,
+        -2172.818348500934
+      ]
+    },
+    {
+      "osm_id": "w321940875",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.8371922912597682,
+      "area_m2_below_3_4m": 14.730178737984275,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        3212.1429897934913,
+        -2138.9645317841832
+      ]
+    },
+    {
+      "osm_id": "w95416391",
+      "state": "raised_underside_above_road",
+      "minimum_modeled_clearance_m": 2.654919519957435,
+      "area_m2_below_3_4m": 36.240888006208095,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -2421.3431678334023,
+        -966.0392159481056
+      ]
+    },
+    {
+      "osm_id": "w109227208",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 3.0108977050781256,
+      "area_m2_below_3_4m": 36.10570432991705,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1421.5090616535927,
+        -894.4314113300788
+      ]
+    },
+    {
+      "osm_id": "w108739255",
+      "state": "raised_underside_above_road",
+      "minimum_modeled_clearance_m": 2.750165924072263,
+      "area_m2_below_3_4m": 31.113554037275733,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1189.219193570047,
+        -799.3706393053753
+      ]
+    },
+    {
+      "osm_id": "w1214293028",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.9848029479980482,
+      "area_m2_below_3_4m": 6.880432408931308,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -456.7431053402071,
+        -611.7304416340339
+      ]
+    },
+    {
+      "osm_id": "w1214293027",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.990890131850705,
+      "area_m2_below_3_4m": 9.861157519351105,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -458.71244424357144,
+        -556.746001948581
+      ]
+    },
+    {
+      "osm_id": "w125874458",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.9141171192312356,
+      "area_m2_below_3_4m": 6.890576273592208,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        1669.587114522536,
+        -391.0204905719904
+      ]
+    },
+    {
+      "osm_id": "w129928406",
+      "state": "raised_underside_above_road",
+      "minimum_modeled_clearance_m": 2.705798005533609,
+      "area_m2_below_3_4m": 17.734918279619478,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -891.477646266058,
+        166.54815715136647
+      ]
+    },
+    {
+      "osm_id": "r16419400",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.949117858886723,
+      "area_m2_below_3_4m": 13.234552771127632,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        1358.0744698592139,
+        199.2375187236321
+      ]
+    },
+    {
+      "osm_id": "r16419396",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.8892376423616497,
+      "area_m2_below_3_4m": 10.962044691500775,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        1402.3380077180466,
+        203.52740690402425
+      ]
+    },
+    {
+      "osm_id": "w1009548692",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 3.056698604309034,
+      "area_m2_below_3_4m": 87.92038223500454,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        1755.7257401429333,
+        -46.913583769742104
+      ]
+    },
+    {
+      "osm_id": "w209431535",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.795496965627592,
+      "area_m2_below_3_4m": 36.859216407267375,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        1751.1781861591714,
+        21.04746391353519
+      ]
+    },
+    {
+      "osm_id": "w984158856",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 3.054542437553309,
+      "area_m2_below_3_4m": 0.8611079637309392,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -2316.923084043305,
+        653.467654366691
+      ]
+    },
+    {
+      "osm_id": "w1012349067",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.981640296429049,
+      "area_m2_below_3_4m": 1.2333163619266967,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -2377.794382056123,
+        424.79248829720535
+      ]
+    },
+    {
+      "osm_id": "w984158862",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.9815524370625184,
+      "area_m2_below_3_4m": 17.497687692501138,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -2056.0095168415305,
+        948.8727755148716
+      ]
+    },
+    {
+      "osm_id": "w982167311",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.9815809213437916,
+      "area_m2_below_3_4m": 17.497743143050055,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1420.7540952194045,
+        963.5826147499997
+      ]
+    },
+    {
+      "osm_id": "w982167312",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.9823983387414614,
+      "area_m2_below_3_4m": 5.08117630293167,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1466.5301141692967,
+        980.8633126192601
+      ]
+    },
+    {
+      "osm_id": "w982167310",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.982017869525464,
+      "area_m2_below_3_4m": 17.507592446800217,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1212.1726163577894,
+        968.4996772370644
+      ]
+    },
+    {
+      "osm_id": "w1027293431",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 3.049599121093749,
+      "area_m2_below_3_4m": 6.4924384581769665,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1287.1746108630462,
+        1124.114471848632
+      ]
+    },
+    {
+      "osm_id": "w125748438",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.991462040196616,
+      "area_m2_below_3_4m": 5.170899134294827,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -2365.2346452961965,
+        1757.3753513652337
+      ]
+    },
+    {
+      "osm_id": "w798267399",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 2.99748924326866,
+      "area_m2_below_3_4m": 65.60354618730841,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -1348.3145591153866,
+        1658.9532815862704
+      ]
+    },
+    {
+      "osm_id": "w136178658",
+      "state": "expected_roof_projection",
+      "minimum_modeled_clearance_m": 3.069450681731297,
+      "area_m2_below_3_4m": 65.92036692182639,
+      "vehicle_clearance_certified": false,
+      "representative_xz": [
+        -3902.3821520325537,
+        3561.190573566525
+      ]
+    }
+  ],
+  "errors": [],
+  "elapsed_s": 12.036187887191772,
+  "qualification": "Projected canopy/raised cap overlap is not solid volume; review skin not certified. Tiny float32 overlap <0.003m² per triangle is numerical review."
+}

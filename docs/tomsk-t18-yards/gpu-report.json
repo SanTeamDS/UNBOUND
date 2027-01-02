@@ -1,0 +1,23 @@
+{
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "renderer": "Vulkan 1.4.357 Forward+ / NVIDIA GeForce RTX 4060 Laptop GPU",
+  "scope": "isolated actual T18 streamed meshes, T7 asphalt texture imported, not a full city screenshot or FPS benchmark",
+  "status": "T18_GPU_OK",
+  "exit_code": 0,
+  "fixtures": {
+    "asphalt": {
+      "active_cells": 13,
+      "triangles": 4503,
+      "file": "asphalt.png",
+      "size": 255160,
+      "sha256": "69a41467d5205daf2ab2fb67927ccf7ada522a3fc9f9aeb32a5d76b0b25d976e"
+    },
+    "wall_brick": {
+      "active_cells": 17,
+      "triangles": 6106,
+      "file": "wall_brick.png",
+      "size": 25506,
+      "sha256": "8e80f70230cc507f6fb1e4f52c625469b7d5efde0131993c5c4821322aa0b4c3"
+    }
+  }
+}

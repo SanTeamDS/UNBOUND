@@ -1,0 +1,302 @@
+{
+  "scope": "All city OSM garage/garages/parking source records with belowground/zero-level indicators. No new solid or cavity inferred.",
+  "source_raw_SHA256": "e2a2e5a5051cb11bc27f0e7c5cbe4503627f858a4789b5c7feb15b836845f10d",
+  "integrated_DB_SHA256": "8bdd042dca86000ac7a1f7120b3129354ceb81cda3593a150476481704ea8718",
+  "records": [
+    {
+      "osm_id": "w108622180",
+      "source_tags": {
+        "access": "private",
+        "addr:housenumber": "103",
+        "addr:street": "улица Лебедева",
+        "amenity": "parking",
+        "building": "garages",
+        "building:levels": "1",
+        "layer": "-1",
+        "location": "surface",
+        "parking": "underground",
+        "roof:levels": "0"
+      },
+      "runtime_record_present": true,
+      "conclusion": "retain source; nonzero or unspecified aboveground level and relative layer/parking type are not proof entire footprint below surface",
+      "owner": "20-20",
+      "integrated_prisms": [
+        [
+          64.064,
+          68.727,
+          [
+            [
+              [
+                245.85339,
+                -378.99343
+              ],
+              [
+                301.51405,
+                -439.37326
+              ],
+              [
+                294.32992,
+                -446.14405
+              ],
+              [
+                287.21909,
+                -445.99997
+              ],
+              [
+                280.53959,
+                -445.85586
+              ],
+              [
+                242.2206,
+                -404.97189
+              ],
+              [
+                247.27292,
+                -400.46165
+              ],
+              [
+                235.94588,
+                -387.83572
+              ]
+            ]
+          ],
+          false
+        ]
+      ],
+      "above_ground_height_source": "osm_levels",
+      "source_height_m": 2.8,
+      "independent_evidence": {
+        "url": "https://www.tomsk.ru09.ru/realty?id=5060572&subaction=detail",
+        "finding": "Recent address-specific garage listing describes garage doors/utility access, not enough to determine exact aboveground wall extent. OSM simultaneously parking=underground, building:levels=1, layer=-1 and location=surface. Do not assert full belowground."
+      }
+    },
+    {
+      "osm_id": "w141453698",
+      "source_tags": {
+        "building": "garages",
+        "building:levels": "1",
+        "building:material": "plaster",
+        "layer": "-1",
+        "location": "surface",
+        "roof:levels": "0",
+        "roof:shape": "flat"
+      },
+      "runtime_record_present": true,
+      "conclusion": "retain source; nonzero or unspecified aboveground level and relative layer/parking type are not proof entire footprint below surface",
+      "owner": "20-20",
+      "integrated_prisms": [
+        [
+          66.66,
+          72.167,
+          [
+            [
+              [
+                134.62112,
+                -175.68073
+              ],
+              [
+                153.30515,
+                -175.60035
+              ],
+              [
+                153.5338,
+                -228.80357
+              ],
+              [
+                142.20151,
+                -228.84958
+              ],
+              [
+                141.42508,
+                -228.84968
+              ],
+              [
+                134.85001,
+                -228.88395
+              ]
+            ]
+          ],
+          false
+        ]
+      ],
+      "above_ground_height_source": "osm_levels",
+      "source_height_m": 2.8
+    },
+    {
+      "osm_id": "w1217249073",
+      "source_tags": {
+        "building": "garages",
+        "layer": "-1",
+        "roof:shape": "flat"
+      },
+      "runtime_record_present": true,
+      "conclusion": "retain source; nonzero or unspecified aboveground level and relative layer/parking type are not proof entire footprint below surface",
+      "owner": "18-22",
+      "integrated_prisms": [
+        [
+          67.804,
+          71.413,
+          [
+            [
+              [
+                -840.56925,
+                496.08873
+              ],
+              [
+                -840.23196,
+                466.74803
+              ],
+              [
+                -859.73229,
+                466.51821
+              ],
+              [
+                -859.97082,
+                495.07949
+              ],
+              [
+                -860.27201,
+                509.64401
+              ],
+              [
+                -860.31111,
+                515.41194
+              ],
+              [
+                -844.05859,
+                515.59604
+              ],
+              [
+                -840.79822,
+                515.63063
+              ]
+            ]
+          ],
+          false
+        ]
+      ],
+      "above_ground_height_source": "estimate_same_type_nearby",
+      "source_height_m": 2.8
+    },
+    {
+      "osm_id": "w1222141214",
+      "source_tags": {
+        "addr:housenumber": "97/2",
+        "addr:street": "Алтайская улица",
+        "building": "garages",
+        "building:levels": "0",
+        "location": "underground",
+        "roof:levels": "0",
+        "roof:shape": "flat"
+      },
+      "runtime_record_present": false,
+      "conclusion": "source archived; already no T4 solid prism to remove",
+      "independent_evidence": {
+        "url": "https://tomsk.cian.ru/kupit-garazh-tomskaya-oblast-tomsk-altayskaya-ulica-02341290/",
+        "finding": "Address/complex contains garage listings; exact geometry unverified. Raw OSM explicit location=underground and aboveground building:levels=0, already excluded from accepted runtime."
+      }
+    },
+    {
+      "osm_id": "w1388699712",
+      "source_tags": {
+        "building": "parking",
+        "building:levels": "1",
+        "height": "3",
+        "parking": "underground"
+      },
+      "runtime_record_present": true,
+      "conclusion": "retain source; nonzero or unspecified aboveground level and relative layer/parking type are not proof entire footprint below surface",
+      "owner": "13-24",
+      "integrated_prisms": [
+        [
+          19.852,
+          23.889,
+          [
+            [
+              [
+                -3169.42872,
+                1729.8354
+              ],
+              [
+                -3167.66552,
+                1729.84814
+              ],
+              [
+                -3158.65543,
+                1719.83482
+              ],
+              [
+                -3158.26785,
+                1659.71719
+              ],
+              [
+                -3170.70866,
+                1659.63905
+              ],
+              [
+                -3170.67909,
+                1654.26086
+              ],
+              [
+                -3176.04873,
+                1654.22255
+              ],
+              [
+                -3181.42454,
+                1654.19537
+              ],
+              [
+                -3181.48934,
+                1664.38385
+              ],
+              [
+                -3187.51248,
+                1664.34493
+              ],
+              [
+                -3187.73034,
+                1700.26632
+              ],
+              [
+                -3221.95215,
+                1700.05666
+              ],
+              [
+                -3221.9889,
+                1706.45926
+              ],
+              [
+                -3231.38434,
+                1706.40603
+              ],
+              [
+                -3231.41344,
+                1711.19406
+              ],
+              [
+                -3231.44943,
+                1716.76154
+              ],
+              [
+                -3226.31397,
+                1716.78856
+              ],
+              [
+                -3226.39357,
+                1729.51582
+              ]
+            ]
+          ],
+          false
+        ]
+      ],
+      "above_ground_height_source": "osm_height",
+      "source_height_m": 3.0
+    }
+  ],
+  "counts": {
+    "total": 5,
+    "runtime_present_uncertain": 4,
+    "runtime_absent": 1
+  }
+}

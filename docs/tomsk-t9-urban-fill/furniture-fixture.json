@@ -1,0 +1,40 @@
+[
+  {
+    "name": "bench_view",
+    "kind": "road",
+    "xz": [
+      -2230.9189439405927,
+      -1018.4296556458436
+    ],
+    "yaw": 2.645801106161896,
+    "camera_height": 2.2,
+    "target": [
+      -2234.265,
+      -1012.243
+    ],
+    "sources": {
+      "bench": "osm:n14052887782",
+      "lamp": "proposal:furniture:v1:street_lamp:804168703:0:0:1",
+      "fence": "osm:w405980300:panel:0:6:1"
+    }
+  },
+  {
+    "name": "lamp_fence_view",
+    "kind": "road",
+    "xz": [
+      -2230.9189439405927,
+      -1018.4296556458436
+    ],
+    "yaw": 2.6628094981437127,
+    "camera_height": 2.2,
+    "target": [
+      -2234.1732,
+      -1012.1602
+    ],
+    "sources": {
+      "bench": "osm:n14052887782",
+      "lamp": "proposal:furniture:v1:street_lamp:804168703:0:0:1",
+      "fence": "osm:w405980300:panel:0:6:1"
+    }
+  }
+]

@@ -64,7 +64,23 @@ func _initialize() -> void:
 		check(aid.catch_amount(8, side * 0.18, side * 1.5, side, 1) == 0, "Manual countersteer")
 		check(aid.catch_amount(8, side * 0.18, side * 1.5, -side, 0) == 0, "Disabled catch")
 		check(aid.catch_amount(-8, side * 0.18, side * 1.5, -side, 1) == 0, "Reverse")
+	# Identical rear slip can come from tight cornering or a large body slide.
+	var corner := aid.rear_torque(4000, 2000, 0.35, 6, 1, 1, 0.01)
+	var sliding := aid.rear_torque(4000, 2000, 0.35, 6, 1, 1, 0.35)
+	check(corner > sliding and corner <= 2000, "Reserve drive during tight rolling turns")
+	check(is_equal_approx(sliding, aid.rear_torque(4000, 2000, 0.35, 6, 1, 1, -0.35)), "Mirrored slide")
+	check(is_equal_approx(sliding, aid.rear_torque(4000, 2000, 0.35, 3, 1, 1, 0.35)), "No power surge at walking speed")
+	check(aid.rear_torque(4000, 2000, 0.35, 0, 1, 1, 0.35) == 4000, "No launch restriction")
 	for wetness in [0.0, 0.3, 0.65, 1.0]:
+		var last := 0.0
+		for i in range(1, 11):
+			var gas := i / 10.0
+			var demand := aid.pedal(gas, 0.5, 0.4, 10, wetness, 1)
+			var torque := aid.rear_torque(demand * 5000, 2000, 0.4, 10, gas, 1)
+			check(torque > last and torque <= demand * 5000, "Pedal retains control during slip")
+			last = torque
+		check(aid.rear_torque(900, 2000, 0.4, 10, 0.5, 0) == 900, "Manual torque")
+		check(aid.pedal(0.7, -1, 0.4, 10, wetness, 1) == 0.7, "Locked hub is not wheelspin")
 		var cap := aid.pedal(1.0, 0.5, 0.4, 18, wetness, 1)
 		check(cap > 0 and cap <= 1, "Pedal bounds")
 		check(is_equal_approx(aid.pedal(1, 0.5, -0.4, 18, wetness, 0.5), (1 + cap) / 2), "Soft pedal")

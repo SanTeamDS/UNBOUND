@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:90];(wr[\"amenity\"=\"parking_space\"](56.378,84.826,56.572,85.152);wr[\"area:highway\"=\"service\"](56.378,84.826,56.572,85.152);wr[\"highway\"=\"service\"][\"area\"=\"yes\"](56.378,84.826,56.572,85.152);wr[\"man_made\"=\"courtyard\"](56.378,84.826,56.572,85.152);wr[\"landuse\"=\"courtyard\"](56.378,84.826,56.572,85.152);wr[\"place\"=\"courtyard\"](56.378,84.826,56.572,85.152);wr[\"landuse\"=\"garages\"](56.378,84.826,56.572,85.152);wr[\"leisure\"=\"playground\"][\"surface\"](56.378,84.826,56.572,85.152);wr[\"leisure\"=\"pitch\"][\"surface\"](56.378,84.826,56.572,85.152););out geom;",
+  "licence": "OSM contributors ODbL 1.0",
+  "utc": "2027-01-01T17:57:09Z",
+  "elements": 240,
+  "raw_sha256": "912919cde3cfd8fc50067dcbffc29b673e003fd2092d5fb54917aeaa9711f0cf"
+}

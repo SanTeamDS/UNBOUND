@@ -1,0 +1,32 @@
+{
+  "headless_checks": 1015,
+  "headless_failures": 0,
+  "visual_scenes": 8,
+  "visual_failures": 0,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "frame_p95_ms_range": [
+    2.614,
+    4.725
+  ],
+  "walk_runs": 3,
+  "walk_failures": 0,
+  "walk_byte_identical_to_T9": true,
+  "people_layer_active": false,
+  "new_vehicle_traffic": false,
+  "crosscheck": {
+    "street_triangles": 2888,
+    "yard_triangles": 21363,
+    "surface_overlap_pairs": 0,
+    "surface_overlap_m2": 0.0,
+    "max_intersection_m2": 0.0,
+    "overlap_by_yard_material": {},
+    "T9_vegetation_checked": 333091,
+    "T9_visual_exclusions": 124,
+    "exclusions_by_kind": {
+      "tree": 1,
+      "verge_grass": 123
+    },
+    "source_T9_pack_sha256": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "source_baseline_preserved": true
+  }
+}

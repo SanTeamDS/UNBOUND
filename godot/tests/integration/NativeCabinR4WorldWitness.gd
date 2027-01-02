@@ -13,6 +13,7 @@ var cabin_frames:Array=[]
 var worst_knee_over_hip:=[-INF,-INF]
 var max_wheel_error:=0.
 var seated_bones:Dictionary={}
+var seated_sole_y := INF
 var bone_map:=PackedInt32Array()
 var boot_rows:=0
 var frame_counts=[0,0]
@@ -90,9 +91,12 @@ func measure(t:float,phase:int)->void:
 	var rq:=PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.DOWN,1,skip)
 	var pq:=PhysicsPointQueryParameters3D.new();pq.collision_mask=16;pq.exclude=[p.get_rid()]
 	var low:=INF;var car_count:=0;var hits:=0
+	var seated := t>=.9999
+	var car_inverse := car.global_transform.affine_inverse()
 	for r in probes:
 		var point:=Vector3.ZERO
 		for influence in r[1]:point+=(transforms[influence[0]]*Vector3(influence[1]))*float(influence[2])
+		if seated:seated_sole_y=minf(seated_sole_y,(car_inverse*point).y)
 		rq.from=point+Vector3.UP*.38;rq.to=point-Vector3.UP*.38
 		var hit:Dictionary=space.intersect_ray(rq)
 		if not hit.is_empty():
@@ -136,7 +140,7 @@ func capture_cabin(t:float,exiting:bool)->void:
 
 func report_cabin(output:String)->void:
 	print("Cabin actual final hip/knee/feet/arms ",seated_bones)
-	print("Seated knee over hip ",worst_knee_over_hip,"m; wheel knot error ",max_wheel_error,"m")
+	print("Seated knee over hip ",worst_knee_over_hip,"m; wheel knot error ",max_wheel_error,"m; sole y ",seated_sole_y)
 	if not output.is_empty():
 		var names:Array=[]
 		for i in sk.get_bone_count():names.append(String(sk.get_bone_name(i)))

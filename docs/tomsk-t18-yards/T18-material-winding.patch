@@ -1,0 +1,115 @@
+--- TomskT18Yards.gd
++++ TomskT18Yards.gd
+@@ -2,30 +2,36 @@
+ ## Separate opt-in, visual-only yard/empty parking layer. Coordinates are already ground-fitted, not navigation data.
+ const BASE := "res://game/world/tomsk/TomskT18Yards"
+ const CELL := 256.0
+-const COLORS := {"rubber":"#ae806d","asphalt":"#74746c","pavers":"#a59c8e","chalk":"#d6d3bf","concrete":"#a09e90","paved":"#939085","sand":"#beaa84","gravel":"#9d9685","earth":"#9f8262","woodchips":"#9b7955","wall_brick":"#886756","wall_neutral":"#a09b92","gatepost":"#686c67"}
++const COLORS := {"rubber":"#ae806d","asphalt":"#74746c","pavers":"#a59c8e","chalk":"#d6d3bf","concrete":"#a09e90","paved":"#939085","sand":"#c1ac80","gravel":"#9d9685","earth":"#9f8262","woodchips":"#9b7955","wall_brick":"#886756","wall_neutral":"#a09b92","gatepost":"#686c67"}
+ const CITY_ASPHALT := "res://game/world/tomsk/TomskT7CityAsphaltDiffuse.png"
++const CITY_GRAVEL := "res://game/world/tomsk/TomskT7CityGravel.png"
++const CITY_EARTH := "res://game/world/tomsk/TomskT7CityEarth.png"
+ const SURFACE_SHADER := """
+ shader_type spatial;
+ render_mode cull_disabled;
+ uniform vec4 tint : source_color;
+ uniform int material_id = 0;
+ uniform bool has_city_asphalt = false;
++uniform bool has_city_gravel = false;
++uniform bool has_city_earth = false;
+ uniform sampler2D city_asphalt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
++uniform sampler2D city_gravel : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
++uniform sampler2D city_earth : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+ varying vec2 world_uv;
+ varying vec3 world_pos;
+ void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;world_uv=world_pos.xz;}
+ vec2 city_hash(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
+-vec3 city_sample_asphalt(vec2 p) {
+- vec2 v=vec2(p.x-p.y*.577350269,p.y*1.154700538)/12.;
++vec3 city_sample(sampler2D tex,vec2 p,float meters,float cell) {
++ vec2 v=vec2(p.x-p.y*.577350269,p.y*1.154700538)/cell;
+  vec2 i=floor(v);vec2 f=fract(v);
+  vec2 a=i;vec2 b=i+vec2(1.,0.);vec2 c=i+vec2(0.,1.);
+  vec3 weights=vec3(1.-f.x-f.y,f.x,f.y);
+  if(f.x+f.y>1.){a=i+vec2(1.);weights=vec3(f.x+f.y-1.,1.-f.y,1.-f.x);}
+  weights=weights*weights*(3.-2.*weights);weights/=max(.0001,dot(weights,vec3(1.)));
+- vec2 uv=p/3.8;vec2 dx=dFdx(p)/3.8;vec2 dy=dFdy(p)/3.8;
+- return textureGrad(city_asphalt,uv+city_hash(a)*43.,dx,dy).rgb*weights.x
+- +textureGrad(city_asphalt,uv+city_hash(b)*43.,dx,dy).rgb*weights.y
+- +textureGrad(city_asphalt,uv+city_hash(c)*43.,dx,dy).rgb*weights.z;
++ vec2 uv=p/meters;vec2 dx=dFdx(p)/meters;vec2 dy=dFdy(p)/meters;
++ return textureGrad(tex,uv+city_hash(a)*43.,dx,dy).rgb*weights.x
++ +textureGrad(tex,uv+city_hash(b)*43.,dx,dy).rgb*weights.y
++ +textureGrad(tex,uv+city_hash(c)*43.,dx,dy).rgb*weights.z;
+ }
+ float rand2(vec2 cell){vec3 q=fract(vec3(cell.xyx)*0.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+ void fragment(){
+@@ -51,7 +57,25 @@
+    tone+=.08*(rand2(floor(brick))-.5)*(1.-smoothstep(.3,1.,bw))-.17*seam;
+  }
+  ALBEDO=tint.rgb*tone;ROUGHNESS=1.0;
+- if(material_id==2 && has_city_asphalt){ALBEDO=city_sample_asphalt(p);ROUGHNESS=.91;}
++ if(material_id==2 && has_city_asphalt){ALBEDO=city_sample(city_asphalt,p,3.8,12.);ROUGHNESS=.91;}
++ // The same authorized terrain textures as T7/T8, sampled in world-space.
++ // Sand is fine-grained ochre, not a gravel lot. Mix only luminance variation into sand's known material tint.
++ if(material_id==5){
++   float tex_grain=has_city_gravel ? dot(city_sample(city_gravel,p,1.15,5.5),vec3(.2126,.7152,.0722))/.205 : 1.+fine;
++   float tex_macro=has_city_earth ? dot(city_sample(city_earth,p,3.0,9.),vec3(.2126,.7152,.0722))/.109 : 1.;
++   ALBEDO=tint.rgb*clamp(.56+.31*tex_grain+.13*tex_macro,.77,1.28)*tone;
++   ROUGHNESS=.98;SPECULAR=.08;
++ }else if(material_id==6 && has_city_gravel){
++   ALBEDO=city_sample(city_gravel,p,2.4,8.);ROUGHNESS=.96;SPECULAR=.10;
++ }else if(material_id==7 && has_city_earth){
++   ALBEDO=city_sample(city_earth,p,2.5,8.);ROUGHNESS=.97;SPECULAR=.09;
++ }else if(material_id==8 && has_city_gravel && has_city_asphalt){
++   // Generic 'paved' does not prove a specific slab or marking. Match the neutral T8 paving mix.
++   ALBEDO=mix(city_sample(city_asphalt,p,3.8,12.),city_sample(city_gravel,p,2.4,8.),.55);ROUGHNESS=.94;
++ }else if((material_id==1 || material_id==9) && has_city_gravel){
++   float g=dot(city_sample(city_gravel,p,1.7,6.),vec3(.2126,.7152,.0722))/.205;
++   ALBEDO=tint.rgb*tone*clamp(.78+.22*g,.86,1.15);ROUGHNESS=.93;
++ }
+ }
+ """
+ var cells:Dictionary={}
+@@ -78,12 +102,21 @@
+ 		errors+=1;push_error("T18 yards: missing source pack");return
+ 	var yard_shader:=Shader.new();yard_shader.code=SURFACE_SHADER
+ 	var city_tex:Texture2D=null
++	var gravel_tex:Texture2D=null
++	var earth_tex:Texture2D=null
+ 	if ResourceLoader.exists(CITY_ASPHALT):city_tex=load(CITY_ASPHALT)
++	if ResourceLoader.exists(CITY_GRAVEL):gravel_tex=load(CITY_GRAVEL)
++	if ResourceLoader.exists(CITY_EARTH):earth_tex=load(CITY_EARTH)
+ 	for k:String in COLORS:
+ 		var mat:=ShaderMaterial.new();mat.shader=yard_shader;mat.set_shader_parameter("tint",Color(COLORS[k]))
+-		mat.set_shader_parameter("material_id",1 if k=="pavers" else 2 if k=="asphalt" else 3 if k=="rubber" else 4 if k=="wall_brick" else 0)
+-		if k=="asphalt" and city_tex!=null:
++		var material_id: int = {"pavers":1,"asphalt":2,"rubber":3,"wall_brick":4,"sand":5,"gravel":6,"earth":7,"paved":8,"concrete":9,"woodchips":10}.get(k,0)
++		mat.set_shader_parameter("material_id",material_id)
++		if k in ["asphalt","paved"] and city_tex!=null:
+ 			mat.set_shader_parameter("city_asphalt",city_tex);mat.set_shader_parameter("has_city_asphalt",true)
++		if k in ["sand","gravel","paved","concrete","pavers"] and gravel_tex!=null:
++			mat.set_shader_parameter("city_gravel",gravel_tex);mat.set_shader_parameter("has_city_gravel",true)
++		if k in ["sand","earth"] and earth_tex!=null:
++			mat.set_shader_parameter("city_earth",earth_tex);mat.set_shader_parameter("has_city_earth",true)
+ 		mats[k]=mat
+ 		if k=="asphalt" or k=="pavers" or k=="concrete" or k=="paved":mats["lot_"+k]=mat
+ func prepare_focus(a:Vector3,b:Vector3)->void:
+@@ -125,9 +158,16 @@
+ 		verts.resize(n*3);normals.resize(n*3)
+ 		for i in verts.size():
+ 			verts[i]=Vector3(xyz[i*3],xyz[i*3+1],xyz[i*3+2])
++		var is_ground:bool=not kind.begins_with("wall_") and kind!="gatepost"
+ 		for i in range(0,verts.size(),3):
+ 			var norm:Vector3=(verts[i+1]-verts[i]).cross(verts[i+2]-verts[i]).normalized()
+-			if norm.y<0.:norm=-norm
++			if is_ground:
++				# Godot's front face is clockwise. An up-facing X/Z tri requires standard cross.y < 0.
++				# cull_disabled alone flips interpolated NORMAL on a backface and darkens the ground.
++				if norm.y>0.:
++					var v:=verts[i+1];verts[i+1]=verts[i+2];verts[i+2]=v;norm=-norm
++				norm=-norm
++			elif norm.y<0.:norm=-norm
+ 			normals[i]=norm;normals[i+1]=norm;normals[i+2]=norm
+ 		var arrays:=[];arrays.resize(Mesh.ARRAY_MAX);arrays[Mesh.ARRAY_VERTEX]=verts;arrays[Mesh.ARRAY_NORMAL]=normals
+ 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays);mesh.surface_set_material(mesh.get_surface_count()-1,mats[kind]);count+=n

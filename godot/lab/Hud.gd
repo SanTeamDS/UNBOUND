@@ -75,6 +75,9 @@ func _ready() -> void:
 		notice.add_theme_color_override("font_color", PAPER)
 		notice.add_theme_color_override("font_outline_color", INK)
 	_build_toolbar()
+	if lab.has_method("_profile_action") and lab.control_profile:
+		lab.control_profile.changed.connect(_sync_shortcuts)
+		_sync_shortcuts()
 	var driver: Node = lab.driver if "driver" in lab else null
 	if driver and driver.has_method("_draw_buttons"):
 		var native_draw := Callable(driver, "_draw_buttons")
@@ -86,6 +89,15 @@ func _ready() -> void:
 	resized.connect(_layout)
 	_layout()
 
+func _sync_shortcuts() -> void:
+	var profile = lab.control_profile
+	for i in _shifts.size():
+		var action:String = profile.SHIFT_ACTIONS[i]
+		_shifts[i].tooltip_text = "%s  •  %s / %s" % [profile.DRIVE_LABELS[action],profile.key_name(action),profile.pad_name(action)]
+	mode_button.tooltip_text = "Круговое меню  •  %s / %s" % [profile.key_name("radial"),profile.pad_name("radial")]
+	reset_button.tooltip_text = "Сброс  •  %s / удерживайте %s" % [profile.key_name("reset"),profile.pad_name("reset")]
+	queue_redraw()
+
 func _button(title: String, width: int, hint: String, action: Callable) -> Button:
 	var btn := Button.new()
 	btn.text = title
@@ -95,11 +107,9 @@ func _button(title: String, width: int, hint: String, action: Callable) -> Butto
 	btn.minimum_size_changed.connect(_layout, CONNECT_DEFERRED)
 	btn.add_theme_font_override("font", _bold)
 	btn.add_theme_font_size_override("font_size", 17)
-	var colors := {"normal": Color(INK,.84), "hover": PAPER, "pressed": ORANGE, "disabled": Color(INK,.58)}
+	var colors := {"normal": Color(INK,.94), "hover": PAPER, "pressed": ORANGE, "disabled": Color(INK,.65)}
 	for state in colors:
-		var skin := box(colors[state],24)
-		skin.set_border_width_all(1)
-		skin.border_color = Color(PAPER,.48)
+		var skin := box(colors[state],0,0.21)
 		skin.content_margin_left = 12
 		skin.content_margin_right = 12
 		btn.add_theme_stylebox_override(state,skin)
@@ -107,11 +117,13 @@ func _button(title: String, width: int, hint: String, action: Callable) -> Butto
 	btn.add_theme_color_override("icon_normal_color",PAPER)
 	btn.add_theme_color_override("icon_hover_color",INK)
 	btn.add_theme_color_override("icon_pressed_color",INK)
+	btn.add_theme_color_override("icon_disabled_color",MUTED)
 	btn.add_theme_color_override("font_color", PAPER)
 	btn.add_theme_color_override("font_hover_color", INK)
 	btn.add_theme_color_override("font_pressed_color", INK)
 	btn.add_theme_color_override("font_disabled_color", MUTED)
 	add_child(btn)
+	btn.draw.connect(_draw_contact.bind(btn))
 	if action.is_valid():
 		btn.pressed.connect(action)
 	_toolbar.append(btn)
@@ -121,6 +133,8 @@ var interaction: Button
 var map_button: Button
 var view_button: Button
 var walking := false
+var track_car:=false
+var show_foot_hints:=true
 
 func _build_toolbar() -> void:
 	if lab.has_method("ignition") and lab.car.has_method("toggle_engine"):
@@ -145,19 +159,36 @@ func _build_toolbar() -> void:
 	pause_button.icon = preload("hud/pause.svg")
 	pause_button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pause_button.add_theme_color_override("icon_normal_color", INK)
-	pause_button.add_theme_stylebox_override("normal", box(ORANGE, 24))
+	var pause_skin := box(ORANGE,0,0.21)
+	pause_skin.content_margin_left = 12
+	pause_skin.content_margin_right = 12
+	pause_button.add_theme_stylebox_override("normal", pause_skin)
+	for btn in [pause_button, reset_button]:
+		btn.add_theme_stylebox_override("pressed", btn.get_theme_stylebox("hover"))
 	pause_button.add_theme_color_override("font_color", INK)
 	reset_button.add_child(progress)
 	progress.mouse_filter = MOUSE_FILTER_IGNORE
 	progress.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
 	progress.offset_top = -5
-	progress.offset_left = 18
-	progress.offset_right = -18
+	progress.offset_left = 3
+	progress.offset_right = -13
 	progress.max_value = 1
 	progress.step = 0.01
 	progress.show_percentage = false
 	progress.add_theme_stylebox_override("background",StyleBoxEmpty.new())
-	progress.add_theme_stylebox_override("fill",box(ORANGE, 1))
+	progress.add_theme_stylebox_override("fill",box(ORANGE,0,0.21))
+
+# Touch events are consumed before Button receives them. Paint the contact
+# without toggling button_pressed, which is also read by the reset logic.
+func _draw_contact(btn: Button) -> void:
+	if btn.disabled or btn == reset_button: return
+	var exiting := btn == interaction and _exit_pointer != EXIT_NONE
+	var pointer: Variant = _exit_pointer if exiting else _touch_buttons.find_key(btn)
+	if not _touch_inside.get(pointer,false) or (exiting and _exit_canceled): return
+	var fraction := minf(1.0,_exit_elapsed / EXIT_HOLD_SECONDS) if exiting else 1.0
+	var width := (btn.size.x - 16) * fraction
+	if width > 1:
+		_plate(btn,Rect2(3,btn.size.y-5,width,5), INK if btn.text.is_empty() else ORANGE,1)
 
 func _open_pause() -> void:
 	if lab.has_method("open_pause"):
@@ -189,6 +220,7 @@ func button_at(point: Vector2) -> Button:
 	return null
 
 func _clear_exit_pointer(cancel: bool) -> void:
+	if interaction and _exit_pointer != EXIT_NONE: interaction.queue_redraw()
 	if _exit_held and is_instance_valid(lab) and lab.has_method("end_exit_hold"):
 		lab.end_exit_hold(cancel)
 	_exit_binding = null
@@ -200,6 +232,8 @@ func _clear_exit_pointer(cancel: bool) -> void:
 
 func clear_touch_buttons() -> void:
 	_clear_exit_pointer(true)
+	for btn in _touch_buttons.values():
+		if btn: btn.queue_redraw()
 	_touch_buttons.clear()
 	_touch_inside.clear()
 
@@ -225,11 +259,13 @@ func reset_touch_held() -> bool:
 	return false
 
 func _physics_process(dt: float) -> void:
+	if walking and track_car:queue_redraw()
 	if _exit_pointer == EXIT_NONE or _exit_held or _exit_canceled: return
 	if not _touch_inside.get(_exit_pointer,false) or not is_visible_in_tree():
 		_exit_canceled = true
 		return
 	_exit_elapsed += dt
+	if interaction: interaction.queue_redraw()
 	if _exit_elapsed >= EXIT_HOLD_SECONDS:
 		_exit_held = lab.begin_exit_hold()
 		_exit_canceled = not _exit_held
@@ -271,10 +307,12 @@ func _input(event: InputEvent) -> void:
 			_touch_buttons[id] = null
 		elif _touch_buttons[id] == interaction and _exit_pointer == EXIT_NONE and lab.has_method("begin_exit_hold") and lab._driving() and not lab.remote:
 			_exit_pointer=id;_exit_elapsed=0.0;_exit_held=false;_exit_canceled=false
+		if _touch_buttons[id]: btn.queue_redraw()
 		get_viewport().set_input_as_handled()
 		return
 	var btn: Button = _touch_buttons[id]
 	var inside: bool = btn != null and btn.is_visible_in_tree() and not btn.disabled and Rect2(Vector2.ZERO,btn.size).has_point(btn.get_global_transform_with_canvas().affine_inverse()*point)
+	if btn and (ending or inside != _touch_inside.get(id,false)): btn.queue_redraw()
 	if ending:
 		var exit_gesture := id == _exit_pointer
 		var short_exit := exit_gesture and not _exit_held and not _exit_canceled and inside and not canceled
@@ -422,8 +460,10 @@ func display(data: Dictionary, warning: bool) -> void:
 
 func _draw() -> void:
 	if walking:
-		_draw_foot_hints()
+		if show_foot_hints:_draw_foot_hints()
+		if track_car and is_instance_valid(lab.car):_draw_car_pin()
 		return
+	track_car=false
 	if _dash.size.x <= 0:
 		return
 	draw_set_transform(_dash.position,0,_dash.size/_base)
@@ -449,13 +489,49 @@ func _draw() -> void:
 		_plate(self, Rect2(p,Vector2(width,42)), ORANGE, 11)
 		draw_string(_bold,p+Vector2(0,28),"Край полигона  ·  Снизьте скорость",HORIZONTAL_ALIGNMENT_CENTER,width,18,INK)
 
-func _draw_foot_hints() -> void:
-	if last_device == &"touch" or ("controls" in lab and lab.controls.visible):
-		return
+func _foot_hints() -> Array:
 	var jump: String = lab.controls.get_jump_label().to_lower().capitalize() if "controls" in lab else "Прыжок"
 	var hints := [["WASD", "Движение"], ["Shift", "Бег"], ["Пробел", jump]]
 	if last_device == &"gamepad":
-		hints = [["Левый стик", "Движение"], ["A", jump]]
+		hints = [["Левый стик", "Движение"], ["Правый стик", "Камера"]]
+		var profile = lab.control_profile if "control_profile" in lab else null
+		if profile:
+			for action in [["jump", jump], ["weapon", "Оружие"], ["aim", "Прицел"], ["attack", "Атака"]]:
+				if not profile.pad[action[0]].is_empty():
+					hints.append([profile.pad_name(action[0]), action[1]])
+		else:
+			hints.append(["A", jump])
+	elif "controls" in lab:
+		var keys:Dictionary = lab.controls.bindings.keys
+		var movement := PackedStringArray()
+		for action in ["forward","left","back","right"]:
+			movement.append(OS.get_keycode_string(keys[action]))
+		hints = [["WASD" if "".join(movement) == "WASD" else " ".join(movement),"Движение"]]
+		if keys.sprint >= 0: hints.append([OS.get_keycode_string(keys.sprint),"Бег"])
+		if keys.jump >= 0: hints.append(["Пробел" if keys.jump == KEY_SPACE else OS.get_keycode_string(keys.jump),jump])
+		hints.append_array([["ЛКМ", "Атака"], ["ПКМ", "Курсор"]])
+	return hints
+
+func _draw_car_pin()->void:
+	var camera:=get_viewport().get_camera_3d()
+	if not camera:return
+	var at:Vector3=lab.car.global_position+Vector3.UP*1.7
+	var local:=camera.to_local(at)
+	var center:=_area.get_center()
+	var point:=center+Vector2(signf(local.x) if local.x!=0 else 1.,0)*size.x
+	if not camera.is_position_behind(at):point=camera.unproject_position(at)
+	var marker:=point.clamp(_area.position+Vector2(70,110),_area.end-Vector2(70,92))
+	var label:="Авто  %d м"%roundi(lab.player.global_position.distance_to(lab.car.global_position))
+	draw_rect(Rect2(marker-Vector2(58,15),Vector2(116,30)),INK)
+	draw_string(_bold,marker+Vector2(-58,6),label,HORIZONTAL_ALIGNMENT_CENTER,116,17,PAPER)
+	var dir:=(point-marker).normalized() if point!=marker else Vector2.DOWN
+	var tip:=marker+dir*minf(60.,17./maxf(.01,absf(dir.y)))
+	draw_colored_polygon([tip+dir*10,tip+dir.orthogonal()*7,tip-dir.orthogonal()*7],ORANGE)
+
+func _draw_foot_hints() -> void:
+	if last_device == &"touch" or ("controls" in lab and lab.controls.visible):
+		return
+	var hints := _foot_hints()
 	var x := _area.position.x + 24
 	var y := _area.end.y - 54
 	for hint in hints:

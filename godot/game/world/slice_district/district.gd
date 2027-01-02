@@ -23,6 +23,7 @@ var night_active:=false
 var wetness:=0.0
 var cover := preload("RainCover.gd").new()
 var water_map := preload("RiversideWater.gd").new()
+var canopy_positions := PackedVector3Array()
 var rainfall:=0.0
 var local_rain:=true
 var detail:=2;var density:=1;var weather:=0;var enable_lamps:=true;var enable_effects:=true
@@ -356,6 +357,7 @@ func balconies(x:float,z:float,yaw:float,w:float,d:float,yy:=4.31)->void:
 			rod("iron",Vector3(bx+s*1.46,yy+1.06,zz+.09),Vector3(bx+s*1.46,yy+1.06,zz+1.25),.058,true)
 			rod("quay",Vector3(bx+s*1.30,yy-.94,zz+.06),Vector3(bx+s*1.30,yy-.11,zz+1.08),.072,true)
 func tree(x:float,z:float,height:float,seed_i:int)->void:
+	canopy_positions.append(Vector3(x, height*.72, z))
 	_local(x,z);rng.seed=seed_i
 	# Keep the original frame collider. Raise only the visible assembly on paving.
 	var frame := base_transform.translated_local(Vector3(0,.044,0))
@@ -598,23 +600,32 @@ func setup(actor:Node3D,on_course:=false)->void:
 	# Opaque static boxes and cylinders have identical depth passes
 	# regardless of albedo. Keep their visible materials and RT inputs.
 	var casters: Dictionary = {}
+	const EMPTY: Array = []
+	var capture_layout := "--capture-layout" in OS.get_cmdline_user_args()
 	for k:String in batch:
 		var p:=k.split("/");var kind:String=p[1];var material:String=p[0];var rank:=int(p[4])
 		var transforms: Array = batch[k]
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = geometry.spray if material == "leaf" else geometry[kind]
-		mm.use_colors = vertex_tints.has(k)
-		mm.use_custom_data = facade_data.has(k)
+		var colors: Array = vertex_tints.get(k, EMPTY)
+		var custom: Array = facade_data.get(k, EMPTY)
+		var tinted := not colors.is_empty()
+		var decorated := not custom.is_empty()
+		mm.use_colors = tinted
+		mm.use_custom_data = decorated
 		mm.instance_count = transforms.size()
 		for i in range(transforms.size()):
 			mm.set_instance_transform(i,transforms[i])
-			if mm.use_custom_data:
-				mm.set_instance_custom_data(i,facade_data[k][i])
-			if mm.use_colors:mm.set_instance_color(i,vertex_tints[k][i])
+			if decorated:
+				mm.set_instance_custom_data(i, custom[i])
+			if tinted:
+				mm.set_instance_color(i, colors[i])
 		var node:=MultiMeshInstance3D.new();node.name="%s_%s_%s_%s_%d"%[material,kind,p[2],p[3],rank];node.multimesh=mm;node.material_override=mat[material];node.set_meta("rank",rank)
-		if "--capture-layout" in OS.get_cmdline_user_args():node.set_meta("qa_cpu_layout",transforms)
-		if "--capture-layout" in OS.get_cmdline_user_args() and mm.use_colors:node.set_meta("qa_cpu_color",vertex_tints[k])
+		if capture_layout:
+			node.set_meta("qa_cpu_layout", transforms)
+			if tinted:
+				node.set_meta("qa_cpu_color", colors)
 		if rank>0:node.visibility_range_end=44. if rank==1 else 26.;node.visibility_range_end_margin=3.0
 		if rank>0:node.layers=FINE_DETAIL
 		if material in ["leaf","bark"]:
@@ -646,10 +657,10 @@ func setup(actor:Node3D,on_course:=false)->void:
 				casters[cell].append(pose)
 		add_child(node);batches+=1;if rank>0:detail_nodes.append(node)
 	for cell: Vector3i in casters:
-		_add_shadow_batch(geometry.box if cell.y == 0 else geometry.tube, casters[cell])
+		_add_shadow_batch(geometry.box if cell.y == 0 else geometry.tube, casters[cell], capture_layout)
 	batch.clear();vertex_tints.clear();facade_data.clear();_rain_setup();_select_surfaces();apply_modes()
 
-func _add_shadow_batch(mesh: Mesh, poses: Array) -> void:
+func _add_shadow_batch(mesh: Mesh, poses: Array, capture_layout: bool) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
@@ -661,7 +672,7 @@ func _add_shadow_batch(mesh: Mesh, poses: Array) -> void:
 	caster.multimesh = mm
 	caster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	caster.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	if "--capture-layout" in OS.get_cmdline_user_args():
+	if capture_layout:
 		caster.set_meta("qa_cpu_layout", poses)
 	add_child(caster)
 	batches += 1

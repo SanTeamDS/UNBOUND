@@ -1,0 +1,719 @@
+{
+  "status": "PASS_SOURCE_CATEGORIZATION",
+  "candidate_raised_slab_count": 58,
+  "road_overlap_events": 312,
+  "projected_area_m2": 271.0933641630982,
+  "unique_raised_osm_ids": 35,
+  "lowest_modeled_underside_clearance_m": 2.6545855892417336,
+  "modeled_clearance_under_2_55m_count": 0,
+  "modeled_clearance_under_3_4m_count": 8,
+  "records": [
+    {
+      "osm_id": "w95416391",
+      "owner": "14-19",
+      "road_tile": 774,
+      "road_group": 3,
+      "xz": [
+        -2421.39166,
+        -964.59883
+      ],
+      "actual_modeled_cap_bottom_y_m": 29.946,
+      "road_skin_y_max_m": 27.291414410758268,
+      "actual_modeled_underside_minus_road_skin_m": 2.6545855892417336,
+      "source_tags": {
+        "building:levels": "4",
+        "building": "civic"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w129928406",
+      "owner": "18-21",
+      "road_tile": 858,
+      "road_group": 2,
+      "xz": [
+        -891.2875286711775,
+        167.4416175014269
+      ],
+      "actual_modeled_cap_bottom_y_m": 66.268,
+      "road_skin_y_max_m": 63.56220199446639,
+      "actual_modeled_underside_minus_road_skin_m": 2.705798005533609,
+      "source_tags": {
+        "building:levels": "9",
+        "building": "apartments"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w432867264",
+      "owner": "20-15",
+      "road_tile": 620,
+      "road_group": 1,
+      "xz": [
+        335.3543529443359,
+        -2948.0597530048835
+      ],
+      "actual_modeled_cap_bottom_y_m": 88.718,
+      "road_skin_y_max_m": 86.0062026977539,
+      "actual_modeled_underside_minus_road_skin_m": 2.7117973022460973,
+      "source_tags": {
+        "building:levels": "1",
+        "building": "retail"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w108739255",
+      "owner": "17-19",
+      "road_tile": 777,
+      "road_group": 2,
+      "xz": [
+        -1188.0222950048828,
+        -795.4968410175788
+      ],
+      "actual_modeled_cap_bottom_y_m": 35.434,
+      "road_skin_y_max_m": 32.683834075927734,
+      "actual_modeled_underside_minus_road_skin_m": 2.750165924072263,
+      "source_tags": {
+        "building:levels": "7",
+        "building": "apartments"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w989693492",
+      "owner": "15-22",
+      "road_tile": 895,
+      "road_group": 2,
+      "xz": [
+        -1921.89129,
+        440.79646
+      ],
+      "actual_modeled_cap_bottom_y_m": 47.608,
+      "road_skin_y_max_m": 44.81174479101262,
+      "actual_modeled_underside_minus_road_skin_m": 2.7962552089873753,
+      "source_tags": {
+        "height": "6.5",
+        "roof:height": "1",
+        "min_height": "2.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w988998367",
+      "owner": "17-25",
+      "road_tile": 1017,
+      "road_group": 2,
+      "xz": [
+        -957.1341,
+        1931.97312
+      ],
+      "actual_modeled_cap_bottom_y_m": 80.907,
+      "road_skin_y_max_m": 77.92549898383267,
+      "actual_modeled_underside_minus_road_skin_m": 2.9815010161673285,
+      "source_tags": {
+        "height": "32.3",
+        "building:levels": "10",
+        "min_height": "3",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w343135550",
+      "owner": "15-19",
+      "road_tile": 775,
+      "road_group": 2,
+      "xz": [
+        -2382.10634613953,
+        -905.4481822368674
+      ],
+      "actual_modeled_cap_bottom_y_m": 30.313,
+      "road_skin_y_max_m": 27.231159217876147,
+      "actual_modeled_underside_minus_road_skin_m": 3.0818407821238516,
+      "source_tags": {
+        "building:levels": "2",
+        "building:min_level": "1",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w988998347",
+      "owner": "18-25",
+      "road_tile": 1018,
+      "road_group": 2,
+      "xz": [
+        -771.1305799752133,
+        1910.82936902139
+      ],
+      "actual_modeled_cap_bottom_y_m": 81.431,
+      "road_skin_y_max_m": 78.0769885142113,
+      "actual_modeled_underside_minus_road_skin_m": 3.3540114857887033,
+      "source_tags": {
+        "height": "17.5",
+        "roof:height": "2",
+        "min_height": "3",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w45891964",
+      "owner": "15-21",
+      "road_tile": 855,
+      "road_group": 2,
+      "xz": [
+        -2345.5046711035156,
+        -115.71556050000072
+      ],
+      "actual_modeled_cap_bottom_y_m": 44.251,
+      "road_skin_y_max_m": 40.74497604370117,
+      "actual_modeled_underside_minus_road_skin_m": 3.506023956298826,
+      "source_tags": {
+        "height": "20",
+        "building:levels": "3",
+        "roof:height": "3.5",
+        "building": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "r1736188",
+      "owner": "21-14",
+      "road_tile": 581,
+      "road_group": 3,
+      "xz": [
+        849.8313928859174,
+        -3327.199629794102
+      ],
+      "actual_modeled_cap_bottom_y_m": 97.086,
+      "road_skin_y_max_m": 93.57693464412203,
+      "actual_modeled_underside_minus_road_skin_m": 3.509065355877965,
+      "source_tags": {
+        "building": "yes",
+        "t4_height_refinement": {
+          "external_id": "1497617",
+          "iou": 0.9969,
+          "osm_coverage": 0.99842,
+          "source_coverage": 0.99847,
+          "centroid_distance_m": 0.04,
+          "dataset": "How Old Is This House, © how-old-is-this.house 2024",
+          "version": "2023-11-18",
+          "license": "ODbL 1.0",
+          "floor_count": 3,
+          "dataset_year": 1989.0,
+          "reference_id": "1497617",
+          "confidence": "high spatial match, documentary floor count, per-record origin unspecified",
+          "source_url": "https://kontikimaps.ru/how-old/cities250/datasets/?p=h-menu",
+          "floor_conversion_m": 3.1,
+          "height_m": 9.3,
+          "old_height_m": 5.0,
+          "old_estimate": "estimate_type_default",
+          "method": "r_floors × type-specific floor height + explicitly tagged OSM roof:height; not measured height"
+        }
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "r16214263",
+      "owner": "27-21",
+      "road_tile": 867,
+      "road_group": 3,
+      "xz": [
+        3651.84992,
+        203.08814
+      ],
+      "actual_modeled_cap_bottom_y_m": 110.093,
+      "road_skin_y_max_m": 106.56521333977862,
+      "actual_modeled_underside_minus_road_skin_m": 3.5277866602213805,
+      "source_tags": {
+        "building:levels": "2",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w108864701",
+      "owner": "17-20",
+      "road_tile": 817,
+      "road_group": 3,
+      "xz": [
+        -965.5672236729977,
+        -360.5389863447557
+      ],
+      "actual_modeled_cap_bottom_y_m": 50.321,
+      "road_skin_y_max_m": 46.78848780062575,
+      "actual_modeled_underside_minus_road_skin_m": 3.5325121993742457,
+      "source_tags": {
+        "building:levels": "2",
+        "building": "warehouse"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w988998351",
+      "owner": "18-25",
+      "road_tile": 1018,
+      "road_group": 3,
+      "xz": [
+        -767.126770012895,
+        1974.9907027596182
+      ],
+      "actual_modeled_cap_bottom_y_m": 81.431,
+      "road_skin_y_max_m": 77.89621736002265,
+      "actual_modeled_underside_minus_road_skin_m": 3.534782639977351,
+      "source_tags": {
+        "height": "17",
+        "roof:height": "1.5",
+        "min_height": "3",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w93555429",
+      "owner": "14-19",
+      "road_tile": 775,
+      "road_group": 0,
+      "xz": [
+        -2368.91302,
+        -1034.64643
+      ],
+      "actual_modeled_cap_bottom_y_m": 29.643,
+      "road_skin_y_max_m": 26.071113377217745,
+      "actual_modeled_underside_minus_road_skin_m": 3.571886622782255,
+      "source_tags": {
+        "height": "19.25",
+        "building:levels": "4",
+        "roof:height": "3.5",
+        "building": "commercial"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w990947972",
+      "owner": "18-25",
+      "road_tile": 1018,
+      "road_group": 3,
+      "xz": [
+        -798.3654956884766,
+        2335.507980759765
+      ],
+      "actual_modeled_cap_bottom_y_m": 84.12,
+      "road_skin_y_max_m": 80.42437744140625,
+      "actual_modeled_underside_minus_road_skin_m": 3.6956225585937545,
+      "source_tags": {
+        "height": "28",
+        "min_height": "3.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w990947974",
+      "owner": "18-25",
+      "road_tile": 1018,
+      "road_group": 1,
+      "xz": [
+        -783.6083564328084,
+        2324.3814074263883
+      ],
+      "actual_modeled_cap_bottom_y_m": 84.12,
+      "road_skin_y_max_m": 80.39860050260273,
+      "actual_modeled_underside_minus_road_skin_m": 3.7213994973972717,
+      "source_tags": {
+        "height": "4.2",
+        "min_height": "3.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w142916777",
+      "owner": "17-23",
+      "road_tile": 937,
+      "road_group": 3,
+      "xz": [
+        -1353.9348436450616,
+        916.9779235710535
+      ],
+      "actual_modeled_cap_bottom_y_m": 72.441,
+      "road_skin_y_max_m": 68.4175266985792,
+      "actual_modeled_underside_minus_road_skin_m": 4.0234733014208075,
+      "source_tags": {
+        "height": "16",
+        "building:levels": "5",
+        "min_height": "4",
+        "building:min_level": "2",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w988998353",
+      "owner": "18-25",
+      "road_tile": 1018,
+      "road_group": 3,
+      "xz": [
+        -766.4215736947364,
+        1858.30714131539
+      ],
+      "actual_modeled_cap_bottom_y_m": 82.678,
+      "road_skin_y_max_m": 78.45233420791133,
+      "actual_modeled_underside_minus_road_skin_m": 4.225665792088662,
+      "source_tags": {
+        "height": "30",
+        "building:levels": "9",
+        "min_height": "3",
+        "building:min_level": "2",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w988681258",
+      "owner": "18-24",
+      "road_tile": 978,
+      "road_group": 0,
+      "xz": [
+        -847.3356071730007,
+        1664.458537103873
+      ],
+      "actual_modeled_cap_bottom_y_m": 82.734,
+      "road_skin_y_max_m": 78.1389777400451,
+      "actual_modeled_underside_minus_road_skin_m": 4.595022259954888,
+      "source_tags": {
+        "height": "8",
+        "roof:height": "0.6",
+        "min_height": "3.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w988998372",
+      "owner": "18-25",
+      "road_tile": 978,
+      "road_group": 3,
+      "xz": [
+        -889.1314907141114,
+        1852.6621250468743
+      ],
+      "actual_modeled_cap_bottom_y_m": 80.907,
+      "road_skin_y_max_m": 76.07708740234375,
+      "actual_modeled_underside_minus_road_skin_m": 4.8299125976562465,
+      "source_tags": {
+        "height": "32.3",
+        "building:levels": "10",
+        "min_height": "3",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w996109053",
+      "owner": "14-18",
+      "road_tile": 734,
+      "road_group": 2,
+      "xz": [
+        -2614.51477,
+        -1278.96291
+      ],
+      "actual_modeled_cap_bottom_y_m": 27.92,
+      "road_skin_y_max_m": 23.047552056043333,
+      "actual_modeled_underside_minus_road_skin_m": 4.872447943956669,
+      "source_tags": {
+        "height": "5",
+        "min_height": "4.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w989693491",
+      "owner": "16-22",
+      "road_tile": 896,
+      "road_group": 2,
+      "xz": [
+        -1907.6677358821325,
+        441.16776783772394
+      ],
+      "actual_modeled_cap_bottom_y_m": 50.108,
+      "road_skin_y_max_m": 45.09687117608896,
+      "actual_modeled_underside_minus_road_skin_m": 5.0111288239110365,
+      "source_tags": {
+        "height": "11",
+        "roof:height": "2",
+        "min_height": "5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w988406777",
+      "owner": "15-23",
+      "road_tile": 935,
+      "road_group": 3,
+      "xz": [
+        -2130.8909862924556,
+        869.46276543797
+      ],
+      "actual_modeled_cap_bottom_y_m": 58.304,
+      "road_skin_y_max_m": 53.24339981358381,
+      "actual_modeled_underside_minus_road_skin_m": 5.060600186416195,
+      "source_tags": {
+        "height": "13.3",
+        "roof:height": "1",
+        "min_height": "4.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w125847136",
+      "owner": "15-22",
+      "road_tile": 895,
+      "road_group": 2,
+      "xz": [
+        -2401.632319982509,
+        797.860239195829
+      ],
+      "actual_modeled_cap_bottom_y_m": 50.226,
+      "road_skin_y_max_m": 44.7966582308094,
+      "actual_modeled_underside_minus_road_skin_m": 5.4293417691906,
+      "source_tags": {
+        "height": "9",
+        "building:levels": "2",
+        "roof:height": "1",
+        "min_height": "4.5",
+        "building:min_level": "2",
+        "building:part": "yes",
+        "layer": "1"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "r13365066",
+      "owner": "14-18",
+      "road_tile": 734,
+      "road_group": 2,
+      "xz": [
+        -2595.9896869726563,
+        -1240.7155910175788
+      ],
+      "actual_modeled_cap_bottom_y_m": 28.92,
+      "road_skin_y_max_m": 23.437997817993164,
+      "actual_modeled_underside_minus_road_skin_m": 5.482002182006838,
+      "source_tags": {
+        "height": "19.5",
+        "min_height": "5.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w800952929",
+      "owner": "15-22",
+      "road_tile": 895,
+      "road_group": 2,
+      "xz": [
+        -2396.9971899500188,
+        810.4156036852461
+      ],
+      "actual_modeled_cap_bottom_y_m": 50.226,
+      "road_skin_y_max_m": 44.59868240166589,
+      "actual_modeled_underside_minus_road_skin_m": 5.627317598334109,
+      "source_tags": {
+        "height": "13",
+        "roof:height": "0.5",
+        "min_height": "4.5",
+        "building:part": "yes",
+        "layer": "1"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w1031136219",
+      "owner": "15-21",
+      "road_tile": 855,
+      "road_group": 3,
+      "xz": [
+        -2171.315516803656,
+        -19.99088334453537
+      ],
+      "actual_modeled_cap_bottom_y_m": 45.122,
+      "road_skin_y_max_m": 39.4172477688671,
+      "actual_modeled_underside_minus_road_skin_m": 5.7047522311329,
+      "source_tags": {
+        "height": "8",
+        "roof:height": "1",
+        "min_height": "5.5",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w125872712",
+      "owner": "14-22",
+      "road_tile": 894,
+      "road_group": 3,
+      "xz": [
+        -2555.963441855469,
+        608.1484531718743
+      ],
+      "actual_modeled_cap_bottom_y_m": 48.308,
+      "road_skin_y_max_m": 42.31736373901367,
+      "actual_modeled_underside_minus_road_skin_m": 5.990636260986328,
+      "source_tags": {
+        "height": "9",
+        "building:levels": "2",
+        "min_height": "4",
+        "building:min_level": "1",
+        "building:part": "yes",
+        "layer": "1"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w699699801",
+      "owner": "22-13",
+      "road_tile": 542,
+      "road_group": 3,
+      "xz": [
+        1326.935453408203,
+        -3657.4770045917976
+      ],
+      "actual_modeled_cap_bottom_y_m": 102.929,
+      "road_skin_y_max_m": 96.68954467773438,
+      "actual_modeled_underside_minus_road_skin_m": 6.239455322265627,
+      "source_tags": {
+        "building:levels": "3",
+        "building:min_level": "2",
+        "building": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w96922282",
+      "owner": "19-22",
+      "road_tile": 899,
+      "road_group": 2,
+      "xz": [
+        -382.10951040790485,
+        780.4452916466824
+      ],
+      "actual_modeled_cap_bottom_y_m": 81.65,
+      "road_skin_y_max_m": 74.61997744669247,
+      "actual_modeled_underside_minus_road_skin_m": 7.030022553307532,
+      "source_tags": {
+        "building:levels": "3",
+        "building:min_level": "2",
+        "building": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w990254555",
+      "owner": "16-22",
+      "road_tile": 896,
+      "road_group": 2,
+      "xz": [
+        -1483.2563734030734,
+        661.778151248636
+      ],
+      "actual_modeled_cap_bottom_y_m": 68.158,
+      "road_skin_y_max_m": 60.68840414868809,
+      "actual_modeled_underside_minus_road_skin_m": 7.469595851311908,
+      "source_tags": {
+        "height": "14.5",
+        "roof:height": "2",
+        "min_height": "6",
+        "building:part": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w125735383",
+      "owner": "14-24",
+      "road_tile": 974,
+      "road_group": 3,
+      "xz": [
+        -2781.2659326050716,
+        1748.6588258948789
+      ],
+      "actual_modeled_cap_bottom_y_m": 46.729,
+      "road_skin_y_max_m": 37.65158481221413,
+      "actual_modeled_underside_minus_road_skin_m": 9.077415187785867,
+      "source_tags": {
+        "building:levels": "10",
+        "building:min_level": "3",
+        "building": "apartments"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w125735382",
+      "owner": "14-24",
+      "road_tile": 974,
+      "road_group": 0,
+      "xz": [
+        -2727.0247749846426,
+        1748.9434779861303
+      ],
+      "actual_modeled_cap_bottom_y_m": 52.748,
+      "road_skin_y_max_m": 43.56085065289039,
+      "actual_modeled_underside_minus_road_skin_m": 9.18714934710961,
+      "source_tags": {
+        "building:levels": "10",
+        "building:min_level": "3",
+        "building": "apartments"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w125735384",
+      "owner": "14-24",
+      "road_tile": 974,
+      "road_group": 3,
+      "xz": [
+        -2671.274812705078,
+        1748.6462864238274
+      ],
+      "actual_modeled_cap_bottom_y_m": 57.683,
+      "road_skin_y_max_m": 48.366416931152344,
+      "actual_modeled_underside_minus_road_skin_m": 9.316583068847656,
+      "source_tags": {
+        "building:levels": "10",
+        "building:min_level": "3",
+        "building": "yes"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    },
+    {
+      "osm_id": "w125847138",
+      "owner": "14-22",
+      "road_tile": 894,
+      "road_group": 2,
+      "xz": [
+        -2434.101416137075,
+        794.701980992058
+      ],
+      "actual_modeled_cap_bottom_y_m": 54.726,
+      "road_skin_y_max_m": 45.29414373201201,
+      "actual_modeled_underside_minus_road_skin_m": 9.431856267987989,
+      "source_tags": {
+        "height": "16.5",
+        "building:levels": "2",
+        "roof:height": "2",
+        "min_height": "9",
+        "building:min_level": "2",
+        "building:part": "yes",
+        "layer": "1"
+      },
+      "warning": "Exact modeled provisional collision underside only. Not surveyed elevation or actual vehicle route clearance."
+    }
+  ],
+  "qualification": "Road skin on existing terrain overlaps raised slab projection, not solid volume; modeled underside exact for collision but heights and clearance remain whitebox estimates. All low cases require source-specific access/vertical review."
+}

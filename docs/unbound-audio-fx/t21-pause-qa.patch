@@ -1,0 +1,98 @@
+--- a/tests/audio_fx/Smoke.gd
++++ b/tests/audio_fx/Smoke.gd
+@@ -6,6 +6,8 @@
+ var failures:=0
+ var out:=""
+ var cap:AudioEffectCapture
++var world_cap:AudioEffectCapture
++var interface_cap:AudioEffectCapture
+ var recording:FileAccess
+ var pcm_frames:=0
+ var overall_peak:=0.
+@@ -38,6 +40,44 @@
+ 		if i%6==0:
+ 			OS.delay_msec(8);high=maxf(high,capture())
+ 	report.phases[k]=high
++# Fixed FPS advances gameplay time without waiting for the real audio mixer.
++# Pause-opening UI clicks and an old buffered block are valid tail, not ongoing sound.
++func drain_bus(cap0:AudioEffectCapture)->float:
++	var hi:=0.
++	for v in cap0.get_buffer(cap0.get_frames_available()):
++		hi=maxf(hi,maxf(abs(v.x),abs(v.y)))
++	return hi
++func held_wall_phase(key:String)->void:
++	var settle:=Time.get_ticks_msec()
++	var peak:=0.;var field:=0.;var ui:=0.
++	while Time.get_ticks_msec()-settle<550:
++		await physics_frame
++		OS.delay_msec(15)
++		peak=maxf(peak,capture());field=maxf(field,drain_bus(world_cap));ui=maxf(ui,drain_bus(interface_cap))
++	report.phases[key+"_settle_main"]=peak
++	report.phases[key+"_settle_field"]=field
++	report.phases[key+"_settle_ui"]=ui
++	cap.clear_buffer();world_cap.clear_buffer();interface_cap.clear_buffer()
++	var start:=Time.get_ticks_msec();var begin:=pcm_frames
++	var count_field:=0;var count_ui:=0
++	peak=0.;field=0.;ui=0.
++	while Time.get_ticks_msec()-start<325:
++		await physics_frame
++		OS.delay_msec(15)
++		peak=maxf(peak,capture())
++		count_field+=world_cap.get_frames_available();field=maxf(field,drain_bus(world_cap))
++		count_ui+=interface_cap.get_frames_available();ui=maxf(ui,drain_bus(interface_cap))
++	report.phases[key]=peak
++	report.phases[key+"_field"]=field
++	report.phases[key+"_ui"]=ui
++	report.phases[key+"_frames"]=pcm_frames-begin
++	report.phases[key+"_field_frames"]=count_field
++	report.phases[key+"_ui_frames"]=count_ui
++	report.phases[key+"_wall_ms"]=Time.get_ticks_msec()-start
++
++func held_is_quiet(key:String)->bool:
++	return report.phases[key]<.001 and report.phases[key+"_field"]<.001 and report.phases[key+"_ui"]<.001 and report.phases[key+"_frames"]>0 and report.phases[key+"_field_frames"]>0 and report.phases[key+"_ui_frames"]>0
++
+ func run()->void:
+ 	for a:String in RuntimeFlags.args():
+ 		if a.begins_with("--fx-qa="):out=a.trim_prefix("--fx-qa=")
+@@ -49,6 +89,10 @@
+ 		ck("37_streams",f.bank.size()==37)
+ 		cap=AudioEffectCapture.new();cap.buffer_length=2.
+ 		AudioServer.add_bus_effect(AudioServer.get_bus_index(f.MAIN),cap)
++		world_cap=AudioEffectCapture.new();world_cap.buffer_length=2.
++		interface_cap=AudioEffectCapture.new();interface_cap.buffer_length=2.
++		AudioServer.add_bus_effect(AudioServer.get_bus_index(f.FIELD),world_cap)
++		AudioServer.add_bus_effect(AudioServer.get_bus_index(f.SUB[2]),interface_cap)
+ 		recording=FileAccess.open(out+".pcm",FileAccess.WRITE)
+ 	var start:Button=shell.home.get_child(0);start.pressed.emit()
+ 	for i in 1800:
+@@ -135,7 +179,8 @@
+ 	w.menu._change(8,"foley_volume");w.menu._change(1,"field_fx")
+ 	var cfg:ConfigFile=w.menu._config();ck("save_keys",cfg.get_value("lab","foley_volume",-1)==8 and cfg.get_value("lab","field_fx",-1)==1)
+ 	var oldfx=f.fx
+-	w.open_pause();await phase("pause_tail",48);await phase("pause_held",36)
++	cap.clear_buffer();world_cap.clear_buffer();interface_cap.clear_buffer()
++	w.open_pause();await phase("pause_tail",48);await held_wall_phase("pause_held")
+ 	ck("paused",f.paused_fx and AudioServer.is_bus_mute(AudioServer.get_bus_index(f.FIELD)) and not f.cue("wet",e,.8,"step"))
+ 	w._resume();await phase("resumed",35);ck("resume",not f.paused_fx and f.air.playing)
+ 	# Isolated actual bus capture after weather/vehicle decay. Spatial distance of a measured one-shot.
+@@ -150,7 +195,7 @@
+ 	f.last_event.clear();f.cue("hard",near+camera.global_basis.x*45,1.,"step");await phase("out_of_range",60)
+ 	f.set_physics_process(true);w.menu._change(7,"ambience_volume")
+ 	ck("distance_cutoff",report.phases.near>.001 and report.phases.out_of_range<report.phases.near*.40)
+-	ck("sustained_pause_quiet",report.phases.pause_held<.001)
++	ck("sustained_pause_quiet",held_is_quiet("pause_held"))
+ 	# Time only the actual observer (no GPU/whole-frame FPS claims); normal and an expensive full map probe.
+ 	p.clear_controls();await ticks(4)
+ 	for i in 600:
+@@ -184,8 +229,9 @@
+ 	report["rain_playback_observed"]=rain_active;report["vehicle_playing_voices"]=nengine
+ 	ck("vehicle_routed",nengine>0 and AudioServer.get_bus_send(AudioServer.get_bus_index(w.vehicle_audio._bus))==StringName(f.FIELD))
+ 	if DisplayServer.get_name()!="headless":ck("rain_routed",rain_active)
+-	w.open_pause();await phase("storm_pause_decay",60);await phase("storm_pause_held",45)
+-	ck("storm_pause_silent",report.phases.storm_pause_held<.001 and AudioServer.is_bus_mute(AudioServer.get_bus_index(f.FIELD)))
++	cap.clear_buffer();world_cap.clear_buffer();interface_cap.clear_buffer()
++	w.open_pause();await phase("storm_pause_decay",60);await held_wall_phase("storm_pause_held")
++	ck("storm_pause_silent",held_is_quiet("storm_pause_held") and AudioServer.is_bus_mute(AudioServer.get_bus_index(f.FIELD)))
+ 	w._resume();await phase("storm_resumed",50)
+ 	ck("storm_resumption",report.phases.storm_resumed>.001)
+ 	w._return_home();await ticks(12);ck("return_cleanup",current_scene.scene_file_path.ends_with("MainMenu.tscn") and f.world_key==-1 and not f.air.playing)

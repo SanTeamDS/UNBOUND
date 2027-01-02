@@ -1,9 +1,11 @@
 extends Node3D
+const RuntimeFlags=preload("res://game/world/tomsk/TomskRuntimeFlags.gd")
 ## T5: streamed road whitebox and geographic graph. At-grade physical support
 ## remains exclusively the exact T3 terrain collision (layer33); no duplicated
 ## coplanar road shapes. Unknown structure elevations are marker-only.
 const PACK:="res://game/world/tomsk/TomskRoads.t5r"
 const GRAPH:="res://game/world/tomsk/TomskRoadGraph.t5g"
+const T6_GRAPH_OVERLAY:="res://game/world/tomsk/TomskT6GraphOverlay.json"
 const NX:=40
 const NZ:=43
 const COUNT:=NX*NZ
@@ -45,6 +47,15 @@ var _wanted:Dictionary={}
 var _pending:Array[int]=[]
 var _pair:Array[Vector2i]=[]
 var _mats:Array[StandardMaterial3D]=[]
+var _surface_masks:Dictionary={}
+var _walk_surface:=RuntimeFlags.args().has("--tomsk-t7-walk-materials")
+var _urban_road_materials:=RuntimeFlags.args().has("--tomsk-t7-urban-road-materials") and RuntimeFlags.args().has("--tomsk-t7-walk-materials") and RuntimeFlags.args().has("--tomsk-t7-district-opt")
+var _urban_road_mats:Array[ShaderMaterial]=[]
+var _city_road_materials:=RuntimeFlags.args().has("--tomsk-t7-city-materials") and RuntimeFlags.args().has("--tomsk-t7-walk-materials") and RuntimeFlags.args().has("--tomsk-t7-district-opt")
+var _city_road_mats:Array[ShaderMaterial]=[]
+var _city_generic_mats:Array[ShaderMaterial]=[]
+const URBAN_ROAD_SECTORS:Array[int]=[933,934,935,936,973,974,975,976,1013,1014,1015,1016,1053,1054,1055,1056]
+var _surface_mats:Array[ShaderMaterial]=[]
 var _errors:=0
 var _reads:=0
 var _graph_reads:=0
@@ -56,19 +67,51 @@ var _metadata_offset:=0
 var _metadata_size:=0
 var _metadata_raw:=0
 var _metadata:Dictionary={}
+var _t6_graph_overlay:Dictionary={}
+var _t6_parts_by_edge:Dictionary={}
+var _t6_semantic_by_edge:Dictionary={}
 var provisional_bridge_edge_ids:PackedInt32Array
 func _ready()->void:
 	name="TomskRoads"
-	_draw=DisplayServer.get_name()!="headless";_mobile=OS.has_feature("mobile")
+	_draw=DisplayServer.get_name()!="headless";_mobile=(OS.has_feature("mobile") or RuntimeFlags.args().has("--tomsk-t7-mobile-budget"))
 	for color in [Color("#8b9292"),Color("#c1c3ba"),Color("#c4b397"),Color("#af6998"),Color("#929899")]:
 		var mat:=StandardMaterial3D.new();mat.albedo_color=color;mat.roughness=1.0;mat.cull_mode=BaseMaterial3D.CULL_DISABLED
 		_mats.append(mat)
+	if _walk_surface or RuntimeFlags.args().has("--tomsk-t7-materials"):
+		var masks:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://game/world/tomsk/TomskT7CityRoadMasks.json" if _city_road_materials else "res://game/world/tomsk/TomskT7UrbanRoadMasks.json" if _urban_road_materials else "res://game/world/tomsk/TomskT7WalkMaterials.json" if _walk_surface else "res://game/world/tomsk/TomskT7MaterialsContinuous.json" if RuntimeFlags.args().has("--tomsk-t7-materials-continuous") else "res://game/world/tomsk/TomskT7Materials.json"));assert(masks is Dictionary)
+		for k:String in masks:_surface_masks[int(k)]=masks[k]
+		for i in GROUPS:
+			var m:=ShaderMaterial.new();m.shader=preload("res://game/world/tomsk/TomskT7WalkSurface.gdshader") if _walk_surface else preload("res://game/world/tomsk/TomskT7Surface.gdshader")
+			m.set_shader_parameter("base_color",_mats[i].albedo_color)
+			m.set_shader_parameter("asphalt_tex",preload("res://game/world/tomsk/TomskT7Asphalt.png"))
+			m.set_shader_parameter("paving_tex",preload("res://game/world/tomsk/TomskT7Paving.png"))
+			if _walk_surface:
+				m.set_shader_parameter("gravel_tex",preload("res://game/world/tomsk/TomskT7Gravel.png"))
+				m.set_shader_parameter("earth_tex",preload("res://game/world/tomsk/TomskT7Earth.png"))
+				m.set_shader_parameter("concrete_tex",preload("res://game/world/tomsk/TomskT7Concrete.png"))
+				m.set_shader_parameter("grass_tex",preload("res://game/world/tomsk/TomskT7Grass.png"))
+			_surface_mats.append(m)
+			if _city_road_materials and _draw:
+				var cm:=ShaderMaterial.new();cm.shader=load("res://game/world/tomsk/t15/TomskT15CityRoad.gdshader" if RuntimeFlags.args().has("--tomsk-t15-visual") else "res://game/world/tomsk/TomskT8CityRoad.gdshader" if RuntimeFlags.args().has("--tomsk-t8-city-surfaces") else "res://game/world/tomsk/TomskT7CityRoad.gdshader")
+				for pair:Array in [["asphalt_tex","AsphaltDiffuse"],["asphalt_normal","AsphaltNormal"],["asphalt_arm","AsphaltARM"],["paving_tex","Paving"],["gravel_tex","Gravel"],["earth_tex","Earth"],["concrete_tex","Concrete"],["grass_tex","GrassDiffuse"],["macro_noise","Macro"]]:
+					cm.set_shader_parameter(pair[0],load("res://game/world/tomsk/TomskT7City"+str(pair[1])+".png"))
+				cm.set_shader_parameter("road_group",i);cm.set_shader_parameter("use_source_mask",true);_city_road_mats.append(cm)
+				var gm:=cm.duplicate() as ShaderMaterial;gm.set_shader_parameter("use_source_mask",false);_city_generic_mats.append(gm)
+			if _urban_road_materials:
+				var um:=ShaderMaterial.new();um.shader=preload("res://game/world/tomsk/TomskT7UrbanRoadSurface.gdshader")
+				for param:String in ["base_color","asphalt_tex","paving_tex","gravel_tex","earth_tex","concrete_tex","grass_tex"]:
+					um.set_shader_parameter(param,m.get_shader_parameter(param))
+				um.set_shader_parameter("road_group",i);_urban_road_mats.append(um)
 	_ready_mesh=_open_mesh();_ready_graph=_open_graph()
+	if _ready_graph:_load_t6_graph_overlay()
 	set_process(_draw and _ready_mesh)
 func _fail(reason:String)->bool:
 	push_error("Tomsk T5 "+reason);_errors+=1;return false
 func _open_mesh()->bool:
-	_source=FileAccess.open(PACK,FileAccess.READ)
+	var path:=PACK
+	if RuntimeFlags.args().has("--tomsk-t7-patch"):
+		path="res://game/world/tomsk/TomskT7RoadsDistrictOpt.t5r" if RuntimeFlags.args().has("--tomsk-t7-district-opt") else "res://game/world/tomsk/TomskT7RoadsDistrictR075.t5r" if RuntimeFlags.args().has("--tomsk-t7-district-r075") else "res://game/world/tomsk/TomskT7RoadsDistrict.t5r" if RuntimeFlags.args().has("--tomsk-t7-district") else "res://game/world/tomsk/TomskT7RoadsCompact.t5r" if (RuntimeFlags.args().has("--tomsk-t7-compact") or RuntimeFlags.args().has("--tomsk-t7-core-compact") or RuntimeFlags.args().has("--tomsk-t7-visual-compact")) else ("res://game/world/tomsk/TomskT7RoadsExpanded.t5r" if RuntimeFlags.args().has("--tomsk-t7-expanded") else ("res://game/world/tomsk/TomskT7RoadsLocal.t5r" if RuntimeFlags.args().has("--tomsk-t7-local") else ("res://game/world/tomsk/TomskT7RoadsHalf.t5r" if RuntimeFlags.args().has("--tomsk-t7-half") else "res://game/world/tomsk/TomskT7Roads.t5r")))
+	_source=FileAccess.open(path,FileAccess.READ)
 	if _source==null:return _fail("mesh pack missing")
 	if _source.get_length()<32+24*COUNT or _source.get_buffer(4).get_string_from_ascii()!="T5R1":return _fail("mesh pack magic/size")
 	var version:=_source.get_32();var x:=_source.get_32();var z:=_source.get_32();var n:=_source.get_32();var groups:=_source.get_32();var desc:=_source.get_32();var payload:=_source.get_32()
@@ -154,8 +197,24 @@ func _mesh(id:int)->ArrayMesh:
 		var normal:=PackedVector3Array();normal.resize(pts.size());normal.fill(Vector3.UP)
 		var a:=[];a.resize(Mesh.ARRAY_MAX)
 		a[Mesh.ARRAY_VERTEX]=pts;a[Mesh.ARRAY_NORMAL]=normal;a[Mesh.ARRAY_INDEX]=ins
+		var mask_group:Dictionary=_surface_masks.get(id,{}).get(str(i),{})
+		if not mask_group.is_empty():
+			assert(int(mask_group.vertices)==pts.size())
+			var stride:=6 if _walk_surface else 2
+			var bytes:=Marshalls.base64_to_raw(str(mask_group.blob)).decompress(pts.size()*stride,FileAccess.COMPRESSION_DEFLATE)
+			assert(bytes.size()==pts.size()*stride)
+			var colors:=PackedColorArray();colors.resize(pts.size())
+			if _walk_surface:
+				var extras:=PackedVector2Array();extras.resize(pts.size())
+				for j in pts.size():
+					colors[j]=Color(float(bytes[6*j])/255.0,float(bytes[6*j+1])/255.0,float(bytes[6*j+2])/255.0,float(bytes[6*j+3])/255.0)
+					extras[j]=Vector2(float(bytes[6*j+4])/255.0,float(bytes[6*j+5])/255.0)
+				a[Mesh.ARRAY_TEX_UV2]=extras
+			else:
+				for j in pts.size():colors[j]=Color(float(bytes[2*j])/255.0,float(bytes[2*j+1])/255.0,0.0,1.0)
+			a[Mesh.ARRAY_COLOR]=colors
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
-		mesh.surface_set_material(mesh.get_surface_count()-1,_mats[i])
+		mesh.surface_set_material(mesh.get_surface_count()-1,(_city_generic_mats[i] if mask_group.is_empty() else _city_road_mats[i]) if _city_road_materials and i<2 else _urban_road_mats[i] if _urban_road_materials and id in URBAN_ROAD_SECTORS and i<2 and not mask_group.is_empty() else _surface_mats[i] if not mask_group.is_empty() else _mats[i])
 	e.mesh=mesh
 	# Keep raw vertices only for bridge group; standard road surface is visual-only.
 	var keep:Array=[];keep.resize(GROUPS)
@@ -224,7 +283,7 @@ func _process(_dt:float)->void:
 		if _wanted.has(id) and not _show(id):_errors+=1
 	_trim()
 func load_overview_for_qa()->bool:
-	if not OS.get_cmdline_user_args().has("--t5-render-views") or not _draw or not _ready_mesh:return false
+	if not RuntimeFlags.args().has("--t5-render-views") or not _draw or not _ready_mesh:return false
 	_overview=true;_pending.clear()
 	var ok:=true
 	for id in COUNT:
@@ -233,6 +292,52 @@ func load_overview_for_qa()->bool:
 func clear_overview_for_qa(foot:Vector3,vehicle:Vector3)->void:
 	if not _overview:return
 	_overview=false;_pair.clear();prepare_focus(foot,vehicle)
+# Keep the immutable source edge IDs/ways and legal tags. The separately
+# evidenced four-arm junction is a GAME-ONLY topology overlay, never an OSM
+# mutation or an automatically authorized public route.
+func _load_t6_graph_overlay()->void:
+	var file:=FileAccess.open(T6_GRAPH_OVERLAY,FileAccess.READ)
+	if not file:
+		_fail("T6 graph overlay missing");return
+	var raw:Variant=JSON.parse_string(file.get_as_text())
+	if not raw is Dictionary or not raw.get("derived_parts",[]) is Array or raw.derived_parts.size()!=4:
+		_fail("T6 graph overlay malformed");return
+	for part:Dictionary in raw.derived_parts:
+		var id:=int(part.get("source_edge_id",-1))
+		if id<0 or id>=_edge_owner.size() or not part.get("id","") is String:
+			_fail("T6 derived source edge invalid");_t6_parts_by_edge.clear();return
+		if not _t6_parts_by_edge.has(id):_t6_parts_by_edge[id]=[]
+		_t6_parts_by_edge[id].append(part)
+	for id:int in _t6_parts_by_edge:
+		if _t6_parts_by_edge[id].size()!=2:
+			_fail("T6 derived split not paired");_t6_parts_by_edge.clear();return
+	for item:Dictionary in raw.get("road_semantic_overrides",[]):
+		var id:=int(item.get("source_edge_id",-1))
+		if id<0 or id>=_edge_owner.size() or _t6_semantic_by_edge.has(id):
+			_fail("T6 semantic source edge invalid");_t6_semantic_by_edge.clear();return
+		_t6_semantic_by_edge[id]=item
+	_t6_graph_overlay=raw
+func _attach_t6_graph_overlay(edge:Dictionary)->void:
+	var id:=int(edge.get("id",-1))
+	if _t6_semantic_by_edge.has(id):
+		var row:Dictionary=_t6_semantic_by_edge[id]
+		if int(row.source_osm_way)==int(edge.way_id):
+			edge["t6_effective_structure"]=row.effective_structure
+			edge["t6_geometry_review"]=row.duplicate(true)
+			edge["runtime_support"]=row.runtime_support
+			edge["t6_vehicle_clearance_certified"] = bool(row.get("vehicle_clearance_certified",false))
+			edge["t6_pedestrian_clearance_certified"] = bool(row.get("pedestrian_clearance_certified",false))
+			edge["t6_automatic_route_allowed"] = bool(row.get("automatic_route_allowed",false))
+	if not _t6_parts_by_edge.has(id):return
+	var parts:Array=_t6_parts_by_edge[id]
+	for p:Dictionary in parts:
+		if int(p.source_osm_way)!=int(edge.way_id):return
+	edge["t6_gameplay_parts"]=parts.duplicate(true)
+	edge["t6_junction_issue"]=int(_t6_graph_overlay.get("issue",0))
+	edge["t6_legal_turn_status"]=_t6_graph_overlay.get("legal_turn_status","unverified")
+func graph_derived_junction_qa()->Dictionary:
+	return _t6_graph_overlay.duplicate(true)
+
 func _owner_graph(owner:int)->Dictionary:
 	if not _ready_graph or owner<0 or owner>=COUNT or _gpacked[owner]<=0:return {}
 	if _graph_entries.has(owner):
@@ -260,6 +365,7 @@ func graph_edge(id:int)->Dictionary:
 	result["source_tags"]=v.get("source_way_tags",{}).get(str(int(e.way_id)),{})
 	result["control_profile"]=v.get("candidate_s_world_y",{}).get(str(id),{})
 	result["runtime_support"]="provisional_engineered_bridge_single_terrain" if provisional_bridge_edge_ids.has(id) else "base_terrain_or_unresolved"
+	_attach_t6_graph_overlay(result)
 	return result
 func graph_sector(point:Vector3)->Array:
 	if not _ready_graph:return []
@@ -279,6 +385,7 @@ func graph_sector(point:Vector3)->Array:
 			q["source_tags"]=owner_data.get("source_way_tags",{}).get(str(int(e.way_id)),{})
 			q["control_profile"]=owner_data.get("candidate_s_world_y",{}).get(str(edge_id),{})
 			q["runtime_support"]="provisional_engineered_bridge_single_terrain" if provisional_bridge_edge_ids.has(edge_id) else "base_terrain_or_unresolved"
+			_attach_t6_graph_overlay(q)
 			result.append(q)
 	return result
 func graph_metadata_for_qa()->Dictionary:
@@ -288,16 +395,18 @@ func graph_metadata_for_qa()->Dictionary:
 	var raw:=_graph.get_buffer(_metadata_size).decompress_dynamic(_metadata_raw,FileAccess.COMPRESSION_GZIP)
 	if raw.size()!=_metadata_raw:return {}
 	var v:Variant=JSON.parse_string(raw.get_string_from_utf8())
-	if v is Dictionary:_metadata=v
+	if v is Dictionary:
+		_metadata=v
+		_metadata["t6_derived_junction"]=_t6_graph_overlay.duplicate(true)
 	return _metadata
 # At-grade support is T3's one terrain layer33. No T5 ground collision.
 func stats()->Dictionary:
 	var active_tri:=0;var resident_bytes:=0
 	for id:int in _visual:active_tri+=_tri[id]
 	for id:int in _entries:resident_bytes+=_raw[id]
-	return {"ready":_ready_mesh,"graph_ready":_ready_graph,"edge_count":_edge_owner.size(),"sector_refs":_refs.size(),"visual_sectors":_visual.size(),"resident_sectors":_entries.size(),"cached_inactive":_warm.size(),"visual_triangles":active_tri,"resident_raw_bytes":resident_bytes,"pending":_pending.size(),"mesh_reads":_reads,"graph_reads":_graph_reads,"graph_cached":_graph_entries.size(),"mesh_builds":_mesh_count,"bridge_bodies":_near_bridge.size(),"bridge_builds":_bridge_builds,"cache_hits":_cache_hits,"read_bytes":_read_bytes,"errors":_errors,"overview":_overview}
+	return {"ready":_ready_mesh,"graph_ready":_ready_graph,"t6_derived_junction_ready":not _t6_graph_overlay.is_empty(),"t6_semantic_edge_count":_t6_semantic_by_edge.size(),"edge_count":_edge_owner.size(),"sector_refs":_refs.size(),"visual_sectors":_visual.size(),"resident_sectors":_entries.size(),"cached_inactive":_warm.size(),"visual_triangles":active_tri,"resident_raw_bytes":resident_bytes,"pending":_pending.size(),"mesh_reads":_reads,"graph_reads":_graph_reads,"graph_cached":_graph_entries.size(),"mesh_builds":_mesh_count,"bridge_bodies":_near_bridge.size(),"bridge_builds":_bridge_builds,"cache_hits":_cache_hits,"read_bytes":_read_bytes,"errors":_errors,"overview":_overview}
 func _exit_tree()->void:
-	set_process(false);_pending.clear();_entries.clear();_graph_entries.clear();_visual.clear();_near_bridge.clear();_source=null;_graph=null
+	set_process(false);_pending.clear();_entries.clear();_graph_entries.clear();_t6_parts_by_edge.clear();_t6_semantic_by_edge.clear();_t6_graph_overlay.clear();_visual.clear();_near_bridge.clear();_source=null;_graph=null
 # Explicit diagnostic only. Reads actual baked triangle, not source road candidate.
 func qa_skin_height(point:Vector3, allowed:Array=[0,1,2])->float:
 	var c:=tile_at(point);var id:=c.y*NX+c.x

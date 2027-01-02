@@ -12,7 +12,17 @@ func check(condition: bool, label: String) -> void:
 
 func run() -> void:
     var profile = preload("res://game/ui/ControlProfile.gd").new()
+    profile.storage_path = "user://qa-input-validation.cfg"
     root.add_child(profile)
+    profile.reset_defaults(false)
+    profile.pad.map = profile.DEFAULT_PAD.reset.duplicate()
+    profile.pad.reset = {}
+    profile.sanitize_profile()
+    check(profile.pad.map.button == JOY_BUTTON_B, "Intentional B map binding survives")
+    profile.pad.reset = profile.DEFAULT_PAD.reset.duplicate()
+    profile.pad.horn = profile.DEFAULT_PAD.map.duplicate()
+    profile.sanitize_profile()
+    check(profile.pad.map.is_empty() and profile.pad.horn.button == JOY_BUTTON_DPAD_DOWN, "Map repair respects custom D-pad")
     profile.reset_defaults(false)
     profile.set_touch("accelerate", Vector2(4.0, -2.0), 9.0, -3.0)
     var touch: Dictionary = profile.touch["accelerate"]
@@ -44,6 +54,12 @@ func run() -> void:
 
     var saved := profile.save_profile()
     check(saved, "profile save succeeds")
+    profile.load_profile()
+    check(profile.keys.accelerate == KEY_W and profile.touch.accelerate == profile.TOUCH_DEFAULTS.accelerate,"Restore corrupted accelerator")
+    check(profile.left_stick_sensitivity == 1 and profile.right_stick_sensitivity == 1,"Restore fixture sensitivity")
+    profile.clear_key("accelerate")
+    profile.load_profile()
+    check(profile.keys.accelerate == -1,"Preserve intentionally cleared accelerator")
     profile.queue_free()
     await process_frame
     print("ControlProfile validation failures ", failures)

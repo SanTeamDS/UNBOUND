@@ -1,0 +1,211 @@
+{
+  "checked_before": 2524,
+  "conflicts_after": 0,
+  "feature_counts": {
+    "bus_shelter": 184,
+    "give_way": 115,
+    "signal": 55,
+    "stop": 1,
+    "stop_marker": 356,
+    "t9_light_socket": 4815,
+    "zebra": 8,
+    "zebra_bicolour": 366
+  },
+  "input_sha256": "eca166419f178810cc5790052d58e1fb351a5cb2ff2f965c51d252796f0bd858",
+  "removed_corridors": 32,
+  "removed_ids_and_source_objects": {
+    "15165": [
+      [
+        "bus_shelter",
+        "osm:n919558346"
+      ]
+    ],
+    "15349": [
+      [
+        "bus_shelter",
+        "osm:n708325597"
+      ]
+    ],
+    "17560": [
+      [
+        "stop_marker",
+        "osm:n1147286040"
+      ]
+    ],
+    "20117": [
+      [
+        "bus_shelter",
+        "osm:n1874773426"
+      ]
+    ],
+    "20796": [
+      [
+        "bus_shelter",
+        "osm:n2500593628"
+      ]
+    ],
+    "20830": [
+      [
+        "bus_shelter",
+        "osm:n1204203682"
+      ]
+    ],
+    "21343": [
+      [
+        "bus_shelter",
+        "osm:n920057863"
+      ]
+    ],
+    "2242": [
+      [
+        "bus_shelter",
+        "osm:n1574179420"
+      ]
+    ],
+    "31659": [
+      [
+        "stop_marker",
+        "osm:n1727320116"
+      ]
+    ],
+    "33630": [
+      [
+        "bus_shelter",
+        "osm:n2500611832"
+      ]
+    ],
+    "33633": [
+      [
+        "bus_shelter",
+        "osm:n3098829746"
+      ]
+    ],
+    "34813": [
+      [
+        "stop_marker",
+        "osm:n2498112218"
+      ]
+    ],
+    "35310": [
+      [
+        "bus_shelter",
+        "osm:n1374756607"
+      ]
+    ],
+    "35489": [
+      [
+        "stop_marker",
+        "osm:n1038062172"
+      ]
+    ],
+    "35940": [
+      [
+        "bus_shelter",
+        "osm:n1147285737"
+      ]
+    ],
+    "36167": [
+      [
+        "stop_marker",
+        "osm:n1147285780"
+      ]
+    ],
+    "36459": [
+      [
+        "bus_shelter",
+        "osm:n1371849190"
+      ]
+    ],
+    "36480": [
+      [
+        "bus_shelter",
+        "osm:n1369765084"
+      ]
+    ],
+    "40701": [
+      [
+        "bus_shelter",
+        "osm:n9079045730"
+      ]
+    ],
+    "41147": [
+      [
+        "bus_shelter",
+        "osm:n920043154"
+      ]
+    ],
+    "41165": [
+      [
+        "bus_shelter",
+        "osm:n1123283061"
+      ]
+    ],
+    "41959": [
+      [
+        "bus_shelter",
+        "osm:n7528170641"
+      ]
+    ],
+    "44075": [
+      [
+        "bus_shelter",
+        "osm:n920043155"
+      ]
+    ],
+    "46470": [
+      [
+        "bus_shelter",
+        "osm:n919558336"
+      ]
+    ],
+    "48421": [
+      [
+        "stop_marker",
+        "osm:n2454177085"
+      ]
+    ],
+    "52302": [
+      [
+        "bus_shelter",
+        "osm:n702485778"
+      ]
+    ],
+    "5267": [
+      [
+        "bus_shelter",
+        "osm:n702485777"
+      ]
+    ],
+    "54230": [
+      [
+        "bus_shelter",
+        "osm:n2339162497"
+      ]
+    ],
+    "56515": [
+      [
+        "bus_shelter",
+        "osm:n1205845670"
+      ]
+    ],
+    "56886": [
+      [
+        "stop_marker",
+        "osm:n441767344"
+      ]
+    ],
+    "62169": [
+      [
+        "bus_shelter",
+        "osm:n1402260426"
+      ]
+    ],
+    "7752": [
+      [
+        "bus_shelter",
+        "osm:n251914008"
+      ]
+    ]
+  },
+  "rules": "full centerline dwithin .70 m of all painted crossing faces and conservative model envelopes: sign radius .52, shelter circumradius 2.44 m. T9 light sockets intentionally ignored (no second physical post)."
+}

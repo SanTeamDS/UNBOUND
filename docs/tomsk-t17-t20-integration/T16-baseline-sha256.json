@@ -1,0 +1,82 @@
+[
+  {
+    "path": "project.godot",
+    "sha256": "bfe57d3c1bcd0c7188a2ae4f3366eedf045289d5e186f0d71d66baf6a101fdbf",
+    "bytes": 2204
+  },
+  {
+    "path": "game/World.gd",
+    "sha256": "43ac8776f03ab66dbd1ff5b307e867bd067eb8e6100955784e99ed97c1f309b1",
+    "bytes": 38020
+  },
+  {
+    "path": "game/player/player_controller.gd",
+    "sha256": "24afa00cd077f1b30f22f9851dba3d05f3a28d61dce5842c39d836d82efa518f",
+    "bytes": 121329
+  },
+  {
+    "path": "vehicles/unbound/core/VehicleController.gd",
+    "sha256": "d2f47af4210dbd7159fa112dca5d83505227459391116956d308461f001bb97a",
+    "bytes": 63094
+  },
+  {
+    "path": "game/world/TomskRoaded.gd",
+    "sha256": "a8ba164382270816861138aa0ea7c9fb94e63455464a3f15a1dd83a9b8987043",
+    "bytes": 5431
+  },
+  {
+    "path": "game/world/TomskFlat.gd",
+    "sha256": "92c5449f07e78dd8dcb280e1555d80bc9d869d3b771f9bd5eef46a3488fd49b1",
+    "bytes": 14703
+  },
+  {
+    "path": "game/world/tomsk/TomskRuntimeFlags.gd",
+    "sha256": "c41613b6dd01433158bbedeedbab4e9e7535c25c2be1d7398ce82d9c66c1d037",
+    "bytes": 1547
+  },
+  {
+    "path": "game/world/tomsk/TomskT9UrbanFill.gd",
+    "sha256": "54b1d326864b0b69daab6cbf4df5dde26f1b91557c63a5b80f49b75877030bd1",
+    "bytes": 14455
+  },
+  {
+    "path": "game/world/tomsk/TomskT10T13Layers.gd",
+    "sha256": "c0422dc678e7846f3a81d2a462b14685ec718867c3b7af1a8a0da992928e0c43",
+    "bytes": 1669
+  },
+  {
+    "path": "game/world/tomsk/TomskT9Cells.pack",
+    "sha256": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "bytes": 11847573
+  },
+  {
+    "path": "game/world/tomsk/TomskT10T13T9Excluded.json",
+    "sha256": "8aaee70040d7b3623741c0271f28c93cfd771cb94ad533349f6e857ac0ceeb4d",
+    "bytes": 4435
+  },
+  {
+    "path": "game/world/tomsk/TomskT15Geometry.pack",
+    "sha256": "0ec71b541669e60a0d290fcd09a62ad0230198c445c6371bfdb0b8f8c9fe8508",
+    "bytes": 2026951
+  },
+  {
+    "path": "game/world/tomsk/t11/TomskT11Data.json.gz",
+    "sha256": "eca166419f178810cc5790052d58e1fb351a5cb2ff2f965c51d252796f0bd858",
+    "bytes": 603709
+  },
+  {
+    "path": "game/audio_fx/CityAudioFX.gd",
+    "sha256": "03c2c09388ba80fcf51ba79941cc6a13a5bef9cef6f2319f190ebdf1593ec2b1",
+    "bytes": 12648
+  },
+  {
+    "path": "lab/Settings.gd",
+    "sha256": "113e8a18c7b8c51d57c5eecfdf5de573f3102d0d76d93b0ae450d6367efa09c5",
+    "bytes": 81196
+  },
+  {
+    "path": "export_presets.cfg",
+    "sha256": "45c4bbbcde90a8781542b266e273df08fdc6a1e9d4f3804c1f7f2a06e2abdc95",
+    "bytes": 6648
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "id": 54681,
+      "way": 1164982637,
+      "length_m": 38.5928,
+      "flags": [
+        "model_delta_gt8m"
+      ],
+      "status": "excluded_flags_or_overlap"
+    },
+    {
+      "id": 54682,
+      "way": 1164982638,
+      "length_m": 63.6583,
+      "flags": [
+        "model_delta_gt8m"
+      ],
+      "status": "excluded_flags_or_overlap"
+    },
+    {
+      "id": 54683,
+      "way": 1164982638,
+      "length_m": 36.1065,
+      "flags": [],
+      "candidate_m2": 65.50026135926105,
+      "groups": [
+        {
+          "sector": 934,
+          "group": 1,
+          "painted_vertices": 9,
+          "triangles": 12,
+          "triangle_coverage_m2": 45.84144191397354
+        }
+      ],
+      "status": "prototype_ready"
+    },
+    {
+      "id": 48036,
+      "way": 1012682207,
+      "length_m": 7.1024,
+      "flags": [
+        "building_footprint_overlap_review"
+      ],
+      "status": "excluded_flags_or_overlap"
+    }
+  ],
+  "sectors": 1,
+  "painted_vertices": 9,
+  "triangles": 12,
+  "source_pack_sha256": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+  "geometry_unchanged": true,
+  "existing_masks_unchanged": true,
+  "policy": "No installation. Separate optional one-channel mask; reject ambiguous triangles, tagged or protected other surfaces, never duplicate geometry. Original wood texture is generic visual material, not actual color or orientation."
+}

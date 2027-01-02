@@ -102,9 +102,15 @@ func _run() -> void:
 	await _press_key(KEY_ENTER)
 	_check(await _wait_for_scene(WORLD) and not current_scene.preview_settings and not current_scene.menu.visible,
 		"Launch transfers input to World with Settings closed")
-	if current_scene: current_scene.queue_free()
-	await process_frame
-	await process_frame
+	if current_scene:
+		if current_scene.scene_file_path == WORLD:
+			current_scene.vehicle_audio.bind_vehicle(null)
+		current_scene.queue_free()
+	# Mixer callbacks follow wall time even with fixed simulation ticks.
+	var deadline := Time.get_ticks_msec() + 350
+	while Time.get_ticks_msec() < deadline:
+		OS.delay_msec(8)
+		await process_frame
 	quit(0 if failures == 0 else 1)
 
 

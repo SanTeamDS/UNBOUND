@@ -1,0 +1,361 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "viewport": "(1920, 1129)",
+  "renderer": "Forward+ Vulkan",
+  "route_km_round_trip": 2.72948364257812,
+  "meters_per_render_sample": 2.5,
+  "baseline": {
+    "frame_count": 1094,
+    "boundary_transitions": 6,
+    "whole": {
+      "frame_ms": {
+        "p50": 3.242,
+        "p95": 3.9133,
+        "p99": 6.4481,
+        "max": 19.875
+      },
+      "focus_ms": {
+        "p50": 0.043,
+        "p95": 0.94,
+        "p99": 1.0854,
+        "max": 13.125
+      }
+    },
+    "boundary": {
+      "frame_ms": {
+        "p50": 13.239,
+        "p95": 19.387,
+        "p99": 19.7774,
+        "max": 19.875
+      },
+      "focus_ms": {
+        "p50": 6.5055,
+        "p95": 13.1002,
+        "p99": 13.1201,
+        "max": 13.125
+      }
+    },
+    "boundary_window": {
+      "frame_ms": {
+        "p50": 3.583,
+        "p95": 17.7407,
+        "p99": 19.3089,
+        "max": 19.875
+      },
+      "focus_ms": {
+        "p50": 0.0545,
+        "p95": 12.013,
+        "p99": 13.0963,
+        "max": 13.125
+      }
+    },
+    "frames_gt16p67": 3,
+    "frames_gt33p33": 0,
+    "memory_static_mb": {
+      "p50": 496.559,
+      "p95": 497.2243,
+      "p99": 497.2954,
+      "max": 497.3127
+    },
+    "video_mem_mb": {
+      "p50": 1137.4097,
+      "p95": 1139.088,
+      "p99": 1139.5853,
+      "max": 1139.5883
+    },
+    "draw_calls": {
+      "p50": 438.0,
+      "p95": 531.7,
+      "p99": 560.21,
+      "max": 578
+    },
+    "primitives": {
+      "p50": 2050368.0,
+      "p95": 2590573.75,
+      "p99": 2771539.15,
+      "max": 2886756
+    },
+    "boundaries": [
+      [
+        0,
+        654,
+        3.312,
+        0.06,
+        null
+      ],
+      [
+        97,
+        694,
+        19.875,
+        13.026,
+        null
+      ],
+      [
+        297,
+        734,
+        17.923,
+        13.125,
+        null
+      ],
+      [
+        498,
+        774,
+        17.518,
+        10.775,
+        null
+      ],
+      [
+        596,
+        734,
+        3.925,
+        1.521,
+        null
+      ],
+      [
+        797,
+        694,
+        6.352,
+        1.403,
+        null
+      ],
+      [
+        997,
+        654,
+        8.96,
+        2.236,
+        null
+      ]
+    ],
+    "t9_peak_cell_ms": 3.065,
+    "t9_loaded_cells": 548,
+    "viewport_cpu_ms": {
+      "p50": 0.437,
+      "p95": 0.6515,
+      "p99": 0.8294,
+      "max": 0.958
+    },
+    "viewport_gpu_ms": {
+      "p50": 2.859,
+      "p95": 3.1625,
+      "p99": 3.3251,
+      "max": 3.497
+    }
+  },
+  "optimized": {
+    "frame_count": 1094,
+    "boundary_transitions": 6,
+    "whole": {
+      "frame_ms": {
+        "p50": 3.3225,
+        "p95": 3.8907,
+        "p99": 6.2642,
+        "max": 21.432
+      },
+      "focus_ms": {
+        "p50": 0.042,
+        "p95": 0.9314,
+        "p99": 1.0293,
+        "max": 12.103
+      }
+    },
+    "boundary": {
+      "frame_ms": {
+        "p50": 11.4705,
+        "p95": 20.248,
+        "p99": 21.1952,
+        "max": 21.432
+      },
+      "focus_ms": {
+        "p50": 5.397,
+        "p95": 12.1002,
+        "p99": 12.1024,
+        "max": 12.103
+      }
+    },
+    "boundary_window": {
+      "frame_ms": {
+        "p50": 3.512,
+        "p95": 16.475,
+        "p99": 20.0586,
+        "max": 21.432
+      },
+      "focus_ms": {
+        "p50": 0.0525,
+        "p95": 11.1488,
+        "p99": 12.0998,
+        "max": 12.103
+      }
+    },
+    "frames_gt16p67": 2,
+    "frames_gt33p33": 0,
+    "memory_static_mb": {
+      "p50": 497.1038,
+      "p95": 497.5974,
+      "p99": 497.6693,
+      "max": 497.6866
+    },
+    "video_mem_mb": {
+      "p50": 1137.2587,
+      "p95": 1139.0069,
+      "p99": 1139.5037,
+      "max": 1139.6648
+    },
+    "draw_calls": {
+      "p50": 438.0,
+      "p95": 531.7,
+      "p99": 560.21,
+      "max": 578
+    },
+    "primitives": {
+      "p50": 2050368.0,
+      "p95": 2590573.75,
+      "p99": 2771724.3,
+      "max": 2886756
+    },
+    "boundaries": [
+      [
+        0,
+        654,
+        3.376,
+        0.097,
+        {
+          "far": 354,
+          "last_writes": 43,
+          "near": 6,
+          "regular": 360,
+          "updates": 2,
+          "writes_total": 403
+        }
+      ],
+      [
+        97,
+        694,
+        21.432,
+        12.103,
+        {
+          "far": 354,
+          "last_writes": 4,
+          "near": 6,
+          "regular": 360,
+          "updates": 3,
+          "writes_total": 407
+        }
+      ],
+      [
+        297,
+        734,
+        16.205,
+        12.092,
+        {
+          "far": 354,
+          "last_writes": 11,
+          "near": 6,
+          "regular": 360,
+          "updates": 4,
+          "writes_total": 418
+        }
+      ],
+      [
+        498,
+        774,
+        16.696,
+        9.996,
+        {
+          "far": 353,
+          "last_writes": 6,
+          "near": 7,
+          "regular": 360,
+          "updates": 5,
+          "writes_total": 424
+        }
+      ],
+      [
+        596,
+        734,
+        3.4,
+        0.798,
+        {
+          "far": 354,
+          "last_writes": 5,
+          "near": 6,
+          "regular": 360,
+          "updates": 6,
+          "writes_total": 429
+        }
+      ],
+      [
+        797,
+        694,
+        5.261,
+        0.658,
+        {
+          "far": 354,
+          "last_writes": 11,
+          "near": 6,
+          "regular": 360,
+          "updates": 7,
+          "writes_total": 440
+        }
+      ],
+      [
+        997,
+        654,
+        6.736,
+        0.762,
+        {
+          "far": 354,
+          "last_writes": 4,
+          "near": 6,
+          "regular": 360,
+          "updates": 8,
+          "writes_total": 444
+        }
+      ]
+    ],
+    "t9_peak_cell_ms": 3.081,
+    "t9_loaded_cells": 556,
+    "viewport_cpu_ms": {
+      "p50": 0.428,
+      "p95": 0.6264,
+      "p99": 0.7551,
+      "max": 0.896
+    },
+    "viewport_gpu_ms": {
+      "p50": 2.945,
+      "p95": 3.2855,
+      "p99": 3.4432,
+      "max": 3.579
+    }
+  },
+  "visual_runtime_qa": {
+    "focus_snapshots": 9,
+    "physics_shapes_byte_identical": 212,
+    "visual_instances_equal": 3240,
+    "qa_write_counts": [
+      4,
+      3,
+      11,
+      6,
+      5,
+      11,
+      4,
+      2,
+      1
+    ]
+  },
+  "headless_qa": {
+    "focus_snapshots": 9,
+    "physics_shapes_byte_identical": 212,
+    "visual_instances_equal": 0,
+    "qa_write_counts": []
+  },
+  "note": "Camera/focus stress benchmark on immutable OSM polyline, not a physical driving performance or mobile FPS claim. PNG readback after timing. T9 grass/vegetation asynchronous and draw counts not frame-identical; exact settled terrain slots are separately checked.",
+  "final_frame_difference": {
+    "width": 1920,
+    "height": 1129,
+    "identical_pixels_pct": 96.78015205196338,
+    "rgb_mean_abs_0_255": 0.01400283559689007,
+    "rgb_max_abs_0_255": 7,
+    "pixels_diff_gt20": 0
+  }
+}

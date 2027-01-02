@@ -1,0 +1,8 @@
+{
+  "url": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:120];(\n wr[\"landuse\"~\"^(grass|meadow|forest|village_green|recreation_ground)$\"](56.378,84.826,56.572,85.152);\n wr[\"natural\"~\"^(wood|scrub|grassland|heath)$\"](56.378,84.826,56.572,85.152);\n wr[\"leisure\"~\"^(park|garden)$\"](56.378,84.826,56.572,85.152);\n wr[\"surface\"=\"grass\"][\"leisure\"~\"^(pitch|playground)$\"](56.378,84.826,56.572,85.152);\n);out geom;",
+  "license": "ODbL 1.0, OpenStreetMap contributors",
+  "source_timestamp": "2027-01-01T16:08:06Z",
+  "elements": 5694,
+  "raw_sha": "181a3e41148534f495ae4b3172056c58c4893b7926cf36c9cafeb632e03e1115"
+}

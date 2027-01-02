@@ -1,0 +1,53 @@
+{
+  "triangles": 21363,
+  "empty_bays": 1814,
+  "lots": 50,
+  "existing_driveway_edges": 10044,
+  "worldwide_emitted_road_building_water_intersections": 0,
+  "actual_t7_packed_road_skin_intersections": 0,
+  "exact_parking_surfaces": 50,
+  "parking_bays_full_support": 1814,
+  "parking_bay_max_missing_m2": 0.0,
+  "max_ground_offset_error_m": 3e-05,
+  "godot_headless": {
+    "off": [
+      "T10_YARDS_QA off failures=0"
+    ],
+    "on": [
+      "T10_YARDS_QA on cells=72 triangles=21363 failures=0"
+    ]
+  },
+  "fixture_xyz": {
+    "asphalt": [
+      -1437.34,
+      22.55,
+      -910.24
+    ],
+    "chalk": [
+      -299.17,
+      70.89,
+      -2412.69
+    ],
+    "lot_paved": [
+      35.59,
+      77.42,
+      1683.5
+    ],
+    "lot_pavers": [
+      -2729.77,
+      70.06,
+      2411.37
+    ],
+    "rubber": [
+      1268.59,
+      81.5,
+      -179.84
+    ],
+    "lot_asphalt": [
+      -672.11,
+      78.08,
+      2125.7
+    ]
+  },
+  "sha256": "4348733b1629c689593848a6ab0c4887e3fa8a6210054af2675f355f4a21d1b6"
+}

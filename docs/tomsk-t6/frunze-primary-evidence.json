@@ -1,0 +1,77 @@
+{
+  "scope": "Read-only source evidence supplement, no geometry change or reproduction of photographs; current T6 span remains unresolved.",
+  "osm_id": "w1215786706",
+  "source_osm_version": 5,
+  "source_osm_last_edit": "2026-02-15T04:35:32Z",
+  "source_center_lon_lat": [
+    85.01444368,
+    56.47614762
+  ],
+  "source_tags": {
+    "building": "yes",
+    "building:levels": "3",
+    "building:material": "glass",
+    "layer": "1",
+    "roof:levels": "0",
+    "roof:shape": "round"
+  },
+  "matched_object": {
+    "address": "Tomsk, Prospekt Frunze 236 p",
+    "cadastral_id": "70:21:0200013:9220",
+    "confidence": "high source-object identity; independent official municipal address and exact OSM crossing/adjacent address match",
+    "local_source_spatial_corroboration": [
+      {
+        "osm_id": "w108481355",
+        "address": "Prospekt Frunze 236A",
+        "distance_from_bridge_polygon_m": 12.61
+      },
+      {
+        "osm_id": "w108481356",
+        "address": "Prospekt Frunze 236B",
+        "distance_from_bridge_polygon_m": 27.53
+      },
+      {
+        "osm_id": "w104646442",
+        "address": "Prospekt Frunze 232",
+        "distance_from_bridge_polygon_m": 36.0
+      }
+    ],
+    "municipal_primary_document_2019": {
+      "url": "https://torgi.admin.tomsk.ru/sites/default/files/aukcionnaya_dokumentaciya_71.pdf",
+      "object_registry_area_m2": 244.69,
+      "storeys": 2,
+      "official_cadastral_id": "70:21:0200013:9220",
+      "confidence": "high for registry facts; area is registered object area, not verified footprint. Official 2 storeys not equal to source OSM 3 and not a measured bridge deck height. One template annex typo says underground, but repeated heading, property record, other official document and 2024-2026 reports confirm elevated bridge."
+    },
+    "second_official_auction_document": {
+      "url": "https://torgi.admin.tomsk.ru/sites/default/files/aukcionnaya_dokumentaciya._ch.1.pdf",
+      "fact": "December 2019 documentation independently confirms same address, cadastral ID, 244.69 m2 and 2 storeys."
+    }
+  },
+  "reported_dimension_secondary": {
+    "url": "https://vtomske.ru/news/50946-segodnya-v-nadzemnom-perehode-na-frunze-oficialno-zarabotali-lifty-foto",
+    "reported_height_m": 6.0,
+    "confidence": "medium for journalistic reported nominal height; low/unknown for geometric interpretation",
+    "limitations": "Article does not define whether 6m refers to ground-to-deck, minimum underside clearance, total height, station datum, or another architectural dimension. Do not assign to deck or underside."
+  },
+  "operational_sources": [
+    {
+      "url": "https://www.riatomsk.ru/article/20250310/nadzemnie-perehodi-tomsk-soderzhanie/",
+      "fact": "Local government maintenance confirms object exists and is managed as elevated pedestrian crossing."
+    },
+    {
+      "url": "https://vtomske.ru/news/205038-perehod-v-konce-frunze-v-tomske-reshili-ostavit-nadzemnym",
+      "fact": "2024 city decision retains elevated crossing rather than relocating to ground."
+    }
+  ],
+  "checked_for_public_technical_passport": {
+    "web_search_query_terms": [
+      "70:21:0200013:9220 technical passport",
+      "70:21:0200013:9220 высота сооружение Томск",
+      "пр. Фрунзе, 236 п технический паспорт",
+      "проспект Фрунзе 236 надземный переход высота пролета проект"
+    ],
+    "result": "Only official property tender documents/contract and journalistic reporting found. Both tender PDFs contained no height; first PDF also no technical passport text. Downloaded exact public contract attachment read-only and parsed OOXML, no section drawing or elevation/height/technical passport terms; see frunze-contract-probe.json for SHA and metadata. No exact cross section or as-built deck elevation verified. No paid cadastral request or external contact made."
+  },
+  "current_T6_decision": "Keep central span removed from false ground-solid representation and unresolved overhead status; preserve source plan and retained end geometry. No fabricated measured underside, deck, steps, supports or floor. Future QA needs official as-built section/technical passport or independently authorized direct measurement."
+}

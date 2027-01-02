@@ -48,5 +48,8 @@ func pull(side: int, wet: float) -> void:
 	print("Manual pull ", side, " wet ", wet, " minimum rack ", lowest)
 	check(lowest > 5 and not aligned, "Manual pull preserves driver lock")
 	car.set_command(0, 0, 0, 0)
-	await ticks(3)
-	check(absf(car.drift_control._angle) > 0.01, "Alignment resumes on release")
+	for tick in 24:
+		await physics_frame
+		check(is_zero_approx(car.drift_control._angle) and is_zero_approx(car.counter_applied),
+				"Auto must not countersteer after release")
+	check(is_zero_approx(car.steering), "Released rack returns to neutral")

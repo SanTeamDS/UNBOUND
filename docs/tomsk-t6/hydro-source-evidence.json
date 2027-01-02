@@ -1,0 +1,985 @@
+{
+  "source": "Public OSM live way full JSON; all source anchors previously obtained from DS-PC preflight T5. Validated point is a conflict representative, not entire interval; ideal source correction requires local T3 meshes. SCL pixels 20m are mixed pixels and cannot resolve narrow 1.5–3.4m corridors or actual water depth/width. Use SCL categorical data only; discard band-derived ratios because Earth Search metadata offset conflict.",
+  "licenses": {
+    "OSM": "ODbL1 https://www.openstreetmap.org/copyright",
+    "Sentinel-2": "Copernicus Sentinel Data https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+  },
+  "scenes": [
+    {
+      "id": "S2B_45VUC_20240727_0_L2A",
+      "datetime": "2024-07-27T05:33:16.449000Z",
+      "scl_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/V/UC/2024/7/S2B_45VUC_20240727_0_L2A/SCL.tif",
+      "gsd_m": 20,
+      "eo_cloud_cover": 0.026005
+    },
+    {
+      "id": "S2B_45VUC_20250725_0_L2A",
+      "datetime": "2025-07-25T05:43:14.110000Z",
+      "scl_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/V/UC/2025/7/S2B_45VUC_20250725_0_L2A/SCL.tif",
+      "gsd_m": 20,
+      "eo_cloud_cover": 0.009323
+    },
+    {
+      "id": "S2A_45VUC_20260515_0_L2A",
+      "datetime": "2026-05-15T05:33:28.763000Z",
+      "scl_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/V/UC/2026/5/S2A_45VUC_20260515_0_L2A/SCL.tif",
+      "gsd_m": 20,
+      "eo_cloud_cover": 3.003667
+    },
+    {
+      "id": "S2C_45VUC_20260605_0_L2A",
+      "datetime": "2026-06-05T05:43:10.852000Z",
+      "scl_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/V/UC/2026/6/S2C_45VUC_20260605_0_L2A/SCL.tif",
+      "gsd_m": 20,
+      "eo_cloud_cover": 0.054714
+    },
+    {
+      "id": "S2A_45VUC_20260803_0_L2A",
+      "datetime": "2026-08-03T05:33:31.677000Z",
+      "scl_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/V/UC/2026/8/S2A_45VUC_20260803_0_L2A/SCL.tif",
+      "gsd_m": 20,
+      "eo_cloud_cover": 0.028115
+    }
+  ],
+  "scl_codes": {
+    "4": "vegetation",
+    "5": "not vegetated",
+    "6": "water",
+    "7": "unclassified"
+  },
+  "records": [
+    {
+      "edge": 12215,
+      "osm_way": 123992221,
+      "status": "seasonal_flood_prone_track",
+      "osm_way_version": 6,
+      "osm_way_timestamp": "2022-07-31T13:59:33Z",
+      "osm_tags": {
+        "flood_prone": "yes",
+        "highway": "track",
+        "tracktype": "grade4"
+      },
+      "source_conflict_wet_length_m": 92.35233054002931,
+      "source_conflict_world_xz": [
+        -982.5998782153981,
+        5992.239684006669
+      ],
+      "source_conflict_water_world_y": 8.951530115354817,
+      "lonlat": [
+        84.97280540018284,
+        56.4211839442648
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3747,
+            2259
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3747,
+            2259
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 9,
+          "pixel_colrow": [
+            3747,
+            2259
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 9,
+          "pixel_colrow": [
+            3747,
+            2259
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 1,
+          "pixel_colrow": [
+            3747,
+            2259
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/123992221",
+      "recommended_graph_action": "seasonally_inundated_track; preserve source line; blocked dry in current wet footprint",
+      "water_relation": 149426,
+      "water_relation_tags": {
+        "name": "Томь",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "edge": 42502,
+      "osm_way": 821435390,
+      "status": "seasonal_tom_bank_track",
+      "osm_way_version": 1,
+      "osm_way_timestamp": "2020-06-30T11:48:44Z",
+      "osm_tags": {
+        "highway": "track"
+      },
+      "source_conflict_wet_length_m": 28.550813962156393,
+      "source_conflict_world_xz": [
+        -3155.2216799262237,
+        2544.0272569864774
+      ],
+      "source_conflict_water_world_y": 8.735805291564873,
+      "lonlat": [
+        84.93754914198357,
+        56.45213862026668
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3644,
+            2084
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 1,
+          "pixel_colrow": [
+            3644,
+            2084
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3644,
+            2084
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 3,
+          "pixel_colrow": [
+            3644,
+            2084
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 1,
+          "pixel_colrow": [
+            3644,
+            2084
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/821435390",
+      "recommended_graph_action": "seasonally_inundated_track; preserve source line; blocked dry in current wet footprint",
+      "water_relation": 149426,
+      "water_relation_tags": {
+        "name": "Томь",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "edge": 22502,
+      "osm_way": 166718227,
+      "status": "ford_node",
+      "osm_way_version": 6,
+      "osm_way_timestamp": "2022-10-29T04:01:03Z",
+      "osm_tags": {
+        "highway": "track"
+      },
+      "source_conflict_wet_length_m": 14.491498484364305,
+      "source_conflict_world_xz": [
+        2568.387053405853,
+        -1.6521819215593398
+      ],
+      "source_conflict_water_world_y": 26.5130633884912,
+      "lonlat": [
+        85.0303891164886,
+        56.47501252511481
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/166718227",
+      "ford_node": 1243236850,
+      "river_way": 70369736,
+      "river_name": "Ушайка",
+      "ford_url": "https://api.openstreetmap.org/api/0.6/node/1243236850/ways.json",
+      "recommended_graph_action": "conditional_ford_unknown; preserve OSM node and edges; no unconditional dry routing"
+    },
+    {
+      "edge": 42503,
+      "osm_way": 821435390,
+      "status": "seasonal_tom_bank_track",
+      "osm_way_version": 1,
+      "osm_way_timestamp": "2020-06-30T11:48:44Z",
+      "osm_tags": {
+        "highway": "track"
+      },
+      "source_conflict_wet_length_m": 11.935334728751616,
+      "source_conflict_world_xz": [
+        -3169.1041698934773,
+        2526.939103116399
+      ],
+      "source_conflict_water_world_y": 8.734735951318404,
+      "lonlat": [
+        84.93732375240928,
+        56.452291970123326
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 7,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 3,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 1,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/821435390",
+      "recommended_graph_action": "seasonally_inundated_track; preserve source line; blocked dry in current wet footprint",
+      "water_relation": 149426,
+      "water_relation_tags": {
+        "name": "Томь",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "edge": 42446,
+      "osm_way": 818692115,
+      "status": "seasonal_tom_bank_track",
+      "osm_way_version": 1,
+      "osm_way_timestamp": "2020-06-23T08:17:17Z",
+      "osm_tags": {
+        "highway": "track"
+      },
+      "source_conflict_wet_length_m": 8.98706433928852,
+      "source_conflict_world_xz": [
+        -3164.7759651422016,
+        2523.236199220807
+      ],
+      "source_conflict_water_world_y": 8.734504016948195,
+      "lonlat": [
+        84.9373938899303,
+        56.45232526015176
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 7,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 3,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 1,
+          "pixel_colrow": [
+            3643,
+            2083
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/818692115",
+      "recommended_graph_action": "seasonally_inundated_track; preserve source line; blocked dry in current wet footprint",
+      "water_relation": 149426,
+      "water_relation_tags": {
+        "name": "Томь",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "edge": 22503,
+      "osm_way": 166718227,
+      "status": "ford_node",
+      "osm_way_version": 6,
+      "osm_way_timestamp": "2022-10-29T04:01:03Z",
+      "osm_tags": {
+        "highway": "track"
+      },
+      "source_conflict_wet_length_m": 7.107929049727787,
+      "source_conflict_world_xz": [
+        2559.5099803654743,
+        -12.620381548710467
+      ],
+      "source_conflict_water_world_y": 26.484020193967254,
+      "lonlat": [
+        85.03024514576063,
+        56.475111061900044
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3933,
+            1965
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/166718227",
+      "ford_node": 1243236850,
+      "river_way": 70369736,
+      "river_name": "Ушайка",
+      "ford_url": "https://api.openstreetmap.org/api/0.6/node/1243236850/ways.json",
+      "recommended_graph_action": "conditional_ford_unknown; preserve OSM node and edges; no unconditional dry routing"
+    },
+    {
+      "edge": 42682,
+      "osm_way": 827577046,
+      "status": "seasonal_gravel_bank_endpoint",
+      "osm_way_version": 1,
+      "osm_way_timestamp": "2020-07-18T08:38:17Z",
+      "osm_tags": {
+        "highway": "track"
+      },
+      "source_conflict_wet_length_m": 1.1077034658803326,
+      "source_conflict_world_xz": [
+        -4097.020256567749,
+        2147.0029242649744
+      ],
+      "source_conflict_water_world_y": 12.242163572555757,
+      "lonlat": [
+        84.92226840730174,
+        56.45569554547271
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3597,
+            2063
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3597,
+            2063
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3597,
+            2063
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 5,
+          "scl_water_3x3": 3,
+          "pixel_colrow": [
+            3597,
+            2063
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            3597,
+            2063
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/827577046",
+      "recommended_graph_action": "seasonally_inundated_track; preserve source line; blocked dry in current wet footprint",
+      "water_relation": 14644239,
+      "water_relation_tags": {
+        "intermittent": "yes",
+        "seasonal": "yes",
+        "surface": "gravel"
+      }
+    },
+    {
+      "edge": 61351,
+      "osm_way": 1446875658,
+      "status": "ford_node",
+      "osm_way_version": 1,
+      "osm_way_timestamp": "2025-11-02T11:49:07Z",
+      "osm_tags": {
+        "highway": "path"
+      },
+      "source_conflict_wet_length_m": 4.497476821454198,
+      "source_conflict_world_xz": [
+        7101.788610099308,
+        1785.9384712084975
+      ],
+      "source_conflict_water_world_y": 47.852422564743016,
+      "lonlat": [
+        85.10390909759911,
+        56.45891900297412
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 7,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/1446875658",
+      "ford_node": 13275405038,
+      "river_way": 392145054,
+      "river_name": "Ушайка",
+      "ford_url": "https://api.openstreetmap.org/api/0.6/node/13275405038/ways.json",
+      "recommended_graph_action": "conditional_ford_unknown; preserve OSM node and edges; no unconditional dry routing"
+    },
+    {
+      "edge": 61352,
+      "osm_way": 1446875658,
+      "status": "ford_node",
+      "osm_way_version": 1,
+      "osm_way_timestamp": "2025-11-02T11:49:07Z",
+      "osm_tags": {
+        "highway": "path"
+      },
+      "source_conflict_wet_length_m": 4.319582767736737,
+      "source_conflict_world_xz": [
+        7098.265265712759,
+        1788.7193285442072
+      ],
+      "source_conflict_water_world_y": 47.90193910303843,
+      "lonlat": [
+        85.10385188009701,
+        56.45889407684163
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 7,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 4,
+          "scl_water_3x3": 0,
+          "pixel_colrow": [
+            4157,
+            2061
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/1446875658",
+      "ford_node": 13275405038,
+      "river_way": 392145054,
+      "river_name": "Ушайка",
+      "ford_url": "https://api.openstreetmap.org/api/0.6/node/13275405038/ways.json",
+      "recommended_graph_action": "conditional_ford_unknown; preserve OSM node and edges; no unconditional dry routing"
+    },
+    {
+      "edge": 28929,
+      "osm_way": 306472316,
+      "status": "steps_terminate_at_water",
+      "osm_way_version": 3,
+      "osm_way_timestamp": "2021-07-03T13:56:06Z",
+      "osm_tags": {
+        "highway": "steps",
+        "surface": "concrete"
+      },
+      "source_conflict_wet_length_m": 3.5904629871821054,
+      "source_conflict_world_xz": [
+        -2895.4413847509873,
+        -2055.3051158005755
+      ],
+      "source_conflict_water_world_y": 8.448064477286714,
+      "lonlat": [
+        84.94169881490035,
+        56.49344568593906
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1855
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1855
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1855
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1855
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1855
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/306472316",
+      "recommended_graph_action": "deadend_steps_to_water; retain OSM endpoint; no continuation over wet"
+    },
+    {
+      "edge": 28931,
+      "osm_way": 306472318,
+      "status": "steps_terminate_at_water",
+      "osm_way_version": 8,
+      "osm_way_timestamp": "2021-07-18T20:39:02Z",
+      "osm_tags": {
+        "handrail": "no",
+        "highway": "steps",
+        "incline": "down",
+        "lit": "no",
+        "ramp": "no",
+        "step_count": "73",
+        "surface": "concrete"
+      },
+      "source_conflict_wet_length_m": 3.384377064354437,
+      "source_conflict_world_xz": [
+        -2893.697394401687,
+        -1966.7613179669086
+      ],
+      "source_conflict_water_world_y": 8.453604302048731,
+      "lonlat": [
+        84.94172834753178,
+        56.49265052052425
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1859
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1859
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1859
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1859
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1859
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/306472318",
+      "recommended_graph_action": "deadend_steps_to_water; retain OSM endpoint; no continuation over wet"
+    },
+    {
+      "edge": 28930,
+      "osm_way": 306472317,
+      "status": "steps_terminate_at_water",
+      "osm_way_version": 8,
+      "osm_way_timestamp": "2021-07-18T20:39:06Z",
+      "osm_tags": {
+        "handrail": "no",
+        "highway": "steps",
+        "incline": "down",
+        "lit": "no",
+        "ramp": "no",
+        "step_count": "73",
+        "surface": "concrete"
+      },
+      "source_conflict_wet_length_m": 3.0861122982787705,
+      "source_conflict_world_xz": [
+        -2893.899015493255,
+        -2015.411052209314
+      ],
+      "source_conflict_water_world_y": 8.450560441162512,
+      "lonlat": [
+        84.9417244044728,
+        56.493087424051595
+      ],
+      "scl": [
+        {
+          "scene": "S2B_45VUC_20240727_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1857
+          ]
+        },
+        {
+          "scene": "S2B_45VUC_20250725_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1857
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260515_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1857
+          ]
+        },
+        {
+          "scene": "S2C_45VUC_20260605_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1857
+          ]
+        },
+        {
+          "scene": "S2A_45VUC_20260803_0_L2A",
+          "scl_center": 6,
+          "scl_water_3x3": 6,
+          "pixel_colrow": [
+            3663,
+            1857
+          ]
+        }
+      ],
+      "recommended_physical_action": "KEEP_NO_DRY_COLLISION_UNLESS_SURVEY_OR_VALIDATED_SEASONAL_MODEL",
+      "osm_url": "https://www.openstreetmap.org/way/306472317",
+      "recommended_graph_action": "deadend_steps_to_water; retain OSM endpoint; no continuation over wet"
+    }
+  ],
+  "inactive_edges": [
+    62770,
+    24097,
+    62863,
+    62864,
+    24547,
+    62845,
+    62856,
+    62808,
+    62815,
+    62805,
+    62762
+  ],
+  "outlier": {
+    "lonlat": [
+      85.0416,
+      56.543
+    ],
+    "landcover_way": 553680430,
+    "natural": "wood",
+    "nearest_river_way": 178443540,
+    "river_name": "Малая Киргизка",
+    "distance_river_m": 17.99,
+    "scl_center_all_scenes": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "action": "retain T2 baseline; two nearby ATL08 deviations +16/+18m T2, GEDTM also high +7/+11m; forest and steep river valley may combine canopy and footprint/terrain-mixing; no validated localized bare-earth geometry yet."
+  }
+}

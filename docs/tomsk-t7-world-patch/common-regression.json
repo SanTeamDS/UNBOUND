@@ -1,0 +1,14 @@
+[
+  {
+    "test": "character_smoke",
+    "exit": 0
+  },
+  {
+    "test": "WorldIntegrationTest",
+    "exit": 0
+  },
+  {
+    "test": "DrivingLabTest",
+    "exit": 0
+  }
+]

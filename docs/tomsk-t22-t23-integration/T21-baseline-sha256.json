@@ -1,0 +1,92 @@
+[
+  {
+    "path": "project.godot",
+    "sha256": "bfe57d3c1bcd0c7188a2ae4f3366eedf045289d5e186f0d71d66baf6a101fdbf",
+    "bytes": 2204
+  },
+  {
+    "path": "game/World.gd",
+    "sha256": "eff7a16e1058d1c1c98e2ecba6e2e8dcc9e96106d0d56346ac3ed274de138cf9",
+    "bytes": 38450
+  },
+  {
+    "path": "game/player/player_controller.gd",
+    "sha256": "24afa00cd077f1b30f22f9851dba3d05f3a28d61dce5842c39d836d82efa518f",
+    "bytes": 121329
+  },
+  {
+    "path": "vehicles/unbound/core/VehicleController.gd",
+    "sha256": "d2f47af4210dbd7159fa112dca5d83505227459391116956d308461f001bb97a",
+    "bytes": 63094
+  },
+  {
+    "path": "game/world/TomskRoaded.gd",
+    "sha256": "b327ec159ead75bdcea09bbdc477dcb15b79f5660b7dd89778eeef0919804d72",
+    "bytes": 5479
+  },
+  {
+    "path": "game/world/TomskFlat.gd",
+    "sha256": "b032bdcf248223fd88f095588b189cfacc72987acdab2ec66cae93c1a71e677f",
+    "bytes": 15108
+  },
+  {
+    "path": "game/world/tomsk/TomskRuntimeFlags.gd",
+    "sha256": "e7d7eceb1aef09847c4aebfa4a6786597db08e8e06a767c931868ce3776b2428",
+    "bytes": 1661
+  },
+  {
+    "path": "game/world/tomsk/TomskRoadGraph.t5g",
+    "sha256": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "bytes": 22615977
+  },
+  {
+    "path": "game/world/tomsk/TomskT7RoadsDistrictOpt.t5r",
+    "sha256": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "bytes": 21422290
+  },
+  {
+    "path": "game/world/tomsk/TomskT9Cells.pack",
+    "sha256": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "bytes": 11847573
+  },
+  {
+    "path": "game/world/tomsk/TomskT18Yards.pack",
+    "sha256": "193d162d1c5cf99ce6ec290bfdf42edfdbcebfda8295b56eb2735385b0f78233",
+    "bytes": 974149
+  },
+  {
+    "path": "game/world/tomsk/TomskT15Geometry.pack",
+    "sha256": "0ec71b541669e60a0d290fcd09a62ad0230198c445c6371bfdb0b8f8c9fe8508",
+    "bytes": 2026951
+  },
+  {
+    "path": "game/world/tomsk/TomskT10T13Layers.gd",
+    "sha256": "e89fda589f75152700a04cbd2f8ea3c66633cece0dd6dddd75672d0ccd1bfb20",
+    "bytes": 1733
+  },
+  {
+    "path": "game/world/tomsk/TomskT9UrbanFill.gd",
+    "sha256": "f94587e979b7681baaa7c1129a381ea04835c0efc513afee2c7cb8841eb4dea4",
+    "bytes": 15995
+  },
+  {
+    "path": "game/ui/tomsk_navigation/Navigation.gd",
+    "sha256": "0f8ec9d0dc97d4e0acc522559a7b3d1c62802e4c747a81c824e2eb979fb96dd3",
+    "bytes": 17576
+  },
+  {
+    "path": "game/audio_fx/CityAudioFX.gd",
+    "sha256": "03c2c09388ba80fcf51ba79941cc6a13a5bef9cef6f2319f190ebdf1593ec2b1",
+    "bytes": 12648
+  },
+  {
+    "path": "lab/Settings.gd",
+    "sha256": "113e8a18c7b8c51d57c5eecfdf5de573f3102d0d76d93b0ae450d6367efa09c5",
+    "bytes": 81196
+  },
+  {
+    "path": "export_presets.cfg",
+    "sha256": "b6b5a7bbdaf5b05af501aec81475f4efef11369a6f584171b6693f0d370c6004",
+    "bytes": 7246
+  }
+]

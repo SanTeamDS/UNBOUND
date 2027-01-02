@@ -1,0 +1,403 @@
+{
+  "status": "district_staged_experiment",
+  "protected_mask_safe": true,
+  "source_sha256": {
+    "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "TomskBuildings.t4b": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "TomskRoads.t5r": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+    "TomskRoadGraph.t5g": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b"
+  },
+  "previous_sectors": [
+    872,
+    1459
+  ],
+  "new_sectors": [
+    430,
+    431,
+    827,
+    974,
+    1014
+  ],
+  "total_sectors": 7,
+  "route_count": 10,
+  "probe_count": 135,
+  "sector_reports": [
+    {
+      "sector": 430,
+      "physical": {
+        "triangles_before": 2048,
+        "triangles_after": 25376,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 47,
+        "dropped": 0
+      },
+      "visual": {
+        "triangles_before": 2048,
+        "triangles_after": 17064,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 47,
+        "dropped": 4
+      },
+      "candidates": [
+        {
+          "edge": 60869,
+          "key": "edge-60869-s11-sector-430",
+          "visual": {
+            "exact_max_delta_error_m": 0.0019981286923141197,
+            "overlay_vertices": 294529,
+            "p95_error_m": 0.0011014887639493828,
+            "added_footprint_m2": 3.9040536963022703,
+            "removed_footprint_m2": 3.416919716504743,
+            "label": "edge-60869-s11-sector-430",
+            "sector": 430,
+            "dense_patch_triangles": 32947,
+            "compact_patch_triangles": 10077,
+            "protected_core": false,
+            "blocks": 52,
+            "fallback_blocks": 6,
+            "protected_mask_fallback_blocks": 0,
+            "protected_overlap_m2": 0
+          },
+          "physical": {
+            "exact_max_delta_error_m": 0.0019893078178014265,
+            "overlay_vertices": 232765,
+            "p95_error_m": 0.0010041071734091702,
+            "added_footprint_m2": 2.4449724271383704,
+            "removed_footprint_m2": 5.276599319228288,
+            "label": "edge-60869-s11-sector-430",
+            "sector": 430,
+            "dense_patch_triangles": 32947,
+            "compact_patch_triangles": 17828,
+            "protected_core": true,
+            "blocks": 26,
+            "fallback_blocks": 3,
+            "protected_mask_fallback_blocks": 0,
+            "protected_overlap_m2": 0
+          }
+        }
+      ],
+      "road_groups": [
+        {
+          "group": 2,
+          "affected": 43,
+          "removed": 0,
+          "triangles_before": 343,
+          "triangles_after": 7044,
+          "uncovered_m2": 0.0009143249481756457,
+          "outside_m2": 0.0007159187770534958,
+          "projected_overlap_m2": 0.0
+        }
+      ],
+      "road_skin_probe_count": 6700,
+      "max_skin_error_m": 0.0020103751057540635,
+      "seam_probes": 1204,
+      "max_seam_error_m": 2.6471005625694488e-05
+    },
+    {
+      "sector": 431,
+      "physical": {
+        "triangles_before": 2048,
+        "triangles_after": 56528,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 119,
+        "dropped": 0
+      },
+      "visual": {
+        "triangles_before": 2048,
+        "triangles_after": 29300,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 119,
+        "dropped": 2
+      },
+      "candidates": [
+        {
+          "edge": 60869,
+          "key": "edge-60869-s296-sector-431",
+          "visual": {
+            "exact_max_delta_error_m": 0.001987480329010102,
+            "overlay_vertices": 814088,
+            "p95_error_m": 0.0008551641674012968,
+            "added_footprint_m2": 5.708195953212774,
+            "removed_footprint_m2": 1.6077169464456218,
+            "label": "edge-60869-s296-sector-431",
+            "sector": 431,
+            "dense_patch_triangles": 86628,
+            "compact_patch_triangles": 16654,
+            "protected_core": false,
+            "blocks": 136,
+            "fallback_blocks": 5,
+            "protected_mask_fallback_blocks": 1,
+            "protected_overlap_m2": 0
+          },
+          "physical": {
+            "exact_max_delta_error_m": 0.0019943366736652804,
+            "overlay_vertices": 632957,
+            "p95_error_m": 0.0007306651766894963,
+            "added_footprint_m2": 2.1932668970451714,
+            "removed_footprint_m2": 3.1695714281427043,
+            "label": "edge-60869-s296-sector-431",
+            "sector": 431,
+            "dense_patch_triangles": 86628,
+            "compact_patch_triangles": 41380,
+            "protected_core": true,
+            "blocks": 68,
+            "fallback_blocks": 2,
+            "protected_mask_fallback_blocks": 1,
+            "protected_overlap_m2": 0
+          }
+        }
+      ],
+      "road_groups": [
+        {
+          "group": 2,
+          "affected": 100,
+          "removed": 0,
+          "triangles_before": 434,
+          "triangles_after": 12508,
+          "uncovered_m2": 0.0014164985690865751,
+          "outside_m2": 0.001750239763163052,
+          "projected_overlap_m2": 0.0
+        }
+      ],
+      "road_skin_probe_count": 12133,
+      "max_skin_error_m": 0.0019199097970237049,
+      "seam_probes": 1204,
+      "max_seam_error_m": 3.594419089836265e-05
+    },
+    {
+      "sector": 827,
+      "physical": {
+        "triangles_before": 2048,
+        "triangles_after": 13560,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 25,
+        "dropped": 0
+      },
+      "visual": {
+        "triangles_before": 2048,
+        "triangles_after": 11726,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 25,
+        "dropped": 0
+      },
+      "candidates": [
+        {
+          "edge": 2016,
+          "key": "edge-2016-s11-sector-827",
+          "visual": {
+            "exact_max_delta_error_m": 0.001959371022119988,
+            "overlay_vertices": 85533,
+            "p95_error_m": 0.0008679468860665739,
+            "added_footprint_m2": 11.840488933543256,
+            "removed_footprint_m2": 0.22776753507045844,
+            "label": "edge-2016-s11-sector-827",
+            "sector": 827,
+            "dense_patch_triangles": 12071,
+            "compact_patch_triangles": 7217,
+            "protected_core": false,
+            "blocks": 24,
+            "fallback_blocks": 2,
+            "protected_mask_fallback_blocks": 8,
+            "protected_overlap_m2": 0
+          },
+          "physical": {
+            "exact_max_delta_error_m": 0.001742394584468857,
+            "overlay_vertices": 69385,
+            "p95_error_m": 0.0007190635147256903,
+            "added_footprint_m2": 9.178179282496593,
+            "removed_footprint_m2": 0.9807051082951167,
+            "label": "edge-2016-s11-sector-827",
+            "sector": 827,
+            "dense_patch_triangles": 12071,
+            "compact_patch_triangles": 8989,
+            "protected_core": true,
+            "blocks": 12,
+            "fallback_blocks": 1,
+            "protected_mask_fallback_blocks": 5,
+            "protected_overlap_m2": 0
+          }
+        }
+      ],
+      "road_groups": [
+        {
+          "group": 2,
+          "affected": 20,
+          "removed": 0,
+          "triangles_before": 950,
+          "triangles_after": 5946,
+          "uncovered_m2": 0.00019161012629104478,
+          "outside_m2": 0.00016467371625174953,
+          "projected_overlap_m2": 0.0
+        }
+      ],
+      "road_skin_probe_count": 4967,
+      "max_skin_error_m": 0.0014499526867559794,
+      "seam_probes": 1204,
+      "max_seam_error_m": 2.6490354599673083e-05
+    },
+    {
+      "sector": 974,
+      "physical": {
+        "triangles_before": 2048,
+        "triangles_after": 8566,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 19,
+        "dropped": 0
+      },
+      "visual": {
+        "triangles_before": 2048,
+        "triangles_after": 10592,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 19,
+        "dropped": 0
+      },
+      "candidates": [
+        {
+          "edge": 999,
+          "key": "edge-999-s10-sector-974",
+          "visual": {
+            "exact_max_delta_error_m": 0.0016677013427833553,
+            "overlay_vertices": 46950,
+            "p95_error_m": 0.00044210167337057195,
+            "added_footprint_m2": 8.291464494152212,
+            "removed_footprint_m2": 4.922933565063464,
+            "label": "edge-999-s10-sector-974",
+            "sector": 974,
+            "dense_patch_triangles": 8624,
+            "compact_patch_triangles": 6566,
+            "protected_core": false,
+            "blocks": 20,
+            "fallback_blocks": 0,
+            "protected_mask_fallback_blocks": 11,
+            "protected_overlap_m2": 0
+          },
+          "physical": {
+            "exact_max_delta_error_m": 0.001752023386600621,
+            "overlay_vertices": 57366,
+            "p95_error_m": 0.0007501895324255445,
+            "added_footprint_m2": 10.879694426306997,
+            "removed_footprint_m2": 2.6469101699686024,
+            "label": "edge-999-s10-sector-974",
+            "sector": 974,
+            "dense_patch_triangles": 8624,
+            "compact_patch_triangles": 4756,
+            "protected_core": true,
+            "blocks": 10,
+            "fallback_blocks": 0,
+            "protected_mask_fallback_blocks": 2,
+            "protected_overlap_m2": 0
+          }
+        }
+      ],
+      "road_groups": [
+        {
+          "group": 2,
+          "affected": 18,
+          "removed": 12,
+          "triangles_before": 373,
+          "triangles_after": 4734,
+          "uncovered_m2": 2.2896385260521272e-05,
+          "outside_m2": 2.511320200383331e-05,
+          "projected_overlap_m2": 0.0
+        }
+      ],
+      "road_skin_probe_count": 4280,
+      "max_skin_error_m": 2.613198880328446e-05,
+      "seam_probes": 1204,
+      "max_seam_error_m": 1.604523623655041e-05
+    },
+    {
+      "sector": 1014,
+      "physical": {
+        "triangles_before": 2048,
+        "triangles_after": 129924,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 190,
+        "dropped": 0
+      },
+      "visual": {
+        "triangles_before": 2048,
+        "triangles_after": 96040,
+        "uncovered_m2": 0.0,
+        "outside_m2": 0.0,
+        "projected_overlap_m2": 0.0,
+        "original_triangles_affected": 190,
+        "dropped": 4
+      },
+      "candidates": [
+        {
+          "edge": 4565,
+          "key": "edge-4565-s30-sector-1014",
+          "visual": {
+            "exact_max_delta_error_m": 0.0019920900643282616,
+            "overlay_vertices": 626999,
+            "p95_error_m": 0.0007924835531571452,
+            "added_footprint_m2": 4.719388723373413,
+            "removed_footprint_m2": 6.897385478019714,
+            "label": "edge-4565-s30-sector-1014",
+            "sector": 1014,
+            "dense_patch_triangles": 101825,
+            "compact_patch_triangles": 70464,
+            "protected_core": false,
+            "blocks": 200,
+            "fallback_blocks": 12,
+            "protected_mask_fallback_blocks": 99,
+            "protected_overlap_m2": 0
+          },
+          "physical": {
+            "exact_max_delta_error_m": 0.0,
+            "overlay_vertices": 407300,
+            "p95_error_m": 0.0,
+            "added_footprint_m2": 0.0,
+            "removed_footprint_m2": 0.0,
+            "label": "edge-4565-s30-sector-1014",
+            "sector": 1014,
+            "dense_patch_triangles": 101825,
+            "compact_patch_triangles": 101825,
+            "protected_core": true,
+            "blocks": 100,
+            "fallback_blocks": 0,
+            "protected_mask_fallback_blocks": 100,
+            "protected_overlap_m2": 0
+          }
+        }
+      ],
+      "road_groups": [
+        {
+          "group": 2,
+          "affected": 182,
+          "removed": 0,
+          "triangles_before": 1383,
+          "triangles_after": 46226,
+          "uncovered_m2": 0.00265670706242816,
+          "outside_m2": 0.0025252729989959644,
+          "projected_overlap_m2": 0.0
+        }
+      ],
+      "road_skin_probe_count": 44581,
+      "max_skin_error_m": 0.001866803588797667,
+      "seam_probes": 1204,
+      "max_seam_error_m": 3.0094630687926838e-05
+    }
+  ],
+  "pack_sha256": "73462c03c8ec70d90469ec85bd17e2cae111c73cee4d9d6b1ef1b21e979df353"
+}

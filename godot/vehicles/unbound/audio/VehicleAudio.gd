@@ -1,4 +1,5 @@
 extends Node
+const LaunchFlags := preload("res://shared/LaunchFlags.gd")
 
 # Mono PCM, 32 kHz. Loop boundaries are baked into the resources.
 enum Voice { IDLE, MOTOR, REDLINE, INTAKE, EXHAUST, OVERRUN, ROAD, WIND, WATER, GRAVEL, SCRUB, DRIVE_HIT, BODY_HIT }
@@ -42,6 +43,11 @@ var _inside := 0.0
 var _bus := &""
 var _filter: AudioEffectLowPassFilter
 var _reflections: AudioEffectDelay
+var _panner: AudioEffectPanner
+var _listener_gain := 1.0
+var _occlusion := 0.0
+var _spatial := false
+var _idle_time := 0.
 var _pop_wait := 0.0
 var _blip := 0.0
 var _lift := 0.0
@@ -55,7 +61,7 @@ func _open_bus() -> void:
 	var index := AudioServer.bus_count
 	AudioServer.add_bus()
 	AudioServer.set_bus_name(index, _bus)
-	AudioServer.set_bus_send(index, &"Master")
+	AudioServer.set_bus_send(index, &"UF World" if LaunchFlags.audio_enabled() and AudioServer.get_bus_index(&"UF World")>0 else &"Master")
 	_filter = AudioEffectLowPassFilter.new()
 	_filter.resonance = 0.56
 	_reflections = AudioEffectDelay.new()
@@ -77,18 +83,38 @@ func _close_bus() -> void:
 	_bus = &""
 	_filter = null
 	_reflections = null
+	_panner = null
+	_spatial = false
+	_listener_gain = 1.
+	_occlusion = 0.
+
+func set_listener_mix(gain: float, pan: float, obstruction: float, dt: float) -> void:
+	if _bus == &"": return
+	if not _panner:
+		_panner = AudioEffectPanner.new()
+		AudioServer.add_bus_effect(AudioServer.get_bus_index(_bus), _panner)
+		_spatial = true
+	var response := 1. - exp(-dt * 11.)
+	_listener_gain = lerpf(_listener_gain, gain, response)
+	_panner.pan = lerpf(_panner.pan, pan, response)
+	_occlusion = lerpf(_occlusion, obstruction, response)
+	if _occlusion < .001: _occlusion = 0.
+	_mix_cabin(_inside)
 
 func _mix_cabin(amount: float) -> void:
 	_inside = amount
 	var index := AudioServer.get_bus_index(_bus)
 	if index < 1: return
-	_filter.cutoff_hz = 18500.0 * pow(0.078, amount)
+	var filtered := maxf(amount, _occlusion)
+	_filter.cutoff_hz = 18500.0 * pow(0.078, filtered)
 	_reflections.dry = 1.0 - 0.12 * amount
 	_reflections.tap1_level_db = linear_to_db(maxf(0.001, 0.15 * amount))
 	_reflections.tap2_level_db = linear_to_db(maxf(0.001, 0.095 * amount))
-	AudioServer.set_bus_volume_db(index, -3.2 * amount)
-	if AudioServer.is_bus_effect_enabled(index, 0) != (amount > 0.0):
-		for i in 2: AudioServer.set_bus_effect_enabled(index, i, amount > 0.0)
+	AudioServer.set_bus_volume_db(index, -3.2 * amount + linear_to_db(maxf(.00001, _listener_gain)))
+	if AudioServer.is_bus_effect_enabled(index, 0) != (filtered > 0.0):
+		AudioServer.set_bus_effect_enabled(index, 0, filtered > 0.0)
+	if AudioServer.is_bus_effect_enabled(index, 1) != (amount > 0.0):
+		AudioServer.set_bus_effect_enabled(index, 1, amount > 0.0)
 
 func _notification(what: int) -> void:
 	# The pause menu releases the pedal while all players are suspended.
@@ -243,7 +269,14 @@ func _engine(dt: float) -> void:
 	var mid := smoothstep(1570.0,2440.0,_rpm)
 	var high := smoothstep(3750.0,5290.0,_rpm)
 	var gain := engine*(0.099+0.018*rev+0.049*power)
-	_loop(Voice.IDLE,gain*(1.0-mid),_rpm/1200.0)
+	var idle_pitch := _rpm / 1200.
+	if _spatial:
+		_idle_time = fposmod(_idle_time + dt, TAU * 10.)
+		var idle := (1.-smoothstep(960.,2100.,_rpm)) * (1.-power)
+		var flutter := .007*sin(_idle_time*3.1) + .004*sin(_idle_time*8.7)
+		idle_pitch *= 1. + idle*flutter
+		gain *= 1. - .68*idle
+	_loop(Voice.IDLE,gain*(1.0-mid),idle_pitch)
 	_loop(Voice.MOTOR,gain*(mid-high),_rpm/3600.0)
 	_loop(Voice.REDLINE,gain*high,_rpm/6000.0)
 	var bank := engine*smoothstep(1440.0,2200.0,_rpm)

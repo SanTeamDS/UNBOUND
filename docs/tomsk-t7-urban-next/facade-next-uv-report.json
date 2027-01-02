@@ -1,0 +1,326 @@
+{
+  "source_roof_pack_sha": "60ff36a1fab86d0e4d37974d34a50f2aa99ef9f6a4d1f34ff0f0be95cc44f568",
+  "source_base_pack_sha": "474ed90cc8f7acf0ce86998072414bddb74a44064c2ade97ff1ad95aaa491bc0",
+  "totals": {
+    "before": {
+      "mixed_style_triangles": 482,
+      "horizontal_window_edges": 7881,
+      "bad_window_uv": 989,
+      "above_one": 60
+    },
+    "after": {
+      "mixed_style_triangles": 57,
+      "horizontal_window_edges": 10742,
+      "bad_window_uv": 0,
+      "above_one": 0
+    }
+  },
+  "stats": [
+    {
+      "sector": 933,
+      "components": 909,
+      "source_safe_components": 903,
+      "fallback_components": 6,
+      "before": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 566,
+        "bad_window_uv": 8,
+        "above_one": 2
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 950,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 3564
+    },
+    {
+      "sector": 934,
+      "components": 369,
+      "source_safe_components": 369,
+      "fallback_components": 0,
+      "before": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 178,
+        "bad_window_uv": 2,
+        "above_one": 0
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 368,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 1444
+    },
+    {
+      "sector": 935,
+      "components": 1033,
+      "source_safe_components": 983,
+      "fallback_components": 50,
+      "before": {
+        "mixed_style_triangles": 129,
+        "horizontal_window_edges": 970,
+        "bad_window_uv": 127,
+        "above_one": 8
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 1178,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 3840
+    },
+    {
+      "sector": 936,
+      "components": 912,
+      "source_safe_components": 892,
+      "fallback_components": 20,
+      "before": {
+        "mixed_style_triangles": 45,
+        "horizontal_window_edges": 996,
+        "bad_window_uv": 116,
+        "above_one": 2
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 1134,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 3440
+    },
+    {
+      "sector": 973,
+      "components": 598,
+      "source_safe_components": 555,
+      "fallback_components": 43,
+      "before": {
+        "mixed_style_triangles": 17,
+        "horizontal_window_edges": 210,
+        "bad_window_uv": 32,
+        "above_one": 0
+      },
+      "after": {
+        "mixed_style_triangles": 5,
+        "horizontal_window_edges": 490,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 2194
+    },
+    {
+      "sector": 974,
+      "components": 1052,
+      "source_safe_components": 1046,
+      "fallback_components": 6,
+      "before": {
+        "mixed_style_triangles": 50,
+        "horizontal_window_edges": 734,
+        "bad_window_uv": 124,
+        "above_one": 10
+      },
+      "after": {
+        "mixed_style_triangles": 8,
+        "horizontal_window_edges": 1248,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 4112
+    },
+    {
+      "sector": 975,
+      "components": 1074,
+      "source_safe_components": 1056,
+      "fallback_components": 18,
+      "before": {
+        "mixed_style_triangles": 40,
+        "horizontal_window_edges": 1079,
+        "bad_window_uv": 135,
+        "above_one": 14
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 1388,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 4082
+    },
+    {
+      "sector": 976,
+      "components": 1050,
+      "source_safe_components": 942,
+      "fallback_components": 108,
+      "before": {
+        "mixed_style_triangles": 69,
+        "horizontal_window_edges": 984,
+        "bad_window_uv": 144,
+        "above_one": 12
+      },
+      "after": {
+        "mixed_style_triangles": 35,
+        "horizontal_window_edges": 1058,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 3598
+    },
+    {
+      "sector": 1013,
+      "components": 251,
+      "source_safe_components": 251,
+      "fallback_components": 0,
+      "before": {
+        "mixed_style_triangles": 2,
+        "horizontal_window_edges": 202,
+        "bad_window_uv": 38,
+        "above_one": 2
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 238,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 962
+    },
+    {
+      "sector": 1014,
+      "components": 624,
+      "source_safe_components": 596,
+      "fallback_components": 28,
+      "before": {
+        "mixed_style_triangles": 78,
+        "horizontal_window_edges": 530,
+        "bad_window_uv": 39,
+        "above_one": 2
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 726,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 2388
+    },
+    {
+      "sector": 1015,
+      "components": 1075,
+      "source_safe_components": 959,
+      "fallback_components": 116,
+      "before": {
+        "mixed_style_triangles": 31,
+        "horizontal_window_edges": 705,
+        "bad_window_uv": 107,
+        "above_one": 6
+      },
+      "after": {
+        "mixed_style_triangles": 4,
+        "horizontal_window_edges": 1044,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 3748
+    },
+    {
+      "sector": 1016,
+      "components": 585,
+      "source_safe_components": 565,
+      "fallback_components": 20,
+      "before": {
+        "mixed_style_triangles": 16,
+        "horizontal_window_edges": 573,
+        "bad_window_uv": 95,
+        "above_one": 0
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 736,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 2168
+    },
+    {
+      "sector": 1053,
+      "components": 65,
+      "source_safe_components": 65,
+      "fallback_components": 0,
+      "before": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 0,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 0,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 252
+    },
+    {
+      "sector": 1054,
+      "components": 13,
+      "source_safe_components": 13,
+      "fallback_components": 0,
+      "before": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 0,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 0,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 52
+    },
+    {
+      "sector": 1055,
+      "components": 40,
+      "source_safe_components": 34,
+      "fallback_components": 6,
+      "before": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 0,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "after": {
+        "mixed_style_triangles": 0,
+        "horizontal_window_edges": 0,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 118
+    },
+    {
+      "sector": 1056,
+      "components": 283,
+      "source_safe_components": 271,
+      "fallback_components": 12,
+      "before": {
+        "mixed_style_triangles": 5,
+        "horizontal_window_edges": 154,
+        "bad_window_uv": 22,
+        "above_one": 2
+      },
+      "after": {
+        "mixed_style_triangles": 5,
+        "horizontal_window_edges": 184,
+        "bad_window_uv": 0,
+        "above_one": 0
+      },
+      "changed_vertices": 1060
+    }
+  ],
+  "changed_vertices": 37022,
+  "policy": "Wall components use one tangent projection and integer bay count. If ambiguity or source disagreement spans component, preserve original RGB and no windows. Appended roof vertices and all mesh data remain identical. No changes to data tables or classification."
+}

@@ -9,7 +9,7 @@ func reset() -> void:
 	aligning_nm = 0.0
 
 func update(dt: float, angle: float, speed: float, stiffness: float, relaxation: float,
-		load_n: float, reference_n: float, camber_rad: float) -> float:
+		load_n: float, reference_n: float, camber_rad: float, sliding := 0.0) -> float:
 	if load_n <= 0.0:
 		reset()
 		return 0.0
@@ -21,9 +21,14 @@ func update(dt: float, angle: float, speed: float, stiffness: float, relaxation:
 	# Positive camber means the wheel top leans toward local right.
 	var thrust := 0.10 * sin(camber_rad) * smoothstep(0.0, 2.5, absf(speed))
 	var target := (thrust - angle) * stiffness * (1.0 - 0.18 * bias)
-	_flex = lerpf(_flex, target, 1.0 - exp(-maxf(dt, 0.0) * rate))
+	# A sliding contact still generates friction but cannot store the
+	# full rolling deflection for the instant the hub starts rolling again.
+	# Sliding friction still deforms the carcass up to the lateral force
+	# carried by the sliding patch, rather than the elastic slip demand.
+	var scrub := -sin(angle) * 0.85
+	_flex = lerpf(_flex, lerpf(target, scrub, sliding), 1.0 - exp(-maxf(dt, 0.0) * rate))
 	# Estimate about local up for forward travel. Pneumatic trail falls
 	# away as sliding spreads through the patch near peak demand.
 	var trail_m := 0.045 * (1.0 + 0.24 * bias) / (1.0 + 2.0 * _flex * _flex)
 	aligning_nm = load_n * tanh(_flex) * trail_m * clampf(speed / 2.5, -1.0, 1.0)
-	return _flex
+	return lerpf(_flex, target, sliding)

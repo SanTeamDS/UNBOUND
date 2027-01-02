@@ -1,0 +1,48 @@
+{
+  "checks": 43,
+  "fails": [],
+  "full_draw_peak_us": 15625,
+  "lookup": [
+    [
+      -2369.853515625,
+      37.3294982910156,
+      "проспект Ленина"
+    ],
+    [
+      5546.9638671875,
+      -5270.42431640625,
+      "Иркутский тракт"
+    ],
+    [
+      -2539.93823242188,
+      -3182.15844726563,
+      "улица Карла Маркса"
+    ],
+    [
+      -624.175415039063,
+      -123.080200195313,
+      "проспект Фрунзе"
+    ]
+  ],
+  "mini_draw_last_us": 4803,
+  "peak_cold_tile_us": 569,
+  "profile": "D:/DS/Work/TeamDS/UNBOUND/build/tomsk_t21_map/gpu_profile/AppData/Godot/app_userdata/UNBOUND T21 isolated QA/",
+  "renderer": "Windows",
+  "seat_preconditions": {
+    "can_board": true,
+    "door_clear": true,
+    "feet": "(-5.797065, 67.7746, -9.590557)",
+    "grounded": true
+  },
+  "spawn": [
+    -6.51178741455078,
+    67.755485534668,
+    -9.28747177124023
+  ],
+  "vehicle_state": "drive",
+  "warm_lookup_us": {
+    "max": 895,
+    "p50": 497,
+    "p95": 804
+  }
+}

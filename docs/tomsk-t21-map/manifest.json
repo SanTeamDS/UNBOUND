@@ -1,0 +1,118 @@
+{
+  "pack": {
+    "name": "T21-Windows.pck",
+    "bytes": 476515936,
+    "sha256": "3632038e156836b31ea0a9bc21b273f823ff682fbb9560c5a93fda4a175d4be9",
+    "engine_verification": {
+      "files": {
+        "District.t21": 1374380,
+        "NOTICE.txt": 554,
+        "Streets.t21": 2908364
+      },
+      "names": 1015,
+      "ok": true,
+      "textures": {
+        "Ground": "(2304.0, 2475.0)",
+        "GroundMobile": "(1152.0, 1238.0)",
+        "Overview": "(2304.0, 2475.0)",
+        "OverviewMobile": "(1152.0, 1238.0)"
+      }
+    }
+  },
+  "files": {
+    "bake-district.py": {
+      "bytes": 1551,
+      "sha256": "b9d159e8ca40e6fcbcbfbcab7b29075d12bee731d3ee00a35b2dcb65fb9e86d3"
+    },
+    "bake.py": {
+      "bytes": 5723,
+      "sha256": "830d2c7afa5595c6fe9086810e1b82285fcf4e48413ad51db505730a02eebe4c"
+    },
+    "data-qa.json": {
+      "bytes": 1636,
+      "sha256": "adee5f38db68d44b68a103a0f349320a61d177e10819b3fcefb9519342a117b5"
+    },
+    "headless-qa.json": {
+      "bytes": 1023,
+      "sha256": "9339f1441e43f5cc5d03d5d748b1d69c032729eb1817dfe32d6e2ff88ec8c3fa"
+    },
+    "install.py": {
+      "bytes": 3941,
+      "sha256": "fc817388639efb71e0c815ac15f24a4b68a7ca683a6ed754a275caac6d010f1b"
+    },
+    "main-hooks.patch": {
+      "bytes": 15056,
+      "sha256": "1ad9b8c7868cacf224b7160fb7e989d02ebf9a85aef413c5a89cb72ae6431a5e"
+    },
+    "module/Atlas.gd": {
+      "bytes": 4331,
+      "sha256": "d88ada0859e808f980a7bb3203179521741ab0494178710bf92cffb5088875ad"
+    },
+    "module/District.t21": {
+      "bytes": 1374380,
+      "sha256": "059ff53a5ee801103bf87228ec42ae7755a089724bb75c6b7244d53d7d64e785"
+    },
+    "module/Ground.png": {
+      "bytes": 446113,
+      "sha256": "0a44c277718a8208e732803675e2ed4426e0ff23296aed78711a5222ea6c2c43"
+    },
+    "module/GroundMobile.png": {
+      "bytes": 830448,
+      "sha256": "c8d221cc4a504ce75b5984d50d8ae38d16bb47aaa4fa2d76ecedb12b4c9f8466"
+    },
+    "module/MapPane.gd": {
+      "bytes": 6252,
+      "sha256": "5530dde75a005a69ca84b05ed2abea61ff4d5e63d57f77d3a6a86e308560e73d"
+    },
+    "module/Navigation.gd": {
+      "bytes": 17576,
+      "sha256": "0f8ec9d0dc97d4e0acc522559a7b3d1c62802e4c747a81c824e2eb979fb96dd3"
+    },
+    "module/NOTICE.txt": {
+      "bytes": 554,
+      "sha256": "f8d3c660ce2e8f3a1a71c5582f4a459f8a4556d7934cde852c58620c304ad3f6"
+    },
+    "module/Overview.png": {
+      "bytes": 676402,
+      "sha256": "5a7005b26111b80941234a41592d351920776cdc8ee3ee7d8f77cfa248f43bda"
+    },
+    "module/OverviewMobile.png": {
+      "bytes": 1075084,
+      "sha256": "2900e27a2a02c4c9751d7f4f72846d12a00de21e28073554b2cc726251e76273"
+    },
+    "module/Streets.t21": {
+      "bytes": 2908364,
+      "sha256": "0b037dd592bb084c60017dd5024ce01b115a65938712e2ae836b12f49c488a86"
+    },
+    "PackAudit.gd": {
+      "bytes": 978,
+      "sha256": "3ab81f8f046f7714acceb54ee15461794cb04c7dec2076edb757dd01d5e18e85"
+    },
+    "README.md": {
+      "bytes": 9351,
+      "sha256": "17bcec36885300ebbf1887706285ffa93865d71f12adc350beb4fa11f05e0b24"
+    },
+    "render-qa.json": {
+      "bytes": 1025,
+      "sha256": "460f39c49abd5f13b4ac3ff2f4c696bb605fd474a7102dbbfc879bec99d32093"
+    },
+    "T21-City.png": {
+      "bytes": 608139,
+      "sha256": "1b648d5935ed1731898109b1d19a5b177d144862d48d7b2754cc05a9e1ec1ef6"
+    },
+    "T21-HUD.png": {
+      "bytes": 1892556,
+      "sha256": "d2d241c3c58a01020b1751f0a7a8925e741f898b7eddc9f50ef5476e2f38a15e"
+    },
+    "T21-Map.png": {
+      "bytes": 871191,
+      "sha256": "40fd71ef592e87a801c529cfb49565c3860634cecce24aa2cd49ab813181acb3"
+    },
+    "TravelQA.gd": {
+      "bytes": 10273,
+      "sha256": "e8ef846c5a9bdc436f26022dd25bf92f17473019c7fcf0e3ac9df65ed6b52f4d"
+    }
+  },
+  "build_entry": "res://game/ui/shell/MainMenu.tscn",
+  "no_main_writes": true
+}

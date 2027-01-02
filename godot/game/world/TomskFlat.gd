@@ -1,4 +1,5 @@
 extends StaticBody3D
+const RuntimeFlags=preload("res://game/world/tomsk/TomskRuntimeFlags.gd")
 ## Metric Tomsk terrain; the T1 flat mode shares the revised physical city contour.
 const SIZE := Vector2(19827.137455, 21293.931121)
 const CENTER_E := -695.647442169
@@ -15,6 +16,8 @@ const GROUND = preload("res://game/world/tomsk/GroundNoise.png")
 const SOIL_COLOR = preload("res://game/world/tomsk/SoilColor.jpg")
 const SOIL_NORMAL = preload("res://game/world/tomsk/SoilNormal.png")
 const SOIL_ARM = preload("res://game/world/tomsk/SoilARM.jpg")
+const RingIndex = preload("res://game/world/tomsk/PrecisionRingIndex.gd")
+static var _city_ring_index:RingIndex
 
 var flat_preview := false
 var heights: PackedFloat32Array
@@ -24,6 +27,8 @@ var _shape_cache: Dictionary = {}
 var _shape_cache_order: Array[Vector2i] = []
 var _last_cells: Array = []
 var _renderers: Array[MultiMesh] = []
+var _t20_visual_slots:RefCounted
+var _t20_incremental:=RuntimeFlags.args().has("--unbound-t20-terrain-slots")
 var _material: ShaderMaterial
 var _rim_material: ShaderMaterial
 
@@ -36,7 +41,8 @@ static func outside(point: Vector3) -> bool:
 	match BOUNDARY.flags[cell.y*COLS+cell.x]:
 		0: return true
 		1: return false
-	return not Geometry2D.is_point_in_polygon(Vector2(point.x,point.z),BOUNDARY.ring)
+	if _city_ring_index==null:_city_ring_index=RingIndex.new(BOUNDARY.ring)
+	return not _city_ring_index.contains(Vector2(point.x,point.z))
 
 static func tile_at(point: Vector3) -> Vector2i:
 	return (Vector2i(((Vector2(point.x,point.z) + SIZE/2.0) / TILE).floor())
@@ -78,7 +84,15 @@ func _init(flat := false) -> void:
 		for i in _rim.size(): _rim[i].y = 0.0
 	assert(heights.size() == DATA.width*DATA.height and DATA.width == COLS*SIDE+1 and DATA.height == ROWS*SIDE+1)
 
+var _t22_zones:RefCounted
+func zone_at_xz(point:Vector2)->Dictionary:
+	return _t22_zones.call("zone_at",point) if _t22_zones!=null else {"category":"unavailable","confidence":"none","surface_hint":"none"}
+
 func _ready() -> void:
+	if RuntimeFlags.args().has("--tomsk-t22-zones"):
+		var zones=preload("res://game/world/tomsk/TomskT22Zones.gd").new()
+		if zones.open_zones():_t22_zones=zones
+		else:push_warning("T22 zone catalog unavailable; existing map unchanged")
 	if DisplayServer.get_name() != "headless":
 		_setup_visuals()
 	prepare_focus(Vector3.ZERO,Vector3.ZERO)
@@ -86,6 +100,9 @@ func _ready() -> void:
 ## T3 overrides sector clipping only where mapped water replaces dry land.
 func _kind(id: int) -> int:
 	return BOUNDARY.flags[id]
+
+func _visual_sector_faces(id: int) -> PackedVector3Array:
+	return _sector_faces(id)
 
 func _sector_faces(id: int) -> PackedVector3Array:
 	return _rim.slice(BOUNDARY.offsets[id],BOUNDARY.offsets[id+1])
@@ -102,6 +119,22 @@ func set_water_weather(_rain: float, _night: bool) -> void:
 func _setup_visuals() -> void:
 	_material = ShaderMaterial.new()
 	_material.shader = SHADER
+	if RuntimeFlags.args().has("--tomsk-t7-city-materials"):
+		_material.shader=load("res://game/world/tomsk/TomskT9CityRelief.gdshader" if RuntimeFlags.args().has("--tomsk-t9-urban-fill") else ("res://game/world/tomsk/TomskT8CityRelief.gdshader" if RuntimeFlags.args().has("--tomsk-t8-city-surfaces") else "res://game/world/tomsk/TomskT7CityRelief.gdshader"))
+		var city_mobile:=OS.has_feature("mobile") or RenderingServer.get_current_rendering_method()=="mobile" or RuntimeFlags.args().has("--tomsk-t7-mobile-budget")
+		_material.set_shader_parameter("city_landcover",load("res://game/world/tomsk/TomskT7CityLandcoverMobile.png" if city_mobile else "res://game/world/tomsk/TomskT7CityLandcover.png"))
+		for pair:Array in [["city_grass","GrassDiffuse"],["city_grass_normal","GrassNormal"],["city_grass_arm","GrassARM"],["city_sparse","SparseDiffuse"],["city_sparse_normal","SparseNormal"],["city_sparse_arm","SparseARM"]]:
+			_material.set_shader_parameter(pair[0],load("res://game/world/tomsk/TomskT7City"+str(pair[1])+".png"))
+		if RuntimeFlags.args().has("--tomsk-t8-city-surfaces"):
+			_material.set_shader_parameter("city_landcover",load("res://game/world/tomsk/TomskT7CityLandcoverMobile.png" if city_mobile else "res://game/world/tomsk/TomskT7CityLandcover.png"))
+			for pair:Array in [["city_grass","GrassDiffuse"],["city_grass_normal","GrassNormal"],["city_grass_arm","GrassARM"],["city_sparse","SparseDiffuse"],["city_sparse_normal","SparseNormal"],["city_sparse_arm","SparseARM"]]:
+				_material.set_shader_parameter(pair[0],load("res://game/world/tomsk/TomskT7City"+str(pair[1])+".png"))
+			_material.set_shader_parameter("city_surface_mask",ImageTexture.create_from_image(RuntimeFlags.mask_image("res://game/world/tomsk/TomskT8CitySurfacesMobile.png" if city_mobile else "res://game/world/tomsk/TomskT8CitySurfaces.png")))
+			_material.set_shader_parameter("city_surface_hard",load("res://game/world/tomsk/TomskT7CityAsphaltDiffuse.png"))
+			_material.set_shader_parameter("city_surface_loose",load("res://game/world/tomsk/TomskT7CityGravel.png"))
+			if RuntimeFlags.args().has("--tomsk-t9-urban-fill"):
+				_material.set_shader_parameter("city_t9_green",ImageTexture.create_from_image(RuntimeFlags.mask_image("res://game/world/tomsk/TomskT9GreenMobile.png" if city_mobile else "res://game/world/tomsk/TomskT9Green.png")))
+				_material.set_shader_parameter("city_t9_verge",ImageTexture.create_from_image(RuntimeFlags.mask_image("res://game/world/tomsk/TomskT9VergeTintMobile.png" if city_mobile else "res://game/world/tomsk/TomskT9VergeTint.png")))
 	var im := Image.create_from_data(DATA.width,DATA.height,false,Image.FORMAT_RF,heights.to_byte_array())
 	_material.set_shader_parameter("elevation",ImageTexture.create_from_image(im))
 	_material.set_shader_parameter("datum",DATUM)
@@ -122,7 +155,8 @@ func _setup_visuals() -> void:
 		var view := MultiMeshInstance3D.new()
 		view.name = "NearSectors" if fine else "DistantSectors"
 		view.multimesh = mm
-		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if fine and not OS.has_feature("mobile") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if _t20_incremental:view.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
+		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if fine and not (OS.has_feature("mobile") or RuntimeFlags.args().has("--tomsk-t7-mobile-budget")) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(view)
 		_renderers.append(mm)
 
@@ -140,7 +174,7 @@ func _setup_rim() -> void:
 				for x in range(gx,mini(gx+GROUP,COLS)):
 					var id := z*COLS+x
 					if _kind(id) == 2:
-						points.append_array(_sector_faces(id))
+						points.append_array(_visual_sector_faces(id))
 			if points.is_empty(): continue
 			var normals := PackedVector3Array()
 			normals.resize(points.size())
@@ -159,7 +193,7 @@ func _setup_rim() -> void:
 			var view := MeshInstance3D.new()
 			view.name = "ClippedBoundary_%s_%s"%[gx,gz]
 			view.mesh = mesh
-			view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if not OS.has_feature("mobile") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if not (OS.has_feature("mobile") or RuntimeFlags.args().has("--tomsk-t7-mobile-budget")) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(view)
 
 ## Deliberate opt-in for the QA height overview only, not the live game material.
@@ -220,7 +254,16 @@ func _shape_for(cell: Vector2i) -> CollisionShape3D:
 		rim_part.shape = shape
 		add_child(rim_part)
 		return rim_part
-	var step := span(cell)/SIDE
+	# The baked clipped cells use nominal metric world coordinates. Use the
+	# same scalar nominal origin before casting to float32 for full-cell
+	# physics; translating two independently rounded local shapes can leave
+	# an exact boundary ray uncovered even when both sides support the wheel.
+	const NOMINAL_X:float=19827.137455
+	const NOMINAL_Z:float=21293.931121
+	var ox:float=float(cell.x)*TILE-NOMINAL_X*0.5
+	var oz:float=float(cell.y)*TILE-NOMINAL_Z*0.5
+	var dx:float=minf(TILE,NOMINAL_X-float(cell.x)*TILE)/SIDE
+	var dz:float=minf(TILE,NOMINAL_Z-float(cell.y)*TILE)/SIDE
 	var faces := PackedVector3Array()
 	faces.resize(6*SIDE*SIDE)
 	var idx := 0
@@ -228,10 +271,10 @@ func _shape_for(cell: Vector2i) -> CollisionShape3D:
 		for x in SIDE:
 			var ix := cell.x*SIDE+x
 			var iz := cell.y*SIDE+z
-			var a := Vector3(x*step.x,sample_at(ix,iz),z*step.y)
-			var b := Vector3((x+1)*step.x,sample_at(ix+1,iz),z*step.y)
-			var c := Vector3(x*step.x,sample_at(ix,iz+1),(z+1)*step.y)
-			var d := Vector3((x+1)*step.x,sample_at(ix+1,iz+1),(z+1)*step.y)
+			var a := Vector3(ox+x*dx,sample_at(ix,iz),oz+z*dz)
+			var b := Vector3(ox+(x+1)*dx,sample_at(ix+1,iz),oz+z*dz)
+			var c := Vector3(ox+x*dx,sample_at(ix,iz+1),oz+(z+1)*dz)
+			var d := Vector3(ox+(x+1)*dx,sample_at(ix+1,iz+1),oz+(z+1)*dz)
 			faces[idx]=a; faces[idx+1]=b; faces[idx+2]=c
 			faces[idx+3]=b; faces[idx+4]=d; faces[idx+5]=c
 			idx += 6
@@ -239,8 +282,7 @@ func _shape_for(cell: Vector2i) -> CollisionShape3D:
 	tri.set_faces(faces)
 	var part := CollisionShape3D.new()
 	part.shape = tri
-	var origin := corner(cell)
-	part.position = Vector3(origin.x,0,origin.y)
+	# Vertices are already in the terrain body's shared world-local frame.
 	add_child(part)
 	return part
 
@@ -263,12 +305,16 @@ func prepare_focus(foot: Vector3, vehicle: Vector3) -> void:
 			var old: CollisionShape3D = _support[cell]
 			_shape_cache[cell]=[old.shape,old.position]
 			_shape_cache_order.append(cell)
-			var limit:=12 if OS.has_feature("mobile") else 24
+			var limit:=12 if (OS.has_feature("mobile") or RuntimeFlags.args().has("--tomsk-t7-mobile-budget")) else 24
 			while _shape_cache_order.size()>limit:_shape_cache.erase(_shape_cache_order.pop_front())
 			remove_child(old)
 			old.queue_free()
 			_support.erase(cell)
 	if _renderers.is_empty(): return
+	if _t20_incremental:
+		if _t20_visual_slots==null:_t20_visual_slots=load("res://game/world/tomsk/TomskT20TerrainSlots.gd").new()
+		_t20_visual_slots.sync(self,_renderers,wanted,COLS,ROWS)
+		return
 	var counts := [0,0]
 	for z in ROWS:
 		for x in COLS:

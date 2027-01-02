@@ -1,0 +1,22 @@
+{
+  "osm_id": "w1107970427",
+  "owner": 973,
+  "address": "Московский тракт, 107В",
+  "old_height": 95,
+  "new_height": 77.11,
+  "old_roof": 115.885,
+  "new_roof": 97.995,
+  "floors": 24,
+  "changed_top_vertices": 15,
+  "unchanged_owner_payloads": 1719,
+  "indices_and_xz_unchanged": true,
+  "source": "Разрешение на ввод 70-21-020-2025, страницы 2–3, фактическое значение 6.1.16",
+  "source_url": "https://tomsk.sibdom.ru/file/download/417263/",
+  "source_pdf_sha": "3c1e925f9e0973b87360db48a1626627b59ee6503f534182f3d67d0e5f5084a1",
+  "source_plan_height_older": 75.02,
+  "source_pack_sha": "6dd92bc5807c51797d118805ba64f2b182cc25032aeb934bcc8f9d167e0ff18a",
+  "patched_pack_sha": "474ed90cc8f7acf0ce86998072414bddb74a44064c2ade97ff1ad95aaa491bc0",
+  "construction_neighbors": "w1206038493 and w1206038494 unchanged: uncertain completion and exact present height. No final facade on construction.",
+  "plan_shape_area": 605.9358914285465,
+  "ground_ref": 20.885
+}

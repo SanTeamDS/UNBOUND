@@ -1,44 +1,66 @@
 # UNBOUND
 
-UNBOUND is Team DS's Godot 4.8 vehicle sandbox and city prototype.
+**Городская песочница Team DS для Windows и Android** · [Скачать v0.9.0](https://github.com/SanTeamDS/UNBOUND/releases/tag/v0.9.0) · [Карта Томска](docs/README_TOMSK_MAP.md) · [Архитектура и функции](docs/architecture/README.md)
 
-## Included systems
+Пройдите квартал пешком, заберитесь на уступ, сядьте за руль Sport и сравните, как машина проходит один и тот же поворот на сухом и мокром асфальте. Для свободной поездки есть район Riverside и офлайн-карта Томска в масштабе 1:1. Для экспериментов с управлением доступны пустая карта и полигон.
 
-- Forward+ desktop rendering and Mobile Android rendering.
-- Jolt Physics vehicle simulation with steering, grip, assists, drift and water interaction.
-- Day/night lighting, road lamps, rain, wet-road response, water and atmosphere effects.
-- Riverside city slice, vehicle lab, settings, pause/menu shell and touch controls.
-- Regression tests under `godot/tests`.
+![Посадка в Sport в районе Riverside, UNBOUND 0.9.0 на ПК](docs/architecture/qa-090/boarding.jpg)
 
-## Project layout
+## Скачать и запустить
 
-- `godot/project.godot` - Godot project entry point.
-- `godot/game/World.tscn` - main city scene.
-- `godot/lab/DrivingLab.tscn` - vehicle laboratory.
-- `godot/vehicles` - vehicle controllers and views.
-- `godot/game/world/slice_district` - Riverside district, roads, water and materials.
-- `godot/tests` - integration, graphics, UI and physics checks.
+| Платформа | Что делать |
+| --- | --- |
+| [Windows x64 · ZIP](https://github.com/SanTeamDS/UNBOUND/releases/download/v0.9.0/UNBOUND-0.9.0-Windows-x64.zip) | Распакуйте всю папку и запустите `UNBOUND.exe`. Оставьте `UNBOUND.pck` рядом с ним. |
+| [Android · APK Preview](https://github.com/SanTeamDS/UNBOUND/releases/download/v0.9.0/UNBOUND-0.9.0-Android-Preview.apk) | Откройте скачанный APK на устройстве. Тестовая сборка имеет отдельную подпись и пакет `org.teamds.unbound.preview090`. Она устанавливается отдельно от основной игры. Обновление поверх этой версии не гарантируется. |
 
-## Local run
+[Контрольные суммы SHA-256](https://github.com/SanTeamDS/UNBOUND/releases/download/v0.9.0/SHA256SUMS.txt) можно сравнить с выводом `Get-FileHash .\имя_файла` в PowerShell. На физическом устройстве эта версия APK пока не проверялась.
 
-Open `godot/project.godot` in Godot 4.8 stable. Use Forward+ on desktop and Mobile on Android. The project requires the Jolt Physics module available in the selected Godot build.
+### Первая поездка
 
-## CI builds
+1. Выберите «Запуск». Нажмите **T**, чтобы сменить карту. Для поездки по городу выберите **Томск**.
+2. Нажмите **J** и найдите улицу в атласе. **Home** возвращает вид к игроку, **End** показывает весь город. Закройте атлас той же клавишей **J**.
+3. Подойдите к водительской двери Sport и нажмите **E**. Для выхода остановитесь и снова нажмите **E**. Удержание запускает торможение с последующей попыткой выхода.
+4. Нажмите **P**, чтобы сменить погоду, и **N**, чтобы переключить время суток.
 
-GitHub Actions workflow: `.github/workflows/build.yml`.
+### Клавиши по умолчанию
 
-- Push a tag matching `v*` or run the workflow manually.
-- The workflow exports `UNBOUND.exe` and `UNBOUND-debug.apk`.
-- Both files are uploaded as workflow artifacts. Tagged builds also receive a GitHub Release.
+| Действие | Клавиши |
+| --- | --- |
+| Идти, бежать, прыгать | **WASD**, **Shift**, **Пробел** |
+| Газ, тормоз, руль, ручник | **W**, **S**, **A / D**, **Пробел** |
+| Посадка и выход, смена камеры, сброс | **E**, **C**, **Backspace** |
+| Зажигание, коробка, передача вниз / вверх, режим езды | **I**, **K**, **Z / X**, **M** |
+| Свет, дальний свет, дворники, сигнал | **L**, **F**, **V**, **G** |
+| Поворотники, аварийка | **Q / R**, **H** |
+| Круговое меню, пауза | **Tab**, **Esc** |
 
-## Android
+Есть управление с геймпада и сенсорного экрана. В Томске атлас также открывается касанием миникарты. Для смены раскладки используйте настройки управления.
 
-The Android export uses package id `org.teamds.unbound` and arm64/x86_64 targets. For a signed production package, configure the Android keystore locally or in GitHub Actions secrets; the repository does not contain signing keys.
+## Состояние версии
 
-## Tomsk map: T3 water and coast
+Томск находится в разработке. Дома, дороги и береговая линия местами упрощены. Атлас T21 работает в игре. Экспериментальные данные о зонах T22 и пешеходных путях T23 пока доступны разработчикам для запросов. Полноценной прокладки маршрутов по ним нет.
 
-Select **Томск** in the map menu for the 1:1 offline city terrain, artificial external coast and mapped OSM river/lake surfaces. [T3 implementation, verified views and water limitations](docs/Tomsk-T3.md). [T3 structural quality, physics and performance checks](docs/Tomsk-T3-Quality.md). [Archived T1/T2 quality revision](docs/Tomsk-Revision.md). Elevations use adapted Copernicus GLO-30 data; city outline © OpenStreetMap contributors (ODbL). [Data attribution and licence notices](godot/game/world/tomsk/NOTICE.txt).
+Посадка в Sport ещё требует подгонки ног и контактов с салоном. Для Hatch и Offroad посадка в городе не включена. [Отчёт проверок и кадры из игры](docs/architecture/QA.md) показывают посадку, вид от водителя и выход на ПК.
 
-## Credits and licenses
+## Запуск из исходников
 
-Third-party assets and attribution requirements are documented in `godot/game/player/provenance/credits.txt`, `CHARACTER_CREDITS.md` and the asset-specific files. Keep those notices with every redistribution.
+Откройте [godot/project.godot](godot/project.godot) в **Godot 4.8 stable** с Jolt, дождитесь импорта и нажмите **F5**. Игра стартует с главного меню. Для отдельной проверки откройте [игровой мир](godot/game/World.tscn) или [DrivingLab](godot/lab/DrivingLab.tscn) и нажмите **F6**. На ПК используется Forward+, на Android — Mobile. Физика работает с частотой 60 Гц независимо от FPS.
+
+Из корня репозитория с Python 3.10+, Git и Godot в PATH можно запустить проверки и собрать локальный индекс кода.
+
+```sh
+python tools/check_game.py --import-project --suite both
+python tools/architecture_map.py
+```
+
+Если Godot отсутствует в PATH, передайте первому скрипту `--godot "путь к исполняемому файлу"`. Для Windows используйте консольную сборку. После генерации откройте [поиск функций](docs/architecture/index.html) локально.
+
+- [Устройство проекта](docs/architecture/README.md) объясняет, где менять физику, движение, интерфейс и настройки.
+- [Работа с Томском](docs/README_TOMSK_MAP.md) охватывает систему координат, источники, генерацию слоёв и QA.
+- [Правила интеграции](AGENTS.md) описывают ограничения физики, анимаций и экспорта. [Сборка в CI](.github/workflows/build.yml) создаёт артефакты для проверки.
+
+## Авторы и данные
+
+Team DS · [Godot Engine](https://godotengine.org/license/) · [Персонаж](godot/game/player/provenance/CHARACTER_CREDITS.md) и [анимации](godot/game/player/provenance/credits.txt) · [Riverside](godot/game/world/slice_district/SOURCES.md) · [Небо](godot/game/sky/SOURCES.md) · [Golos Text](godot/game/ui/shell/fonts/GolosText-OFL.txt) · [Roboto Condensed](godot/game/ui/shell/fonts/RobotoCondensed-Italic-OFL.txt).
+
+Карта использует данные © OpenStreetMap contributors (ODbL) и адаптированные высоты Copernicus GLO-30. Сохраняйте условия и указания авторства для [геоданных](godot/game/world/tomsk/NOTICE.txt), [атласа](godot/game/ui/tomsk_navigation/NOTICE.txt) и [объектов окружения](godot/game/world/tomsk/t9assets/NOTICE.txt) при распространении.

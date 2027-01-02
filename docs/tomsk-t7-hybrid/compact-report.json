@@ -1,0 +1,128 @@
+{
+  "status": "staged_experiment_only",
+  "basanda_scale": 1.0,
+  "source_sha256": {
+    "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "TomskBuildings.t4b": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "TomskRoads.t5r": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+    "TomskRoadGraph.t5g": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b"
+  },
+  "sectors": [
+    {
+      "method": "local block adaptive TIN, exact 2mm bound",
+      "file": "basandayskaya_bridge_dry_approach-corridor-diagnostic.npz",
+      "patch_triangles": 4625,
+      "max_delta_m": 0.06268309573503585,
+      "simplification": [
+        {
+          "exact_max_delta_error_m": 0.001994908914845439,
+          "overlay_vertices": 142883,
+          "p95_error_m": 0.001104801808253909,
+          "added_footprint_m2": 0.0,
+          "removed_footprint_m2": 2.231828600168228,
+          "label": "basanda-local-grid",
+          "sector": 1459,
+          "dense_patch_triangles": 15789,
+          "compact_patch_triangles": 4625,
+          "blocks": 24,
+          "fallback_blocks": 0,
+          "max_block_error_m": 0.001994908914845439,
+          "refinement_iterations": 52,
+          "protected_boundary_rows": 15
+        }
+      ],
+      "triangles_before": 2048,
+      "triangles_after": 9084,
+      "uncovered_m2": 0.0,
+      "outside_m2": 0.0,
+      "projected_overlap_m2": 0.0,
+      "sector": 1459,
+      "original_triangles_affected": 26,
+      "quantized_degenerate_dropped": 2,
+      "road_groups": [
+        {
+          "group": 0,
+          "affected": 25,
+          "removed": 0,
+          "triangles_before": 648,
+          "triangles_after": 3429,
+          "uncovered_m2": 0.0003157083015287246,
+          "outside_m2": 0.0003697041057683385,
+          "projected_overlap_m2": 0.0
+        }
+      ],
+      "road_patch_centroids": 2766,
+      "max_road_support_error_m": 3.653795577275923e-05,
+      "missing_road_support": 0,
+      "drive_runs": 0
+    },
+    {
+      "method": "local block adaptive TIN, exact 2mm bound",
+      "file": "turgenev_full_same_way-corridor-diagnostic.npz",
+      "patch_triangles": 6711,
+      "max_delta_m": 0.1031651405589713,
+      "simplification": [
+        {
+          "exact_max_delta_error_m": 0.0019654567943527103,
+          "overlay_vertices": 90110,
+          "p95_error_m": 0.001158058158251764,
+          "added_footprint_m2": 0.0,
+          "removed_footprint_m2": 10.292944490909576,
+          "label": "turgenev_full_same_way-corridor-diagnostic",
+          "sector": 872,
+          "dense_patch_triangles": 7294,
+          "compact_patch_triangles": 2105,
+          "blocks": 12,
+          "fallback_blocks": 0,
+          "max_block_error_m": 0.0019654567943527103,
+          "refinement_iterations": 31,
+          "protected_boundary_rows": 0
+        },
+        {
+          "exact_max_delta_error_m": 0.001979477036054488,
+          "overlay_vertices": 316717,
+          "p95_error_m": 0.001043305252186989,
+          "added_footprint_m2": 0.19511460326611996,
+          "removed_footprint_m2": 14.637034764513373,
+          "label": "turgenev-expanded-grid",
+          "sector": 872,
+          "dense_patch_triangles": 24569,
+          "compact_patch_triangles": 4606,
+          "blocks": 40,
+          "fallback_blocks": 0,
+          "max_block_error_m": 0.001979477036054488,
+          "refinement_iterations": 70,
+          "protected_boundary_rows": 0
+        }
+      ],
+      "triangles_before": 2048,
+      "triangles_after": 16508,
+      "uncovered_m2": 0.0,
+      "outside_m2": 0.0,
+      "projected_overlap_m2": 2.9103830456733704e-11,
+      "sector": 872,
+      "original_triangles_affected": 192,
+      "quantized_degenerate_dropped": 0,
+      "road_groups": [
+        {
+          "group": 2,
+          "affected": 237,
+          "removed": 0,
+          "triangles_before": 733,
+          "triangles_after": 6021,
+          "uncovered_m2": 0.001472963031623179,
+          "outside_m2": 0.0016001649769067875,
+          "projected_overlap_m2": 5.547917680814862e-11
+        }
+      ],
+      "road_patch_centroids": 5439,
+      "max_road_support_error_m": 4.6721622297924564e-05,
+      "missing_road_support": 0,
+      "drive_runs": 2
+    }
+  ],
+  "probes": 54,
+  "drive_runs": 2,
+  "road_pack_sha256": "3e6d7909c1e4719c7bd8b4994ebb8fcf7bb17dcbc80f02617cac10856af31a14"
+}

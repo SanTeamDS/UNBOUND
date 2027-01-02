@@ -1,0 +1,6297 @@
+{
+  "geometry_sha256": "60ff36a1fab86d0e4d37974d34a50f2aa99ef9f6a4d1f34ff0f0be95cc44f568",
+  "T12_sha256": "0b13e23483f7b98cab86912b0561c3c7a0a1f10da0248604550dfea00c4fa60a",
+  "pack_sha256": "624dd843bed9158e2fa9d475bad4bb7b808c8198dbd19bbb5f97794ed25ec087",
+  "records": 36575,
+  "sectors": 626,
+  "pack_bytes": 482729,
+  "header_bytes": 34488,
+  "max_raw_bytes": 34132,
+  "roofs": 26,
+  "roof_shapes": {
+    "hipped": 23,
+    "gabled": 3
+  },
+  "roof_rejection": {
+    "part/multi-slab/height provenance": 136,
+    "outline/eave/height not qualified": 66,
+    "adjacent or overlapping footprint": 2,
+    "skillion direction missing": 2,
+    "preserve existing T7 roof geometry": 3
+  },
+  "role_counts": {
+    "5": 2321,
+    "3": 780,
+    "1": 5334,
+    "2": 3062,
+    "4": 489
+  },
+  "roof_policy": "diagnostic candidates only; never applied by gameplay",
+  "runtime_geometry_modified": false,
+  "runtime_extra_draw_calls": 0,
+  "roof_extra_vertices": 1092,
+  "roof_dropped_faces": 260,
+  "source_entrance_nodes": 0,
+  "stats": [
+    {
+      "owner": 10,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 11,
+      "base_vertices": 356,
+      "raw_bytes": 1432,
+      "compressed": 136,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 50,
+      "base_vertices": 450,
+      "raw_bytes": 1808,
+      "compressed": 172,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 51,
+      "base_vertices": 525,
+      "raw_bytes": 2108,
+      "compressed": 192,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 52,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 90,
+      "base_vertices": 160,
+      "raw_bytes": 648,
+      "compressed": 80,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 91,
+      "base_vertices": 850,
+      "raw_bytes": 3408,
+      "compressed": 346,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 92,
+      "base_vertices": 885,
+      "raw_bytes": 3548,
+      "compressed": 219,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 93,
+      "base_vertices": 120,
+      "raw_bytes": 488,
+      "compressed": 74,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 131,
+      "base_vertices": 330,
+      "raw_bytes": 1328,
+      "compressed": 131,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 132,
+      "base_vertices": 270,
+      "raw_bytes": 1088,
+      "compressed": 76,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 133,
+      "base_vertices": 340,
+      "raw_bytes": 1368,
+      "compressed": 117,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 134,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 172,
+      "base_vertices": 210,
+      "raw_bytes": 848,
+      "compressed": 50,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 173,
+      "base_vertices": 765,
+      "raw_bytes": 3068,
+      "compressed": 308,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 174,
+      "base_vertices": 305,
+      "raw_bytes": 1228,
+      "compressed": 173,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 176,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 180,
+      "base_vertices": 1040,
+      "raw_bytes": 4168,
+      "compressed": 368,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 181,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 212,
+      "base_vertices": 220,
+      "raw_bytes": 888,
+      "compressed": 86,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 213,
+      "base_vertices": 1141,
+      "raw_bytes": 4572,
+      "compressed": 470,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 214,
+      "base_vertices": 620,
+      "raw_bytes": 2488,
+      "compressed": 210,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 215,
+      "base_vertices": 250,
+      "raw_bytes": 1008,
+      "compressed": 92,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 216,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 218,
+      "base_vertices": 210,
+      "raw_bytes": 848,
+      "compressed": 99,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 219,
+      "base_vertices": 2640,
+      "raw_bytes": 10568,
+      "compressed": 989,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 220,
+      "base_vertices": 4030,
+      "raw_bytes": 16128,
+      "compressed": 1604,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 221,
+      "base_vertices": 110,
+      "raw_bytes": 448,
+      "compressed": 39,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 222,
+      "base_vertices": 180,
+      "raw_bytes": 728,
+      "compressed": 65,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 253,
+      "base_vertices": 1565,
+      "raw_bytes": 6268,
+      "compressed": 750,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 36
+    },
+    {
+      "owner": 254,
+      "base_vertices": 450,
+      "raw_bytes": 1808,
+      "compressed": 208,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 255,
+      "base_vertices": 775,
+      "raw_bytes": 3108,
+      "compressed": 263,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 256,
+      "base_vertices": 742,
+      "raw_bytes": 2976,
+      "compressed": 265,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 257,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 258,
+      "base_vertices": 3433,
+      "raw_bytes": 13740,
+      "compressed": 1098,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 26
+    },
+    {
+      "owner": 259,
+      "base_vertices": 4640,
+      "raw_bytes": 18568,
+      "compressed": 1780,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 24
+    },
+    {
+      "owner": 260,
+      "base_vertices": 1760,
+      "raw_bytes": 7048,
+      "compressed": 603,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 261,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 26,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 262,
+      "base_vertices": 30,
+      "raw_bytes": 128,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 267,
+      "base_vertices": 100,
+      "raw_bytes": 408,
+      "compressed": 53,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 268,
+      "base_vertices": 300,
+      "raw_bytes": 1208,
+      "compressed": 132,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 292,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 293,
+      "base_vertices": 280,
+      "raw_bytes": 1128,
+      "compressed": 154,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 294,
+      "base_vertices": 260,
+      "raw_bytes": 1048,
+      "compressed": 110,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 295,
+      "base_vertices": 755,
+      "raw_bytes": 3028,
+      "compressed": 270,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 296,
+      "base_vertices": 1415,
+      "raw_bytes": 5668,
+      "compressed": 522,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 297,
+      "base_vertices": 1795,
+      "raw_bytes": 7188,
+      "compressed": 795,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 23
+    },
+    {
+      "owner": 298,
+      "base_vertices": 1735,
+      "raw_bytes": 6948,
+      "compressed": 702,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 26
+    },
+    {
+      "owner": 299,
+      "base_vertices": 630,
+      "raw_bytes": 2528,
+      "compressed": 271,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 300,
+      "base_vertices": 140,
+      "raw_bytes": 568,
+      "compressed": 69,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 302,
+      "base_vertices": 280,
+      "raw_bytes": 1128,
+      "compressed": 45,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 303,
+      "base_vertices": 225,
+      "raw_bytes": 908,
+      "compressed": 62,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 304,
+      "base_vertices": 290,
+      "raw_bytes": 1168,
+      "compressed": 135,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 305,
+      "base_vertices": 110,
+      "raw_bytes": 448,
+      "compressed": 55,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 306,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 32,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 307,
+      "base_vertices": 695,
+      "raw_bytes": 2788,
+      "compressed": 354,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 308,
+      "base_vertices": 545,
+      "raw_bytes": 2188,
+      "compressed": 227,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 309,
+      "base_vertices": 100,
+      "raw_bytes": 408,
+      "compressed": 62,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 312,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 313,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 315,
+      "base_vertices": 300,
+      "raw_bytes": 1208,
+      "compressed": 123,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 332,
+      "base_vertices": 145,
+      "raw_bytes": 588,
+      "compressed": 68,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 333,
+      "base_vertices": 450,
+      "raw_bytes": 1808,
+      "compressed": 178,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 334,
+      "base_vertices": 395,
+      "raw_bytes": 1588,
+      "compressed": 101,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 335,
+      "base_vertices": 2105,
+      "raw_bytes": 8428,
+      "compressed": 753,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 336,
+      "base_vertices": 3015,
+      "raw_bytes": 12068,
+      "compressed": 1025,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 337,
+      "base_vertices": 2060,
+      "raw_bytes": 8248,
+      "compressed": 874,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 338,
+      "base_vertices": 2745,
+      "raw_bytes": 10988,
+      "compressed": 1289,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 58
+    },
+    {
+      "owner": 339,
+      "base_vertices": 1490,
+      "raw_bytes": 5968,
+      "compressed": 613,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 340,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 342,
+      "base_vertices": 490,
+      "raw_bytes": 1968,
+      "compressed": 126,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 343,
+      "base_vertices": 495,
+      "raw_bytes": 1988,
+      "compressed": 213,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 344,
+      "base_vertices": 1395,
+      "raw_bytes": 5588,
+      "compressed": 590,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 14
+    },
+    {
+      "owner": 345,
+      "base_vertices": 1980,
+      "raw_bytes": 7928,
+      "compressed": 767,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 346,
+      "base_vertices": 970,
+      "raw_bytes": 3888,
+      "compressed": 543,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 35
+    },
+    {
+      "owner": 347,
+      "base_vertices": 1075,
+      "raw_bytes": 4308,
+      "compressed": 387,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 348,
+      "base_vertices": 820,
+      "raw_bytes": 3288,
+      "compressed": 305,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 349,
+      "base_vertices": 565,
+      "raw_bytes": 2268,
+      "compressed": 271,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 355,
+      "base_vertices": 140,
+      "raw_bytes": 568,
+      "compressed": 65,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 372,
+      "base_vertices": 1360,
+      "raw_bytes": 5448,
+      "compressed": 592,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 373,
+      "base_vertices": 2048,
+      "raw_bytes": 8200,
+      "compressed": 851,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 374,
+      "base_vertices": 2385,
+      "raw_bytes": 9548,
+      "compressed": 985,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 42
+    },
+    {
+      "owner": 375,
+      "base_vertices": 4715,
+      "raw_bytes": 18868,
+      "compressed": 2242,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 106
+    },
+    {
+      "owner": 376,
+      "base_vertices": 1600,
+      "raw_bytes": 6408,
+      "compressed": 634,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 377,
+      "base_vertices": 4655,
+      "raw_bytes": 18628,
+      "compressed": 2117,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 51
+    },
+    {
+      "owner": 378,
+      "base_vertices": 3509,
+      "raw_bytes": 14044,
+      "compressed": 1551,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 28
+    },
+    {
+      "owner": 379,
+      "base_vertices": 3245,
+      "raw_bytes": 12988,
+      "compressed": 1573,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 17
+    },
+    {
+      "owner": 380,
+      "base_vertices": 1895,
+      "raw_bytes": 7588,
+      "compressed": 799,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 381,
+      "base_vertices": 110,
+      "raw_bytes": 448,
+      "compressed": 38,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 382,
+      "base_vertices": 70,
+      "raw_bytes": 288,
+      "compressed": 27,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 383,
+      "base_vertices": 400,
+      "raw_bytes": 1608,
+      "compressed": 162,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 384,
+      "base_vertices": 3350,
+      "raw_bytes": 13408,
+      "compressed": 1613,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 52
+    },
+    {
+      "owner": 385,
+      "base_vertices": 1455,
+      "raw_bytes": 5828,
+      "compressed": 648,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 28
+    },
+    {
+      "owner": 386,
+      "base_vertices": 610,
+      "raw_bytes": 2448,
+      "compressed": 322,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 17
+    },
+    {
+      "owner": 387,
+      "base_vertices": 765,
+      "raw_bytes": 3068,
+      "compressed": 245,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 388,
+      "base_vertices": 415,
+      "raw_bytes": 1668,
+      "compressed": 172,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 408,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 24,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 411,
+      "base_vertices": 285,
+      "raw_bytes": 1148,
+      "compressed": 171,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 412,
+      "base_vertices": 1569,
+      "raw_bytes": 6284,
+      "compressed": 861,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 43
+    },
+    {
+      "owner": 413,
+      "base_vertices": 3079,
+      "raw_bytes": 12324,
+      "compressed": 1417,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 59
+    },
+    {
+      "owner": 414,
+      "base_vertices": 2915,
+      "raw_bytes": 11668,
+      "compressed": 1436,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 75
+    },
+    {
+      "owner": 415,
+      "base_vertices": 2410,
+      "raw_bytes": 9648,
+      "compressed": 950,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 32
+    },
+    {
+      "owner": 416,
+      "base_vertices": 4905,
+      "raw_bytes": 19628,
+      "compressed": 2246,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 108
+    },
+    {
+      "owner": 417,
+      "base_vertices": 3165,
+      "raw_bytes": 12668,
+      "compressed": 914,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 28
+    },
+    {
+      "owner": 418,
+      "base_vertices": 4460,
+      "raw_bytes": 17848,
+      "compressed": 1609,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 26
+    },
+    {
+      "owner": 419,
+      "base_vertices": 1453,
+      "raw_bytes": 5820,
+      "compressed": 609,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 420,
+      "base_vertices": 2085,
+      "raw_bytes": 8348,
+      "compressed": 695,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 421,
+      "base_vertices": 675,
+      "raw_bytes": 2708,
+      "compressed": 205,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 422,
+      "base_vertices": 790,
+      "raw_bytes": 3168,
+      "compressed": 278,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 423,
+      "base_vertices": 1570,
+      "raw_bytes": 6288,
+      "compressed": 669,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 424,
+      "base_vertices": 2693,
+      "raw_bytes": 10780,
+      "compressed": 1074,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 425,
+      "base_vertices": 3520,
+      "raw_bytes": 14088,
+      "compressed": 1519,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 35
+    },
+    {
+      "owner": 426,
+      "base_vertices": 1545,
+      "raw_bytes": 6188,
+      "compressed": 505,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 427,
+      "base_vertices": 330,
+      "raw_bytes": 1328,
+      "compressed": 151,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 428,
+      "base_vertices": 1540,
+      "raw_bytes": 6168,
+      "compressed": 414,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 429,
+      "base_vertices": 1090,
+      "raw_bytes": 4368,
+      "compressed": 422,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 430,
+      "base_vertices": 300,
+      "raw_bytes": 1208,
+      "compressed": 185,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 431,
+      "base_vertices": 100,
+      "raw_bytes": 408,
+      "compressed": 49,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 432,
+      "base_vertices": 200,
+      "raw_bytes": 808,
+      "compressed": 100,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 433,
+      "base_vertices": 210,
+      "raw_bytes": 848,
+      "compressed": 80,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 434,
+      "base_vertices": 110,
+      "raw_bytes": 448,
+      "compressed": 53,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 448,
+      "base_vertices": 280,
+      "raw_bytes": 1128,
+      "compressed": 163,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 449,
+      "base_vertices": 320,
+      "raw_bytes": 1288,
+      "compressed": 188,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 13
+    },
+    {
+      "owner": 451,
+      "base_vertices": 885,
+      "raw_bytes": 3548,
+      "compressed": 346,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 452,
+      "base_vertices": 1580,
+      "raw_bytes": 6328,
+      "compressed": 582,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 453,
+      "base_vertices": 2596,
+      "raw_bytes": 10392,
+      "compressed": 1266,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 43
+    },
+    {
+      "owner": 454,
+      "base_vertices": 2910,
+      "raw_bytes": 11648,
+      "compressed": 1351,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 45
+    },
+    {
+      "owner": 455,
+      "base_vertices": 2980,
+      "raw_bytes": 11928,
+      "compressed": 1529,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 87
+    },
+    {
+      "owner": 456,
+      "base_vertices": 3625,
+      "raw_bytes": 14508,
+      "compressed": 1614,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 73
+    },
+    {
+      "owner": 457,
+      "base_vertices": 2370,
+      "raw_bytes": 9488,
+      "compressed": 1074,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 50
+    },
+    {
+      "owner": 458,
+      "base_vertices": 2194,
+      "raw_bytes": 8784,
+      "compressed": 950,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 28
+    },
+    {
+      "owner": 459,
+      "base_vertices": 2843,
+      "raw_bytes": 11380,
+      "compressed": 976,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 23
+    },
+    {
+      "owner": 460,
+      "base_vertices": 3673,
+      "raw_bytes": 14700,
+      "compressed": 1603,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 55
+    },
+    {
+      "owner": 461,
+      "base_vertices": 4135,
+      "raw_bytes": 16548,
+      "compressed": 1753,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 40
+    },
+    {
+      "owner": 462,
+      "base_vertices": 1715,
+      "raw_bytes": 6868,
+      "compressed": 700,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 463,
+      "base_vertices": 1375,
+      "raw_bytes": 5508,
+      "compressed": 556,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 464,
+      "base_vertices": 1710,
+      "raw_bytes": 6848,
+      "compressed": 645,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 465,
+      "base_vertices": 1845,
+      "raw_bytes": 7388,
+      "compressed": 682,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 466,
+      "base_vertices": 1835,
+      "raw_bytes": 7348,
+      "compressed": 715,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 467,
+      "base_vertices": 1500,
+      "raw_bytes": 6008,
+      "compressed": 604,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 13
+    },
+    {
+      "owner": 468,
+      "base_vertices": 1960,
+      "raw_bytes": 7848,
+      "compressed": 961,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 45
+    },
+    {
+      "owner": 469,
+      "base_vertices": 2225,
+      "raw_bytes": 8908,
+      "compressed": 954,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 32
+    },
+    {
+      "owner": 470,
+      "base_vertices": 935,
+      "raw_bytes": 3748,
+      "compressed": 339,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 471,
+      "base_vertices": 320,
+      "raw_bytes": 1288,
+      "compressed": 116,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 472,
+      "base_vertices": 940,
+      "raw_bytes": 3768,
+      "compressed": 434,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 23
+    },
+    {
+      "owner": 473,
+      "base_vertices": 920,
+      "raw_bytes": 3688,
+      "compressed": 368,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 474,
+      "base_vertices": 1055,
+      "raw_bytes": 4228,
+      "compressed": 386,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 488,
+      "base_vertices": 160,
+      "raw_bytes": 648,
+      "compressed": 67,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 489,
+      "base_vertices": 1140,
+      "raw_bytes": 4568,
+      "compressed": 467,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 491,
+      "base_vertices": 1150,
+      "raw_bytes": 4608,
+      "compressed": 422,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 492,
+      "base_vertices": 2210,
+      "raw_bytes": 8848,
+      "compressed": 815,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 493,
+      "base_vertices": 1840,
+      "raw_bytes": 7368,
+      "compressed": 749,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 494,
+      "base_vertices": 1605,
+      "raw_bytes": 6428,
+      "compressed": 734,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 495,
+      "base_vertices": 4350,
+      "raw_bytes": 17408,
+      "compressed": 2304,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 88
+    },
+    {
+      "owner": 496,
+      "base_vertices": 4725,
+      "raw_bytes": 18908,
+      "compressed": 2020,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 88
+    },
+    {
+      "owner": 497,
+      "base_vertices": 1915,
+      "raw_bytes": 7668,
+      "compressed": 846,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 41
+    },
+    {
+      "owner": 498,
+      "base_vertices": 3058,
+      "raw_bytes": 12240,
+      "compressed": 1483,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 29
+    },
+    {
+      "owner": 499,
+      "base_vertices": 2895,
+      "raw_bytes": 11588,
+      "compressed": 1173,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 500,
+      "base_vertices": 3700,
+      "raw_bytes": 14808,
+      "compressed": 1605,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 27
+    },
+    {
+      "owner": 501,
+      "base_vertices": 3805,
+      "raw_bytes": 15228,
+      "compressed": 1340,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 502,
+      "base_vertices": 3630,
+      "raw_bytes": 14528,
+      "compressed": 1603,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 23
+    },
+    {
+      "owner": 503,
+      "base_vertices": 1725,
+      "raw_bytes": 6908,
+      "compressed": 686,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 504,
+      "base_vertices": 3394,
+      "raw_bytes": 13584,
+      "compressed": 1361,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 505,
+      "base_vertices": 1440,
+      "raw_bytes": 5768,
+      "compressed": 682,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 506,
+      "base_vertices": 1545,
+      "raw_bytes": 6188,
+      "compressed": 735,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 18
+    },
+    {
+      "owner": 507,
+      "base_vertices": 1565,
+      "raw_bytes": 6268,
+      "compressed": 656,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 26
+    },
+    {
+      "owner": 508,
+      "base_vertices": 565,
+      "raw_bytes": 2268,
+      "compressed": 335,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 19
+    },
+    {
+      "owner": 509,
+      "base_vertices": 1240,
+      "raw_bytes": 4968,
+      "compressed": 410,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 12
+    },
+    {
+      "owner": 510,
+      "base_vertices": 85,
+      "raw_bytes": 348,
+      "compressed": 29,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 512,
+      "base_vertices": 295,
+      "raw_bytes": 1188,
+      "compressed": 133,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 513,
+      "base_vertices": 840,
+      "raw_bytes": 3368,
+      "compressed": 315,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 514,
+      "base_vertices": 90,
+      "raw_bytes": 368,
+      "compressed": 36,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 526,
+      "base_vertices": 220,
+      "raw_bytes": 888,
+      "compressed": 93,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 527,
+      "base_vertices": 610,
+      "raw_bytes": 2448,
+      "compressed": 191,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 528,
+      "base_vertices": 530,
+      "raw_bytes": 2128,
+      "compressed": 147,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 529,
+      "base_vertices": 1690,
+      "raw_bytes": 6768,
+      "compressed": 605,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 530,
+      "base_vertices": 495,
+      "raw_bytes": 1988,
+      "compressed": 205,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 531,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 532,
+      "base_vertices": 560,
+      "raw_bytes": 2248,
+      "compressed": 186,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 533,
+      "base_vertices": 1645,
+      "raw_bytes": 6588,
+      "compressed": 595,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 534,
+      "base_vertices": 3435,
+      "raw_bytes": 13748,
+      "compressed": 1675,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 535,
+      "base_vertices": 4515,
+      "raw_bytes": 18068,
+      "compressed": 2110,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 536,
+      "base_vertices": 4855,
+      "raw_bytes": 19428,
+      "compressed": 2258,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 61
+    },
+    {
+      "owner": 537,
+      "base_vertices": 1250,
+      "raw_bytes": 5008,
+      "compressed": 443,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 538,
+      "base_vertices": 3010,
+      "raw_bytes": 12048,
+      "compressed": 1290,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 539,
+      "base_vertices": 4845,
+      "raw_bytes": 19388,
+      "compressed": 1941,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 32
+    },
+    {
+      "owner": 540,
+      "base_vertices": 5970,
+      "raw_bytes": 23888,
+      "compressed": 2542,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 36
+    },
+    {
+      "owner": 541,
+      "base_vertices": 3180,
+      "raw_bytes": 12728,
+      "compressed": 1382,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 38
+    },
+    {
+      "owner": 542,
+      "base_vertices": 3704,
+      "raw_bytes": 14824,
+      "compressed": 1452,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 543,
+      "base_vertices": 4956,
+      "raw_bytes": 19832,
+      "compressed": 1941,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 30
+    },
+    {
+      "owner": 544,
+      "base_vertices": 3130,
+      "raw_bytes": 12528,
+      "compressed": 1227,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 545,
+      "base_vertices": 3515,
+      "raw_bytes": 14068,
+      "compressed": 1598,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 30
+    },
+    {
+      "owner": 546,
+      "base_vertices": 310,
+      "raw_bytes": 1248,
+      "compressed": 91,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 547,
+      "base_vertices": 385,
+      "raw_bytes": 1548,
+      "compressed": 253,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 548,
+      "base_vertices": 4,
+      "raw_bytes": 24,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 552,
+      "base_vertices": 980,
+      "raw_bytes": 3928,
+      "compressed": 484,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 553,
+      "base_vertices": 395,
+      "raw_bytes": 1588,
+      "compressed": 211,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 554,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 555,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 556,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 557,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 558,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 567,
+      "base_vertices": 6230,
+      "raw_bytes": 24928,
+      "compressed": 2062,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 568,
+      "base_vertices": 4030,
+      "raw_bytes": 16128,
+      "compressed": 1265,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 569,
+      "base_vertices": 3800,
+      "raw_bytes": 15208,
+      "compressed": 1246,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 570,
+      "base_vertices": 1740,
+      "raw_bytes": 6968,
+      "compressed": 749,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 572,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 40,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 573,
+      "base_vertices": 2195,
+      "raw_bytes": 8788,
+      "compressed": 961,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 574,
+      "base_vertices": 4560,
+      "raw_bytes": 18248,
+      "compressed": 1659,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 575,
+      "base_vertices": 4255,
+      "raw_bytes": 25628,
+      "compressed": 3746,
+      "dropped_faces": 50,
+      "extra_visual_vertices": 210,
+      "roofs": 5,
+      "decorative_entry_faces": 40
+    },
+    {
+      "owner": 576,
+      "base_vertices": 4335,
+      "raw_bytes": 17348,
+      "compressed": 2099,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 62
+    },
+    {
+      "owner": 577,
+      "base_vertices": 3346,
+      "raw_bytes": 13392,
+      "compressed": 1218,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 578,
+      "base_vertices": 2715,
+      "raw_bytes": 10868,
+      "compressed": 1308,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 579,
+      "base_vertices": 5039,
+      "raw_bytes": 20164,
+      "compressed": 2349,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 59
+    },
+    {
+      "owner": 580,
+      "base_vertices": 4345,
+      "raw_bytes": 17388,
+      "compressed": 1767,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 39
+    },
+    {
+      "owner": 581,
+      "base_vertices": 3616,
+      "raw_bytes": 14472,
+      "compressed": 1194,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 582,
+      "base_vertices": 4456,
+      "raw_bytes": 17832,
+      "compressed": 1506,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 39
+    },
+    {
+      "owner": 583,
+      "base_vertices": 2785,
+      "raw_bytes": 11148,
+      "compressed": 1301,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 36
+    },
+    {
+      "owner": 584,
+      "base_vertices": 1430,
+      "raw_bytes": 5728,
+      "compressed": 630,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 585,
+      "base_vertices": 2131,
+      "raw_bytes": 8532,
+      "compressed": 1030,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 586,
+      "base_vertices": 1645,
+      "raw_bytes": 6588,
+      "compressed": 680,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 27
+    },
+    {
+      "owner": 587,
+      "base_vertices": 1155,
+      "raw_bytes": 4628,
+      "compressed": 585,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 32
+    },
+    {
+      "owner": 588,
+      "base_vertices": 35,
+      "raw_bytes": 148,
+      "compressed": 23,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 590,
+      "base_vertices": 945,
+      "raw_bytes": 3788,
+      "compressed": 376,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 591,
+      "base_vertices": 950,
+      "raw_bytes": 3808,
+      "compressed": 372,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 592,
+      "base_vertices": 950,
+      "raw_bytes": 3808,
+      "compressed": 296,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 595,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 32,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 596,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 597,
+      "base_vertices": 100,
+      "raw_bytes": 408,
+      "compressed": 42,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 607,
+      "base_vertices": 2140,
+      "raw_bytes": 8568,
+      "compressed": 667,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 608,
+      "base_vertices": 960,
+      "raw_bytes": 3848,
+      "compressed": 302,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 609,
+      "base_vertices": 460,
+      "raw_bytes": 1848,
+      "compressed": 127,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 610,
+      "base_vertices": 1020,
+      "raw_bytes": 4088,
+      "compressed": 330,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 611,
+      "base_vertices": 300,
+      "raw_bytes": 1208,
+      "compressed": 131,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 613,
+      "base_vertices": 1755,
+      "raw_bytes": 7028,
+      "compressed": 822,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 23
+    },
+    {
+      "owner": 614,
+      "base_vertices": 3685,
+      "raw_bytes": 14748,
+      "compressed": 1531,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 615,
+      "base_vertices": 3200,
+      "raw_bytes": 12808,
+      "compressed": 1258,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 34
+    },
+    {
+      "owner": 616,
+      "base_vertices": 4583,
+      "raw_bytes": 18340,
+      "compressed": 2069,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 61
+    },
+    {
+      "owner": 617,
+      "base_vertices": 1475,
+      "raw_bytes": 5908,
+      "compressed": 663,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 618,
+      "base_vertices": 1920,
+      "raw_bytes": 7688,
+      "compressed": 846,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 18
+    },
+    {
+      "owner": 619,
+      "base_vertices": 1990,
+      "raw_bytes": 7968,
+      "compressed": 739,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 14
+    },
+    {
+      "owner": 620,
+      "base_vertices": 2637,
+      "raw_bytes": 10556,
+      "compressed": 1062,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 28
+    },
+    {
+      "owner": 621,
+      "base_vertices": 1865,
+      "raw_bytes": 7468,
+      "compressed": 859,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 35
+    },
+    {
+      "owner": 622,
+      "base_vertices": 1900,
+      "raw_bytes": 7608,
+      "compressed": 809,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 18
+    },
+    {
+      "owner": 623,
+      "base_vertices": 2692,
+      "raw_bytes": 10776,
+      "compressed": 1514,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 77
+    },
+    {
+      "owner": 624,
+      "base_vertices": 65,
+      "raw_bytes": 268,
+      "compressed": 33,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 625,
+      "base_vertices": 1250,
+      "raw_bytes": 5008,
+      "compressed": 581,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 29
+    },
+    {
+      "owner": 626,
+      "base_vertices": 580,
+      "raw_bytes": 2328,
+      "compressed": 217,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 627,
+      "base_vertices": 295,
+      "raw_bytes": 1188,
+      "compressed": 54,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 628,
+      "base_vertices": 735,
+      "raw_bytes": 2948,
+      "compressed": 200,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 629,
+      "base_vertices": 1885,
+      "raw_bytes": 7548,
+      "compressed": 714,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 630,
+      "base_vertices": 1815,
+      "raw_bytes": 7268,
+      "compressed": 664,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 631,
+      "base_vertices": 490,
+      "raw_bytes": 1968,
+      "compressed": 206,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 632,
+      "base_vertices": 685,
+      "raw_bytes": 2748,
+      "compressed": 247,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 635,
+      "base_vertices": 120,
+      "raw_bytes": 488,
+      "compressed": 66,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 636,
+      "base_vertices": 100,
+      "raw_bytes": 408,
+      "compressed": 50,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 637,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 26,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 650,
+      "base_vertices": 750,
+      "raw_bytes": 3008,
+      "compressed": 315,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 651,
+      "base_vertices": 800,
+      "raw_bytes": 3208,
+      "compressed": 369,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 13
+    },
+    {
+      "owner": 653,
+      "base_vertices": 280,
+      "raw_bytes": 1128,
+      "compressed": 167,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 654,
+      "base_vertices": 5425,
+      "raw_bytes": 21708,
+      "compressed": 2330,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 64
+    },
+    {
+      "owner": 655,
+      "base_vertices": 4485,
+      "raw_bytes": 17948,
+      "compressed": 2142,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 72
+    },
+    {
+      "owner": 656,
+      "base_vertices": 3716,
+      "raw_bytes": 14872,
+      "compressed": 1755,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 41
+    },
+    {
+      "owner": 657,
+      "base_vertices": 5670,
+      "raw_bytes": 26128,
+      "compressed": 3455,
+      "dropped_faces": 20,
+      "extra_visual_vertices": 84,
+      "roofs": 2,
+      "decorative_entry_faces": 76
+    },
+    {
+      "owner": 658,
+      "base_vertices": 2901,
+      "raw_bytes": 11612,
+      "compressed": 1416,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 659,
+      "base_vertices": 1070,
+      "raw_bytes": 4288,
+      "compressed": 480,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 19
+    },
+    {
+      "owner": 660,
+      "base_vertices": 2195,
+      "raw_bytes": 8788,
+      "compressed": 976,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 34
+    },
+    {
+      "owner": 661,
+      "base_vertices": 2050,
+      "raw_bytes": 8208,
+      "compressed": 981,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 41
+    },
+    {
+      "owner": 662,
+      "base_vertices": 1195,
+      "raw_bytes": 4788,
+      "compressed": 487,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 663,
+      "base_vertices": 830,
+      "raw_bytes": 3328,
+      "compressed": 454,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 26
+    },
+    {
+      "owner": 664,
+      "base_vertices": 355,
+      "raw_bytes": 1428,
+      "compressed": 144,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 665,
+      "base_vertices": 515,
+      "raw_bytes": 2068,
+      "compressed": 241,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 666,
+      "base_vertices": 179,
+      "raw_bytes": 724,
+      "compressed": 79,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 667,
+      "base_vertices": 935,
+      "raw_bytes": 3748,
+      "compressed": 296,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 668,
+      "base_vertices": 1165,
+      "raw_bytes": 4668,
+      "compressed": 295,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 669,
+      "base_vertices": 1865,
+      "raw_bytes": 7468,
+      "compressed": 718,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 670,
+      "base_vertices": 3120,
+      "raw_bytes": 12488,
+      "compressed": 1241,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 47
+    },
+    {
+      "owner": 671,
+      "base_vertices": 975,
+      "raw_bytes": 3908,
+      "compressed": 447,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 672,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 26,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 673,
+      "base_vertices": 434,
+      "raw_bytes": 1744,
+      "compressed": 156,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 674,
+      "base_vertices": 120,
+      "raw_bytes": 488,
+      "compressed": 46,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 675,
+      "base_vertices": 2310,
+      "raw_bytes": 9248,
+      "compressed": 945,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 676,
+      "base_vertices": 2305,
+      "raw_bytes": 9228,
+      "compressed": 1111,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 41
+    },
+    {
+      "owner": 677,
+      "base_vertices": 120,
+      "raw_bytes": 488,
+      "compressed": 47,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 690,
+      "base_vertices": 310,
+      "raw_bytes": 1248,
+      "compressed": 144,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 691,
+      "base_vertices": 1570,
+      "raw_bytes": 6288,
+      "compressed": 524,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 692,
+      "base_vertices": 1100,
+      "raw_bytes": 4408,
+      "compressed": 359,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 694,
+      "base_vertices": 5176,
+      "raw_bytes": 20712,
+      "compressed": 2145,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 37
+    },
+    {
+      "owner": 695,
+      "base_vertices": 5310,
+      "raw_bytes": 21248,
+      "compressed": 2542,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 60
+    },
+    {
+      "owner": 696,
+      "base_vertices": 4705,
+      "raw_bytes": 18828,
+      "compressed": 2209,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 60
+    },
+    {
+      "owner": 697,
+      "base_vertices": 5885,
+      "raw_bytes": 23548,
+      "compressed": 2905,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 112
+    },
+    {
+      "owner": 698,
+      "base_vertices": 4840,
+      "raw_bytes": 19368,
+      "compressed": 2381,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 130
+    },
+    {
+      "owner": 699,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 700,
+      "base_vertices": 390,
+      "raw_bytes": 1568,
+      "compressed": 175,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 701,
+      "base_vertices": 450,
+      "raw_bytes": 1808,
+      "compressed": 173,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 702,
+      "base_vertices": 1905,
+      "raw_bytes": 7628,
+      "compressed": 574,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 703,
+      "base_vertices": 310,
+      "raw_bytes": 1248,
+      "compressed": 117,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 704,
+      "base_vertices": 390,
+      "raw_bytes": 1568,
+      "compressed": 182,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 705,
+      "base_vertices": 675,
+      "raw_bytes": 2708,
+      "compressed": 319,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 706,
+      "base_vertices": 1230,
+      "raw_bytes": 4928,
+      "compressed": 499,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 14
+    },
+    {
+      "owner": 707,
+      "base_vertices": 1375,
+      "raw_bytes": 5508,
+      "compressed": 625,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 708,
+      "base_vertices": 868,
+      "raw_bytes": 3480,
+      "compressed": 285,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 12
+    },
+    {
+      "owner": 709,
+      "base_vertices": 2150,
+      "raw_bytes": 8608,
+      "compressed": 975,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 710,
+      "base_vertices": 2375,
+      "raw_bytes": 9508,
+      "compressed": 1217,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 70
+    },
+    {
+      "owner": 711,
+      "base_vertices": 1180,
+      "raw_bytes": 4728,
+      "compressed": 581,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 29
+    },
+    {
+      "owner": 712,
+      "base_vertices": 320,
+      "raw_bytes": 1288,
+      "compressed": 96,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 713,
+      "base_vertices": 1075,
+      "raw_bytes": 4308,
+      "compressed": 367,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 714,
+      "base_vertices": 345,
+      "raw_bytes": 1388,
+      "compressed": 125,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 715,
+      "base_vertices": 1300,
+      "raw_bytes": 5208,
+      "compressed": 457,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 716,
+      "base_vertices": 2420,
+      "raw_bytes": 9688,
+      "compressed": 1284,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 72
+    },
+    {
+      "owner": 717,
+      "base_vertices": 520,
+      "raw_bytes": 2088,
+      "compressed": 289,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 12
+    },
+    {
+      "owner": 730,
+      "base_vertices": 150,
+      "raw_bytes": 608,
+      "compressed": 53,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 731,
+      "base_vertices": 2200,
+      "raw_bytes": 8808,
+      "compressed": 822,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 19
+    },
+    {
+      "owner": 732,
+      "base_vertices": 1900,
+      "raw_bytes": 7608,
+      "compressed": 606,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 734,
+      "base_vertices": 3274,
+      "raw_bytes": 13104,
+      "compressed": 1359,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 735,
+      "base_vertices": 4505,
+      "raw_bytes": 18028,
+      "compressed": 2232,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 64
+    },
+    {
+      "owner": 736,
+      "base_vertices": 3920,
+      "raw_bytes": 15688,
+      "compressed": 1777,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 36
+    },
+    {
+      "owner": 737,
+      "base_vertices": 4435,
+      "raw_bytes": 17748,
+      "compressed": 2118,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 71
+    },
+    {
+      "owner": 738,
+      "base_vertices": 2730,
+      "raw_bytes": 10928,
+      "compressed": 1414,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 68
+    },
+    {
+      "owner": 739,
+      "base_vertices": 1390,
+      "raw_bytes": 5568,
+      "compressed": 707,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 740,
+      "base_vertices": 3680,
+      "raw_bytes": 14728,
+      "compressed": 2015,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 140
+    },
+    {
+      "owner": 741,
+      "base_vertices": 3020,
+      "raw_bytes": 12088,
+      "compressed": 1700,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 115
+    },
+    {
+      "owner": 742,
+      "base_vertices": 470,
+      "raw_bytes": 1888,
+      "compressed": 249,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 14
+    },
+    {
+      "owner": 743,
+      "base_vertices": 810,
+      "raw_bytes": 3248,
+      "compressed": 300,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 744,
+      "base_vertices": 505,
+      "raw_bytes": 2028,
+      "compressed": 207,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 745,
+      "base_vertices": 3209,
+      "raw_bytes": 12844,
+      "compressed": 1591,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 50
+    },
+    {
+      "owner": 746,
+      "base_vertices": 2300,
+      "raw_bytes": 9208,
+      "compressed": 1098,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 39
+    },
+    {
+      "owner": 747,
+      "base_vertices": 1785,
+      "raw_bytes": 7148,
+      "compressed": 748,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 19
+    },
+    {
+      "owner": 748,
+      "base_vertices": 1000,
+      "raw_bytes": 4008,
+      "compressed": 502,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 26
+    },
+    {
+      "owner": 749,
+      "base_vertices": 2460,
+      "raw_bytes": 9848,
+      "compressed": 1327,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 71
+    },
+    {
+      "owner": 750,
+      "base_vertices": 2740,
+      "raw_bytes": 10968,
+      "compressed": 1226,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 31
+    },
+    {
+      "owner": 751,
+      "base_vertices": 930,
+      "raw_bytes": 3728,
+      "compressed": 408,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 752,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 26,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 753,
+      "base_vertices": 70,
+      "raw_bytes": 288,
+      "compressed": 36,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 755,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 29,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 756,
+      "base_vertices": 240,
+      "raw_bytes": 968,
+      "compressed": 128,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 757,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 29,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 769,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 770,
+      "base_vertices": 50,
+      "raw_bytes": 208,
+      "compressed": 22,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 771,
+      "base_vertices": 2900,
+      "raw_bytes": 11608,
+      "compressed": 940,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 772,
+      "base_vertices": 1500,
+      "raw_bytes": 6008,
+      "compressed": 503,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 774,
+      "base_vertices": 3940,
+      "raw_bytes": 15768,
+      "compressed": 1551,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 30
+    },
+    {
+      "owner": 775,
+      "base_vertices": 5805,
+      "raw_bytes": 23228,
+      "compressed": 2852,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 88
+    },
+    {
+      "owner": 776,
+      "base_vertices": 3868,
+      "raw_bytes": 15480,
+      "compressed": 1891,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 71
+    },
+    {
+      "owner": 777,
+      "base_vertices": 3517,
+      "raw_bytes": 14076,
+      "compressed": 1606,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 79
+    },
+    {
+      "owner": 778,
+      "base_vertices": 3815,
+      "raw_bytes": 15268,
+      "compressed": 1706,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 52
+    },
+    {
+      "owner": 779,
+      "base_vertices": 4950,
+      "raw_bytes": 19808,
+      "compressed": 2123,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 108
+    },
+    {
+      "owner": 780,
+      "base_vertices": 3560,
+      "raw_bytes": 14248,
+      "compressed": 1653,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 105
+    },
+    {
+      "owner": 781,
+      "base_vertices": 4830,
+      "raw_bytes": 21048,
+      "compressed": 2311,
+      "dropped_faces": 10,
+      "extra_visual_vertices": 42,
+      "roofs": 1,
+      "decorative_entry_faces": 86
+    },
+    {
+      "owner": 782,
+      "base_vertices": 2370,
+      "raw_bytes": 9488,
+      "compressed": 972,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 47
+    },
+    {
+      "owner": 783,
+      "base_vertices": 3050,
+      "raw_bytes": 12208,
+      "compressed": 1764,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 112
+    },
+    {
+      "owner": 784,
+      "base_vertices": 1275,
+      "raw_bytes": 5108,
+      "compressed": 659,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 33
+    },
+    {
+      "owner": 785,
+      "base_vertices": 1100,
+      "raw_bytes": 4408,
+      "compressed": 610,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 32
+    },
+    {
+      "owner": 786,
+      "base_vertices": 1160,
+      "raw_bytes": 4648,
+      "compressed": 657,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 42
+    },
+    {
+      "owner": 787,
+      "base_vertices": 805,
+      "raw_bytes": 3228,
+      "compressed": 412,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 788,
+      "base_vertices": 1690,
+      "raw_bytes": 6768,
+      "compressed": 769,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 31
+    },
+    {
+      "owner": 789,
+      "base_vertices": 2200,
+      "raw_bytes": 8808,
+      "compressed": 1006,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 29
+    },
+    {
+      "owner": 790,
+      "base_vertices": 1220,
+      "raw_bytes": 4888,
+      "compressed": 509,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 791,
+      "base_vertices": 350,
+      "raw_bytes": 1408,
+      "compressed": 169,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 793,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 31,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 796,
+      "base_vertices": 360,
+      "raw_bytes": 1448,
+      "compressed": 126,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 797,
+      "base_vertices": 890,
+      "raw_bytes": 3568,
+      "compressed": 296,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 798,
+      "base_vertices": 170,
+      "raw_bytes": 688,
+      "compressed": 62,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 809,
+      "base_vertices": 1340,
+      "raw_bytes": 5368,
+      "compressed": 452,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 810,
+      "base_vertices": 490,
+      "raw_bytes": 1968,
+      "compressed": 187,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 811,
+      "base_vertices": 2960,
+      "raw_bytes": 11848,
+      "compressed": 949,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 812,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 19,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 813,
+      "base_vertices": 595,
+      "raw_bytes": 2388,
+      "compressed": 254,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 814,
+      "base_vertices": 4785,
+      "raw_bytes": 20868,
+      "compressed": 2424,
+      "dropped_faces": 10,
+      "extra_visual_vertices": 42,
+      "roofs": 1,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 815,
+      "base_vertices": 6612,
+      "raw_bytes": 26456,
+      "compressed": 3459,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 135
+    },
+    {
+      "owner": 816,
+      "base_vertices": 5621,
+      "raw_bytes": 22492,
+      "compressed": 2774,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 108
+    },
+    {
+      "owner": 817,
+      "base_vertices": 3578,
+      "raw_bytes": 14320,
+      "compressed": 1363,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 43
+    },
+    {
+      "owner": 818,
+      "base_vertices": 4287,
+      "raw_bytes": 17156,
+      "compressed": 1744,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 65
+    },
+    {
+      "owner": 819,
+      "base_vertices": 5222,
+      "raw_bytes": 20896,
+      "compressed": 2339,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 108
+    },
+    {
+      "owner": 820,
+      "base_vertices": 5344,
+      "raw_bytes": 21384,
+      "compressed": 2285,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 107
+    },
+    {
+      "owner": 821,
+      "base_vertices": 6179,
+      "raw_bytes": 24724,
+      "compressed": 2985,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 163
+    },
+    {
+      "owner": 822,
+      "base_vertices": 4580,
+      "raw_bytes": 18328,
+      "compressed": 2176,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 107
+    },
+    {
+      "owner": 823,
+      "base_vertices": 1491,
+      "raw_bytes": 5972,
+      "compressed": 668,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 20
+    },
+    {
+      "owner": 824,
+      "base_vertices": 1450,
+      "raw_bytes": 5808,
+      "compressed": 808,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 43
+    },
+    {
+      "owner": 825,
+      "base_vertices": 355,
+      "raw_bytes": 1428,
+      "compressed": 199,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 826,
+      "base_vertices": 970,
+      "raw_bytes": 3888,
+      "compressed": 446,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 19
+    },
+    {
+      "owner": 827,
+      "base_vertices": 715,
+      "raw_bytes": 2868,
+      "compressed": 218,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 828,
+      "base_vertices": 990,
+      "raw_bytes": 3968,
+      "compressed": 235,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 829,
+      "base_vertices": 1075,
+      "raw_bytes": 4308,
+      "compressed": 433,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 830,
+      "base_vertices": 740,
+      "raw_bytes": 2968,
+      "compressed": 258,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 831,
+      "base_vertices": 350,
+      "raw_bytes": 1408,
+      "compressed": 129,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 833,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 29,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 834,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 31,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 835,
+      "base_vertices": 1335,
+      "raw_bytes": 5348,
+      "compressed": 412,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 836,
+      "base_vertices": 4260,
+      "raw_bytes": 17048,
+      "compressed": 1572,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 837,
+      "base_vertices": 805,
+      "raw_bytes": 3228,
+      "compressed": 255,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 838,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 849,
+      "base_vertices": 1605,
+      "raw_bytes": 6428,
+      "compressed": 562,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 850,
+      "base_vertices": 1320,
+      "raw_bytes": 5288,
+      "compressed": 479,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 851,
+      "base_vertices": 1600,
+      "raw_bytes": 6408,
+      "compressed": 524,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 853,
+      "base_vertices": 2205,
+      "raw_bytes": 8828,
+      "compressed": 835,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 12
+    },
+    {
+      "owner": 854,
+      "base_vertices": 4050,
+      "raw_bytes": 16208,
+      "compressed": 1579,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 40
+    },
+    {
+      "owner": 855,
+      "base_vertices": 4291,
+      "raw_bytes": 18892,
+      "compressed": 1897,
+      "dropped_faces": 10,
+      "extra_visual_vertices": 42,
+      "roofs": 1,
+      "decorative_entry_faces": 29
+    },
+    {
+      "owner": 856,
+      "base_vertices": 4933,
+      "raw_bytes": 19740,
+      "compressed": 2034,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 88
+    },
+    {
+      "owner": 857,
+      "base_vertices": 5411,
+      "raw_bytes": 30252,
+      "compressed": 4812,
+      "dropped_faces": 50,
+      "extra_visual_vertices": 210,
+      "roofs": 5,
+      "decorative_entry_faces": 119
+    },
+    {
+      "owner": 858,
+      "base_vertices": 4698,
+      "raw_bytes": 18800,
+      "compressed": 1919,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 79
+    },
+    {
+      "owner": 859,
+      "base_vertices": 4248,
+      "raw_bytes": 17000,
+      "compressed": 1990,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 63
+    },
+    {
+      "owner": 860,
+      "base_vertices": 2335,
+      "raw_bytes": 9348,
+      "compressed": 934,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 41
+    },
+    {
+      "owner": 861,
+      "base_vertices": 3985,
+      "raw_bytes": 15948,
+      "compressed": 1816,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 63
+    },
+    {
+      "owner": 862,
+      "base_vertices": 3943,
+      "raw_bytes": 15780,
+      "compressed": 1590,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 76
+    },
+    {
+      "owner": 863,
+      "base_vertices": 1852,
+      "raw_bytes": 7416,
+      "compressed": 806,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 23
+    },
+    {
+      "owner": 864,
+      "base_vertices": 460,
+      "raw_bytes": 1848,
+      "compressed": 184,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 866,
+      "base_vertices": 585,
+      "raw_bytes": 2348,
+      "compressed": 198,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 867,
+      "base_vertices": 1672,
+      "raw_bytes": 6696,
+      "compressed": 353,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 868,
+      "base_vertices": 2633,
+      "raw_bytes": 10540,
+      "compressed": 869,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 869,
+      "base_vertices": 3070,
+      "raw_bytes": 12288,
+      "compressed": 895,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 870,
+      "base_vertices": 1060,
+      "raw_bytes": 4248,
+      "compressed": 321,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 871,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 873,
+      "base_vertices": 340,
+      "raw_bytes": 1368,
+      "compressed": 111,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 874,
+      "base_vertices": 1460,
+      "raw_bytes": 5848,
+      "compressed": 468,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 875,
+      "base_vertices": 2625,
+      "raw_bytes": 10508,
+      "compressed": 904,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 876,
+      "base_vertices": 5530,
+      "raw_bytes": 22128,
+      "compressed": 2071,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 877,
+      "base_vertices": 215,
+      "raw_bytes": 868,
+      "compressed": 71,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 890,
+      "base_vertices": 300,
+      "raw_bytes": 1208,
+      "compressed": 124,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 891,
+      "base_vertices": 980,
+      "raw_bytes": 3928,
+      "compressed": 354,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 892,
+      "base_vertices": 260,
+      "raw_bytes": 1048,
+      "compressed": 130,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 893,
+      "base_vertices": 5817,
+      "raw_bytes": 23276,
+      "compressed": 2630,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 68
+    },
+    {
+      "owner": 894,
+      "base_vertices": 2972,
+      "raw_bytes": 13616,
+      "compressed": 1537,
+      "dropped_faces": 10,
+      "extra_visual_vertices": 42,
+      "roofs": 1,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 895,
+      "base_vertices": 7241,
+      "raw_bytes": 34132,
+      "compressed": 4568,
+      "dropped_faces": 30,
+      "extra_visual_vertices": 126,
+      "roofs": 3,
+      "decorative_entry_faces": 107
+    },
+    {
+      "owner": 896,
+      "base_vertices": 5625,
+      "raw_bytes": 27668,
+      "compressed": 3642,
+      "dropped_faces": 30,
+      "extra_visual_vertices": 126,
+      "roofs": 3,
+      "decorative_entry_faces": 67
+    },
+    {
+      "owner": 897,
+      "base_vertices": 6150,
+      "raw_bytes": 28048,
+      "compressed": 3394,
+      "dropped_faces": 20,
+      "extra_visual_vertices": 84,
+      "roofs": 2,
+      "decorative_entry_faces": 105
+    },
+    {
+      "owner": 898,
+      "base_vertices": 3295,
+      "raw_bytes": 13188,
+      "compressed": 1453,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 76
+    },
+    {
+      "owner": 899,
+      "base_vertices": 3698,
+      "raw_bytes": 14800,
+      "compressed": 1348,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 17
+    },
+    {
+      "owner": 900,
+      "base_vertices": 2575,
+      "raw_bytes": 10308,
+      "compressed": 1135,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 901,
+      "base_vertices": 825,
+      "raw_bytes": 3308,
+      "compressed": 332,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 902,
+      "base_vertices": 1185,
+      "raw_bytes": 4748,
+      "compressed": 581,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 19
+    },
+    {
+      "owner": 903,
+      "base_vertices": 1055,
+      "raw_bytes": 4228,
+      "compressed": 510,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 904,
+      "base_vertices": 265,
+      "raw_bytes": 1068,
+      "compressed": 123,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 905,
+      "base_vertices": 220,
+      "raw_bytes": 888,
+      "compressed": 120,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 906,
+      "base_vertices": 635,
+      "raw_bytes": 2548,
+      "compressed": 220,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 907,
+      "base_vertices": 635,
+      "raw_bytes": 2548,
+      "compressed": 197,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 908,
+      "base_vertices": 3940,
+      "raw_bytes": 15768,
+      "compressed": 1467,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 12
+    },
+    {
+      "owner": 909,
+      "base_vertices": 3570,
+      "raw_bytes": 14288,
+      "compressed": 1134,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 910,
+      "base_vertices": 1935,
+      "raw_bytes": 7748,
+      "compressed": 635,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 911,
+      "base_vertices": 1870,
+      "raw_bytes": 7488,
+      "compressed": 621,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 912,
+      "base_vertices": 2740,
+      "raw_bytes": 10968,
+      "compressed": 980,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 913,
+      "base_vertices": 3405,
+      "raw_bytes": 13628,
+      "compressed": 1224,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 914,
+      "base_vertices": 1265,
+      "raw_bytes": 5068,
+      "compressed": 413,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 916,
+      "base_vertices": 2160,
+      "raw_bytes": 8648,
+      "compressed": 686,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 917,
+      "base_vertices": 90,
+      "raw_bytes": 368,
+      "compressed": 29,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 930,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 23,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 931,
+      "base_vertices": 435,
+      "raw_bytes": 1748,
+      "compressed": 194,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 933,
+      "base_vertices": 4545,
+      "raw_bytes": 18188,
+      "compressed": 2018,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 934,
+      "base_vertices": 1845,
+      "raw_bytes": 7388,
+      "compressed": 753,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 935,
+      "base_vertices": 5175,
+      "raw_bytes": 20708,
+      "compressed": 1848,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 936,
+      "base_vertices": 4652,
+      "raw_bytes": 18616,
+      "compressed": 2247,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 82
+    },
+    {
+      "owner": 937,
+      "base_vertices": 4897,
+      "raw_bytes": 19596,
+      "compressed": 2063,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 87
+    },
+    {
+      "owner": 938,
+      "base_vertices": 2820,
+      "raw_bytes": 11288,
+      "compressed": 1177,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 42
+    },
+    {
+      "owner": 939,
+      "base_vertices": 3230,
+      "raw_bytes": 12928,
+      "compressed": 1544,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 36
+    },
+    {
+      "owner": 940,
+      "base_vertices": 3225,
+      "raw_bytes": 12908,
+      "compressed": 1586,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 40
+    },
+    {
+      "owner": 941,
+      "base_vertices": 3695,
+      "raw_bytes": 14788,
+      "compressed": 1755,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 42
+    },
+    {
+      "owner": 942,
+      "base_vertices": 3595,
+      "raw_bytes": 14388,
+      "compressed": 1401,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 943,
+      "base_vertices": 895,
+      "raw_bytes": 3588,
+      "compressed": 301,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 944,
+      "base_vertices": 220,
+      "raw_bytes": 888,
+      "compressed": 116,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 945,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 23,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 947,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 36,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 948,
+      "base_vertices": 255,
+      "raw_bytes": 1028,
+      "compressed": 80,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 949,
+      "base_vertices": 1000,
+      "raw_bytes": 4008,
+      "compressed": 302,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 950,
+      "base_vertices": 710,
+      "raw_bytes": 2848,
+      "compressed": 207,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 951,
+      "base_vertices": 1530,
+      "raw_bytes": 6128,
+      "compressed": 493,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 952,
+      "base_vertices": 880,
+      "raw_bytes": 3528,
+      "compressed": 286,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 953,
+      "base_vertices": 1920,
+      "raw_bytes": 7688,
+      "compressed": 694,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 954,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 31,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 955,
+      "base_vertices": 410,
+      "raw_bytes": 1648,
+      "compressed": 150,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 956,
+      "base_vertices": 350,
+      "raw_bytes": 1408,
+      "compressed": 135,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 957,
+      "base_vertices": 130,
+      "raw_bytes": 528,
+      "compressed": 65,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 970,
+      "base_vertices": 833,
+      "raw_bytes": 3340,
+      "compressed": 287,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 973,
+      "base_vertices": 2999,
+      "raw_bytes": 12004,
+      "compressed": 1240,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 30
+    },
+    {
+      "owner": 974,
+      "base_vertices": 5278,
+      "raw_bytes": 21120,
+      "compressed": 2259,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 50
+    },
+    {
+      "owner": 975,
+      "base_vertices": 5374,
+      "raw_bytes": 21504,
+      "compressed": 2115,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 73
+    },
+    {
+      "owner": 976,
+      "base_vertices": 5238,
+      "raw_bytes": 20960,
+      "compressed": 2172,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 89
+    },
+    {
+      "owner": 977,
+      "base_vertices": 4036,
+      "raw_bytes": 16152,
+      "compressed": 1836,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 44
+    },
+    {
+      "owner": 978,
+      "base_vertices": 3907,
+      "raw_bytes": 15636,
+      "compressed": 1913,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 61
+    },
+    {
+      "owner": 979,
+      "base_vertices": 3000,
+      "raw_bytes": 13728,
+      "compressed": 2045,
+      "dropped_faces": 10,
+      "extra_visual_vertices": 42,
+      "roofs": 1,
+      "decorative_entry_faces": 74
+    },
+    {
+      "owner": 980,
+      "base_vertices": 3099,
+      "raw_bytes": 12404,
+      "compressed": 1541,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 43
+    },
+    {
+      "owner": 981,
+      "base_vertices": 6410,
+      "raw_bytes": 25648,
+      "compressed": 3168,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 97
+    },
+    {
+      "owner": 982,
+      "base_vertices": 1610,
+      "raw_bytes": 6448,
+      "compressed": 649,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 22
+    },
+    {
+      "owner": 983,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 984,
+      "base_vertices": 825,
+      "raw_bytes": 3308,
+      "compressed": 365,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 985,
+      "base_vertices": 120,
+      "raw_bytes": 488,
+      "compressed": 81,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 988,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 31,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 990,
+      "base_vertices": 110,
+      "raw_bytes": 448,
+      "compressed": 35,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 991,
+      "base_vertices": 130,
+      "raw_bytes": 528,
+      "compressed": 47,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 993,
+      "base_vertices": 170,
+      "raw_bytes": 688,
+      "compressed": 67,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 994,
+      "base_vertices": 995,
+      "raw_bytes": 3988,
+      "compressed": 329,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 995,
+      "base_vertices": 280,
+      "raw_bytes": 1128,
+      "compressed": 110,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 997,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1011,
+      "base_vertices": 95,
+      "raw_bytes": 388,
+      "compressed": 38,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1013,
+      "base_vertices": 1255,
+      "raw_bytes": 5028,
+      "compressed": 572,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 27
+    },
+    {
+      "owner": 1014,
+      "base_vertices": 3277,
+      "raw_bytes": 13116,
+      "compressed": 1450,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 46
+    },
+    {
+      "owner": 1015,
+      "base_vertices": 5444,
+      "raw_bytes": 21784,
+      "compressed": 2101,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 51
+    },
+    {
+      "owner": 1016,
+      "base_vertices": 2930,
+      "raw_bytes": 11728,
+      "compressed": 1285,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 42
+    },
+    {
+      "owner": 1017,
+      "base_vertices": 4319,
+      "raw_bytes": 17284,
+      "compressed": 1996,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 68
+    },
+    {
+      "owner": 1018,
+      "base_vertices": 3584,
+      "raw_bytes": 16064,
+      "compressed": 2219,
+      "dropped_faces": 10,
+      "extra_visual_vertices": 42,
+      "roofs": 1,
+      "decorative_entry_faces": 39
+    },
+    {
+      "owner": 1019,
+      "base_vertices": 2600,
+      "raw_bytes": 10408,
+      "compressed": 1388,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 53
+    },
+    {
+      "owner": 1020,
+      "base_vertices": 355,
+      "raw_bytes": 1428,
+      "compressed": 175,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 1021,
+      "base_vertices": 3210,
+      "raw_bytes": 12848,
+      "compressed": 1513,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 58
+    },
+    {
+      "owner": 1022,
+      "base_vertices": 1130,
+      "raw_bytes": 4528,
+      "compressed": 482,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 18
+    },
+    {
+      "owner": 1023,
+      "base_vertices": 939,
+      "raw_bytes": 3764,
+      "compressed": 369,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 1024,
+      "base_vertices": 1205,
+      "raw_bytes": 4828,
+      "compressed": 516,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 1025,
+      "base_vertices": 180,
+      "raw_bytes": 728,
+      "compressed": 78,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1051,
+      "base_vertices": 405,
+      "raw_bytes": 1628,
+      "compressed": 140,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1052,
+      "base_vertices": 95,
+      "raw_bytes": 388,
+      "compressed": 18,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1053,
+      "base_vertices": 325,
+      "raw_bytes": 1308,
+      "compressed": 94,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1054,
+      "base_vertices": 65,
+      "raw_bytes": 268,
+      "compressed": 32,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1055,
+      "base_vertices": 204,
+      "raw_bytes": 824,
+      "compressed": 66,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1056,
+      "base_vertices": 1415,
+      "raw_bytes": 5668,
+      "compressed": 594,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 17
+    },
+    {
+      "owner": 1057,
+      "base_vertices": 2405,
+      "raw_bytes": 9628,
+      "compressed": 1079,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 39
+    },
+    {
+      "owner": 1058,
+      "base_vertices": 2855,
+      "raw_bytes": 11428,
+      "compressed": 1181,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 42
+    },
+    {
+      "owner": 1059,
+      "base_vertices": 2575,
+      "raw_bytes": 10308,
+      "compressed": 1051,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 36
+    },
+    {
+      "owner": 1060,
+      "base_vertices": 480,
+      "raw_bytes": 1928,
+      "compressed": 150,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 1061,
+      "base_vertices": 1617,
+      "raw_bytes": 6476,
+      "compressed": 690,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 23
+    },
+    {
+      "owner": 1062,
+      "base_vertices": 2670,
+      "raw_bytes": 10688,
+      "compressed": 1108,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 18
+    },
+    {
+      "owner": 1063,
+      "base_vertices": 3620,
+      "raw_bytes": 14488,
+      "compressed": 1208,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 1064,
+      "base_vertices": 4610,
+      "raw_bytes": 18448,
+      "compressed": 2161,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 38
+    },
+    {
+      "owner": 1065,
+      "base_vertices": 2535,
+      "raw_bytes": 10148,
+      "compressed": 1010,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 1066,
+      "base_vertices": 535,
+      "raw_bytes": 2148,
+      "compressed": 230,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 1091,
+      "base_vertices": 50,
+      "raw_bytes": 208,
+      "compressed": 17,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1092,
+      "base_vertices": 170,
+      "raw_bytes": 688,
+      "compressed": 48,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1096,
+      "base_vertices": 30,
+      "raw_bytes": 128,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1097,
+      "base_vertices": 1500,
+      "raw_bytes": 6008,
+      "compressed": 712,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 30
+    },
+    {
+      "owner": 1098,
+      "base_vertices": 350,
+      "raw_bytes": 1408,
+      "compressed": 136,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 1099,
+      "base_vertices": 945,
+      "raw_bytes": 3788,
+      "compressed": 327,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 1100,
+      "base_vertices": 700,
+      "raw_bytes": 2808,
+      "compressed": 217,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 1101,
+      "base_vertices": 220,
+      "raw_bytes": 888,
+      "compressed": 59,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1102,
+      "base_vertices": 2015,
+      "raw_bytes": 8068,
+      "compressed": 1020,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 1103,
+      "base_vertices": 1840,
+      "raw_bytes": 7368,
+      "compressed": 930,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 51
+    },
+    {
+      "owner": 1104,
+      "base_vertices": 895,
+      "raw_bytes": 3588,
+      "compressed": 293,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 1105,
+      "base_vertices": 2304,
+      "raw_bytes": 9224,
+      "compressed": 844,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1106,
+      "base_vertices": 780,
+      "raw_bytes": 3128,
+      "compressed": 334,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 1131,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 24,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1132,
+      "base_vertices": 119,
+      "raw_bytes": 484,
+      "compressed": 81,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 1133,
+      "base_vertices": 290,
+      "raw_bytes": 1168,
+      "compressed": 102,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1139,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1140,
+      "base_vertices": 775,
+      "raw_bytes": 3108,
+      "compressed": 438,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 19
+    },
+    {
+      "owner": 1141,
+      "base_vertices": 810,
+      "raw_bytes": 3248,
+      "compressed": 428,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 1142,
+      "base_vertices": 1250,
+      "raw_bytes": 5008,
+      "compressed": 684,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 47
+    },
+    {
+      "owner": 1143,
+      "base_vertices": 320,
+      "raw_bytes": 1288,
+      "compressed": 175,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 1145,
+      "base_vertices": 770,
+      "raw_bytes": 3088,
+      "compressed": 368,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 10
+    },
+    {
+      "owner": 1146,
+      "base_vertices": 1760,
+      "raw_bytes": 7048,
+      "compressed": 973,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 1179,
+      "base_vertices": 30,
+      "raw_bytes": 128,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1180,
+      "base_vertices": 430,
+      "raw_bytes": 1728,
+      "compressed": 219,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 1181,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1185,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 26,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1186,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 23,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1215,
+      "base_vertices": 265,
+      "raw_bytes": 1068,
+      "compressed": 187,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 1216,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 20,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1219,
+      "base_vertices": 280,
+      "raw_bytes": 1128,
+      "compressed": 119,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 1220,
+      "base_vertices": 840,
+      "raw_bytes": 3368,
+      "compressed": 412,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 18
+    },
+    {
+      "owner": 1221,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1255,
+      "base_vertices": 700,
+      "raw_bytes": 2808,
+      "compressed": 396,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 16
+    },
+    {
+      "owner": 1256,
+      "base_vertices": 965,
+      "raw_bytes": 3868,
+      "compressed": 555,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 29
+    },
+    {
+      "owner": 1261,
+      "base_vertices": 265,
+      "raw_bytes": 1068,
+      "compressed": 115,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 1295,
+      "base_vertices": 140,
+      "raw_bytes": 568,
+      "compressed": 94,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 1296,
+      "base_vertices": 405,
+      "raw_bytes": 1628,
+      "compressed": 239,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 14
+    },
+    {
+      "owner": 1298,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1299,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1300,
+      "base_vertices": 720,
+      "raw_bytes": 2888,
+      "compressed": 141,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 4
+    },
+    {
+      "owner": 1301,
+      "base_vertices": 2765,
+      "raw_bytes": 11068,
+      "compressed": 1165,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 39
+    },
+    {
+      "owner": 1302,
+      "base_vertices": 2115,
+      "raw_bytes": 8468,
+      "compressed": 781,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 1303,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 55,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1338,
+      "base_vertices": 140,
+      "raw_bytes": 568,
+      "compressed": 58,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1339,
+      "base_vertices": 460,
+      "raw_bytes": 1848,
+      "compressed": 152,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 1340,
+      "base_vertices": 1315,
+      "raw_bytes": 5268,
+      "compressed": 362,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 12
+    },
+    {
+      "owner": 1341,
+      "base_vertices": 1655,
+      "raw_bytes": 6628,
+      "compressed": 561,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 9
+    },
+    {
+      "owner": 1342,
+      "base_vertices": 2840,
+      "raw_bytes": 11368,
+      "compressed": 1082,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 21
+    },
+    {
+      "owner": 1343,
+      "base_vertices": 1820,
+      "raw_bytes": 7288,
+      "compressed": 734,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 24
+    },
+    {
+      "owner": 1344,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1345,
+      "base_vertices": 80,
+      "raw_bytes": 328,
+      "compressed": 25,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1346,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1377,
+      "base_vertices": 780,
+      "raw_bytes": 3128,
+      "compressed": 293,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1378,
+      "base_vertices": 540,
+      "raw_bytes": 2168,
+      "compressed": 169,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1379,
+      "base_vertices": 3625,
+      "raw_bytes": 14508,
+      "compressed": 1245,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 28
+    },
+    {
+      "owner": 1380,
+      "base_vertices": 1255,
+      "raw_bytes": 5028,
+      "compressed": 411,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 1381,
+      "base_vertices": 4020,
+      "raw_bytes": 16088,
+      "compressed": 1582,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 47
+    },
+    {
+      "owner": 1382,
+      "base_vertices": 4904,
+      "raw_bytes": 19624,
+      "compressed": 1886,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 49
+    },
+    {
+      "owner": 1383,
+      "base_vertices": 5080,
+      "raw_bytes": 20328,
+      "compressed": 2052,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 46
+    },
+    {
+      "owner": 1384,
+      "base_vertices": 2465,
+      "raw_bytes": 9868,
+      "compressed": 1148,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 53
+    },
+    {
+      "owner": 1385,
+      "base_vertices": 725,
+      "raw_bytes": 2908,
+      "compressed": 349,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 1386,
+      "base_vertices": 1425,
+      "raw_bytes": 5708,
+      "compressed": 606,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1387,
+      "base_vertices": 170,
+      "raw_bytes": 688,
+      "compressed": 64,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1417,
+      "base_vertices": 180,
+      "raw_bytes": 728,
+      "compressed": 98,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1418,
+      "base_vertices": 785,
+      "raw_bytes": 3148,
+      "compressed": 223,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1419,
+      "base_vertices": 1610,
+      "raw_bytes": 6448,
+      "compressed": 546,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 3
+    },
+    {
+      "owner": 1420,
+      "base_vertices": 120,
+      "raw_bytes": 488,
+      "compressed": 39,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1421,
+      "base_vertices": 20,
+      "raw_bytes": 88,
+      "compressed": 16,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1422,
+      "base_vertices": 840,
+      "raw_bytes": 3368,
+      "compressed": 294,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 1423,
+      "base_vertices": 390,
+      "raw_bytes": 1568,
+      "compressed": 160,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 5
+    },
+    {
+      "owner": 1424,
+      "base_vertices": 765,
+      "raw_bytes": 3068,
+      "compressed": 268,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 1425,
+      "base_vertices": 2285,
+      "raw_bytes": 9148,
+      "compressed": 1045,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 43
+    },
+    {
+      "owner": 1426,
+      "base_vertices": 1050,
+      "raw_bytes": 4208,
+      "compressed": 379,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 1427,
+      "base_vertices": 1162,
+      "raw_bytes": 4656,
+      "compressed": 446,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 1457,
+      "base_vertices": 280,
+      "raw_bytes": 1128,
+      "compressed": 112,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1458,
+      "base_vertices": 70,
+      "raw_bytes": 288,
+      "compressed": 27,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1459,
+      "base_vertices": 2680,
+      "raw_bytes": 10728,
+      "compressed": 1037,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 15
+    },
+    {
+      "owner": 1460,
+      "base_vertices": 2460,
+      "raw_bytes": 9848,
+      "compressed": 888,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1461,
+      "base_vertices": 60,
+      "raw_bytes": 248,
+      "compressed": 29,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1465,
+      "base_vertices": 355,
+      "raw_bytes": 1428,
+      "compressed": 106,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1466,
+      "base_vertices": 130,
+      "raw_bytes": 528,
+      "compressed": 58,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1467,
+      "base_vertices": 640,
+      "raw_bytes": 2568,
+      "compressed": 201,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1468,
+      "base_vertices": 40,
+      "raw_bytes": 168,
+      "compressed": 21,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1498,
+      "base_vertices": 475,
+      "raw_bytes": 1908,
+      "compressed": 207,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 6
+    },
+    {
+      "owner": 1499,
+      "base_vertices": 2700,
+      "raw_bytes": 10808,
+      "compressed": 999,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 8
+    },
+    {
+      "owner": 1500,
+      "base_vertices": 1460,
+      "raw_bytes": 5848,
+      "compressed": 531,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1589,
+      "base_vertices": 840,
+      "raw_bytes": 3368,
+      "compressed": 278,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1590,
+      "base_vertices": 1630,
+      "raw_bytes": 6528,
+      "compressed": 636,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 12
+    },
+    {
+      "owner": 1591,
+      "base_vertices": 1420,
+      "raw_bytes": 5688,
+      "compressed": 549,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 11
+    },
+    {
+      "owner": 1592,
+      "base_vertices": 1070,
+      "raw_bytes": 4288,
+      "compressed": 341,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1627,
+      "base_vertices": 1090,
+      "raw_bytes": 4368,
+      "compressed": 283,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1628,
+      "base_vertices": 1335,
+      "raw_bytes": 5348,
+      "compressed": 451,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 1629,
+      "base_vertices": 4190,
+      "raw_bytes": 16768,
+      "compressed": 1373,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 1630,
+      "base_vertices": 2495,
+      "raw_bytes": 9988,
+      "compressed": 765,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 1
+    },
+    {
+      "owner": 1631,
+      "base_vertices": 1500,
+      "raw_bytes": 6008,
+      "compressed": 433,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1632,
+      "base_vertices": 930,
+      "raw_bytes": 3728,
+      "compressed": 321,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 1667,
+      "base_vertices": 290,
+      "raw_bytes": 1168,
+      "compressed": 97,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 2
+    },
+    {
+      "owner": 1668,
+      "base_vertices": 1860,
+      "raw_bytes": 7448,
+      "compressed": 565,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 7
+    },
+    {
+      "owner": 1669,
+      "base_vertices": 1580,
+      "raw_bytes": 6328,
+      "compressed": 518,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1670,
+      "base_vertices": 1300,
+      "raw_bytes": 5208,
+      "compressed": 415,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1671,
+      "base_vertices": 630,
+      "raw_bytes": 2528,
+      "compressed": 188,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1672,
+      "base_vertices": 100,
+      "raw_bytes": 408,
+      "compressed": 53,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    },
+    {
+      "owner": 1709,
+      "base_vertices": 220,
+      "raw_bytes": 888,
+      "compressed": 59,
+      "dropped_faces": 0,
+      "extra_visual_vertices": 0,
+      "roofs": 0,
+      "decorative_entry_faces": 0
+    }
+  ]
+}

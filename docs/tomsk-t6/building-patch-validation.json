@@ -1,0 +1,5342 @@
+{
+  "baseline_pack_sha256": "30031022a51e2f35b807cd8592b12452f97f6b2fe53acce10c25f0c3aed242c9",
+  "new_pack_sha256": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+  "correction_manifest_sha256": "24ebcf253d5d3a930f24e9e055e8425e0950807db82b471292ba12bf6a305b27",
+  "actions": {
+    "open_roof_surface_only": 57,
+    "quarantine_above_ground": 26,
+    "split_spans_unresolved": 4,
+    "remove_documented_demolished_span": 1
+  },
+  "owner_sectors": 626,
+  "affected_owner_count": 52,
+  "unchanged_payload_count": 574,
+  "triangles": 552773,
+  "vertices": 1040495,
+  "refs": 2026,
+  "changed_owners": [
+    {
+      "owner": "13-09",
+      "before_triangles": 1128,
+      "after_triangles": 1104
+    },
+    {
+      "owner": "18-09",
+      "before_triangles": 1919,
+      "after_triangles": 1911
+    },
+    {
+      "owner": "13-10",
+      "before_triangles": 1635,
+      "after_triangles": 1627
+    },
+    {
+      "owner": "20-10",
+      "before_triangles": 1195,
+      "after_triangles": 1185
+    },
+    {
+      "owner": "13-11",
+      "before_triangles": 1439,
+      "after_triangles": 1423
+    },
+    {
+      "owner": "18-11",
+      "before_triangles": 1202,
+      "after_triangles": 1194
+    },
+    {
+      "owner": "18-12",
+      "before_triangles": 1692,
+      "after_triangles": 1680
+    },
+    {
+      "owner": "19-12",
+      "before_triangles": 1669,
+      "after_triangles": 1619
+    },
+    {
+      "owner": "23-12",
+      "before_triangles": 939,
+      "after_triangles": 919
+    },
+    {
+      "owner": "19-13",
+      "before_triangles": 2821,
+      "after_triangles": 2657
+    },
+    {
+      "owner": "28-13",
+      "before_triangles": 10,
+      "after_triangles": 2
+    },
+    {
+      "owner": "17-14",
+      "before_triangles": 2101,
+      "after_triangles": 2093
+    },
+    {
+      "owner": "19-14",
+      "before_triangles": 2609,
+      "after_triangles": 2601
+    },
+    {
+      "owner": "16-15",
+      "before_triangles": 2437,
+      "after_triangles": 2421
+    },
+    {
+      "owner": "18-15",
+      "before_triangles": 1030,
+      "after_triangles": 1028
+    },
+    {
+      "owner": "19-15",
+      "before_triangles": 1071,
+      "after_triangles": 1070
+    },
+    {
+      "owner": "16-16",
+      "before_triangles": 2166,
+      "after_triangles": 2050
+    },
+    {
+      "owner": "18-16",
+      "before_triangles": 1559,
+      "after_triangles": 1547
+    },
+    {
+      "owner": "26-16",
+      "before_triangles": 131,
+      "after_triangles": 103
+    },
+    {
+      "owner": "25-18",
+      "before_triangles": 1623,
+      "after_triangles": 1615
+    },
+    {
+      "owner": "16-19",
+      "before_triangles": 2048,
+      "after_triangles": 2032
+    },
+    {
+      "owner": "18-19",
+      "before_triangles": 2067,
+      "after_triangles": 2051
+    },
+    {
+      "owner": "21-19",
+      "before_triangles": 2739,
+      "after_triangles": 2707
+    },
+    {
+      "owner": "18-20",
+      "before_triangles": 2461,
+      "after_triangles": 2397
+    },
+    {
+      "owner": "20-20",
+      "before_triangles": 3057,
+      "after_triangles": 3002
+    },
+    {
+      "owner": "21-20",
+      "before_triangles": 3345,
+      "after_triangles": 3327
+    },
+    {
+      "owner": "22-20",
+      "before_triangles": 2507,
+      "after_triangles": 2488
+    },
+    {
+      "owner": "23-20",
+      "before_triangles": 817,
+      "after_triangles": 805
+    },
+    {
+      "owner": "15-21",
+      "before_triangles": 2397,
+      "after_triangles": 2387
+    },
+    {
+      "owner": "16-21",
+      "before_triangles": 2738,
+      "after_triangles": 2725
+    },
+    {
+      "owner": "22-21",
+      "before_triangles": 2291,
+      "after_triangles": 2230
+    },
+    {
+      "owner": "23-21",
+      "before_triangles": 1044,
+      "after_triangles": 998
+    },
+    {
+      "owner": "15-22",
+      "before_triangles": 4126,
+      "after_triangles": 4094
+    },
+    {
+      "owner": "16-22",
+      "before_triangles": 3213,
+      "after_triangles": 3173
+    },
+    {
+      "owner": "17-22",
+      "before_triangles": 3378,
+      "after_triangles": 3370
+    },
+    {
+      "owner": "15-23",
+      "before_triangles": 2931,
+      "after_triangles": 2923
+    },
+    {
+      "owner": "16-23",
+      "before_triangles": 2510,
+      "after_triangles": 2494
+    },
+    {
+      "owner": "17-23",
+      "before_triangles": 2747,
+      "after_triangles": 2719
+    },
+    {
+      "owner": "13-24",
+      "before_triangles": 1618,
+      "after_triangles": 1605
+    },
+    {
+      "owner": "14-24",
+      "before_triangles": 2911,
+      "after_triangles": 2888
+    },
+    {
+      "owner": "15-24",
+      "before_triangles": 3007,
+      "after_triangles": 2960
+    },
+    {
+      "owner": "17-24",
+      "before_triangles": 2331,
+      "after_triangles": 2284
+    },
+    {
+      "owner": "19-24",
+      "before_triangles": 1644,
+      "after_triangles": 1634
+    },
+    {
+      "owner": "20-24",
+      "before_triangles": 1613,
+      "after_triangles": 1605
+    },
+    {
+      "owner": "14-25",
+      "before_triangles": 1828,
+      "after_triangles": 1818
+    },
+    {
+      "owner": "15-25",
+      "before_triangles": 3028,
+      "after_triangles": 3020
+    },
+    {
+      "owner": "16-25",
+      "before_triangles": 1618,
+      "after_triangles": 1608
+    },
+    {
+      "owner": "23-25",
+      "before_triangles": 495,
+      "after_triangles": 487
+    },
+    {
+      "owner": "15-26",
+      "before_triangles": 120,
+      "after_triangles": 112
+    },
+    {
+      "owner": "21-26",
+      "before_triangles": 900,
+      "after_triangles": 892
+    },
+    {
+      "owner": "24-26",
+      "before_triangles": 2352,
+      "after_triangles": 2344
+    },
+    {
+      "owner": "12-28",
+      "before_triangles": 69,
+      "after_triangles": 61
+    }
+  ],
+  "corrections": [
+    {
+      "osm_id": "w136178658",
+      "owner": "12-28",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 248.7577080457481,
+      "new_plan_sum_m2": 248.7577080457481
+    },
+    {
+      "osm_id": "w118671073",
+      "owner": "13-09",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 312.4047531364073,
+      "new_plan_sum_m2": 312.4047531364073
+    },
+    {
+      "osm_id": "w388381054",
+      "owner": "13-09",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 382.4789505013472,
+      "new_plan_sum_m2": 382.4789505013472
+    },
+    {
+      "osm_id": "w667496770",
+      "owner": "13-10",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 8.768055307849625,
+      "new_plan_sum_m2": 8.768055307849625
+    },
+    {
+      "osm_id": "w388400831",
+      "owner": "13-11",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 89.71226799344409,
+      "new_plan_sum_m2": 89.71226799344409
+    },
+    {
+      "osm_id": "w151072811",
+      "owner": "13-24",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 374.9652579873499,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w153169365",
+      "owner": "14-24",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 161.24372072980213,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w144997756",
+      "owner": "14-24",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 774.171121500309,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w156185923",
+      "owner": "14-25",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 575.3279098957454,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w792805630",
+      "owner": "15-21",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 39.05313410605054,
+      "new_plan_sum_m2": 39.05313410605054
+    },
+    {
+      "osm_id": "w1012349067",
+      "owner": "15-22",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 56.62280031114871,
+      "new_plan_sum_m2": 56.62280031114871
+    },
+    {
+      "osm_id": "w984158856",
+      "owner": "15-22",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 72.32445202095074,
+      "new_plan_sum_m2": 72.32445202095074
+    },
+    {
+      "osm_id": "w984158862",
+      "owner": "15-23",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.497687692500925,
+      "new_plan_sum_m2": 17.497687692500925
+    },
+    {
+      "osm_id": "w125748438",
+      "owner": "15-24",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 12.841524588701347,
+      "new_plan_sum_m2": 12.841524588701347
+    },
+    {
+      "osm_id": "w155610985",
+      "owner": "15-24",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 211.8119378102488,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w152978438",
+      "owner": "15-24",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 404.4644233594514,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w155610986",
+      "owner": "15-24",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 557.6695881825032,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w1026017453",
+      "owner": "15-25",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 26.289121053652046,
+      "new_plan_sum_m2": 26.289121053652046
+    },
+    {
+      "osm_id": "w79534028",
+      "owner": "15-26",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 197.89168330580094,
+      "new_plan_sum_m2": 197.89168330580094
+    },
+    {
+      "osm_id": "w107869076",
+      "owner": "16-15",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 136.71263176779877,
+      "new_plan_sum_m2": 136.71263176779877
+    },
+    {
+      "osm_id": "w626540959",
+      "owner": "16-16",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 48.186717592750185,
+      "new_plan_sum_m2": 48.186717592750185
+    },
+    {
+      "osm_id": "w626540957",
+      "owner": "16-16",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 192.14167500290066,
+      "new_plan_sum_m2": 192.14167500290066
+    },
+    {
+      "osm_id": "w626540953",
+      "owner": "16-16",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 206.19270052464708,
+      "new_plan_sum_m2": 206.19270052464708
+    },
+    {
+      "osm_id": "w109227208",
+      "owner": "16-19",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 248.56241502494933,
+      "new_plan_sum_m2": 248.56241502494933
+    },
+    {
+      "osm_id": "w157063795",
+      "owner": "16-21",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 279.22449372324894,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w1338778337",
+      "owner": "16-22",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 25.16208140009964,
+      "new_plan_sum_m2": 25.16208140009964
+    },
+    {
+      "osm_id": "w982167311",
+      "owner": "16-23",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.497743143050165,
+      "new_plan_sum_m2": 17.497743143050165
+    },
+    {
+      "osm_id": "w982167312",
+      "owner": "16-23",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.53753351050047,
+      "new_plan_sum_m2": 17.53753351050047
+    },
+    {
+      "osm_id": "w169620587",
+      "owner": "16-25",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 50.48589651550152,
+      "new_plan_sum_m2": 50.48589651550152
+    },
+    {
+      "osm_id": "w998146537",
+      "owner": "17-14",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 16.13525811835003,
+      "new_plan_sum_m2": 16.13525811835003
+    },
+    {
+      "osm_id": "w1024206417",
+      "owner": "17-22",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 61.29594745790083,
+      "new_plan_sum_m2": 61.29594745790083
+    },
+    {
+      "osm_id": "w982167309",
+      "owner": "17-23",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.497751285200252,
+      "new_plan_sum_m2": 17.497751285200252
+    },
+    {
+      "osm_id": "w982167310",
+      "owner": "17-23",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.507592446800185,
+      "new_plan_sum_m2": 17.507592446800185
+    },
+    {
+      "osm_id": "w1027293431",
+      "owner": "17-23",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 87.23631529749889,
+      "new_plan_sum_m2": 87.23631529749889
+    },
+    {
+      "osm_id": "w799282542",
+      "owner": "17-24",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 49.324183022950876,
+      "new_plan_sum_m2": 49.324183022950876
+    },
+    {
+      "osm_id": "w798267399",
+      "owner": "17-24",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 171.8380831917977,
+      "new_plan_sum_m2": 171.8380831917977
+    },
+    {
+      "osm_id": "w799104173",
+      "owner": "17-24",
+      "action": "open_roof_surface_only",
+      "original_prisms": 2,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 574.3244279924497,
+      "new_plan_sum_m2": 396.13776714679966
+    },
+    {
+      "osm_id": "w342073297",
+      "owner": "18-09",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 1.8931016177495694,
+      "new_plan_sum_m2": 1.8931016177495694
+    },
+    {
+      "osm_id": "w1017506164",
+      "owner": "18-11",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 42.979872390499764,
+      "new_plan_sum_m2": 42.979872390499764
+    },
+    {
+      "osm_id": "w541921014",
+      "owner": "18-12",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 238.47025985400688,
+      "new_plan_sum_m2": 238.47025985400688
+    },
+    {
+      "osm_id": "w140003157",
+      "owner": "18-12",
+      "action": "split_spans_unresolved",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 2,
+      "original_plan_sum_m2": 502.8901504948018,
+      "new_plan_sum_m2": 218.38469402975136
+    },
+    {
+      "osm_id": "w1006950298",
+      "owner": "18-15",
+      "action": "split_spans_unresolved",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 2,
+      "original_plan_sum_m2": 512.5682805410479,
+      "new_plan_sum_m2": 237.2734781639987
+    },
+    {
+      "osm_id": "w136163069",
+      "owner": "18-16",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 239.07446362180156,
+      "new_plan_sum_m2": 239.07446362180156
+    },
+    {
+      "osm_id": "w164025937",
+      "owner": "18-19",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 2516.7210603574017,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w1214293028",
+      "owner": "18-20",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 25.690733307850287,
+      "new_plan_sum_m2": 25.690733307850287
+    },
+    {
+      "osm_id": "w1214293027",
+      "owner": "18-20",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 39.910727047799924,
+      "new_plan_sum_m2": 39.910727047799924
+    },
+    {
+      "osm_id": "w163958035",
+      "owner": "18-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 455.46373078450017,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w163961739",
+      "owner": "18-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 952.1880336016995,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w163149880",
+      "owner": "18-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 963.9535917251021,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w164926739",
+      "owner": "18-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 1085.3237296193017,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w229369714",
+      "owner": "19-12",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 281.0253613156539,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w229369716",
+      "owner": "19-12",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 356.41909977429054,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w229362126",
+      "owner": "19-12",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 453.6495754636029,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w227755319",
+      "owner": "19-12",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 786.3064922724966,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w227755318",
+      "owner": "19-12",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 905.5006740129908,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w229369718",
+      "owner": "19-13",
+      "action": "quarantine_above_ground",
+      "original_prisms": 5,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 7433.732641066907,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w678577128",
+      "owner": "19-14",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 214.92130133254682,
+      "new_plan_sum_m2": 214.92130133254682
+    },
+    {
+      "osm_id": "w1006950299",
+      "owner": "19-15",
+      "action": "split_spans_unresolved",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 2,
+      "original_plan_sum_m2": 475.8179743235485,
+      "new_plan_sum_m2": 229.48773484794907
+    },
+    {
+      "osm_id": "w1006948311",
+      "owner": "19-15",
+      "action": "remove_documented_demolished_span",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 2,
+      "original_plan_sum_m2": 581.8539198095585,
+      "new_plan_sum_m2": 232.46562222345688
+    },
+    {
+      "osm_id": "w1210075274",
+      "owner": "19-24",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 1103.3560323834022,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w375486133",
+      "owner": "20-10",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 27.83979073939853,
+      "new_plan_sum_m2": 27.83979073939853
+    },
+    {
+      "osm_id": "w1211623600",
+      "owner": "20-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 339.53550822479906,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w1204684602",
+      "owner": "20-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 1033.1370684455019,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w1204684597",
+      "owner": "20-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 1108.650378609101,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w1211164870",
+      "owner": "20-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 1381.2753773056518,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w375917544",
+      "owner": "20-24",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 326.05593422930167,
+      "new_plan_sum_m2": 326.05593422930167
+    },
+    {
+      "osm_id": "w1016236043",
+      "owner": "21-19",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.54449911639992,
+      "new_plan_sum_m2": 17.54449911639992
+    },
+    {
+      "osm_id": "w1016236014",
+      "owner": "21-19",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.55118191219985,
+      "new_plan_sum_m2": 17.55118191219985
+    },
+    {
+      "osm_id": "w1016236042",
+      "owner": "21-19",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 17.551217877399758,
+      "new_plan_sum_m2": 17.551217877399758
+    },
+    {
+      "osm_id": "w1016236013",
+      "owner": "21-19",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 24.98333612400007,
+      "new_plan_sum_m2": 24.98333612400007
+    },
+    {
+      "osm_id": "r17458828",
+      "owner": "21-20",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 30.841108755000125,
+      "new_plan_sum_m2": 30.841108755000125
+    },
+    {
+      "osm_id": "r17453787",
+      "owner": "21-20",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 60.50368836520003,
+      "new_plan_sum_m2": 60.50368836520003
+    },
+    {
+      "osm_id": "w850004274",
+      "owner": "21-26",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 16.08571515705094,
+      "new_plan_sum_m2": 16.08571515705094
+    },
+    {
+      "osm_id": "w375104497",
+      "owner": "22-20",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 1321.5656272720587,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "r16419396",
+      "owner": "22-21",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 54.90628343709989,
+      "new_plan_sum_m2": 54.90628343709989
+    },
+    {
+      "osm_id": "r16419400",
+      "owner": "22-21",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 60.056466365699805,
+      "new_plan_sum_m2": 60.056466365699805
+    },
+    {
+      "osm_id": "w129346065",
+      "owner": "22-21",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 164.6678736175493,
+      "new_plan_sum_m2": 164.6678736175493
+    },
+    {
+      "osm_id": "w1215786706",
+      "owner": "22-21",
+      "action": "split_spans_unresolved",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 2,
+      "original_plan_sum_m2": 272.4303930977533,
+      "new_plan_sum_m2": 123.55811725355048
+    },
+    {
+      "osm_id": "w164348762",
+      "owner": "22-21",
+      "action": "quarantine_above_ground",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 0,
+      "original_plan_sum_m2": 350.9387665528002,
+      "new_plan_sum_m2": 0
+    },
+    {
+      "osm_id": "w1319257783",
+      "owner": "23-12",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 94.37734285825007,
+      "new_plan_sum_m2": 94.37734285825007
+    },
+    {
+      "osm_id": "w125874458",
+      "owner": "23-20",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 151.2336565144493,
+      "new_plan_sum_m2": 151.2336565144493
+    },
+    {
+      "osm_id": "w209431535",
+      "owner": "23-21",
+      "action": "open_roof_surface_only",
+      "original_prisms": 2,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 426.69722270079836,
+      "new_plan_sum_m2": 210.8689752619991
+    },
+    {
+      "osm_id": "w1009548692",
+      "owner": "23-21",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 392.3969921780008,
+      "new_plan_sum_m2": 392.3969921780008
+    },
+    {
+      "osm_id": "w122731974",
+      "owner": "23-25",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 93.71784213689872,
+      "new_plan_sum_m2": 93.71784213689872
+    },
+    {
+      "osm_id": "w462570484",
+      "owner": "24-26",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 31.10196533169797,
+      "new_plan_sum_m2": 31.10196533169797
+    },
+    {
+      "osm_id": "w166604072",
+      "owner": "25-18",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 165.9850743783498,
+      "new_plan_sum_m2": 165.9850743783498
+    },
+    {
+      "osm_id": "w321940875",
+      "owner": "26-16",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 1040.63006138201,
+      "new_plan_sum_m2": 1040.63006138201
+    },
+    {
+      "osm_id": "w1219018095",
+      "owner": "28-13",
+      "action": "open_roof_surface_only",
+      "original_prisms": 1,
+      "new_surfaces_or_prisms": 1,
+      "original_plan_sum_m2": 480.8800549589875,
+      "new_plan_sum_m2": 480.8800549589875
+    }
+  ],
+  "quarantine_records": [
+    {
+      "osm_id": "w151072811",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w153169365",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w144997756",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w156185923",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w155610985",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w152978438",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w155610986",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w157063795",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w140003157",
+      "reason": "known elevated central span, unverified height/clearance; ground-solid false prism removed, no invented overhead deck",
+      "span_polygon_xz": [
+        [
+          [
+            [
+              -782.0077727067799,
+              -4361.810181701064
+            ],
+            [
+              -777.46478,
+              -4367.80127
+            ],
+            [
+              -807.60347,
+              -4390.66114
+            ],
+            [
+              -812.1493276610605,
+              -4384.666273532096
+            ]
+          ]
+        ]
+      ],
+      "side_remnants_geometry_xz": [
+        [
+          [
+            [
+              -775.70786,
+              -4357.03301
+            ],
+            [
+              -766.71573,
+              -4368.83311
+            ],
+            [
+              -773.03031,
+              -4373.6234
+            ],
+            [
+              -777.46478,
+              -4367.80127
+            ],
+            [
+              -782.0077727067799,
+              -4361.810181701064
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -806.16052,
+              -4397.43077
+            ],
+            [
+              -809.63165,
+              -4400.05989
+            ],
+            [
+              -817.98945,
+              -4389.09479
+            ],
+            [
+              -812.1493276610605,
+              -4384.666273532096
+            ],
+            [
+              -807.60347,
+              -4390.66114
+            ],
+            [
+              -803.80336,
+              -4395.64832
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "osm_id": "w1006950298",
+      "reason": "known elevated central span, unverified height/clearance; ground-solid false prism removed, no invented overhead deck",
+      "span_polygon_xz": [
+        [
+          [
+            [
+              -664.45492,
+              -2857.57625
+            ],
+            [
+              -671.09387,
+              -2856.88801
+            ],
+            [
+              -668.14497,
+              -2815.67609
+            ],
+            [
+              -661.51826,
+              -2816.40888
+            ]
+          ]
+        ]
+      ],
+      "side_remnants_geometry_xz": [
+        [
+          [
+            [
+              -661.46804,
+              -2857.78685
+            ],
+            [
+              -662.03822,
+              -2865.71522
+            ],
+            [
+              -677.73626,
+              -2864.59564
+            ],
+            [
+              -677.15386,
+              -2856.4557
+            ],
+            [
+              -671.09387,
+              -2856.88801
+            ],
+            [
+              -664.45492,
+              -2857.57625
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -658.24432,
+              -2809.05867
+            ],
+            [
+              -658.78385,
+              -2816.5973
+            ],
+            [
+              -661.51826,
+              -2816.40888
+            ],
+            [
+              -668.14497,
+              -2815.67609
+            ],
+            [
+              -673.60148,
+              -2815.28812
+            ],
+            [
+              -673.08036,
+              -2808.00561
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "osm_id": "w164025937",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w163958035",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w163961739",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w163149880",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w164926739",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w229369714",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w229369716",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w229362126",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w227755319",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w227755318",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w229369718",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w1006950299",
+      "reason": "known elevated central span, unverified height/clearance; ground-solid false prism removed, no invented overhead deck",
+      "span_polygon_xz": [
+        [
+          [
+            [
+              -47.83865,
+              -2801.8032
+            ],
+            [
+              -41.04585,
+              -2801.87996
+            ],
+            [
+              -40.39913,
+              -2837.80164
+            ],
+            [
+              -47.18559,
+              -2838.39299
+            ]
+          ]
+        ]
+      ],
+      "side_remnants_geometry_xz": [
+        [
+          [
+            [
+              -47.18559,
+              -2838.39299
+            ],
+            [
+              -40.39913,
+              -2837.80164
+            ],
+            [
+              -34.19763,
+              -2837.68922
+            ],
+            [
+              -34.05462,
+              -2845.58397
+            ],
+            [
+              -49.01332,
+              -2845.85382
+            ],
+            [
+              -49.15011,
+              -2838.42674
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -53.27655,
+              -2801.90438
+            ],
+            [
+              -53.41341,
+              -2794.15438
+            ],
+            [
+              -38.86715,
+              -2793.89572
+            ],
+            [
+              -38.72412,
+              -2801.84615
+            ],
+            [
+              -41.04585,
+              -2801.87996
+            ],
+            [
+              -47.83865,
+              -2801.8032
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "osm_id": "w1006948311",
+      "reason": "documented demolished span; retain side remnants",
+      "span_polygon_xz": [
+        [
+          [
+            [
+              -266.50003,
+              -2751.42759
+            ],
+            [
+              -263.0112971716621,
+              -2758.1644215589363
+            ],
+            [
+              -303.88189,
+              -2779.32965
+            ],
+            [
+              -307.46156,
+              -2772.64945
+            ]
+          ]
+        ]
+      ],
+      "side_remnants_geometry_xz": [
+        [
+          [
+            [
+              -307.46156,
+              -2772.64945
+            ],
+            [
+              -303.88189,
+              -2779.32965
+            ],
+            [
+              -323.95212,
+              -2780.54816
+            ],
+            [
+              -324.37255,
+              -2773.68905
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -269.56216,
+              -2745.53783
+            ],
+            [
+              -263.01024,
+              -2742.14013
+            ],
+            [
+              -256.44855,
+              -2754.76584
+            ],
+            [
+              -263.01129717166214,
+              -2758.1644215589363
+            ],
+            [
+              -266.50003,
+              -2751.42759
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "osm_id": "w1210075274",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w1211623600",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w1204684602",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w1204684597",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w1211164870",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w375104497",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    },
+    {
+      "osm_id": "w1215786706",
+      "reason": "known elevated central span, unverified height/clearance; ground-solid false prism removed, no invented overhead deck",
+      "span_polygon_xz": [
+        [
+          [
+            [
+              1583.76867,
+              -111.85493
+            ],
+            [
+              1588.40229,
+              -114.12745
+            ],
+            [
+              1586.49772,
+              -145.31632
+            ],
+            [
+              1581.93788,
+              -143.96802
+            ]
+          ]
+        ]
+      ],
+      "side_remnants_geometry_xz": [
+        [
+          [
+            [
+              1583.94185,
+              -108.82623
+            ],
+            [
+              1598.84236,
+              -109.39727
+            ],
+            [
+              1598.7001,
+              -111.85809
+            ],
+            [
+              1598.55786,
+              -114.22982
+            ],
+            [
+              1588.40229,
+              -114.12745
+            ],
+            [
+              1583.76867,
+              -111.85493
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1573.48941,
+              -143.58767
+            ],
+            [
+              1581.93788,
+              -143.96802
+            ],
+            [
+              1586.49772,
+              -145.31632
+            ],
+            [
+              1586.30604,
+              -148.42295
+            ],
+            [
+              1573.29748,
+              -147.94143
+            ],
+            [
+              1573.4213,
+              -145.14656
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "osm_id": "w164348762",
+      "reason": "negative-layer explicit below-ground source; above-ground box unsupported; no excavation"
+    }
+  ],
+  "owners": {
+    "10-00": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "21634d124ddfc245a9422a7204ce1fd637c843ef5e4e04fc0f99fe31a9987562",
+      "changed": false
+    },
+    "11-00": {
+      "triangles": 203,
+      "vertices": 356,
+      "payload_sha256": "2d73f094db0182c4a301bfeb2e1fff572d0715456accb7acf9bb6d47927315ed",
+      "changed": false
+    },
+    "10-01": {
+      "triangles": 226,
+      "vertices": 450,
+      "payload_sha256": "011134603d8a04347f161073347ebe37af6fc114e28e136fca449568a73db88f",
+      "changed": false
+    },
+    "11-01": {
+      "triangles": 273,
+      "vertices": 525,
+      "payload_sha256": "985cd74c958c7680184e5aa59e23fab395ee5ad590602ec0089070e06cb0ecda",
+      "changed": false
+    },
+    "12-01": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "8ce551792f272648fad627e4eb3b69a42057f7758dce4c76948b75d0b58240c2",
+      "changed": false
+    },
+    "10-02": {
+      "triangles": 80,
+      "vertices": 160,
+      "payload_sha256": "6907d9be1bbdf4b15494dd9fc1a655caa0ae32768fc2c465fe0701e2cf9e10ed",
+      "changed": false
+    },
+    "11-02": {
+      "triangles": 432,
+      "vertices": 850,
+      "payload_sha256": "82d9333d162ee5100d52321276e0d8559f0aabe91ff348536c80931105079fdd",
+      "changed": false
+    },
+    "12-02": {
+      "triangles": 485,
+      "vertices": 885,
+      "payload_sha256": "27b86135adae1c05ba00ca8cca0297b06fa0c6648d6dd0158142a67efd6b95fd",
+      "changed": false
+    },
+    "13-02": {
+      "triangles": 60,
+      "vertices": 120,
+      "payload_sha256": "b06b9a81bd58c38d79021007597a72da92ad8c1fa8d2a9c9c2e5c8020c03072b",
+      "changed": false
+    },
+    "11-03": {
+      "triangles": 168,
+      "vertices": 330,
+      "payload_sha256": "1a1bb431324f3fce37d436f8ce0e1873542b94fb1cc0c4a15ea3e98c5d14f9c5",
+      "changed": false
+    },
+    "12-03": {
+      "triangles": 144,
+      "vertices": 270,
+      "payload_sha256": "08353c5332ae5e853019e8609bc2ca7dad6731745b3f7f780593416b97474981",
+      "changed": false
+    },
+    "13-03": {
+      "triangles": 176,
+      "vertices": 340,
+      "payload_sha256": "bfcf7d5fc35e1cf67979ba6245c0af3de6e0d45ecc9011db275a7ebd5e6ea977",
+      "changed": false
+    },
+    "14-03": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "59e559a74a24d2f71b792daaeee20ed77151a26d56e423a768a2440788bce24d",
+      "changed": false
+    },
+    "12-04": {
+      "triangles": 110,
+      "vertices": 210,
+      "payload_sha256": "ec5e0416288418823de12f93b8c58aa6bcc473a3f5a616fd9492a2b0558ffa08",
+      "changed": false
+    },
+    "13-04": {
+      "triangles": 395,
+      "vertices": 765,
+      "payload_sha256": "8d5f874f5cc23101bd96c4a72afa3115df829e5007182e0f4b92bfd0c8356206",
+      "changed": false
+    },
+    "14-04": {
+      "triangles": 157,
+      "vertices": 305,
+      "payload_sha256": "6c6dfc3d4ec1cd8704e48acda58312f5729d018833adc20aae74c66b3ae2ffa6",
+      "changed": false
+    },
+    "16-04": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "c4d647309d6e1758f3fccf809f114b056d5cc60fe00dd1854069a203e8686c7d",
+      "changed": false
+    },
+    "20-04": {
+      "triangles": 556,
+      "vertices": 1040,
+      "payload_sha256": "0465aa3854e85f4d624817960a3252c8294a1e5620e050dab34e97c5fce6e48c",
+      "changed": false
+    },
+    "21-04": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "085156de23785d09b33ea4501b4c68a1afd78ea68995fa68f8eb5f7351ea88e9",
+      "changed": false
+    },
+    "12-05": {
+      "triangles": 116,
+      "vertices": 220,
+      "payload_sha256": "fa2ca33cafed192f3787aedf0f957a17435814e5d0e2928989595494b7096eed",
+      "changed": false
+    },
+    "13-05": {
+      "triangles": 645,
+      "vertices": 1141,
+      "payload_sha256": "6fb94a943964ca0f60c001e5080d832b2cc65064894b0156e162cf3486b02c0c",
+      "changed": false
+    },
+    "14-05": {
+      "triangles": 330,
+      "vertices": 620,
+      "payload_sha256": "c5061136f2a84e9bb352764d679e5a6ec023aba900287cffa466e1d293b3ee87",
+      "changed": false
+    },
+    "15-05": {
+      "triangles": 130,
+      "vertices": 250,
+      "payload_sha256": "039ab75995cf2010a741fce1e29ec05a06cdca0ab8482f6744b9a0dbdce245ce",
+      "changed": false
+    },
+    "16-05": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "85a63dc672f3ccc309ebe1d3b049f5319bb08a43979a01fd19b374abeb9826a8",
+      "changed": false
+    },
+    "18-05": {
+      "triangles": 114,
+      "vertices": 210,
+      "payload_sha256": "fc3ce59dc4e253cbf9b1d8a7993eb8184b17dbebda977a79901d9375fbaa0e3f",
+      "changed": false
+    },
+    "19-05": {
+      "triangles": 1382,
+      "vertices": 2640,
+      "payload_sha256": "3a80422ccd3ca8e838bbe143abece69f02dae73c06d991f6a7f7be50d0cb4900",
+      "changed": false
+    },
+    "20-05": {
+      "triangles": 2148,
+      "vertices": 4030,
+      "payload_sha256": "c77b9d0a12e833f8b224225f7fa68aa797fe4d9b9f2fd9c479a22546fc5d0979",
+      "changed": false
+    },
+    "21-05": {
+      "triangles": 58,
+      "vertices": 110,
+      "payload_sha256": "3aec83a5e37dbb3632db4713ad1932cf191da28d9bcc3e7af2cff6370ffbc116",
+      "changed": false
+    },
+    "22-05": {
+      "triangles": 92,
+      "vertices": 180,
+      "payload_sha256": "2799dd2a742999bdb03311df7d5953e83e5795b7554f9bdaec72744d3ea6d8c2",
+      "changed": false
+    },
+    "13-06": {
+      "triangles": 797,
+      "vertices": 1565,
+      "payload_sha256": "65a86814ba8e66e5a378345cbba3ef31aaf37f70dbb4c17810b395cdbeb5e57f",
+      "changed": false
+    },
+    "14-06": {
+      "triangles": 226,
+      "vertices": 450,
+      "payload_sha256": "fa3669a6824c60fef871e6ff3201a8a77d86ffb0a6edf01c49d66245c9c5cdbd",
+      "changed": false
+    },
+    "15-06": {
+      "triangles": 407,
+      "vertices": 775,
+      "payload_sha256": "767263911ee545ddcbcd49cfd88a59a47364509290af9dc157162a3c1edeb372",
+      "changed": false
+    },
+    "16-06": {
+      "triangles": 406,
+      "vertices": 742,
+      "payload_sha256": "84b088e923e62fd0ec8f16190188a252917c9439b49286dca8f9511a3b8b8b15",
+      "changed": false
+    },
+    "17-06": {
+      "triangles": 32,
+      "vertices": 60,
+      "payload_sha256": "9fe3af11b6d1b61e8d180d62b2e4ed3ec569285895a5ae4bd72ea291cd1cfc86",
+      "changed": false
+    },
+    "18-06": {
+      "triangles": 1889,
+      "vertices": 3433,
+      "payload_sha256": "1ba4f953f7c701b545c8af96623722ffb3909c28f8ff117ed96a2316d0c4fa23",
+      "changed": false
+    },
+    "19-06": {
+      "triangles": 2466,
+      "vertices": 4640,
+      "payload_sha256": "302e127347cc01a7c1b0c328ca1c033a1a4409ac23d9bb91e69b5b7e42283ae5",
+      "changed": false
+    },
+    "20-06": {
+      "triangles": 942,
+      "vertices": 1760,
+      "payload_sha256": "a3f6e1318d864ac7a56c8be4eeb5a05275f500f40efd7f88d49d515a68e818d7",
+      "changed": false
+    },
+    "21-06": {
+      "triangles": 32,
+      "vertices": 60,
+      "payload_sha256": "6de626191d5f2635d7bb2bf142631a1a881e30400825bc114784ae24b8b3652b",
+      "changed": false
+    },
+    "22-06": {
+      "triangles": 16,
+      "vertices": 30,
+      "payload_sha256": "e86c7e16151cce0ba03dcf63fac801e4b9d6d3c7b66d83079cff596f94bc7f9d",
+      "changed": false
+    },
+    "27-06": {
+      "triangles": 50,
+      "vertices": 100,
+      "payload_sha256": "c3ddc57ba908c5359558e49b1fac882f0009a85bd7c7e68de982a473a7b6676e",
+      "changed": false
+    },
+    "28-06": {
+      "triangles": 150,
+      "vertices": 300,
+      "payload_sha256": "9ee1bb2d98b16ad662ab8335d7bd0024e9c1b7eec32e339976262b4c400bea5b",
+      "changed": false
+    },
+    "12-07": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "9e48911cc21bf0c34b69d44526aa8189b3046f3092d7ee40b9bd50baa5445bc1",
+      "changed": false
+    },
+    "13-07": {
+      "triangles": 142,
+      "vertices": 280,
+      "payload_sha256": "e5d14bdb6006a20f62187a723f1132c2d438e8da6a5c6ba3fcdc37b2ba7695a7",
+      "changed": false
+    },
+    "14-07": {
+      "triangles": 132,
+      "vertices": 260,
+      "payload_sha256": "f2b0254b9ef16be6348c5066e8aeaf24e66cd4709af3e932630cdd0889f40a6e",
+      "changed": false
+    },
+    "15-07": {
+      "triangles": 401,
+      "vertices": 755,
+      "payload_sha256": "d70e3f040113c5d84084fbe3c8ed8dfbb434a48209c56641001ae661042fe819",
+      "changed": false
+    },
+    "16-07": {
+      "triangles": 727,
+      "vertices": 1415,
+      "payload_sha256": "d1535655d85fafcd9b7bdddff18b196935b28773301e54ce6bbc90dcb0cddd5c",
+      "changed": false
+    },
+    "17-07": {
+      "triangles": 915,
+      "vertices": 1795,
+      "payload_sha256": "d7d988a17daa91ab23293773e85618ca9efd5a842261bc54def4b22b8e9cdd4f",
+      "changed": false
+    },
+    "18-07": {
+      "triangles": 903,
+      "vertices": 1735,
+      "payload_sha256": "8c0b12f737e2e5c9727e626736784154795e255fdf4a5ae493e327b7323d5443",
+      "changed": false
+    },
+    "19-07": {
+      "triangles": 324,
+      "vertices": 630,
+      "payload_sha256": "a4e3904d961fb964b3ef967cf19791f7d54b794df7382966f6fcc1b4e71b8bb0",
+      "changed": false
+    },
+    "20-07": {
+      "triangles": 70,
+      "vertices": 140,
+      "payload_sha256": "fcd2adb9a144390d4ec5fc91073c87077d40d08587f7d1df23cd35af13eb919d",
+      "changed": false
+    },
+    "22-07": {
+      "triangles": 156,
+      "vertices": 280,
+      "payload_sha256": "3aad4a9aa7366978ecde0b4cac74954f8497cd00fd6e39949e84c091f04220a4",
+      "changed": false
+    },
+    "23-07": {
+      "triangles": 121,
+      "vertices": 225,
+      "payload_sha256": "0cccca212f702a82ab176700e4b919ae0c1b88f038f04e8d6a9193671b7086ed",
+      "changed": false
+    },
+    "24-07": {
+      "triangles": 148,
+      "vertices": 290,
+      "payload_sha256": "2ef84519a877a4ec785fed099a861852574eb4adb0db5a5be38dab94c452ac96",
+      "changed": false
+    },
+    "25-07": {
+      "triangles": 56,
+      "vertices": 110,
+      "payload_sha256": "d656cb0894369418279fba34f7dac4dab083994e2a713be3ff19684592aacf60",
+      "changed": false
+    },
+    "26-07": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "5babaa2115b175ee0e5ad96a5165bf0c61cfb837ecad77256c55e2afb50cfc31",
+      "changed": false
+    },
+    "27-07": {
+      "triangles": 355,
+      "vertices": 695,
+      "payload_sha256": "aafa7cf933868c2a72b69588305455a0eca210b55b366d6c8e0ae92caa254024",
+      "changed": false
+    },
+    "28-07": {
+      "triangles": 281,
+      "vertices": 545,
+      "payload_sha256": "523f8867dde22c3609037ee2c9c42e3649ae8bf987e1ac28de064e6c87cc17f8",
+      "changed": false
+    },
+    "29-07": {
+      "triangles": 50,
+      "vertices": 100,
+      "payload_sha256": "aab5aff7920f03f00f7ff434c95542b19c56381ba2e7daf83d4f215f59131473",
+      "changed": false
+    },
+    "32-07": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "1693916b70addcdc78a3765c6591e0c6523f6b9b2563ff5e8d00101658812bb0",
+      "changed": false
+    },
+    "33-07": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "3f28c8a45a778c0f567e526da6bd5b5efe13b714827d1bfacd755433c72cc7df",
+      "changed": false
+    },
+    "35-07": {
+      "triangles": 156,
+      "vertices": 300,
+      "payload_sha256": "20229614e51a30e7d07effa438603300e1daafc5a85ee74b91434bc0b1008db4",
+      "changed": false
+    },
+    "12-08": {
+      "triangles": 73,
+      "vertices": 145,
+      "payload_sha256": "775e50f5efda974ec315bf1184ddb668bb43653764f4f64fa6061ca6a9bc45ea",
+      "changed": false
+    },
+    "13-08": {
+      "triangles": 230,
+      "vertices": 450,
+      "payload_sha256": "97943168a4aebbfc0fd92f2dd3e9ec1d8200c1c8f35adb87e3dbf6819d1c26f4",
+      "changed": false
+    },
+    "14-08": {
+      "triangles": 205,
+      "vertices": 395,
+      "payload_sha256": "b781d0ee1917fdd5e79c0e6df4b20862c40c3453a9f958aeeba363b8b8284bc0",
+      "changed": false
+    },
+    "15-08": {
+      "triangles": 1101,
+      "vertices": 2105,
+      "payload_sha256": "804576904fd5f96687b587d0244b06fdbcd355933e315baf85b23d3998053e6e",
+      "changed": false
+    },
+    "16-08": {
+      "triangles": 1585,
+      "vertices": 3015,
+      "payload_sha256": "22fa926b3ae2b3bbe48521017ee474a2a09f4abb9b8809a0a181600288986941",
+      "changed": false
+    },
+    "17-08": {
+      "triangles": 1064,
+      "vertices": 2060,
+      "payload_sha256": "0e41cf45b64844cc68db854a940921d1b60a9075fcc884dab322a2a72b6575ad",
+      "changed": false
+    },
+    "18-08": {
+      "triangles": 1439,
+      "vertices": 2745,
+      "payload_sha256": "eda773a33abe3c02d00fbc5088ee2ddcaf9907c6963ae4d6b88345ba8361e650",
+      "changed": false
+    },
+    "19-08": {
+      "triangles": 784,
+      "vertices": 1490,
+      "payload_sha256": "0aabdfb5bf7fa730c3ba1f02b027c65ab9215f35a4af47c09dfc7ce98864df2a",
+      "changed": false
+    },
+    "20-08": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "5aadbfe101c37c910748bc631846ab2b437d0d22d9315954755d907aed4593e8",
+      "changed": false
+    },
+    "22-08": {
+      "triangles": 274,
+      "vertices": 490,
+      "payload_sha256": "18ac456cd34776d50ed6422f2d12e8793736c1ff169309f43c54e79595d3448d",
+      "changed": false
+    },
+    "23-08": {
+      "triangles": 265,
+      "vertices": 495,
+      "payload_sha256": "a314ef8d8d62d498a3bc1c393e24b1a1c2efed612fa8296e587aa1800376911d",
+      "changed": false
+    },
+    "24-08": {
+      "triangles": 719,
+      "vertices": 1395,
+      "payload_sha256": "0b9938e2f70b395ac7af9afe9aa2b7df87b15344dea32e5cba4f27e5b9adb765",
+      "changed": false
+    },
+    "25-08": {
+      "triangles": 1018,
+      "vertices": 1980,
+      "payload_sha256": "0dbdab3866d617fd0c5b750598a16a6e7bfc6745128d9cd5694ac0a61c7c9366",
+      "changed": false
+    },
+    "26-08": {
+      "triangles": 486,
+      "vertices": 970,
+      "payload_sha256": "5f1762d83fd190036f65206e1703dc25008d4a2e59dbb25f435f28074a312c27",
+      "changed": false
+    },
+    "27-08": {
+      "triangles": 559,
+      "vertices": 1075,
+      "payload_sha256": "73560699a0c0e0eff613a8d1dd1b51a379e6baf4c2fb924609f96dae1bb9bea1",
+      "changed": false
+    },
+    "28-08": {
+      "triangles": 424,
+      "vertices": 820,
+      "payload_sha256": "3139dfbcd8a4fbf6024f28295c82fa8d59261a24d80836d5ad0724912b0197b1",
+      "changed": false
+    },
+    "29-08": {
+      "triangles": 285,
+      "vertices": 565,
+      "payload_sha256": "256f72a0e1f13b7c63a3daff2c0e5be0eaff7d3368de435f42856129cc242c52",
+      "changed": false
+    },
+    "35-08": {
+      "triangles": 72,
+      "vertices": 140,
+      "payload_sha256": "238ff008395335b98af0583f0f16e9d5df3f420f7fd2a4789bb5dfa6772b4922",
+      "changed": false
+    },
+    "12-09": {
+      "triangles": 706,
+      "vertices": 1360,
+      "payload_sha256": "b65ec00dd7c94e1cc737868809f81c226d587030297ea1453314f16ea61ad9b4",
+      "changed": false
+    },
+    "13-09": {
+      "triangles": 1104,
+      "vertices": 2048,
+      "payload_sha256": "1081e320ead8f6ec77b0a24f38b4cab5dcab26724058493dd4bb309dd8c58f61",
+      "changed": true
+    },
+    "14-09": {
+      "triangles": 1265,
+      "vertices": 2385,
+      "payload_sha256": "14b9bddc348c3907ab032a29d69989c51c1b2f20cb56670a95b2d7a718462939",
+      "changed": false
+    },
+    "15-09": {
+      "triangles": 2419,
+      "vertices": 4715,
+      "payload_sha256": "1253da89080220529d67f99538910d23fd3af178d3992aabce267cf530975eeb",
+      "changed": false
+    },
+    "16-09": {
+      "triangles": 826,
+      "vertices": 1600,
+      "payload_sha256": "9f9781f90b55753f44ec46f8157fb1d8129f2751b8f9c47eaaf0287b468db585",
+      "changed": false
+    },
+    "17-09": {
+      "triangles": 2417,
+      "vertices": 4655,
+      "payload_sha256": "5dc8912429a862b08f39c65200554084f554cd71e7d1d4243509b2a6a8544880",
+      "changed": false
+    },
+    "18-09": {
+      "triangles": 1911,
+      "vertices": 3509,
+      "payload_sha256": "8490f0d2f663ded4fd5d25a3932964b780c77039f40c6e3a6dd37ab7d9f528ea",
+      "changed": true
+    },
+    "19-09": {
+      "triangles": 1749,
+      "vertices": 3245,
+      "payload_sha256": "bf212dfcf6c8706a4e7a73de728b6b6fcbfc8c4dc469ec51c6754416d2cee51b",
+      "changed": false
+    },
+    "20-09": {
+      "triangles": 1043,
+      "vertices": 1895,
+      "payload_sha256": "4305513cec5bf83d3f52bb69ad43b7178d7af3852b38f04845dbcf919c3207b9",
+      "changed": false
+    },
+    "21-09": {
+      "triangles": 58,
+      "vertices": 110,
+      "payload_sha256": "1758bdc8e3404e31eeec13ac7579e00253e1b9a39b814e65c48b85c7cf4f8801",
+      "changed": false
+    },
+    "22-09": {
+      "triangles": 36,
+      "vertices": 70,
+      "payload_sha256": "72304f79f0e1574355ed70757540f29e220060f9479d650e80797cd1a524d231",
+      "changed": false
+    },
+    "23-09": {
+      "triangles": 202,
+      "vertices": 400,
+      "payload_sha256": "7d521aaea484745d03ca76a063d7b87583067432c22392d82bf6e67b04ff57f7",
+      "changed": false
+    },
+    "24-09": {
+      "triangles": 1686,
+      "vertices": 3350,
+      "payload_sha256": "1650b9d44090564665717d76a67aa4b4fc25c3e4d37bef4afbda158ec1cc3ff4",
+      "changed": false
+    },
+    "25-09": {
+      "triangles": 757,
+      "vertices": 1455,
+      "payload_sha256": "c7e0a4769fb03820813463adcb7b87e7eaf99c1bd66ef697769f56382bd68367",
+      "changed": false
+    },
+    "26-09": {
+      "triangles": 308,
+      "vertices": 610,
+      "payload_sha256": "d0c50362d6e191fe421e19e351df0c31b5213818333a899cc6da3fe7224391a0",
+      "changed": false
+    },
+    "27-09": {
+      "triangles": 411,
+      "vertices": 765,
+      "payload_sha256": "d2fe3f99cd8c4ca1cd3d1fa9ce076bbd5f86f0ec549ea2f3f2288f299304256d",
+      "changed": false
+    },
+    "28-09": {
+      "triangles": 219,
+      "vertices": 415,
+      "payload_sha256": "e6f4511c7e1341e70a004f096cca0ebe3acb55650ed21f4eb5aefed454237a3b",
+      "changed": false
+    },
+    "08-10": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "80f46513d2fe6afcc622b9d0123b439af065e85374d62e9e34cc1fb79020ef73",
+      "changed": false
+    },
+    "11-10": {
+      "triangles": 153,
+      "vertices": 285,
+      "payload_sha256": "937b80f204c1dfad1200704477e8826e1f70e8d18aaff00cc9e373a5f1e6dc97",
+      "changed": false
+    },
+    "12-10": {
+      "triangles": 813,
+      "vertices": 1569,
+      "payload_sha256": "5a63f0bbb45db888608a8fd2e8be30b1ff19556f86e61646f96e305bf49a8617",
+      "changed": false
+    },
+    "13-10": {
+      "triangles": 1627,
+      "vertices": 3079,
+      "payload_sha256": "99251f0eb5ff8c730cb6dd0f95de52f049e81c486dac2bd613068453772f8ccd",
+      "changed": true
+    },
+    "14-10": {
+      "triangles": 1507,
+      "vertices": 2915,
+      "payload_sha256": "755c240e3b228e07d57af110f03ebc978ed5e11721874b0e1ff0a07b423a908e",
+      "changed": false
+    },
+    "15-10": {
+      "triangles": 1250,
+      "vertices": 2410,
+      "payload_sha256": "9ea10852781a1ff9c5b3759180965365d35c36335becbab3842602f13d6b0a06",
+      "changed": false
+    },
+    "16-10": {
+      "triangles": 2481,
+      "vertices": 4905,
+      "payload_sha256": "621924cdef8172db2b6aae4ae7f4fb1bf32e6044661a2fc21a5ad95f37d0ab5d",
+      "changed": false
+    },
+    "17-10": {
+      "triangles": 1749,
+      "vertices": 3165,
+      "payload_sha256": "ccf7092f3361c945f161f46b080077d682c406ca81efa602d403ace789338b4a",
+      "changed": false
+    },
+    "18-10": {
+      "triangles": 2528,
+      "vertices": 4460,
+      "payload_sha256": "2c9e96e4a47099ac859b7611b17d2bbce21d0664460619d127f69c99a64aac17",
+      "changed": false
+    },
+    "19-10": {
+      "triangles": 773,
+      "vertices": 1453,
+      "payload_sha256": "ad87e5d6f3de715f42ac7ab9cbe22daf731bb6fba95194e68a8ee6af34f5832e",
+      "changed": false
+    },
+    "20-10": {
+      "triangles": 1185,
+      "vertices": 2085,
+      "payload_sha256": "c7948d7251f936c75d4d5e2365761db5cbc4622f065323ebba7fe51df823ccc3",
+      "changed": true
+    },
+    "21-10": {
+      "triangles": 365,
+      "vertices": 675,
+      "payload_sha256": "6591f503297f650a3d19355162dcdcdf631199d825b71fbe0f8f2a8498bcebba",
+      "changed": false
+    },
+    "22-10": {
+      "triangles": 412,
+      "vertices": 790,
+      "payload_sha256": "9c9277694689f10cc05f8f312150c0c898d56e2e74c5f3771d980451428211c1",
+      "changed": false
+    },
+    "23-10": {
+      "triangles": 806,
+      "vertices": 1570,
+      "payload_sha256": "48b9ff514615f3fb65252266133f19ac22cf09501410c8d29d33c80a49ac61fb",
+      "changed": false
+    },
+    "24-10": {
+      "triangles": 1395,
+      "vertices": 2693,
+      "payload_sha256": "d52ec59dfa3593ff1979f35f4d659be24f5d0cf72c41953d17076719ad32fcc1",
+      "changed": false
+    },
+    "25-10": {
+      "triangles": 1932,
+      "vertices": 3520,
+      "payload_sha256": "91948bcd9d1eccc555e666c055db42cb0ff6a003e034b918c0acf2a7faa1caaa",
+      "changed": false
+    },
+    "26-10": {
+      "triangles": 845,
+      "vertices": 1545,
+      "payload_sha256": "f36ed63942bff1f22142fd8f35816ec4632a0db637a7910b8bdce8d57a2870e9",
+      "changed": false
+    },
+    "27-10": {
+      "triangles": 176,
+      "vertices": 330,
+      "payload_sha256": "193c4935ee09c7fdc8ffe5a55006e75714daba53d76356af30d192397befbe99",
+      "changed": false
+    },
+    "28-10": {
+      "triangles": 870,
+      "vertices": 1540,
+      "payload_sha256": "d8488223a3eb09cda0b5db516f3eff02805e86af9c158b3f447ff16b8ab15765",
+      "changed": false
+    },
+    "29-10": {
+      "triangles": 584,
+      "vertices": 1090,
+      "payload_sha256": "7b8dd8b135e14da1e69835aec4a2b18d62acb895da02888a31e3f06f69f93038",
+      "changed": false
+    },
+    "30-10": {
+      "triangles": 154,
+      "vertices": 300,
+      "payload_sha256": "c86bcd0dc0bffce6bd1ae9a225dec30dd209448b303de2cb688ef15314b7a4eb",
+      "changed": false
+    },
+    "31-10": {
+      "triangles": 50,
+      "vertices": 100,
+      "payload_sha256": "f998833b6a6069dbbb27c7785435249325c13622e7ef3d5aaa955c658c59d2c6",
+      "changed": false
+    },
+    "32-10": {
+      "triangles": 104,
+      "vertices": 200,
+      "payload_sha256": "55a59a5773ecc5dcbeafc686d7dafa2af69c27193ac5cb8df890635532ec9bd4",
+      "changed": false
+    },
+    "33-10": {
+      "triangles": 110,
+      "vertices": 210,
+      "payload_sha256": "39452df4398ab9ac0ab497d5315099d02c8e24f656a7962d49ab115717efae0a",
+      "changed": false
+    },
+    "34-10": {
+      "triangles": 56,
+      "vertices": 110,
+      "payload_sha256": "8b33fd6867b1de90eddea1217aabbf5945442acecddba051dedffcb3bff6c6ba",
+      "changed": false
+    },
+    "08-11": {
+      "triangles": 140,
+      "vertices": 280,
+      "payload_sha256": "c8d16eb58e515f935683d331721a9fca25e95334c8a9704b4eb07cb6ae05d2aa",
+      "changed": false
+    },
+    "09-11": {
+      "triangles": 160,
+      "vertices": 320,
+      "payload_sha256": "d78d5eac6aba25158f62c4f518de51bbbf11f370979ae155d830054d977418b3",
+      "changed": false
+    },
+    "11-11": {
+      "triangles": 457,
+      "vertices": 885,
+      "payload_sha256": "a0be3617705661ee115c6c101d2c89335d1667f76dc7e861c06363c32b638782",
+      "changed": false
+    },
+    "12-11": {
+      "triangles": 832,
+      "vertices": 1580,
+      "payload_sha256": "a1e5ed71a5b25fdb98352f59c5ef824a5a1cd0e46cf12fef3b89a0cfec0f1534",
+      "changed": false
+    },
+    "13-11": {
+      "triangles": 1423,
+      "vertices": 2596,
+      "payload_sha256": "e6053fa57cee4816564f43dd03f5891f7e6f193c7d1893d4528b4e03d340cd59",
+      "changed": true
+    },
+    "14-11": {
+      "triangles": 1516,
+      "vertices": 2910,
+      "payload_sha256": "84edb790c065f4083c5db276e0082063b48387dad4dd19f53159562652f13118",
+      "changed": false
+    },
+    "15-11": {
+      "triangles": 1516,
+      "vertices": 2980,
+      "payload_sha256": "371971e7d66fef88116de4a1d527ff2cb45b13e44917ecdddfb10fdda4d79a24",
+      "changed": false
+    },
+    "16-11": {
+      "triangles": 1853,
+      "vertices": 3625,
+      "payload_sha256": "f74b56f9c47cae160ebb50fb0fe2434166c2e2516234528c7832600ba88d9386",
+      "changed": false
+    },
+    "17-11": {
+      "triangles": 1200,
+      "vertices": 2370,
+      "payload_sha256": "f02b64319fd000e29aeb3859a5ef3bf5decf699e6635992ab930d2f31fea787c",
+      "changed": false
+    },
+    "18-11": {
+      "triangles": 1194,
+      "vertices": 2194,
+      "payload_sha256": "6d1e8aae41b9749f52a8dcd27c6d48894f28cfa8e4d713241fe72bec5053b011",
+      "changed": true
+    },
+    "19-11": {
+      "triangles": 1599,
+      "vertices": 2843,
+      "payload_sha256": "aa75aaa8681a94c0b494910f6b1a6ab7ad14c1fc37db1fe60f63d02cf423ccf3",
+      "changed": false
+    },
+    "20-11": {
+      "triangles": 1993,
+      "vertices": 3673,
+      "payload_sha256": "141800bd0d5fb22f24842929ab288c24e1295aaa9d4de4adae1f807d11329a65",
+      "changed": false
+    },
+    "21-11": {
+      "triangles": 2189,
+      "vertices": 4135,
+      "payload_sha256": "7c51dba48603c49c738d155def6f5232d3dd36ac17e6c2c687a09ab87dcc0c77",
+      "changed": false
+    },
+    "22-11": {
+      "triangles": 901,
+      "vertices": 1715,
+      "payload_sha256": "0ec1ddd5f2a00fe9cc175c1f8e3cde9241f60ae0a20ce2be8d2f610db720d344",
+      "changed": false
+    },
+    "23-11": {
+      "triangles": 725,
+      "vertices": 1375,
+      "payload_sha256": "cd2928d4078d43345486b86675e9b1ed239d87148f9094de7eb92ad5010aa07f",
+      "changed": false
+    },
+    "24-11": {
+      "triangles": 926,
+      "vertices": 1710,
+      "payload_sha256": "400f707107777b88140568147b452c2a26fb84571a0c97e8aba2327958be1b20",
+      "changed": false
+    },
+    "25-11": {
+      "triangles": 999,
+      "vertices": 1845,
+      "payload_sha256": "9239148c3978b5256c7d345b72626c843dcb7ce5eeb29079ca99cc18f392846b",
+      "changed": false
+    },
+    "26-11": {
+      "triangles": 995,
+      "vertices": 1835,
+      "payload_sha256": "6ae696cd06961c59d505c86f66800e536edb750bc3b07ed3ed9536118cff6b7e",
+      "changed": false
+    },
+    "27-11": {
+      "triangles": 804,
+      "vertices": 1500,
+      "payload_sha256": "75cf7ed114f6ce16df227d91de2e3def22c1d0b8a83ff0986df1f7c0592ccc58",
+      "changed": false
+    },
+    "28-11": {
+      "triangles": 1054,
+      "vertices": 1960,
+      "payload_sha256": "637cb69a51e4160e877b5471505a4cdfbc14470433f5c8be073bc65fb07f5866",
+      "changed": false
+    },
+    "29-11": {
+      "triangles": 1203,
+      "vertices": 2225,
+      "payload_sha256": "7afcc7477f53078d887524827c648f7224c735337e06dfc5a3913fbe17b8abc6",
+      "changed": false
+    },
+    "30-11": {
+      "triangles": 511,
+      "vertices": 935,
+      "payload_sha256": "14df9c1835bce563137102a912819488b6f5124bcfe3c9a8536f1d3067167fa3",
+      "changed": false
+    },
+    "31-11": {
+      "triangles": 166,
+      "vertices": 320,
+      "payload_sha256": "81ae83df66992f2376336a3a119fec4dfd87dfa5865b87031f95739d4faa54f1",
+      "changed": false
+    },
+    "32-11": {
+      "triangles": 492,
+      "vertices": 940,
+      "payload_sha256": "72ca8f1129c9f8f85a9985c5b3f3cdb936162e2084f0b433bd9a48cac37fcd7b",
+      "changed": false
+    },
+    "33-11": {
+      "triangles": 472,
+      "vertices": 920,
+      "payload_sha256": "b4bfdfd120d89813569d4039c58eb1df89815280b3f92e00b80dc298863b53b1",
+      "changed": false
+    },
+    "34-11": {
+      "triangles": 551,
+      "vertices": 1055,
+      "payload_sha256": "a6d9046f70b75ffab01ff3493df273fd62cebafeddb18746e52de95187a59310",
+      "changed": false
+    },
+    "08-12": {
+      "triangles": 80,
+      "vertices": 160,
+      "payload_sha256": "849130f34406725bcce66717ecbbc8b39971fea4d206f954ebb45b940195b293",
+      "changed": false
+    },
+    "09-12": {
+      "triangles": 570,
+      "vertices": 1140,
+      "payload_sha256": "a4d986178e5db0a6f1565c0ffe9555f5de5214095c0193033795c5c32a6b8445",
+      "changed": false
+    },
+    "11-12": {
+      "triangles": 600,
+      "vertices": 1150,
+      "payload_sha256": "8eee5db9284227359b633a7a6cb1bd7e62b7af6984f216340337ccab9b9405e6",
+      "changed": false
+    },
+    "12-12": {
+      "triangles": 1142,
+      "vertices": 2210,
+      "payload_sha256": "3fe1a1cb69d83a86bb30479f49bef93c09b17a128d222003d949dc44a21aef97",
+      "changed": false
+    },
+    "13-12": {
+      "triangles": 978,
+      "vertices": 1840,
+      "payload_sha256": "c4c152b6c3c3a154c27a9bc9682665f7f7e8a21fb973e48eba9173714471644e",
+      "changed": false
+    },
+    "14-12": {
+      "triangles": 853,
+      "vertices": 1605,
+      "payload_sha256": "5412435feda58f310e824cad2ac61b5c2bb18719e654281386b72def0f54efed",
+      "changed": false
+    },
+    "15-12": {
+      "triangles": 2236,
+      "vertices": 4350,
+      "payload_sha256": "3d3ae79fdfa81b4dfc383944120709e54d0562541945bbe6ce4e4cecd0a505e4",
+      "changed": false
+    },
+    "16-12": {
+      "triangles": 2399,
+      "vertices": 4725,
+      "payload_sha256": "21c2ab1a290dc770fa78ac9d5a03167bbec625bc95b987f99134267d72e9cf54",
+      "changed": false
+    },
+    "17-12": {
+      "triangles": 963,
+      "vertices": 1915,
+      "payload_sha256": "2b9be63277d08ba9baf2fc7d38b31d801b2fa58ac7dd0c300274b0052f8a8973",
+      "changed": false
+    },
+    "18-12": {
+      "triangles": 1680,
+      "vertices": 3058,
+      "payload_sha256": "4ef98caad7e2dce02eed1ff8f52fd492ef67291abf347eb3a8840b5c357e1db0",
+      "changed": true
+    },
+    "19-12": {
+      "triangles": 1619,
+      "vertices": 2895,
+      "payload_sha256": "c27b6ae92cb82ac8c981cf670ffddc9c2407b285f450001eb8b6637a2bb9beb9",
+      "changed": true
+    },
+    "20-12": {
+      "triangles": 1942,
+      "vertices": 3700,
+      "payload_sha256": "b88f7ff1fa186523505ec356fbbd81d275ab77d22fc4cffb46d761e966cbce01",
+      "changed": false
+    },
+    "21-12": {
+      "triangles": 2023,
+      "vertices": 3805,
+      "payload_sha256": "7594105fa1c1d93757997aa0b67e27567e2872560da1057851e35b25fbd2747e",
+      "changed": false
+    },
+    "22-12": {
+      "triangles": 1908,
+      "vertices": 3630,
+      "payload_sha256": "828941f689c5210b584b35e8022e08ad5b3c4e490398a3beee14e8e8a3fd3bc4",
+      "changed": false
+    },
+    "23-12": {
+      "triangles": 919,
+      "vertices": 1725,
+      "payload_sha256": "77477a8dfee91c91418d608f2c248d188712ba253d961190a464dc73b778b875",
+      "changed": true
+    },
+    "24-12": {
+      "triangles": 1865,
+      "vertices": 3394,
+      "payload_sha256": "df48c0d98780e528401c05b7440307fe93bf6bdcb31668e9dd6956a53bc383bd",
+      "changed": false
+    },
+    "25-12": {
+      "triangles": 766,
+      "vertices": 1440,
+      "payload_sha256": "c4569a14bf5cd09debe2f820ae4792ff595a7afb288ab87ccd55ab2fbac97db4",
+      "changed": false
+    },
+    "26-12": {
+      "triangles": 835,
+      "vertices": 1545,
+      "payload_sha256": "b271edd29df4c4d560fc086ebe0a56213b0c5a5cf60fdb5f78aae676f49d140d",
+      "changed": false
+    },
+    "27-12": {
+      "triangles": 849,
+      "vertices": 1565,
+      "payload_sha256": "fc09c31d24aeea08885f45b2d263a01b24b6c3443efbaf184d9c5ab61ab80b38",
+      "changed": false
+    },
+    "28-12": {
+      "triangles": 301,
+      "vertices": 565,
+      "payload_sha256": "d8ac1d58ea73e6bb9a9dbc4e2028a34a8a8da209a62ad5a80768b31649fdfca4",
+      "changed": false
+    },
+    "29-12": {
+      "triangles": 700,
+      "vertices": 1240,
+      "payload_sha256": "2fd59420061282ba277350ef6058c5b5e0b063be7d33071689c528a4ba554786",
+      "changed": false
+    },
+    "30-12": {
+      "triangles": 45,
+      "vertices": 85,
+      "payload_sha256": "d587a7f2db56d8d650476dfac389ee32b509b2366654bfb64912806e289b6c85",
+      "changed": false
+    },
+    "32-12": {
+      "triangles": 151,
+      "vertices": 295,
+      "payload_sha256": "e871eaa4fc6ea186f9bfdb6c0be1444185ea30e044dcec678af479009637ef40",
+      "changed": false
+    },
+    "33-12": {
+      "triangles": 430,
+      "vertices": 840,
+      "payload_sha256": "fd7ab88339288888e5ac7251d3cbda93ee10f61b9ebfad82aab4a6ed8e17f6ba",
+      "changed": false
+    },
+    "34-12": {
+      "triangles": 46,
+      "vertices": 90,
+      "payload_sha256": "947a1be11512d8ed8ce145bc88adeed8938f38be273e7bffff1826d80c663a14",
+      "changed": false
+    },
+    "06-13": {
+      "triangles": 110,
+      "vertices": 220,
+      "payload_sha256": "15ef47541f1efaab5e3afb336ac2972eb77a3543435a4744d5d8ba24aeeb9fe2",
+      "changed": false
+    },
+    "07-13": {
+      "triangles": 306,
+      "vertices": 610,
+      "payload_sha256": "3f84db458bf3f0ef937e732eed4ee447c4bf51bef32c9757261f1c6425938408",
+      "changed": false
+    },
+    "08-13": {
+      "triangles": 266,
+      "vertices": 530,
+      "payload_sha256": "4cf64db1492ce121aa9439adb2042461c678e6b66f8599e165dfdabe31f843cc",
+      "changed": false
+    },
+    "09-13": {
+      "triangles": 846,
+      "vertices": 1690,
+      "payload_sha256": "fb9b0d8eb1ac4a65f12bd9cb05d7e3875df4bf3264d3a0ddad9ee95e3281d8e8",
+      "changed": false
+    },
+    "10-13": {
+      "triangles": 253,
+      "vertices": 495,
+      "payload_sha256": "ea86bc075fbbdedfafe6c672414c7022cefa95d5ba94ef9f538965df75340eed",
+      "changed": false
+    },
+    "11-13": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "9da6797a70838a037720287cbe5f75cef22de451c6f0b44c6358d0ef853afa5f",
+      "changed": false
+    },
+    "12-13": {
+      "triangles": 286,
+      "vertices": 560,
+      "payload_sha256": "f980c79607ffd7870a3e6d44e15eecebbded729f1b984420c477a20a7dbfffee",
+      "changed": false
+    },
+    "13-13": {
+      "triangles": 873,
+      "vertices": 1645,
+      "payload_sha256": "80b24982e196426a5ccd776344b45b6575bfcbc449777138392db8f2439d377e",
+      "changed": false
+    },
+    "14-13": {
+      "triangles": 1833,
+      "vertices": 3435,
+      "payload_sha256": "ec027967e5368d2cfd834a4c48ac0d499d82aaf555abc80a5ab4101571f9dc38",
+      "changed": false
+    },
+    "15-13": {
+      "triangles": 2374,
+      "vertices": 4515,
+      "payload_sha256": "cbd871d22bc18a5a355561ae48cf8cb3bd5846fa15e5a4c231752877e2e8d02a",
+      "changed": false
+    },
+    "16-13": {
+      "triangles": 2483,
+      "vertices": 4855,
+      "payload_sha256": "7d275c77814663edd27a295e90b9da37c310994413f28c33d35e7d17eb8bdd6d",
+      "changed": false
+    },
+    "17-13": {
+      "triangles": 694,
+      "vertices": 1250,
+      "payload_sha256": "9b5bc59a17266344a76c23eca20f5dab2a77308e46d344525cd438cd306903fa",
+      "changed": false
+    },
+    "18-13": {
+      "triangles": 1684,
+      "vertices": 3010,
+      "payload_sha256": "32acfc257444e64aa01ed05f8378aa3fc04deffcab9adcbda4773539592fa131",
+      "changed": false
+    },
+    "19-13": {
+      "triangles": 2657,
+      "vertices": 4845,
+      "payload_sha256": "88a143b9e531272e7d004f88429ebc50311fbbb927c3fa3708941a344736a480",
+      "changed": true
+    },
+    "20-13": {
+      "triangles": 3108,
+      "vertices": 5970,
+      "payload_sha256": "192d55fc3f98dec8b477c6bd1f073853611f053d4847567819e01eb0eac142eb",
+      "changed": false
+    },
+    "21-13": {
+      "triangles": 1660,
+      "vertices": 3180,
+      "payload_sha256": "fc63732efc23d38821dc7b6b041d9ee122065ed061e149d41323672c360b28fd",
+      "changed": false
+    },
+    "22-13": {
+      "triangles": 2038,
+      "vertices": 3704,
+      "payload_sha256": "a2d9c98ca0e2e7b090c4487efbcdc3517977fae6c3892bac75b0589832868157",
+      "changed": false
+    },
+    "23-13": {
+      "triangles": 2716,
+      "vertices": 4956,
+      "payload_sha256": "dace05b075b432d05e06efbf3b8516bdf63088b49992183fb1935417068db85c",
+      "changed": false
+    },
+    "24-13": {
+      "triangles": 1722,
+      "vertices": 3130,
+      "payload_sha256": "197beea4ecccb59fa361a52644e5bd7660a4fdfaf0101629497de44d53fe8db3",
+      "changed": false
+    },
+    "25-13": {
+      "triangles": 1933,
+      "vertices": 3515,
+      "payload_sha256": "1cd8358d8e59f2987de94c5207f23154da9e8696a476145a3d00bf9742924a7b",
+      "changed": false
+    },
+    "26-13": {
+      "triangles": 170,
+      "vertices": 310,
+      "payload_sha256": "ce05e7b14fad3037629df974e83397c5ebca35c00bcf7cf7bd10b70613bd0186",
+      "changed": false
+    },
+    "27-13": {
+      "triangles": 199,
+      "vertices": 385,
+      "payload_sha256": "6298fd2d76b09d05729336c8351bc003f3f36998e6fe3f77bf526c7b236cd8c1",
+      "changed": false
+    },
+    "28-13": {
+      "triangles": 2,
+      "vertices": 4,
+      "payload_sha256": "b57dbb3fcd34000ac77ceca2a76d9b0fd2882fd3e49fda8b8633b4bdd5623265",
+      "changed": true
+    },
+    "32-13": {
+      "triangles": 516,
+      "vertices": 980,
+      "payload_sha256": "e50de9eeb10af4fbec9c4180a56a7e0dd97cd0d0697ffce0293f9373054be085",
+      "changed": false
+    },
+    "33-13": {
+      "triangles": 207,
+      "vertices": 395,
+      "payload_sha256": "9dd0a2907f8d47aef0229247cef6a076d61929591f6cf10fd7af1917d51a4df4",
+      "changed": false
+    },
+    "34-13": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "bd75d5bdc44856a37d1a0fd9e5b779be8be839d81e1fb2d76956c1904dbea67c",
+      "changed": false
+    },
+    "35-13": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "a14d5441ae549b799a8b96cdc14d29d9fbe37b9074c5f94d8b92d94c5203aa12",
+      "changed": false
+    },
+    "36-13": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "e0f81e1ab0a1197dd047e4fe3ae49cf4c00c4b0aeff29b4b1c8dcb99a71dbe99",
+      "changed": false
+    },
+    "37-13": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "f9465475b2f89b8fdd0420f614d473b2ba6e1154c3f7c7e48b6a388ebe78d3a1",
+      "changed": false
+    },
+    "38-13": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "d9a939c75db7afcbbd4e769e7ccb95ccd22fc86d958a0c937fa59a3e6027e034",
+      "changed": false
+    },
+    "07-14": {
+      "triangles": 3116,
+      "vertices": 6230,
+      "payload_sha256": "82055d197a626441ea0c3bec998d0167ac060599884a828eba0834f91e1f0226",
+      "changed": false
+    },
+    "08-14": {
+      "triangles": 2016,
+      "vertices": 4030,
+      "payload_sha256": "4ddb8ee195a011c2262607c9ecf4e4b92958975ca5087b5cee1b6764ce029ba2",
+      "changed": false
+    },
+    "09-14": {
+      "triangles": 1900,
+      "vertices": 3800,
+      "payload_sha256": "f438654f33bfe371b13c10e9a7f16d4060097bc7f58fa552ce2f2d209ab68ba8",
+      "changed": false
+    },
+    "10-14": {
+      "triangles": 872,
+      "vertices": 1740,
+      "payload_sha256": "c77c9c57d01a1ac0dea19466f2ffe021f58b0a6a6f725fb343c9502ec61b6f4a",
+      "changed": false
+    },
+    "12-14": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "64880c87382cada47e909f3c7f9e33e71ed0dc38a71b8ae2a6bfdb56cec999db",
+      "changed": false
+    },
+    "13-14": {
+      "triangles": 1147,
+      "vertices": 2195,
+      "payload_sha256": "bf354598ace6c5c34469a6613171f2c1e13dd47431d2c494b2c9e76070a06141",
+      "changed": false
+    },
+    "14-14": {
+      "triangles": 2462,
+      "vertices": 4560,
+      "payload_sha256": "202c8f0ff253d16ffd4f1d1a21149882f5d20b127953eb7a231be517b2fce94f",
+      "changed": false
+    },
+    "15-14": {
+      "triangles": 2241,
+      "vertices": 4255,
+      "payload_sha256": "f31ad283fa2b531e103f06959ab185249db328c89909fc3adbef84756ea0de86",
+      "changed": false
+    },
+    "16-14": {
+      "triangles": 2243,
+      "vertices": 4335,
+      "payload_sha256": "2ffa477eb6952a919060a83268e0848a1b122f586fa3057f96c8fe1c6b3eb39e",
+      "changed": false
+    },
+    "17-14": {
+      "triangles": 2093,
+      "vertices": 3346,
+      "payload_sha256": "1d52251a9d08db1f5435e50db9d882967b329cc9a47c4c9cedc6c9e6814ca77c",
+      "changed": true
+    },
+    "18-14": {
+      "triangles": 1481,
+      "vertices": 2715,
+      "payload_sha256": "2c9062ac356a4710b0d3a16009fc0d35efbc5009162d379a088ad7589fd49640",
+      "changed": false
+    },
+    "19-14": {
+      "triangles": 2601,
+      "vertices": 5039,
+      "payload_sha256": "98302d51c511b2a895ad3fa40b52d7b7f32dd6654d59d71accc36c7008480828",
+      "changed": true
+    },
+    "20-14": {
+      "triangles": 2313,
+      "vertices": 4345,
+      "payload_sha256": "71ab862ffb735b272c915d7049ae1e14a81d627848afa4f18c8f29da5624df3d",
+      "changed": false
+    },
+    "21-14": {
+      "triangles": 1988,
+      "vertices": 3616,
+      "payload_sha256": "93d7abf4fc0054854cb8428d08f3fba635431f6639f2a796a583ef9d47036531",
+      "changed": false
+    },
+    "22-14": {
+      "triangles": 2534,
+      "vertices": 4456,
+      "payload_sha256": "e6b3d78cf825b855f0a6220426bdcc5eef6b73a992249b7d29d77b9adde45aa6",
+      "changed": false
+    },
+    "23-14": {
+      "triangles": 1491,
+      "vertices": 2785,
+      "payload_sha256": "7090675a367e16ee898a27ebe5182d02cfd5a87b377838798e91128895f897f7",
+      "changed": false
+    },
+    "24-14": {
+      "triangles": 764,
+      "vertices": 1430,
+      "payload_sha256": "33387495fee3fe2be7d507337a25c393fd56f6e69e90b1423197b1b5cebd1fdd",
+      "changed": false
+    },
+    "25-14": {
+      "triangles": 1131,
+      "vertices": 2131,
+      "payload_sha256": "596ef0789540eb0099ff150d95355fde6e4f9fc73969ae0a362c21c3c3df276f",
+      "changed": false
+    },
+    "26-14": {
+      "triangles": 899,
+      "vertices": 1645,
+      "payload_sha256": "493f63e6607383020b6e4460ab474f664ee8725cc323f1becbc6206eee448045",
+      "changed": false
+    },
+    "27-14": {
+      "triangles": 617,
+      "vertices": 1155,
+      "payload_sha256": "ba8cf35ea31dfaa736daee1c4137ff1c54066c4812568c7e600de17e0d4261b4",
+      "changed": false
+    },
+    "28-14": {
+      "triangles": 19,
+      "vertices": 35,
+      "payload_sha256": "45a8fc912f1e14fbbf99a1d90a2bd02153d1f324858e617a1554459a54656ff9",
+      "changed": false
+    },
+    "30-14": {
+      "triangles": 499,
+      "vertices": 945,
+      "payload_sha256": "935612f670f8f71f9622998e6b9853ace5374b7314a75c13c9143e2a81b0f29c",
+      "changed": false
+    },
+    "31-14": {
+      "triangles": 486,
+      "vertices": 950,
+      "payload_sha256": "03431cb1e2ea728f971f4b7d142c1f97e8baa801af5832dc8ecbbf7d3a3cd265",
+      "changed": false
+    },
+    "32-14": {
+      "triangles": 514,
+      "vertices": 950,
+      "payload_sha256": "356e07ec2953b6c3ebd8d9dd5a53d20e5452436213cff96a17470d698d3d5975",
+      "changed": false
+    },
+    "35-14": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "98e85a7e3183782882e5c0253d1c1ff7015b6119af90fb5669fdf086e178cf7a",
+      "changed": false
+    },
+    "36-14": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "bfc0f928d1124d344c105a781f5ca0fbfa3abadaa62ab434b860457d11f8ca06",
+      "changed": false
+    },
+    "37-14": {
+      "triangles": 50,
+      "vertices": 100,
+      "payload_sha256": "ab8fe0c03e862f8db8bcf896c6550980f272c25f22ac9b22399ab2881cfa93c2",
+      "changed": false
+    },
+    "07-15": {
+      "triangles": 1070,
+      "vertices": 2140,
+      "payload_sha256": "1e507557d8e48a3979a54f8771a8c5e28b90910dff9b420a6b40e1601424e78e",
+      "changed": false
+    },
+    "08-15": {
+      "triangles": 480,
+      "vertices": 960,
+      "payload_sha256": "1e1b487999ac6b77e929fe31ed421b2cb6fdb642ae3896a7858e1499d0c9ca9a",
+      "changed": false
+    },
+    "09-15": {
+      "triangles": 230,
+      "vertices": 460,
+      "payload_sha256": "9c3f31fc87bfe9d113debc33758a252c6dd2faae9313f25af4d53858a310faf4",
+      "changed": false
+    },
+    "10-15": {
+      "triangles": 510,
+      "vertices": 1020,
+      "payload_sha256": "5b6b0bf2e97521887e42fca771dfe60f2f6bf7976c75f6d6f4dc52e070ede688",
+      "changed": false
+    },
+    "11-15": {
+      "triangles": 150,
+      "vertices": 300,
+      "payload_sha256": "a751eea1952efe5a6dcf4eff4d655358f336fe13adc9c3a650934dc660279dad",
+      "changed": false
+    },
+    "13-15": {
+      "triangles": 947,
+      "vertices": 1755,
+      "payload_sha256": "972328b74e4c3ed165e845cff7f956105c0ac038a586ecded088563c5ef8da61",
+      "changed": false
+    },
+    "14-15": {
+      "triangles": 1951,
+      "vertices": 3685,
+      "payload_sha256": "daeae8556be80993761c92ffdbad217eebeab8f2ba13e00f491c5f5e95479e21",
+      "changed": false
+    },
+    "15-15": {
+      "triangles": 1704,
+      "vertices": 3200,
+      "payload_sha256": "b7c2472f8d8b733682a0006254400b4edd3fb978b6ee70c945138389fcca01b2",
+      "changed": false
+    },
+    "16-15": {
+      "triangles": 2421,
+      "vertices": 4583,
+      "payload_sha256": "7feec7de107f13a72095eb27aa18a78a870293aaffe4167904d1c416f8bfcb8d",
+      "changed": true
+    },
+    "17-15": {
+      "triangles": 801,
+      "vertices": 1475,
+      "payload_sha256": "1b8c1ee7a6436f325c44a3e99528d6dc6804868a2b13997d44617bcf7c50028c",
+      "changed": false
+    },
+    "18-15": {
+      "triangles": 1028,
+      "vertices": 1920,
+      "payload_sha256": "a97be1afe29a6b88ff4c3327c41d7d6c51c5159bfeb5acedbcea0d2ef4cc05e8",
+      "changed": true
+    },
+    "19-15": {
+      "triangles": 1070,
+      "vertices": 1990,
+      "payload_sha256": "1dfe2b2ddd09066e008f7296b1d6b7fc288062fd04ea76c9d0632728bad32867",
+      "changed": true
+    },
+    "20-15": {
+      "triangles": 1439,
+      "vertices": 2637,
+      "payload_sha256": "10022d3ef88536661c02dad4213b0058a9835debfe3ef9750962c6c6556fd0ab",
+      "changed": false
+    },
+    "21-15": {
+      "triangles": 987,
+      "vertices": 1865,
+      "payload_sha256": "03d82fcf4c9bbe297989a971db911c25f1e63ae29823b364c3f63661af3a9f0f",
+      "changed": false
+    },
+    "22-15": {
+      "triangles": 1036,
+      "vertices": 1900,
+      "payload_sha256": "318ca6d99a33e69b3fd953c2fc76d878f6f7a9322898604082bfaeb165551d13",
+      "changed": false
+    },
+    "23-15": {
+      "triangles": 1444,
+      "vertices": 2692,
+      "payload_sha256": "6f8899b6dd80202104671eb722adfec919ccedd286ddb9d4e0388b26ad2212fe",
+      "changed": false
+    },
+    "24-15": {
+      "triangles": 33,
+      "vertices": 65,
+      "payload_sha256": "34d0dffc010fb02cc8a93524c809ef3ab8cb903d7a70c535adfa4da3659485f6",
+      "changed": false
+    },
+    "25-15": {
+      "triangles": 674,
+      "vertices": 1250,
+      "payload_sha256": "0d00b8ce7bd491f6a078c725407375e073a470573f3e104a17075a8045f7fcb2",
+      "changed": false
+    },
+    "26-15": {
+      "triangles": 322,
+      "vertices": 580,
+      "payload_sha256": "15a581f5e98ca562dfe12eb4b8a9ef70b63b8a1494c9c711293879e4a84e54b0",
+      "changed": false
+    },
+    "27-15": {
+      "triangles": 167,
+      "vertices": 295,
+      "payload_sha256": "f883e4c518100bbe46d901171ca30638b848dd03ca43d610f00ecf17b2458d66",
+      "changed": false
+    },
+    "28-15": {
+      "triangles": 395,
+      "vertices": 735,
+      "payload_sha256": "1a4c4b8fe83982418d5ba076acfeced6694909813e0463c17cc0c78ec8028f0a",
+      "changed": false
+    },
+    "29-15": {
+      "triangles": 977,
+      "vertices": 1885,
+      "payload_sha256": "4d528b1ec00547a99c34150417f39e75df91408fa3fd7ccf8151f4cd8211e599",
+      "changed": false
+    },
+    "30-15": {
+      "triangles": 951,
+      "vertices": 1815,
+      "payload_sha256": "1cd799adbfe707e8a1938d758acd384a5bba9f74353d3da5c03fc28abc51a545",
+      "changed": false
+    },
+    "31-15": {
+      "triangles": 256,
+      "vertices": 490,
+      "payload_sha256": "7897bf4576c670267788030b1e9e830d3d36654ac13a3144b120a70b49e8fc90",
+      "changed": false
+    },
+    "32-15": {
+      "triangles": 351,
+      "vertices": 685,
+      "payload_sha256": "f8795b047fb9351ad0816507b04377c3b9b0152896be4245c6ad439383972bfe",
+      "changed": false
+    },
+    "35-15": {
+      "triangles": 60,
+      "vertices": 120,
+      "payload_sha256": "edab60c1613c4c41bf1d64cc1f3cc995dd5ae29a9ff494e8dc9283243a19c4ae",
+      "changed": false
+    },
+    "36-15": {
+      "triangles": 50,
+      "vertices": 100,
+      "payload_sha256": "b3faf73c3235f5d64933d10dcebb946b4bb0462de7140d957f3502b23944b5af",
+      "changed": false
+    },
+    "37-15": {
+      "triangles": 30,
+      "vertices": 60,
+      "payload_sha256": "7e90c7bd0c6ecb18aa06da270c0c3307fe494cebffaee7db754a302923f695bc",
+      "changed": false
+    },
+    "10-16": {
+      "triangles": 382,
+      "vertices": 750,
+      "payload_sha256": "a887da081a75ed011522bcb7d0722e8c8c743d0c450229295ec1e81bce394aca",
+      "changed": false
+    },
+    "11-16": {
+      "triangles": 400,
+      "vertices": 800,
+      "payload_sha256": "d9544280a78eedcc797a4d4bf97e19be7a80dc5f8184f1788aa1a8a0af9af1fc",
+      "changed": false
+    },
+    "13-16": {
+      "triangles": 146,
+      "vertices": 280,
+      "payload_sha256": "cb94df37c9f7f4e937a44dc8e75b104dc24680fe29e166143237e61546c9ee25",
+      "changed": false
+    },
+    "14-16": {
+      "triangles": 3050,
+      "vertices": 5425,
+      "payload_sha256": "b01100e0a9c73873127274366b14fab2cdad2e3dd9c06a8d04c2aa927f129347",
+      "changed": false
+    },
+    "15-16": {
+      "triangles": 2395,
+      "vertices": 4485,
+      "payload_sha256": "6b0fcfe96154763584cea5c9c33fd5a51089f4b3c587e35567a62abfeb49d34a",
+      "changed": false
+    },
+    "16-16": {
+      "triangles": 2050,
+      "vertices": 3716,
+      "payload_sha256": "cce3e67a603f05ff675e7e9a7c144b55eadb98b52e4f179d066be5162513f27b",
+      "changed": true
+    },
+    "17-16": {
+      "triangles": 3123,
+      "vertices": 5670,
+      "payload_sha256": "7282ae4d344c771010b686e0882bebada0c4a2c6988bdbfd850bf86c79f21851",
+      "changed": false
+    },
+    "18-16": {
+      "triangles": 1547,
+      "vertices": 2901,
+      "payload_sha256": "d9558c2f96596ada45dcc40de4978d926bba8917cb9e986397b9c3b479c1eb65",
+      "changed": true
+    },
+    "19-16": {
+      "triangles": 572,
+      "vertices": 1070,
+      "payload_sha256": "2a7119ecf12f0302a5b30aac5c620c66abfedcb34a82c78b8667b60720f7a4ed",
+      "changed": false
+    },
+    "20-16": {
+      "triangles": 1161,
+      "vertices": 2195,
+      "payload_sha256": "86afc93cc37e468be31c65311676787b792a7111563302d342671bf4505caf41",
+      "changed": false
+    },
+    "21-16": {
+      "triangles": 1042,
+      "vertices": 2050,
+      "payload_sha256": "78c4d6deac7c39eebb5554bbc307c02effd061a41ecf95e0f484a970badf8ca8",
+      "changed": false
+    },
+    "22-16": {
+      "triangles": 641,
+      "vertices": 1195,
+      "payload_sha256": "9b0e53ccea05687de6d475226202d39933bb6e27e765881fd42711668d3fe663",
+      "changed": false
+    },
+    "23-16": {
+      "triangles": 424,
+      "vertices": 830,
+      "payload_sha256": "97bdc27738ca28ae3d8166679c0b284e4232924dad53677107cd7623dcf123b8",
+      "changed": false
+    },
+    "24-16": {
+      "triangles": 179,
+      "vertices": 355,
+      "payload_sha256": "673ab503397e8822670102c0ef0e0d117cb2da4cff8ce133bb45af5b3a4e82c0",
+      "changed": false
+    },
+    "25-16": {
+      "triangles": 277,
+      "vertices": 515,
+      "payload_sha256": "36c8cb82255101c7b8efdac52f79e6ea0b97f5cb048df6898e5b8c9ce0e66fc8",
+      "changed": false
+    },
+    "26-16": {
+      "triangles": 103,
+      "vertices": 179,
+      "payload_sha256": "75062057728cd1b0874889c051ade34de467d041c10d58508d8ce01d52936300",
+      "changed": true
+    },
+    "27-16": {
+      "triangles": 521,
+      "vertices": 935,
+      "payload_sha256": "eb5259daa70027e3046bccbe5d030e071c90bdaba6adbae80c13cde2f9e52d59",
+      "changed": false
+    },
+    "28-16": {
+      "triangles": 653,
+      "vertices": 1165,
+      "payload_sha256": "8ae87fce81396262c8a76e712fcc33956c8c92832b9e6d94eff3ddea810a36e0",
+      "changed": false
+    },
+    "29-16": {
+      "triangles": 1001,
+      "vertices": 1865,
+      "payload_sha256": "0a1601c5da36d88c1d2c7f1dce65957d7eb32d2d81e27aaa3d7c334e2045ffcf",
+      "changed": false
+    },
+    "30-16": {
+      "triangles": 1626,
+      "vertices": 3120,
+      "payload_sha256": "6751bdaacd950f2e2866f642e0d20578a2c31378a6798d317ecbbbb8e5067f19",
+      "changed": false
+    },
+    "31-16": {
+      "triangles": 503,
+      "vertices": 975,
+      "payload_sha256": "3c8ec5a00088c51475f79e3a7d51d71e3346f3ef3060c7c25ca902a692cfc44d",
+      "changed": false
+    },
+    "32-16": {
+      "triangles": 32,
+      "vertices": 60,
+      "payload_sha256": "9274c9c4c90a59d2b3fff0c94c283cd53c0a8b891da647c599ee0dcf443acad0",
+      "changed": false
+    },
+    "33-16": {
+      "triangles": 262,
+      "vertices": 434,
+      "payload_sha256": "57dab76438668b89b6b7d454d0017836496610201b393a8545dec9a691c681c0",
+      "changed": false
+    },
+    "34-16": {
+      "triangles": 60,
+      "vertices": 120,
+      "payload_sha256": "62898ee7cca16a815e52267656b6735ec19748030136aef64e18e4cdacec2a7f",
+      "changed": false
+    },
+    "35-16": {
+      "triangles": 1172,
+      "vertices": 2310,
+      "payload_sha256": "377315625780d29eef5201275eac26990da4a937748bc23f9ac8ec64ccd04e2e",
+      "changed": false
+    },
+    "36-16": {
+      "triangles": 1161,
+      "vertices": 2305,
+      "payload_sha256": "e5e962b20529bc608705a4505836d7a5b73ce8c5ad0b4f32b5e3696b02b04fc6",
+      "changed": false
+    },
+    "37-16": {
+      "triangles": 62,
+      "vertices": 120,
+      "payload_sha256": "a7866f360ff94c8f0416741b0fc9770fed565da06d9af39fba3dfb3888394392",
+      "changed": false
+    },
+    "10-17": {
+      "triangles": 156,
+      "vertices": 310,
+      "payload_sha256": "4c34f8ab334108d678cf6d26f9c0afd21caf438ae9870e50f6c99327e4ba9cd7",
+      "changed": false
+    },
+    "11-17": {
+      "triangles": 786,
+      "vertices": 1570,
+      "payload_sha256": "346eadfb561bea7956b441c9a0c55b274daa84789b70c33e684edf309c176959",
+      "changed": false
+    },
+    "12-17": {
+      "triangles": 550,
+      "vertices": 1100,
+      "payload_sha256": "bf9ec3efac7ad670bde58d247e045a23581a07b46aeaa19e5e8ad332b266754c",
+      "changed": false
+    },
+    "14-17": {
+      "triangles": 2885,
+      "vertices": 5176,
+      "payload_sha256": "28e1db7621ad369c0cc8df9afb550c8c385ec1fbb2eea9eecbc39e94011e7678",
+      "changed": false
+    },
+    "15-17": {
+      "triangles": 2850,
+      "vertices": 5310,
+      "payload_sha256": "2e4ee223ec4bc0924dbb13faf2b833bce02d72da57196941f29d78dae8b8e04c",
+      "changed": false
+    },
+    "16-17": {
+      "triangles": 2435,
+      "vertices": 4705,
+      "payload_sha256": "905a68d7af922e261d384f0c1d8d26311688f0475088467d7a2007756b0ea9a4",
+      "changed": false
+    },
+    "17-17": {
+      "triangles": 3067,
+      "vertices": 5885,
+      "payload_sha256": "1c203a4e8b258cb12933fbe0f33df2289f2919dcc28c54a0f295047826cc1d8c",
+      "changed": false
+    },
+    "18-17": {
+      "triangles": 2508,
+      "vertices": 4840,
+      "payload_sha256": "1795a673ce93cf8a62be639ff5131f1e17a60df3b06e78ba5d166ad8e0ec61fc",
+      "changed": false
+    },
+    "19-17": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "4dacd117a2bc0e824151701836534af8e62a153e6fc27a1a4eee0e8b10cca3c6",
+      "changed": false
+    },
+    "20-17": {
+      "triangles": 196,
+      "vertices": 390,
+      "payload_sha256": "d3794485bae77b0752e0d1cd04231dc5dffc319c524f12d24baff7bbbc5596f3",
+      "changed": false
+    },
+    "21-17": {
+      "triangles": 230,
+      "vertices": 450,
+      "payload_sha256": "33ec56d628c6b23bd8eddb00b29954f05bc2171d8e5a876db63f0ff1acbcb14a",
+      "changed": false
+    },
+    "22-17": {
+      "triangles": 991,
+      "vertices": 1905,
+      "payload_sha256": "1f8cbc29e27f8cd70c58ffae780afe94e9d75a604decea89a7bb98a9c36ddbd8",
+      "changed": false
+    },
+    "23-17": {
+      "triangles": 156,
+      "vertices": 310,
+      "payload_sha256": "4ff0344a758aa7499bd25faf2e76eaf25c91bb5e0415598bb8203ad25b7c3d1d",
+      "changed": false
+    },
+    "24-17": {
+      "triangles": 198,
+      "vertices": 390,
+      "payload_sha256": "aca5a5a2c4aaed056ce8be5dda51bd3ee3eedd5f9a83264efc9927ebd49aeffe",
+      "changed": false
+    },
+    "25-17": {
+      "triangles": 355,
+      "vertices": 675,
+      "payload_sha256": "2840ec0d123cbd5dac9be7d53a3f2d698854e20eb150765233da932214997167",
+      "changed": false
+    },
+    "26-17": {
+      "triangles": 628,
+      "vertices": 1230,
+      "payload_sha256": "527df171bb0433c3231e0193afcc59ccc4ca91fc0fc02908b9103d3558027a06",
+      "changed": false
+    },
+    "27-17": {
+      "triangles": 745,
+      "vertices": 1375,
+      "payload_sha256": "aa5eb64d703127a361e69504676b45313620f06c77d5bf239a7cbccae9eb4323",
+      "changed": false
+    },
+    "28-17": {
+      "triangles": 490,
+      "vertices": 868,
+      "payload_sha256": "2b3b258b7234be808cbd42b6f7d94321b0f63f824f1d7d6042e8ae6aed736337",
+      "changed": false
+    },
+    "29-17": {
+      "triangles": 1092,
+      "vertices": 2150,
+      "payload_sha256": "08f50f8fe22882b4e38ae4a0888bae6ecc4d73498d58ba366ebe89034d5f81ff",
+      "changed": false
+    },
+    "30-17": {
+      "triangles": 1195,
+      "vertices": 2375,
+      "payload_sha256": "35cd020babe803b4262f195020c45daca42dd0c46f435b2569a5d7cbd02eb3bd",
+      "changed": false
+    },
+    "31-17": {
+      "triangles": 596,
+      "vertices": 1180,
+      "payload_sha256": "d1251a42da924ebf464de248e761d167b6c5058bad18fecbfc9f0b46ef5d1102",
+      "changed": false
+    },
+    "32-17": {
+      "triangles": 162,
+      "vertices": 320,
+      "payload_sha256": "3a86a131f7f5de905e66ea9d7d8576e31affa35abe0dcec87a1d982384942821",
+      "changed": false
+    },
+    "33-17": {
+      "triangles": 573,
+      "vertices": 1075,
+      "payload_sha256": "0625d487fccd0a1f79e7845b48a20c41745a3c6a9b8ed9db2d37c584fbc25f75",
+      "changed": false
+    },
+    "34-17": {
+      "triangles": 173,
+      "vertices": 345,
+      "payload_sha256": "c063015ac46f046b81656b8604ae3dcc1541484cfff202d545f6160183e10056",
+      "changed": false
+    },
+    "35-17": {
+      "triangles": 652,
+      "vertices": 1300,
+      "payload_sha256": "dd0e816d4923c7876acda39ffb2b36881e5a9a3ed03d9603e468c9c14a3c5505",
+      "changed": false
+    },
+    "36-17": {
+      "triangles": 1224,
+      "vertices": 2420,
+      "payload_sha256": "8afd47bbe9d36852aea9e1410752d5e6d780a1c6d5cfcdac67b682d40005dac3",
+      "changed": false
+    },
+    "37-17": {
+      "triangles": 262,
+      "vertices": 520,
+      "payload_sha256": "e65cdf3bf344405f4d7fe86b565f3baf993369516b680dee86d1783fae66055d",
+      "changed": false
+    },
+    "10-18": {
+      "triangles": 76,
+      "vertices": 150,
+      "payload_sha256": "80edf1ff90cf5b184ad6a8c97ed22fc218e1091ee3431f204d5eab8fddc3dce6",
+      "changed": false
+    },
+    "11-18": {
+      "triangles": 1102,
+      "vertices": 2200,
+      "payload_sha256": "f32a90457231d6f499f08f8838a453bc9d8605e137df38b3bd036d5791bf66b4",
+      "changed": false
+    },
+    "12-18": {
+      "triangles": 950,
+      "vertices": 1900,
+      "payload_sha256": "62968bff807795a6e523d3c8a8e064168b8137fbe55db3e60d8594140bdddf38",
+      "changed": false
+    },
+    "14-18": {
+      "triangles": 1998,
+      "vertices": 3274,
+      "payload_sha256": "6d62664c8b06aab9ca436bc6b2272a863ecaa43c7b188b9ba73ef2c46bb86928",
+      "changed": false
+    },
+    "15-18": {
+      "triangles": 2413,
+      "vertices": 4505,
+      "payload_sha256": "864415ed702a002dbeebb08bb8afe5b4b464d859227963066ae09aa26ba79f79",
+      "changed": false
+    },
+    "16-18": {
+      "triangles": 2006,
+      "vertices": 3920,
+      "payload_sha256": "f887e5c3d685b82d0d89963e881998dd37c1958b6d0a0443b4ab62a95554111b",
+      "changed": false
+    },
+    "17-18": {
+      "triangles": 2275,
+      "vertices": 4435,
+      "payload_sha256": "1a20f7192179a9840876629cc1359f920a7aec1621a8ae116772aef367f4ef07",
+      "changed": false
+    },
+    "18-18": {
+      "triangles": 1400,
+      "vertices": 2730,
+      "payload_sha256": "05bc8b82b0cfc055551faffe7e2b835c2ea4a0d19021d27eac6bab2237493aef",
+      "changed": false
+    },
+    "19-18": {
+      "triangles": 712,
+      "vertices": 1390,
+      "payload_sha256": "041a402b998b639a13ad4121657027522ba83083b19216044d9c58fa1e180bc9",
+      "changed": false
+    },
+    "20-18": {
+      "triangles": 1854,
+      "vertices": 3680,
+      "payload_sha256": "9c8866f73303dcd95ef891ee05d48fb67051fd692d2277689618460ac82da483",
+      "changed": false
+    },
+    "21-18": {
+      "triangles": 1536,
+      "vertices": 3020,
+      "payload_sha256": "9e4b4a60126ea69eb1173a0069c49a50a52d3ba17bcf06cd3a4a32a59db5fa1d",
+      "changed": false
+    },
+    "22-18": {
+      "triangles": 248,
+      "vertices": 470,
+      "payload_sha256": "9cab463cf50a8cc5accb060fb153aeb442fb0587f0b545bdd7e977aa556fd495",
+      "changed": false
+    },
+    "23-18": {
+      "triangles": 412,
+      "vertices": 810,
+      "payload_sha256": "89216de5f69aa76d265e5f69fdc92cfd3a279d23d6b04ed4dda104db6df77178",
+      "changed": false
+    },
+    "24-18": {
+      "triangles": 257,
+      "vertices": 505,
+      "payload_sha256": "c69556fad14303952160babbec0ccba45e3ef83b07911e720cd638cdaee4f92c",
+      "changed": false
+    },
+    "25-18": {
+      "triangles": 1615,
+      "vertices": 3209,
+      "payload_sha256": "311e19a145d41d52917fa75251a6dd65210012962d3a2f0d16ebcea36e2fd4d4",
+      "changed": true
+    },
+    "26-18": {
+      "triangles": 1166,
+      "vertices": 2300,
+      "payload_sha256": "bc42479b1485e1fa9825fcc125dd120237f78c67920c18eb26af74c849ed8f13",
+      "changed": false
+    },
+    "27-18": {
+      "triangles": 903,
+      "vertices": 1785,
+      "payload_sha256": "86eaea8b828e4d08202927db1b7f714aa5443af8d23ee7d20b9910e1a9ea7f69",
+      "changed": false
+    },
+    "28-18": {
+      "triangles": 504,
+      "vertices": 1000,
+      "payload_sha256": "4eb1c1d9921f23cc4d42a2266545309f4aec9335e6172ec9aa993492870a56ea",
+      "changed": false
+    },
+    "29-18": {
+      "triangles": 1244,
+      "vertices": 2460,
+      "payload_sha256": "e36fa8fad6de4998edb8c75b078fcf7dfedd6a6bc71fe90aa17682ffd71e04e0",
+      "changed": false
+    },
+    "30-18": {
+      "triangles": 1382,
+      "vertices": 2740,
+      "payload_sha256": "11009704fbb93b5a7f05fec3d77dbd3faaff5430f8971fbcc62f5006633b322d",
+      "changed": false
+    },
+    "31-18": {
+      "triangles": 470,
+      "vertices": 930,
+      "payload_sha256": "126bf4ac53cd3578ad3d76695cb803072ed595f0721f6267769c54534d5d4093",
+      "changed": false
+    },
+    "32-18": {
+      "triangles": 30,
+      "vertices": 60,
+      "payload_sha256": "862337bea4420d1b968593f8ac8c476b1b8d835ec5a5d2db25ed12ffd048b0c4",
+      "changed": false
+    },
+    "33-18": {
+      "triangles": 36,
+      "vertices": 70,
+      "payload_sha256": "4aa520ae4444a4366d00a579254a641794c1f3dbb736d38c553478312d340552",
+      "changed": false
+    },
+    "35-18": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "1cb81aee089df845b116008fc57c95eebf83a51e033c51ae4c48c42ceb9ff24a",
+      "changed": false
+    },
+    "36-18": {
+      "triangles": 120,
+      "vertices": 240,
+      "payload_sha256": "2da0fcd08bd49923755fad4ccf8b56c95c7aeef04cee05a8e85cc8ab1ec8b865",
+      "changed": false
+    },
+    "37-18": {
+      "triangles": 30,
+      "vertices": 60,
+      "payload_sha256": "42a098ad243b1e60cbc7c0335b3ff15e1d7ce006db5ac272537a384943357d40",
+      "changed": false
+    },
+    "09-19": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "11458e60732d8856d8121eb653bca1535fbb0fdd5fc4d1abfea2ef276dd13f67",
+      "changed": false
+    },
+    "10-19": {
+      "triangles": 26,
+      "vertices": 50,
+      "payload_sha256": "b54a942014fc3221d90c9d5688edce6bbf4faef48e8130cfc017d3d720da55d3",
+      "changed": false
+    },
+    "11-19": {
+      "triangles": 1450,
+      "vertices": 2900,
+      "payload_sha256": "c48c47734aef4bb479af8ca388721cad0ff28d07cc6ba866275fb71d01608423",
+      "changed": false
+    },
+    "12-19": {
+      "triangles": 750,
+      "vertices": 1500,
+      "payload_sha256": "f50705b1d8c3db053839ab6ece96efc98a46d3265f2a66287b8efc31978748dd",
+      "changed": false
+    },
+    "14-19": {
+      "triangles": 2225,
+      "vertices": 3940,
+      "payload_sha256": "fa5401015331ded289d3bbfa705defca57e4226243834fb2371da66905ee321c",
+      "changed": false
+    },
+    "15-19": {
+      "triangles": 3151,
+      "vertices": 5805,
+      "payload_sha256": "a0f80cf936f4adcd66fb9366de47f988fac230bda3e27d6c94e99d1242bb0112",
+      "changed": false
+    },
+    "16-19": {
+      "triangles": 2032,
+      "vertices": 3868,
+      "payload_sha256": "f35ffffa28cfc789d25b9b7c5e73836ac318eadafd8f52557cda343a1f9524f4",
+      "changed": true
+    },
+    "17-19": {
+      "triangles": 1879,
+      "vertices": 3517,
+      "payload_sha256": "1174c622702ac27f737f4a14a48918ed8c50a0ba20435070d42c2fb2e44e2964",
+      "changed": false
+    },
+    "18-19": {
+      "triangles": 2051,
+      "vertices": 3815,
+      "payload_sha256": "d639b0c5866f03f1745f58fd8ff7a9b4b3fe232fe2ae123b4439ab25b9a36d5c",
+      "changed": true
+    },
+    "19-19": {
+      "triangles": 2720,
+      "vertices": 4950,
+      "payload_sha256": "5cc9659f970cae1606770018ad6351b62478bd34031beaace8ded06fedd15169",
+      "changed": false
+    },
+    "20-19": {
+      "triangles": 1880,
+      "vertices": 3560,
+      "payload_sha256": "4a7513a559b85d6c97e2632a3c1c068f096c882dbdf29c55b89dc65d33d28797",
+      "changed": false
+    },
+    "21-19": {
+      "triangles": 2707,
+      "vertices": 4830,
+      "payload_sha256": "d2467c8fce563366e1d7828779afa5890acc899cf98dba7ec40579a40086df0c",
+      "changed": true
+    },
+    "22-19": {
+      "triangles": 1320,
+      "vertices": 2370,
+      "payload_sha256": "0f2333fdb94a39a0b2bf4a2ca4dc464c6f29586d01c17d49bd1bd61f092ad9ed",
+      "changed": false
+    },
+    "23-19": {
+      "triangles": 1558,
+      "vertices": 3050,
+      "payload_sha256": "179accc5438dd1f6e91f3e2c59f1d1709690484b1111c4ee9c47db57fb69b064",
+      "changed": false
+    },
+    "24-19": {
+      "triangles": 653,
+      "vertices": 1275,
+      "payload_sha256": "94a19cbac307741f2d8057fa1dac46017f9ede080add1f2b8a78148869bb6980",
+      "changed": false
+    },
+    "25-19": {
+      "triangles": 554,
+      "vertices": 1100,
+      "payload_sha256": "5a4e1d172193d85109e0c3c5fa4d9c51d90d54e8398c62c03599e9441f563388",
+      "changed": false
+    },
+    "26-19": {
+      "triangles": 590,
+      "vertices": 1160,
+      "payload_sha256": "e5e187b1cb98f3f28fb6ef3e5df4dbd3f3844faf83aa22b54ec4c461562dab85",
+      "changed": false
+    },
+    "27-19": {
+      "triangles": 421,
+      "vertices": 805,
+      "payload_sha256": "101aade9511866fe64d1f9b8431d37761e7033e461be87634e71415d5e8b8963",
+      "changed": false
+    },
+    "28-19": {
+      "triangles": 868,
+      "vertices": 1690,
+      "payload_sha256": "1cc325baf7e44696aaecac8aea07f34fe7b46f03709d5e1c37ee8b62130343f4",
+      "changed": false
+    },
+    "29-19": {
+      "triangles": 1110,
+      "vertices": 2200,
+      "payload_sha256": "71f3a9c44c1af33c0d7ca26e8ecaa1e9eeda2feb0ecc3e56d9dd0b7aebf7a1b5",
+      "changed": false
+    },
+    "30-19": {
+      "triangles": 612,
+      "vertices": 1220,
+      "payload_sha256": "d99a628af0ab7b49cbf3e0dd6683316b711952d402c99ae080e6a12a0f6f094c",
+      "changed": false
+    },
+    "31-19": {
+      "triangles": 176,
+      "vertices": 350,
+      "payload_sha256": "b8b19d701c7277a7ed2809907f9074238874253fcd6db9e98f38ad8311f5523a",
+      "changed": false
+    },
+    "33-19": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "4deeea6c86344c3746f7db552d8bb0327c34889c6fce219f654287f7b2addad1",
+      "changed": false
+    },
+    "36-19": {
+      "triangles": 180,
+      "vertices": 360,
+      "payload_sha256": "8c59129eb9df6d8af4d8c629aea396a1e64b9730ff866a6d4e1ba1bc42c0f711",
+      "changed": false
+    },
+    "37-19": {
+      "triangles": 448,
+      "vertices": 890,
+      "payload_sha256": "c415872dd8584f9180b0ba622ea73234a916e5a4c000e245ee810cd61da56cd3",
+      "changed": false
+    },
+    "38-19": {
+      "triangles": 86,
+      "vertices": 170,
+      "payload_sha256": "f9633f7c82771016341fa858a3ea4b817a7946984d2060d779a5ea7997ae0282",
+      "changed": false
+    },
+    "09-20": {
+      "triangles": 692,
+      "vertices": 1340,
+      "payload_sha256": "cd5bfc3dc2acdb136d95016c0e12b64127d11ddefac8473675c9528dc2beb443",
+      "changed": false
+    },
+    "10-20": {
+      "triangles": 250,
+      "vertices": 490,
+      "payload_sha256": "1a9d86ab3223001f1f57ff2b8d26a95f2ddc8425934be04f06298eda52b584e4",
+      "changed": false
+    },
+    "11-20": {
+      "triangles": 1480,
+      "vertices": 2960,
+      "payload_sha256": "089354726be4e2264dff91fa285f1dc3a368f31e0e7571bf824cab7325a07786",
+      "changed": false
+    },
+    "12-20": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "80f6e3261af2d0980d121d2cf624f64a546c041219974290280ea1fc741f4c6e",
+      "changed": false
+    },
+    "13-20": {
+      "triangles": 303,
+      "vertices": 595,
+      "payload_sha256": "aec260c1f16c505696f53ac4d85963654122dbe6c5b256e386774d2a9d558e7e",
+      "changed": false
+    },
+    "14-20": {
+      "triangles": 2525,
+      "vertices": 4785,
+      "payload_sha256": "da84ff679b8a430f42e2bb2f25de6dad00d140ac369c08129d291e840a0c24e6",
+      "changed": false
+    },
+    "15-20": {
+      "triangles": 3572,
+      "vertices": 6612,
+      "payload_sha256": "471ff18b9afae0c727410afb93dd9fe5b46883e4ca1496d81b688b16100fcbc1",
+      "changed": false
+    },
+    "16-20": {
+      "triangles": 3051,
+      "vertices": 5621,
+      "payload_sha256": "1babdc0d13920715cbbce8134659f186e50d0a459cf1a9567a0a082e3f0d6812",
+      "changed": false
+    },
+    "17-20": {
+      "triangles": 2008,
+      "vertices": 3578,
+      "payload_sha256": "983afed1b9eaca37facbe90217e3a4943dc419e4427c9c525feadae3f57ef991",
+      "changed": false
+    },
+    "18-20": {
+      "triangles": 2397,
+      "vertices": 4287,
+      "payload_sha256": "f4a90ede50359d0a596c7638b1ec669dd578780f0bc8040b00a77ca6debd6094",
+      "changed": true
+    },
+    "19-20": {
+      "triangles": 2872,
+      "vertices": 5222,
+      "payload_sha256": "171ede9c2d9574871c992200d7bcb1bca4dea490c680fc4795dac7b2fa43f9fe",
+      "changed": false
+    },
+    "20-20": {
+      "triangles": 3002,
+      "vertices": 5344,
+      "payload_sha256": "ee95041a700a635b1e1a6f77b0c414919fb8e2ed228b1fa3ae23c5f520e5e311",
+      "changed": true
+    },
+    "21-20": {
+      "triangles": 3327,
+      "vertices": 6179,
+      "payload_sha256": "698bf5c5031151f2dbf494365995bffc629e55227cd0f2543a418b737fdcd05a",
+      "changed": true
+    },
+    "22-20": {
+      "triangles": 2488,
+      "vertices": 4580,
+      "payload_sha256": "5692064c97da4ef3058d7d0a570cb1680b97ec8103f26734ca78ee3bd5c1d9d4",
+      "changed": true
+    },
+    "23-20": {
+      "triangles": 805,
+      "vertices": 1491,
+      "payload_sha256": "20ba35bc4d56f542e5f87be46e6f1ac8fad90efbaa27abcc38dae65703f72faf",
+      "changed": true
+    },
+    "24-20": {
+      "triangles": 736,
+      "vertices": 1450,
+      "payload_sha256": "d3ffe643e2d63ccc1c51cf1cf927b98f8146072583fe4bb80d952537c06d211c",
+      "changed": false
+    },
+    "25-20": {
+      "triangles": 181,
+      "vertices": 355,
+      "payload_sha256": "91c01bc487b3188288e7fa9954b85f477edc05b123b88d9b9272246c69045d82",
+      "changed": false
+    },
+    "26-20": {
+      "triangles": 524,
+      "vertices": 970,
+      "payload_sha256": "b4d8347e128188ec81ba4532300f07025b62764196a6ec34367d94ce851b96f4",
+      "changed": false
+    },
+    "27-20": {
+      "triangles": 389,
+      "vertices": 715,
+      "payload_sha256": "e4c2a5255ae4fed52f295f5c521b72265dc241dcfb78a99ce14c1759bae66027",
+      "changed": false
+    },
+    "28-20": {
+      "triangles": 526,
+      "vertices": 990,
+      "payload_sha256": "783d8639062444509a457f1565a5ab7a57b5bb69fe11a40f21e202be765f9e86",
+      "changed": false
+    },
+    "29-20": {
+      "triangles": 561,
+      "vertices": 1075,
+      "payload_sha256": "796ef1d71a85e2b94d70eab68573f11927415eb2a18c348568b0e1759d32ac16",
+      "changed": false
+    },
+    "30-20": {
+      "triangles": 374,
+      "vertices": 740,
+      "payload_sha256": "449a8dc5af412818e0c2a7e4fe38c84bbadac7597e8611d9da17e1e01223f1c8",
+      "changed": false
+    },
+    "31-20": {
+      "triangles": 182,
+      "vertices": 350,
+      "payload_sha256": "249e3fe672a143e5703aeb42e2e869da8b73ef207d2a6982af3c7e51686b91a2",
+      "changed": false
+    },
+    "33-20": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "d405ca195b1e8f73de96a2c749ab0f45a4777195960a78ab82b4568a418f67c5",
+      "changed": false
+    },
+    "34-20": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "d47005683cfedfcd43157988a6422e9ea33036bd4f0f48a2b82561b25e445444",
+      "changed": false
+    },
+    "35-20": {
+      "triangles": 671,
+      "vertices": 1335,
+      "payload_sha256": "709a56ba6f9bf69842beb795b5c1c8d60e84633dd61409689f5c3cb1706f1c28",
+      "changed": false
+    },
+    "36-20": {
+      "triangles": 2138,
+      "vertices": 4260,
+      "payload_sha256": "e842e84ddafdd7e9995722214130ef3cae2984ed0e668eb7a6257f6745b25ea9",
+      "changed": false
+    },
+    "37-20": {
+      "triangles": 403,
+      "vertices": 805,
+      "payload_sha256": "586fd348334b40d16d28a3570d527c6d2c812e6aad5186835e765bd0d16f1128",
+      "changed": false
+    },
+    "38-20": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "11e7624b45b9b345265ec0b0f160a67dd8bd0d96d25d63db483b13a04a7b56cb",
+      "changed": false
+    },
+    "09-21": {
+      "triangles": 823,
+      "vertices": 1605,
+      "payload_sha256": "222ccbd956ff648432a0d128dab0472582afe593029016b93b1f5c4e527000e1",
+      "changed": false
+    },
+    "10-21": {
+      "triangles": 672,
+      "vertices": 1320,
+      "payload_sha256": "db7a6e6c8868b5177bac7f8b706d6794719bf8eb935c2e71db4cc097c0267a6c",
+      "changed": false
+    },
+    "11-21": {
+      "triangles": 800,
+      "vertices": 1600,
+      "payload_sha256": "84dd35d0db7bd1d450b8dd392e8155944e9e6a5a99a98feac201fa45b476abe6",
+      "changed": false
+    },
+    "13-21": {
+      "triangles": 1169,
+      "vertices": 2205,
+      "payload_sha256": "9eaf1c99206142c5aab6a380bada4fbb7b87b61b9f2bde9300347bca94d454ff",
+      "changed": false
+    },
+    "14-21": {
+      "triangles": 2184,
+      "vertices": 4050,
+      "payload_sha256": "82d05a575f4cc1beb6ba6461d678ecc1d1f7644b2e02665784fa8040406ff6dc",
+      "changed": false
+    },
+    "15-21": {
+      "triangles": 2387,
+      "vertices": 4291,
+      "payload_sha256": "c90af96f5bca6631ce06412735e24cdd97e69aadb02becc9a10c31160fec6e19",
+      "changed": true
+    },
+    "16-21": {
+      "triangles": 2725,
+      "vertices": 4933,
+      "payload_sha256": "34fcfe40f6b190315fcb5c1b7501a2d6bdc1fac448f25b7e7212b7c4906d14e5",
+      "changed": true
+    },
+    "17-21": {
+      "triangles": 2933,
+      "vertices": 5411,
+      "payload_sha256": "99d6c63ff209144d33c088f9ebafdab050ce4c264e2e2d3d2a85385205b4213a",
+      "changed": false
+    },
+    "18-21": {
+      "triangles": 2606,
+      "vertices": 4698,
+      "payload_sha256": "16cc6149aa662b32f30118edf92f3d4049a24932c33e117ddc7d4b9a5815fe30",
+      "changed": false
+    },
+    "19-21": {
+      "triangles": 2332,
+      "vertices": 4248,
+      "payload_sha256": "177caa9ca271a55e7971260ecafb7bb90fbdc1ae23553b9fcee077d051f6508c",
+      "changed": false
+    },
+    "20-21": {
+      "triangles": 1285,
+      "vertices": 2335,
+      "payload_sha256": "52f763ae5a6601b9e312584d9a8253207e328a16d5f5ee5b9a7cd75d1cc444ea",
+      "changed": false
+    },
+    "21-21": {
+      "triangles": 2187,
+      "vertices": 3985,
+      "payload_sha256": "f86bfc71255da61ffb31b1ce80e8592403c37902bbd2c3847a154776e27440fd",
+      "changed": false
+    },
+    "22-21": {
+      "triangles": 2230,
+      "vertices": 3943,
+      "payload_sha256": "46cda634b371d908cbf469f6005645531e9ff93ba40e0ccd1fcb164a47d7c7af",
+      "changed": true
+    },
+    "23-21": {
+      "triangles": 998,
+      "vertices": 1852,
+      "payload_sha256": "077491d2af6bac4c4333bc6437d06ed1beff1e0448a94a88fd2f1f278a32cb77",
+      "changed": true
+    },
+    "24-21": {
+      "triangles": 238,
+      "vertices": 460,
+      "payload_sha256": "abef47823364dc9bfdc22389e0c02c5b3370fa4cf7176cb3a00dd66925bf25a5",
+      "changed": false
+    },
+    "26-21": {
+      "triangles": 321,
+      "vertices": 585,
+      "payload_sha256": "9d4e2b4e4e7475f23f421a04cbabd2db807d2ea1e80d6bcf7ad7d3305c85988e",
+      "changed": false
+    },
+    "27-21": {
+      "triangles": 964,
+      "vertices": 1672,
+      "payload_sha256": "ccd2de94db04413ddfbc5f8c9f89ed42b305e868c32fccdb21b37c972a7fb27b",
+      "changed": false
+    },
+    "28-21": {
+      "triangles": 1404,
+      "vertices": 2633,
+      "payload_sha256": "187f8d69f36c62c5183ba4340cb08861c5f80ded1ef06fe85bb2f17238659206",
+      "changed": false
+    },
+    "29-21": {
+      "triangles": 1616,
+      "vertices": 3070,
+      "payload_sha256": "c165975bfce6936203e3e23c32bebae5a45816ba8a9dfe67f80e3a2b0f72458c",
+      "changed": false
+    },
+    "30-21": {
+      "triangles": 530,
+      "vertices": 1060,
+      "payload_sha256": "388d24a63b7fcad84b1dbd519de4e9b071aad9d444f578eef0fc1c66f07c5222",
+      "changed": false
+    },
+    "31-21": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "7b44c709245c6f4102bb8d22550bb398982fd46bdb2b65409264065c6db57fa3",
+      "changed": false
+    },
+    "33-21": {
+      "triangles": 170,
+      "vertices": 340,
+      "payload_sha256": "ae402b7cdf8f437e734a3b079cabcf6fe8447f2f36bea6e959b1cea7ac06f70d",
+      "changed": false
+    },
+    "34-21": {
+      "triangles": 732,
+      "vertices": 1460,
+      "payload_sha256": "931520a786f893a7c8a8e3b3331b514c18b6ac92954d6d259525f80ec1ccfc00",
+      "changed": false
+    },
+    "35-21": {
+      "triangles": 1317,
+      "vertices": 2625,
+      "payload_sha256": "68afe8d2c59c366e87d955a08a5a8cd1e81765f1197cb533b2ad25d1685c8478",
+      "changed": false
+    },
+    "36-21": {
+      "triangles": 2770,
+      "vertices": 5530,
+      "payload_sha256": "59183ea493d5a87d7308d715dd5d5d801743cb5ea41e70b5da68a6eef0eabd1d",
+      "changed": false
+    },
+    "37-21": {
+      "triangles": 109,
+      "vertices": 215,
+      "payload_sha256": "e8b2584916ab6b0475566fd6804ad83c67ffdab95aed1b14e7b9677d3e3b7979",
+      "changed": false
+    },
+    "10-22": {
+      "triangles": 152,
+      "vertices": 300,
+      "payload_sha256": "c638a1c002a787720dd127b7c6671bc98eee1d0d66fe205cf7280246d90eec53",
+      "changed": false
+    },
+    "11-22": {
+      "triangles": 490,
+      "vertices": 980,
+      "payload_sha256": "bdb8b711ebdc2c6f1b683fd9d0d28bc8bc528d58860da8af5ae335cac7179cca",
+      "changed": false
+    },
+    "12-22": {
+      "triangles": 136,
+      "vertices": 260,
+      "payload_sha256": "ae7bbc3f00bf8f892ff1a8d3c39bf8415438daf0e40926b7160210984d11aa3e",
+      "changed": false
+    },
+    "13-22": {
+      "triangles": 3232,
+      "vertices": 5817,
+      "payload_sha256": "69a4b949bad9e8d352a5302af16328f81cd5627338632119137e0f38f8c4e74a",
+      "changed": false
+    },
+    "14-22": {
+      "triangles": 1667,
+      "vertices": 2972,
+      "payload_sha256": "f8ba3ee8aa0af1072213301ce679a27946402056df51d8f43eaa1f9e8f6e9838",
+      "changed": false
+    },
+    "15-22": {
+      "triangles": 4094,
+      "vertices": 7241,
+      "payload_sha256": "33aacbe6db4ae5a3b2b9946934569dd7b144b35c56fee0ea5b62dcba0ae18c5e",
+      "changed": true
+    },
+    "16-22": {
+      "triangles": 3173,
+      "vertices": 5625,
+      "payload_sha256": "859049069640e09b119e486a5f2d22a5617ce11edf8b4ed54fc502474abf0329",
+      "changed": true
+    },
+    "17-22": {
+      "triangles": 3370,
+      "vertices": 6150,
+      "payload_sha256": "32a56d5bd3303ed2ef048716dbf9ee571e9460837309e1168d8151660335acc3",
+      "changed": true
+    },
+    "18-22": {
+      "triangles": 1783,
+      "vertices": 3295,
+      "payload_sha256": "e41ef9ff1f9dca2d70158517f2211110385055538791d95d2f69582bac06b8f2",
+      "changed": false
+    },
+    "19-22": {
+      "triangles": 2176,
+      "vertices": 3698,
+      "payload_sha256": "e6194904aa1a5f0ec961268d69b057a6abec73a6b3abf401dbee802394ca4704",
+      "changed": false
+    },
+    "20-22": {
+      "triangles": 1379,
+      "vertices": 2575,
+      "payload_sha256": "1b7009bd714b78d0b6fcc6f3dfd1bdb6752b759d8ebba9afc5e846b226a5d772",
+      "changed": false
+    },
+    "21-22": {
+      "triangles": 431,
+      "vertices": 825,
+      "payload_sha256": "ff7d4bf2d1f61f7653652af12e447a20c9f4ed5661d563d6e34072456b07fba1",
+      "changed": false
+    },
+    "22-22": {
+      "triangles": 621,
+      "vertices": 1185,
+      "payload_sha256": "a4dce474c51612b990b250a258af0f5ee03c295b4823c881156f6c8a440532d4",
+      "changed": false
+    },
+    "23-22": {
+      "triangles": 559,
+      "vertices": 1055,
+      "payload_sha256": "f482a989c761d604d827414fc0dbcb112feab7a7ca8142eb9084a13a8435a164",
+      "changed": false
+    },
+    "24-22": {
+      "triangles": 139,
+      "vertices": 265,
+      "payload_sha256": "403c651f914c3da60dd3a8603d10a11a3c86e46d9fbf53d371bbe76ab236e8d7",
+      "changed": false
+    },
+    "25-22": {
+      "triangles": 116,
+      "vertices": 220,
+      "payload_sha256": "d1a4ede475a84920226fb98ccd34c0719027e622ae89722c35301094b7103358",
+      "changed": false
+    },
+    "26-22": {
+      "triangles": 355,
+      "vertices": 635,
+      "payload_sha256": "85e32fa3f43c8a63fd865a816a1b97cfc2b69488e110cb5dc479e4126e87a9e6",
+      "changed": false
+    },
+    "27-22": {
+      "triangles": 355,
+      "vertices": 635,
+      "payload_sha256": "ce78b3afa4603379c6ba443d27f4887eff31f8cb29f69f477b2e72e74f15fd2b",
+      "changed": false
+    },
+    "28-22": {
+      "triangles": 2128,
+      "vertices": 3940,
+      "payload_sha256": "2577dba8f7bb4252070bc17f9b30fcd2b58ebf7f5ee373a4851d37e21b4c9725",
+      "changed": false
+    },
+    "29-22": {
+      "triangles": 1892,
+      "vertices": 3570,
+      "payload_sha256": "3e493d50975eee76a46f9a558af00c930334f2fa2e0b5a1dc1fb928d52945dc7",
+      "changed": false
+    },
+    "30-22": {
+      "triangles": 973,
+      "vertices": 1935,
+      "payload_sha256": "f21f9f5dfc5405112a108a8f2fcbf2cc194a381224271c47e5f0940df3b5dc8d",
+      "changed": false
+    },
+    "31-22": {
+      "triangles": 940,
+      "vertices": 1870,
+      "payload_sha256": "fcdb0ee013d834bf1548eceb5c92195b1b2128a0781e88ab3b7ee43add2e9429",
+      "changed": false
+    },
+    "32-22": {
+      "triangles": 1384,
+      "vertices": 2740,
+      "payload_sha256": "b41b77ddc5a9de71d4b900c2f81017b5a20d4b026b2bba99205093dc428e7682",
+      "changed": false
+    },
+    "33-22": {
+      "triangles": 1717,
+      "vertices": 3405,
+      "payload_sha256": "5b8d66309c695669cf2d555e4073b43c3a8e5e1a120e1fa3da20bb2c6f5b6cf0",
+      "changed": false
+    },
+    "34-22": {
+      "triangles": 633,
+      "vertices": 1265,
+      "payload_sha256": "6a56ac08db82d4aa12acfe1f2fa667327699f13dccea1fb5e8cde5aaa245725c",
+      "changed": false
+    },
+    "36-22": {
+      "triangles": 1084,
+      "vertices": 2160,
+      "payload_sha256": "d8da1fae2c5d1b84dadf044460bee477795dee6bc5b45830d45c02be3acb0cd1",
+      "changed": false
+    },
+    "37-22": {
+      "triangles": 46,
+      "vertices": 90,
+      "payload_sha256": "abe54233e5791fe6940a393b63f1ce9e7ae1cf2b699b7cd54e068b204b512714",
+      "changed": false
+    },
+    "10-23": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "84cdbb0fb46e765daae7a9d6b8e2c08c358ffbf8a3c197bcbf97c33b4686a5e7",
+      "changed": false
+    },
+    "11-23": {
+      "triangles": 221,
+      "vertices": 435,
+      "payload_sha256": "89d14ddc7924af0b04af1e44af73103d61df676300e7d7355dce7f136cf3a93d",
+      "changed": false
+    },
+    "13-23": {
+      "triangles": 2379,
+      "vertices": 4545,
+      "payload_sha256": "e354846b1e5076465740de0efa10bbadfae48f591c46ee2e4593928991ad4d9e",
+      "changed": false
+    },
+    "14-23": {
+      "triangles": 983,
+      "vertices": 1845,
+      "payload_sha256": "c7afba5fcdffbe7531dd99eff4f0b9847d59642be4d6402e798ca802382861e5",
+      "changed": false
+    },
+    "15-23": {
+      "triangles": 2923,
+      "vertices": 5175,
+      "payload_sha256": "375d43a95ef00fd1549c80e173b4d90c75de1a50f75f93008dc8eeb8208a41cc",
+      "changed": true
+    },
+    "16-23": {
+      "triangles": 2494,
+      "vertices": 4568,
+      "payload_sha256": "406bdc5531aaf7729db0fc7de1dde160c4c9f32b0a8428f298d3cb475dd441fe",
+      "changed": true
+    },
+    "17-23": {
+      "triangles": 2719,
+      "vertices": 4897,
+      "payload_sha256": "a2fd1724be5442acd6d25f532ec70c6b847ced296d1f3f5294e17090bc8a3114",
+      "changed": true
+    },
+    "18-23": {
+      "triangles": 1558,
+      "vertices": 2820,
+      "payload_sha256": "09543ce504e42bfea4706200427c900ab36087ef1148b889d6dd5aa79a6fb7c0",
+      "changed": false
+    },
+    "19-23": {
+      "triangles": 1797,
+      "vertices": 3230,
+      "payload_sha256": "927423a78982be380e7660624fa084fc40114d0d5e6017d1f19b831e8ee328b8",
+      "changed": false
+    },
+    "20-23": {
+      "triangles": 1757,
+      "vertices": 3225,
+      "payload_sha256": "cfded21b9950051b4b651ca0346bece3b15f27cd8a9f6a58842cd176ebb708f7",
+      "changed": false
+    },
+    "21-23": {
+      "triangles": 1913,
+      "vertices": 3695,
+      "payload_sha256": "3542036b1cffbff938cb38a278113680a16fd5ef8768dacda1cdbf23433c1806",
+      "changed": false
+    },
+    "22-23": {
+      "triangles": 1829,
+      "vertices": 3595,
+      "payload_sha256": "aafe8d4fcdff9c9d41c7a567c7ab867566992f242f387f0c0e983d5eb55b9100",
+      "changed": false
+    },
+    "23-23": {
+      "triangles": 455,
+      "vertices": 895,
+      "payload_sha256": "8e01b85e44a2c8829800e8bb1b2310ec70622bb3c7edf5cf28b5e443d1587a21",
+      "changed": false
+    },
+    "24-23": {
+      "triangles": 112,
+      "vertices": 220,
+      "payload_sha256": "7c40f37b0396d27b80d38c23d5d30ebf541b98e441260dddd54b3ad3a05c3f86",
+      "changed": false
+    },
+    "25-23": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "dca396973f4f7ab6143e1bcec66da5e1229c64851ae897efc5d8d9793d16758f",
+      "changed": false
+    },
+    "27-23": {
+      "triangles": 30,
+      "vertices": 60,
+      "payload_sha256": "f7da6c9074012396ee9af7409dac31f402f7543f087c9f69335b691bf65a610b",
+      "changed": false
+    },
+    "28-23": {
+      "triangles": 129,
+      "vertices": 255,
+      "payload_sha256": "d1861686c3c5253eb4fe8a4afa1ceeaed1c5b3b1585af598954fa3652d61971a",
+      "changed": false
+    },
+    "29-23": {
+      "triangles": 502,
+      "vertices": 1000,
+      "payload_sha256": "694c7037e481c7f933f21afd862f45fb89af48d76758d655af3b4e97973aad29",
+      "changed": false
+    },
+    "30-23": {
+      "triangles": 358,
+      "vertices": 710,
+      "payload_sha256": "44ced77df2b48229978aa3e5480526ace91ade20a5876dbc1d3b5781c27469e3",
+      "changed": false
+    },
+    "31-23": {
+      "triangles": 768,
+      "vertices": 1530,
+      "payload_sha256": "e4e758a434899901089d5ffdb168cc8f33e8512741b88a52cc4ba99613a0f803",
+      "changed": false
+    },
+    "32-23": {
+      "triangles": 440,
+      "vertices": 880,
+      "payload_sha256": "c2d9d0053c7795d529f4ee8effe365682efb2647ace97928c5c13e6ed1e4e66d",
+      "changed": false
+    },
+    "33-23": {
+      "triangles": 974,
+      "vertices": 1920,
+      "payload_sha256": "3ff9bc9ae89e4a730e5b18480dc97df69bd12f73c6de945345ea931a6d987025",
+      "changed": false
+    },
+    "34-23": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "55bc3dd5f3fe07601fdefd40c033b2d81565d197579afe590a8d0738c93e8de7",
+      "changed": false
+    },
+    "35-23": {
+      "triangles": 208,
+      "vertices": 410,
+      "payload_sha256": "cfcacfccf39dd890a01ab6a2fc3f5bb427b5a4e7aba405375a53e20f1568af27",
+      "changed": false
+    },
+    "36-23": {
+      "triangles": 178,
+      "vertices": 350,
+      "payload_sha256": "edba1fade7df7167c7c2823edf902d606ea23f436c50ced5119c5118aa76e87d",
+      "changed": false
+    },
+    "37-23": {
+      "triangles": 66,
+      "vertices": 130,
+      "payload_sha256": "323bb16c23e9b66fc6982bb1663670b1a21c741d6629b386007fd92b38eb63ff",
+      "changed": false
+    },
+    "10-24": {
+      "triangles": 445,
+      "vertices": 833,
+      "payload_sha256": "e7b7d61847466b9e25981103747198f7d75b6ad33c252ec4e6be0ecb46b2c670",
+      "changed": false
+    },
+    "13-24": {
+      "triangles": 1605,
+      "vertices": 2979,
+      "payload_sha256": "e5d32cf7413288107e2b36d772b4f0ee2be0df052af1366e93d16e3082641d9a",
+      "changed": true
+    },
+    "14-24": {
+      "triangles": 2888,
+      "vertices": 5278,
+      "payload_sha256": "e834943f97bd4bade4a8a1fe6046ff1afd772461b29231cbd820c3bba13ebd4f",
+      "changed": true
+    },
+    "15-24": {
+      "triangles": 2960,
+      "vertices": 5374,
+      "payload_sha256": "4425560101e31e9fabb544a0acf1185f43225955d807671e48a4c4298b3ab9c3",
+      "changed": true
+    },
+    "16-24": {
+      "triangles": 2902,
+      "vertices": 5238,
+      "payload_sha256": "4dc770de3b823b2f5285a16b0823ed8bf830e1117406715641f796e5fa43b1a5",
+      "changed": false
+    },
+    "17-24": {
+      "triangles": 2284,
+      "vertices": 4036,
+      "payload_sha256": "6e5bc6f0784e0a19141d1959e661173d07728b55c64a0e914b83c479babdacc9",
+      "changed": true
+    },
+    "18-24": {
+      "triangles": 2182,
+      "vertices": 3907,
+      "payload_sha256": "39b85b7a150fd65b584f769d1c17fcb834ca42821d56059f3ba95af1e0fe29b2",
+      "changed": false
+    },
+    "19-24": {
+      "triangles": 1634,
+      "vertices": 3000,
+      "payload_sha256": "8a31b3cafb9f3de570013c7015b738d8bde2d25cc0627ebf2d8602173808efc3",
+      "changed": true
+    },
+    "20-24": {
+      "triangles": 1605,
+      "vertices": 3099,
+      "payload_sha256": "c91d420d5d423bacd890fda4aba23868311953d84844c4b6d4b0a4b6c4a5286a",
+      "changed": true
+    },
+    "21-24": {
+      "triangles": 3320,
+      "vertices": 6410,
+      "payload_sha256": "69277448f6bb663901166b1fdb25be1bb091ad8724fc1f351ad1902c3b17947e",
+      "changed": false
+    },
+    "22-24": {
+      "triangles": 836,
+      "vertices": 1610,
+      "payload_sha256": "065645565ef850466079f7b10d2b544aa7c8c510859622d4afe0f845ef366736",
+      "changed": false
+    },
+    "23-24": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "381af7b1a1714ef72f3edcf883d073c4bedaed6a104b6245ca6cd312fbf03847",
+      "changed": false
+    },
+    "24-24": {
+      "triangles": 421,
+      "vertices": 825,
+      "payload_sha256": "b59fa85153a30969adc68e45f8d6c1a0b3a64836dd0f9329ae78030fbe11958f",
+      "changed": false
+    },
+    "25-24": {
+      "triangles": 60,
+      "vertices": 120,
+      "payload_sha256": "6484bdf988ab752222d6e6e979d011c68a63031c10e6f92a758c66f0a71db1d5",
+      "changed": false
+    },
+    "28-24": {
+      "triangles": 40,
+      "vertices": 80,
+      "payload_sha256": "bfb697f31a3ff9a74ecf15b31473701310749a3f94f42cd94d304ede9fede285",
+      "changed": false
+    },
+    "30-24": {
+      "triangles": 56,
+      "vertices": 110,
+      "payload_sha256": "12e29a4fc03e86db5b8f818ea9dc7c750a95442735566807b7eb02c4f782cc76",
+      "changed": false
+    },
+    "31-24": {
+      "triangles": 66,
+      "vertices": 130,
+      "payload_sha256": "10f1578634f375c626a14cbaad14ac01fa5b08beca6053e9d8caaa232cfde62c",
+      "changed": false
+    },
+    "33-24": {
+      "triangles": 92,
+      "vertices": 170,
+      "payload_sha256": "70ae2a77860aa30918a80774ac11c1d0317317af30ec5137be1e67e46e9c001a",
+      "changed": false
+    },
+    "34-24": {
+      "triangles": 545,
+      "vertices": 995,
+      "payload_sha256": "0b516d69fa772fad2baad8bf5c8d80958690537ed1542006ada8e456e4a8f7fd",
+      "changed": false
+    },
+    "35-24": {
+      "triangles": 144,
+      "vertices": 280,
+      "payload_sha256": "ce74db6b7e45f823710c80f86414c6dce9fac4d10a152bb1776ed672f2196b15",
+      "changed": false
+    },
+    "37-24": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "676cc97f11858479c264450a375e2d6613187c15f838ed0d8d20cda444351bf6",
+      "changed": false
+    },
+    "11-25": {
+      "triangles": 49,
+      "vertices": 95,
+      "payload_sha256": "18ed58224c09bb8976f659dccf698f5baf87543bd3deb308f4ba63cac40dd724",
+      "changed": false
+    },
+    "13-25": {
+      "triangles": 661,
+      "vertices": 1255,
+      "payload_sha256": "284da5cec2e23947f883e0792f90ad1fe183b8250e7f13febcf979e4df39dce3",
+      "changed": false
+    },
+    "14-25": {
+      "triangles": 1818,
+      "vertices": 3277,
+      "payload_sha256": "4a36268910f8c1d5d599f51af044f44bc029b47300eaaa948abec648b6bd6b3c",
+      "changed": true
+    },
+    "15-25": {
+      "triangles": 3020,
+      "vertices": 5402,
+      "payload_sha256": "eb7eec1f5a982ee6ec702fc96de5758117644ef2a21f389cb63e233309b1ee8e",
+      "changed": true
+    },
+    "16-25": {
+      "triangles": 1608,
+      "vertices": 2930,
+      "payload_sha256": "f2f7678d13bc3a1811f9be1f287b1e03f379bc3c6c2adce5a1226efcb178a163",
+      "changed": true
+    },
+    "17-25": {
+      "triangles": 2455,
+      "vertices": 4319,
+      "payload_sha256": "8aa9ac430b9eb3d597dcddea4bf5780a816b563300e3cbba80ba025e7fdfbbe3",
+      "changed": false
+    },
+    "18-25": {
+      "triangles": 1998,
+      "vertices": 3584,
+      "payload_sha256": "d0703d1bd5ee2f129b5bdbc4e5f6e12b96d943b168610818a7d513d449fbc694",
+      "changed": false
+    },
+    "19-25": {
+      "triangles": 1422,
+      "vertices": 2600,
+      "payload_sha256": "54d3e67c8186a9522639780db8599a09d7d6f307f15e92b42901f552b4975ee1",
+      "changed": false
+    },
+    "20-25": {
+      "triangles": 181,
+      "vertices": 355,
+      "payload_sha256": "30168b3383a56198d93da1c2668a68b5b84635fd0d93ccb6d4788e1e3055acbc",
+      "changed": false
+    },
+    "21-25": {
+      "triangles": 1721,
+      "vertices": 3210,
+      "payload_sha256": "a50b097856a8485893ad489544b4c676a9f028a56d2ec00b44a7d0275eed9957",
+      "changed": false
+    },
+    "22-25": {
+      "triangles": 594,
+      "vertices": 1130,
+      "payload_sha256": "7148b871677ee2aaa3afce19411f8109e4d0cd193acafe784500693712a13f6f",
+      "changed": false
+    },
+    "23-25": {
+      "triangles": 487,
+      "vertices": 939,
+      "payload_sha256": "ce96ef754b66d08d5a439947b418eb89356f1596607a9095326ede4b7a165ac6",
+      "changed": true
+    },
+    "24-25": {
+      "triangles": 615,
+      "vertices": 1205,
+      "payload_sha256": "cc76f128cd2fad36d3820ba1aae96576c92fe3d0de13344ab073febd822b6774",
+      "changed": false
+    },
+    "25-25": {
+      "triangles": 90,
+      "vertices": 180,
+      "payload_sha256": "82e898d79295ded0f44722b80783dd0b3cb2c98d9e3f3db83faa401177df0932",
+      "changed": false
+    },
+    "11-26": {
+      "triangles": 209,
+      "vertices": 405,
+      "payload_sha256": "adfc1e36051c72747f8020b0e6bd11ee0f3c9b4e71534ac4e5ac35f57951774e",
+      "changed": false
+    },
+    "12-26": {
+      "triangles": 55,
+      "vertices": 95,
+      "payload_sha256": "ad57c0a8f28e8ac861f5ab03d3b234a141567795cbe16ec3f629a9c6543f9634",
+      "changed": false
+    },
+    "13-26": {
+      "triangles": 177,
+      "vertices": 325,
+      "payload_sha256": "f0c8dc9d3fa14636f96c0c7d4550464ce9348d1455bc9ad2ea1700dc81d992ec",
+      "changed": false
+    },
+    "14-26": {
+      "triangles": 33,
+      "vertices": 65,
+      "payload_sha256": "f108165fd5845fceb22d192c6a684186f186fffcb7513ac434ff6dc7a28670f6",
+      "changed": false
+    },
+    "15-26": {
+      "triangles": 112,
+      "vertices": 204,
+      "payload_sha256": "a1b4b7bba0f405e45fcb7e3f0fc367ea544b18301feb294188c4782b54d9961d",
+      "changed": true
+    },
+    "16-26": {
+      "triangles": 769,
+      "vertices": 1415,
+      "payload_sha256": "bf01941f47ee729bb1a0e8cb12bd730eaf2239424a85475895c2fc519cdbeb8e",
+      "changed": false
+    },
+    "17-26": {
+      "triangles": 1305,
+      "vertices": 2405,
+      "payload_sha256": "ce8aa3a0ee8ae81944c62afd8b1d434f915178c24db61888ec301559945ed0ac",
+      "changed": false
+    },
+    "18-26": {
+      "triangles": 1591,
+      "vertices": 2855,
+      "payload_sha256": "bfa7143711991c2b9e61c8563f61f230c800dad13e4b68a411d621830f3e4c4e",
+      "changed": false
+    },
+    "19-26": {
+      "triangles": 1419,
+      "vertices": 2575,
+      "payload_sha256": "821f1c81f44c4a06af5c352b843d6da3997d9475a2c5365e081fe306568219a4",
+      "changed": false
+    },
+    "20-26": {
+      "triangles": 268,
+      "vertices": 480,
+      "payload_sha256": "6ea169ccee00956b239624ebf85face79769da4f5224836aa67a18a04a7e000e",
+      "changed": false
+    },
+    "21-26": {
+      "triangles": 892,
+      "vertices": 1617,
+      "payload_sha256": "490ee2bd8945cbd7c780cf465495158d0a3a380b1928db66ce615a4535daba35",
+      "changed": true
+    },
+    "22-26": {
+      "triangles": 1378,
+      "vertices": 2670,
+      "payload_sha256": "b7acf8f9d05f9d44f438f2a2d6b74c90c770c1701473bde27b4b28e3e53d34d5",
+      "changed": false
+    },
+    "23-26": {
+      "triangles": 1840,
+      "vertices": 3620,
+      "payload_sha256": "3d373b13f9c4f460bb131ac4063e8f42f58d3ce13903e0c044e9bf4eb98c5c78",
+      "changed": false
+    },
+    "24-26": {
+      "triangles": 2344,
+      "vertices": 4610,
+      "payload_sha256": "f2acdce88cea9110f0b4af8b47a2910bc9b0ec9a89b0be32595d1aa029c76dc9",
+      "changed": true
+    },
+    "25-26": {
+      "triangles": 1285,
+      "vertices": 2535,
+      "payload_sha256": "858bc6c18dd2c70ce2e4885e97fe6807a329418a94c25fcb0ddd529a5c2e4155",
+      "changed": false
+    },
+    "26-26": {
+      "triangles": 271,
+      "vertices": 535,
+      "payload_sha256": "3628ca831c7f8a937a92bc70512b86655b5cc6b80ddd2d61a23ba9bfa05b4f28",
+      "changed": false
+    },
+    "11-27": {
+      "triangles": 28,
+      "vertices": 50,
+      "payload_sha256": "210d47147ea917c76cefec2a1417d1a566afbd5ebe60b013b4554122ebf8a8c4",
+      "changed": false
+    },
+    "12-27": {
+      "triangles": 90,
+      "vertices": 170,
+      "payload_sha256": "fe664e64d9e083921c83c9f5f3a6772c627372570ee264cdee854b15294e5f70",
+      "changed": false
+    },
+    "16-27": {
+      "triangles": 16,
+      "vertices": 30,
+      "payload_sha256": "3398c2e74c45efdc6d2f9b7fcd5ed6b1a7df6b29f8fe02f780e22e50bf5e0920",
+      "changed": false
+    },
+    "17-27": {
+      "triangles": 790,
+      "vertices": 1500,
+      "payload_sha256": "7389381afffd8a1f3558a8f75b6a199160ce6c635b0a2d42374a144b2119d642",
+      "changed": false
+    },
+    "18-27": {
+      "triangles": 180,
+      "vertices": 350,
+      "payload_sha256": "ca061f7e68ba6c055a9319cbdf328de87b1f357c17b28c079893e95ea52139b7",
+      "changed": false
+    },
+    "19-27": {
+      "triangles": 499,
+      "vertices": 945,
+      "payload_sha256": "07ace5bb57ca5cfc4265ec901d0834bc2afd0b5acfa7164665ba8eef0c377536",
+      "changed": false
+    },
+    "20-27": {
+      "triangles": 380,
+      "vertices": 700,
+      "payload_sha256": "1115df5e7ce512ada1ae992954d3535f49223ab09f4351a699461ef80d40676b",
+      "changed": false
+    },
+    "21-27": {
+      "triangles": 120,
+      "vertices": 220,
+      "payload_sha256": "922c2187805cfab4f888897a414d55a16a9f58999f5a7a2710e6f97e42d25cc9",
+      "changed": false
+    },
+    "22-27": {
+      "triangles": 1033,
+      "vertices": 2015,
+      "payload_sha256": "ce0b7dad7439fafc8ad8986c625f4332c5ab0fca3a409c5d6d7c4ca3c2a6f44a",
+      "changed": false
+    },
+    "23-27": {
+      "triangles": 938,
+      "vertices": 1840,
+      "payload_sha256": "3bd7c63d59386ab76e98d23a4dce9290eb5ac299931c6ffe6b18c0d1883de1da",
+      "changed": false
+    },
+    "24-27": {
+      "triangles": 475,
+      "vertices": 895,
+      "payload_sha256": "41e59684eb0aae21b14047b1cbff9287bc4b2b89aca772ae8cb3987e38e60078",
+      "changed": false
+    },
+    "25-27": {
+      "triangles": 1197,
+      "vertices": 2304,
+      "payload_sha256": "4031335fef854b5357cac32f284b60cc98cd772b5293b920cdc3e313abeed458",
+      "changed": false
+    },
+    "26-27": {
+      "triangles": 394,
+      "vertices": 780,
+      "payload_sha256": "58fda585c0558ce13c2af08632752089b45a85f94525983102a5febb7e9dcfc4",
+      "changed": false
+    },
+    "11-28": {
+      "triangles": 32,
+      "vertices": 60,
+      "payload_sha256": "645a2e5e9306710b65aebb831146dabbde84621623da55eeb5c8c2e0e597d285",
+      "changed": false
+    },
+    "12-28": {
+      "triangles": 61,
+      "vertices": 119,
+      "payload_sha256": "bf414eff692ea1d4beed656286cc27dc59c21d3ac8c016d237bcc4108bb1905f",
+      "changed": true
+    },
+    "13-28": {
+      "triangles": 146,
+      "vertices": 290,
+      "payload_sha256": "baed766ca6a41920de7a8be37fee13ab5c1ae66c660ed40e31307b048247c4e8",
+      "changed": false
+    },
+    "19-28": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "1fc7771ede41b8751e751a8acd20489941571a175706b4566ce8ba6323726166",
+      "changed": false
+    },
+    "20-28": {
+      "triangles": 399,
+      "vertices": 775,
+      "payload_sha256": "8edd873229e02bf82ca10e84dc215324993b0e3b2f0210439f63cba5c68f2e25",
+      "changed": false
+    },
+    "21-28": {
+      "triangles": 416,
+      "vertices": 810,
+      "payload_sha256": "438503d57962fa208ca060ae63ebf307884d4014af7fee84e5a5b661cc5c58d1",
+      "changed": false
+    },
+    "22-28": {
+      "triangles": 638,
+      "vertices": 1250,
+      "payload_sha256": "b70cee1a5054b04ebc8bc2a5c3a6fd00e372936ead8c8ab3c30793f5dcf0fc52",
+      "changed": false
+    },
+    "23-28": {
+      "triangles": 166,
+      "vertices": 320,
+      "payload_sha256": "a57dd59df3be2a7cd7d71a4fd2521c2bc5a4cfc28c4bdb0ef0573903149d4f11",
+      "changed": false
+    },
+    "25-28": {
+      "triangles": 386,
+      "vertices": 770,
+      "payload_sha256": "82e4c92aecc947f1a57977e249936b741d806261c60cd780f5e451d46f650152",
+      "changed": false
+    },
+    "26-28": {
+      "triangles": 884,
+      "vertices": 1760,
+      "payload_sha256": "217ef1ed92d94f9fd7a88d94ebd5d5c45c138a7a116cd799f4d17f3916124d1f",
+      "changed": false
+    },
+    "19-29": {
+      "triangles": 16,
+      "vertices": 30,
+      "payload_sha256": "6fe834fbc4f7791b00e3fa609e32fb2aed19b20a963b03fe12b47fb602b69e96",
+      "changed": false
+    },
+    "20-29": {
+      "triangles": 216,
+      "vertices": 430,
+      "payload_sha256": "08106d90c59931fbfc2ce092ce48f9743189196e2e145e7c527430111559c066",
+      "changed": false
+    },
+    "21-29": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "8a26048f50d559e3054a0ddd8a3adb9555d9601a848d8cdcfac61dbb4a7ee868",
+      "changed": false
+    },
+    "25-29": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "0e981a1c96cd7c63ba4018032e81772f0d418c30419100fa0b6895af981330a2",
+      "changed": false
+    },
+    "26-29": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "44e76e260fb0e737f47a1b34fd894e8010696ced3c85a7786b5de786dac96cc7",
+      "changed": false
+    },
+    "15-30": {
+      "triangles": 133,
+      "vertices": 265,
+      "payload_sha256": "18a8504d97d0c5c1d737a8fe4699c4d5dee0a6e378be453e22f137330ac1838d",
+      "changed": false
+    },
+    "16-30": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "612fcb87a57859c852405d7cb3eff7d26c2858efd149ca847f4cd4ba7d7cc7fb",
+      "changed": false
+    },
+    "19-30": {
+      "triangles": 144,
+      "vertices": 280,
+      "payload_sha256": "afb5e190096591b3e7cf4cba99e0f413089c0ec905b08df2e8de326bdcb58d0d",
+      "changed": false
+    },
+    "20-30": {
+      "triangles": 426,
+      "vertices": 840,
+      "payload_sha256": "998987b867270ec09eb446913d26abf19e3c23441a6982279351cd917512e784",
+      "changed": false
+    },
+    "21-30": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "22c1e1024dec432dfed0c0fc63b6d6744f62eb6d1869242b0269230be83d0e60",
+      "changed": false
+    },
+    "15-31": {
+      "triangles": 350,
+      "vertices": 700,
+      "payload_sha256": "3c1292a127d0ca637b8419bf3e3c6e153399d98375c031ab7bbc519c03e47c01",
+      "changed": false
+    },
+    "16-31": {
+      "triangles": 483,
+      "vertices": 965,
+      "payload_sha256": "eceb2a98494356390afb290c3f33fb48414373264072834d10b4de28ce514ce7",
+      "changed": false
+    },
+    "21-31": {
+      "triangles": 135,
+      "vertices": 265,
+      "payload_sha256": "5463dcf9066d217a57788200d8c7ddadf3267f78de1bf1ffe22b120cc7f608fc",
+      "changed": false
+    },
+    "15-32": {
+      "triangles": 70,
+      "vertices": 140,
+      "payload_sha256": "d48da0864a9e36372e5eea5b592484f9b89fd5abb435b6ffbb0bc2255f9b8722",
+      "changed": false
+    },
+    "16-32": {
+      "triangles": 203,
+      "vertices": 405,
+      "payload_sha256": "5ffee13c461acadc24c9dd9d6a56691136883641970fc6dcce73b8276a1ed063",
+      "changed": false
+    },
+    "18-32": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "c64b71801aa4a3794a4aea02b7f9a87ba45096dcec1910dc573d870019d094ae",
+      "changed": false
+    },
+    "19-32": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "30303821652484d23cf596260db4e6f6478b1d895faf01c141c4596e4ca09359",
+      "changed": false
+    },
+    "20-32": {
+      "triangles": 404,
+      "vertices": 720,
+      "payload_sha256": "261091091ea6068461321bf6ae6e6288d8172ca8342047485620faf2ad83604b",
+      "changed": false
+    },
+    "21-32": {
+      "triangles": 1459,
+      "vertices": 2765,
+      "payload_sha256": "feb33d7800d24a215fc06924a4f699f6706c821ff2af72d6a0846f089dee9865",
+      "changed": false
+    },
+    "22-32": {
+      "triangles": 1113,
+      "vertices": 2115,
+      "payload_sha256": "73eea5fd6586caaf6369189baf036822d6421f3b22ad8405cc8306d9efbaa975",
+      "changed": false
+    },
+    "23-32": {
+      "triangles": 30,
+      "vertices": 60,
+      "payload_sha256": "641a048496a3fdce06c4c47150e3374bdddaf69a6aa89f818aa455249e330d49",
+      "changed": false
+    },
+    "18-33": {
+      "triangles": 70,
+      "vertices": 140,
+      "payload_sha256": "2a66634c21c7d869d6e833bb9e72a481e4d916ffa317189a5b5c349ee7f9fd28",
+      "changed": false
+    },
+    "19-33": {
+      "triangles": 240,
+      "vertices": 460,
+      "payload_sha256": "65cfbf487116943fdd9ab3462d65916ab7e270e42e92aa7127844748d06205b1",
+      "changed": false
+    },
+    "20-33": {
+      "triangles": 721,
+      "vertices": 1315,
+      "payload_sha256": "4f23c507ba436575e868a6aaff08521eff9536f7aa20bc3edc0ada875e6de9d8",
+      "changed": false
+    },
+    "21-33": {
+      "triangles": 865,
+      "vertices": 1655,
+      "payload_sha256": "ec6d3a0c4b3ac78107829c396625b8f3a936e964df7934fad0cdb638bae4e446",
+      "changed": false
+    },
+    "22-33": {
+      "triangles": 1470,
+      "vertices": 2840,
+      "payload_sha256": "17586ea1874c823f5baa908450171c6c5587cb78e9adeac125d63a64a3d0fff4",
+      "changed": false
+    },
+    "23-33": {
+      "triangles": 958,
+      "vertices": 1820,
+      "payload_sha256": "d653e1b5e169377ca8e1871d965e63fb5a9dc83bb0d4fc5e78e1c577a32ad0f3",
+      "changed": false
+    },
+    "24-33": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "62f7cc2e892048130aa2b7338b110257dcbab0b83d11380c2327cb26ba71b641",
+      "changed": false
+    },
+    "25-33": {
+      "triangles": 42,
+      "vertices": 80,
+      "payload_sha256": "bbdeb1c9f7bf1c737c73f6b62a0dc90d16fff6b42dfde620eae5fde9c6440ee7",
+      "changed": false
+    },
+    "26-33": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "d28d63c3216cdf59af0697774d72d6c7069dd6be392a40449e4f54bc1b191bc9",
+      "changed": false
+    },
+    "17-34": {
+      "triangles": 394,
+      "vertices": 780,
+      "payload_sha256": "2d647ec35588ab172d21322efdb5e69ffb717a9f858df655827b293427e3dcb8",
+      "changed": false
+    },
+    "18-34": {
+      "triangles": 284,
+      "vertices": 540,
+      "payload_sha256": "43378c3e1111b07721d5cd904f04d401f52bc89817831cf6bd9c6fcbdfdbd742",
+      "changed": false
+    },
+    "19-34": {
+      "triangles": 1897,
+      "vertices": 3625,
+      "payload_sha256": "1edb9873bfd6669ec9b8d5ef22e75b8b047b16e1adb09e438e9d536b9431c8b8",
+      "changed": false
+    },
+    "20-34": {
+      "triangles": 657,
+      "vertices": 1255,
+      "payload_sha256": "7423e64c874a1a8c8212a5492c7a586a23430a756adfd66b30e4b2ce17771178",
+      "changed": false
+    },
+    "21-34": {
+      "triangles": 2126,
+      "vertices": 4020,
+      "payload_sha256": "545cbb83f29b5c50c98d347f794bb9cfc343e3dc9d77a7a26934bb27f6ae73ba",
+      "changed": false
+    },
+    "22-34": {
+      "triangles": 2591,
+      "vertices": 4904,
+      "payload_sha256": "a852e9f86eb8e704a61b2e7e39563b9bbd62ac27a17edb6f95e785f0925efd57",
+      "changed": false
+    },
+    "23-34": {
+      "triangles": 2690,
+      "vertices": 5080,
+      "payload_sha256": "d3cfadaf7644b80d4a8990b55e3f2453505584c1ae6a6de114333b91905e68f8",
+      "changed": false
+    },
+    "24-34": {
+      "triangles": 1301,
+      "vertices": 2465,
+      "payload_sha256": "637439248bb1935d8a2a1781e64007d605c7968898240c1b43a67cbe0301c420",
+      "changed": false
+    },
+    "25-34": {
+      "triangles": 381,
+      "vertices": 725,
+      "payload_sha256": "0da20d33647ffed4b78dcb005023b383b34345fd24044be9cebcdd9d65013cbb",
+      "changed": false
+    },
+    "26-34": {
+      "triangles": 749,
+      "vertices": 1425,
+      "payload_sha256": "ec4d4dbd50928d48418f9b4b5376ac0478dce6b68ccf0681bde7b395ddd4977a",
+      "changed": false
+    },
+    "27-34": {
+      "triangles": 90,
+      "vertices": 170,
+      "payload_sha256": "bfd8668c3459f7c22a255c14fa2987dd8253a7f06664ca001982e0a6c69f00df",
+      "changed": false
+    },
+    "17-35": {
+      "triangles": 90,
+      "vertices": 180,
+      "payload_sha256": "969796155d9f3f82f32c0ee6014cac9cd56323bd8a9ce62193b51b62a6090644",
+      "changed": false
+    },
+    "18-35": {
+      "triangles": 411,
+      "vertices": 785,
+      "payload_sha256": "02a1d1a98cc1a7d45b12a6d0628ab6e6777bc7bd9449e83e4d5400b34210b1ea",
+      "changed": false
+    },
+    "19-35": {
+      "triangles": 820,
+      "vertices": 1610,
+      "payload_sha256": "328ab4e8e185df149bb95471f9791976a4a7c8550f028f019a8d73401b8e58c5",
+      "changed": false
+    },
+    "20-35": {
+      "triangles": 62,
+      "vertices": 120,
+      "payload_sha256": "c7229d080a58101782ee98a166250fddb76536afd31dde8547ab7be3d4bf7dbf",
+      "changed": false
+    },
+    "21-35": {
+      "triangles": 10,
+      "vertices": 20,
+      "payload_sha256": "e8e6b13adbed16ea50dab23c0608666b6ce1de8d62ea5cf0c6ea33b0482410e3",
+      "changed": false
+    },
+    "22-35": {
+      "triangles": 440,
+      "vertices": 840,
+      "payload_sha256": "80d13dd5705ded0dc6162a59bf61407c328f96eb3870e0b214807aac9c8eca2b",
+      "changed": false
+    },
+    "23-35": {
+      "triangles": 204,
+      "vertices": 390,
+      "payload_sha256": "d8b4079dd27e3858bc1ee27860010098c0f2d40536f245fc3aa5f5072b0e5fb8",
+      "changed": false
+    },
+    "24-35": {
+      "triangles": 413,
+      "vertices": 765,
+      "payload_sha256": "d63af5150c638e6ac31f8a1b3d65a7480beffbd81b4b87416143cbbf07456923",
+      "changed": false
+    },
+    "25-35": {
+      "triangles": 1207,
+      "vertices": 2285,
+      "payload_sha256": "0c8654d8b6871f07a00772d6b5efc9ab130d918c8ae00a102d7d3fb8345d41aa",
+      "changed": false
+    },
+    "26-35": {
+      "triangles": 542,
+      "vertices": 1050,
+      "payload_sha256": "677eb553b26ba5cbe7e17bfb6092066b591507677eea21f12bdb8f4ae64b654f",
+      "changed": false
+    },
+    "27-35": {
+      "triangles": 624,
+      "vertices": 1162,
+      "payload_sha256": "226df892dabb781d7e9ffe5cbc54dcc7db75aca9e0eee7aca252ff1c8f125d21",
+      "changed": false
+    },
+    "17-36": {
+      "triangles": 144,
+      "vertices": 280,
+      "payload_sha256": "a20599d31bcbb394bd6e1356ccce29a927e01e5c67c0b98761c254ef1e2f16b8",
+      "changed": false
+    },
+    "18-36": {
+      "triangles": 36,
+      "vertices": 70,
+      "payload_sha256": "04040dd03bfe9d06d9eae3c0a0a36a1dac33f553f8417459967c37daa0142685",
+      "changed": false
+    },
+    "19-36": {
+      "triangles": 1382,
+      "vertices": 2680,
+      "payload_sha256": "d6ad9f77f28fd3b9c35bb376baaaf6cb71c9c692eb6ca60bf6c7e38e786a65e5",
+      "changed": false
+    },
+    "20-36": {
+      "triangles": 1246,
+      "vertices": 2460,
+      "payload_sha256": "d213c605bc9f3be4151d441aac415ed065e5469284dad601a0698b26375936eb",
+      "changed": false
+    },
+    "21-36": {
+      "triangles": 30,
+      "vertices": 60,
+      "payload_sha256": "d901249a3ba174cac3fddbb2ad142f55e85391003cf735ae9c30cc48bde2b7d1",
+      "changed": false
+    },
+    "25-36": {
+      "triangles": 187,
+      "vertices": 355,
+      "payload_sha256": "528e16f2c1cd1e1a0c4bdce1182e6e206b534ce84122c3ffea6aff1674a630c7",
+      "changed": false
+    },
+    "26-36": {
+      "triangles": 66,
+      "vertices": 130,
+      "payload_sha256": "604b4272fb5a0ae055228c8fe0b6f945c0cadbffa3c23ab988589ca3b1f718a5",
+      "changed": false
+    },
+    "27-36": {
+      "triangles": 332,
+      "vertices": 640,
+      "payload_sha256": "0779e6e96e528801ffdbe501b8c98a708c8edf0a3f08d83770b74fcf1faec05f",
+      "changed": false
+    },
+    "28-36": {
+      "triangles": 20,
+      "vertices": 40,
+      "payload_sha256": "e35cd941f82d0801aa6ed1334d3eace2930c23a09a10d65c2df45a4890556b62",
+      "changed": false
+    },
+    "18-37": {
+      "triangles": 245,
+      "vertices": 475,
+      "payload_sha256": "3ee37ce77f56265fb1b974aed259ad3b44970fdb1fb5ec250952563bac315dff",
+      "changed": false
+    },
+    "19-37": {
+      "triangles": 1376,
+      "vertices": 2700,
+      "payload_sha256": "c65ca7a36fbff566f4541d9a22835d84c822c70031f908c3c3ae3da386c70e61",
+      "changed": false
+    },
+    "20-37": {
+      "triangles": 736,
+      "vertices": 1460,
+      "payload_sha256": "b1ab114f3ced475e506a81960286b4829b9b6c507fb10b17b877a1f528150c7c",
+      "changed": false
+    },
+    "29-39": {
+      "triangles": 438,
+      "vertices": 840,
+      "payload_sha256": "ea06b71599ac29b3baa3c649da85ef44fb3b5762d155cc2edbec65d7f1c41915",
+      "changed": false
+    },
+    "30-39": {
+      "triangles": 838,
+      "vertices": 1630,
+      "payload_sha256": "568748d96037e5a76b784e48ec2d36fe309ee48f645c36de3e04ee8e417bbfd0",
+      "changed": false
+    },
+    "31-39": {
+      "triangles": 738,
+      "vertices": 1420,
+      "payload_sha256": "dcf61238c198e70ca18416e8510df5be3a6ca9b70161a3927bfbbda4ff72fc77",
+      "changed": false
+    },
+    "32-39": {
+      "triangles": 566,
+      "vertices": 1070,
+      "payload_sha256": "f0c9428676bfe7d62f8406f668600694880f085ba2e2ec9389ae047b646cb359",
+      "changed": false
+    },
+    "27-40": {
+      "triangles": 576,
+      "vertices": 1090,
+      "payload_sha256": "30dcb3edc672bd6a5585e547f0732350e2c3495f65d31b3c47d27a46d3a2d52e",
+      "changed": false
+    },
+    "28-40": {
+      "triangles": 717,
+      "vertices": 1335,
+      "payload_sha256": "9e9a389d614db9a9bddd0a275dd9dce5cbf7ce8c5b609684df245d6ede6897d5",
+      "changed": false
+    },
+    "29-40": {
+      "triangles": 2192,
+      "vertices": 4190,
+      "payload_sha256": "fc8f47661266645cf7bbc0063e05bf000b70bc794fae227cc0a294f5b22f54ba",
+      "changed": false
+    },
+    "30-40": {
+      "triangles": 1323,
+      "vertices": 2495,
+      "payload_sha256": "a95edb56b0acd4986b4658bb859677d480adab00307ceadaf0d6af5e3eeacebf",
+      "changed": false
+    },
+    "31-40": {
+      "triangles": 794,
+      "vertices": 1500,
+      "payload_sha256": "1b322531d7674a77a03012f816973aa4206c1655f3e4eaee1869e44778531cf4",
+      "changed": false
+    },
+    "32-40": {
+      "triangles": 488,
+      "vertices": 930,
+      "payload_sha256": "325f2ff6f2203c0691a356172beba55b47049a0cc6468d20d519a84b66929bff",
+      "changed": false
+    },
+    "27-41": {
+      "triangles": 150,
+      "vertices": 290,
+      "payload_sha256": "4bcddeb0c41947d758fe77c140e71ca81731c19bb3b06a00ea58de6286b23fad",
+      "changed": false
+    },
+    "28-41": {
+      "triangles": 986,
+      "vertices": 1860,
+      "payload_sha256": "4a8ba29bdfd1fef84b328fc8f7e05b0297111ba2f6c990d0ce32d13fedb0e66b",
+      "changed": false
+    },
+    "29-41": {
+      "triangles": 822,
+      "vertices": 1580,
+      "payload_sha256": "39f3126dc4afbfb05881fe076639cd6e3d9996e5014014789d40727604ea373c",
+      "changed": false
+    },
+    "30-41": {
+      "triangles": 682,
+      "vertices": 1300,
+      "payload_sha256": "ea3dc38532de59eae0eaeaed4d8407007d39dfaac86586abb71fd6319dfdbcce",
+      "changed": false
+    },
+    "31-41": {
+      "triangles": 328,
+      "vertices": 630,
+      "payload_sha256": "5b9ad7b88854fd5d616de48ab4db36c8a55de68efd6f546470b4496c33b55b22",
+      "changed": false
+    },
+    "32-41": {
+      "triangles": 50,
+      "vertices": 100,
+      "payload_sha256": "8af0e06bcf5c56e2c51b1d3e9e3beca2741a5455977b99b1c1d93eee8451c23f",
+      "changed": false
+    },
+    "29-42": {
+      "triangles": 118,
+      "vertices": 220,
+      "payload_sha256": "01594cb242658bf48480a4637558d5c0f8e4f579a3fb46b0949145db706ae1c3",
+      "changed": false
+    }
+  },
+  "policy": "Surface-only roofs do not invent grounded walls/undersides; known demolished spans removed and other unmeasured elevated central spans omitted as unresolved, side remnants preserved as baseline; no false excavation or height raise."
+}

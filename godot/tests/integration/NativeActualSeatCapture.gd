@@ -53,7 +53,12 @@ func take_detail(s:Node3D,actual:Camera3D)->void:
 		detail=Camera3D.new();detail.name="QAOutsideDoorDetail";detail.fov=43.;vp.add_child(detail)
 	var eye:Vector3=s.car.to_global(Vector3(-2.20,1.42,.84))
 	var focus:Vector3=s.car.get_anchor("seat_driver").origin+Vector3.UP*.30
-	detail.global_position=eye;detail.look_at(focus);detail.make_current()
+	# Snapshot within this same tick, without blending from the spawn origin.
+	detail.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
+	detail.look_at_from_position(eye,focus)
+	detail.force_update_transform()
+	detail.make_current()
+	RenderingServer.camera_set_transform(detail.get_camera_rid(),detail.global_transform)
 	var hv:bool=h.hud.visible;var cv:bool=h.controls.visible
 	h.hud.hide();h.controls.hide()
 	RenderingServer.force_draw(false,0.)

@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "id": "w1036613924",
+      "status": "accepted",
+      "owner": 1015,
+      "old_triangles": 10,
+      "new_triangles": 14,
+      "peak": 69.284,
+      "eave": 68.284,
+      "roof_height": 1.0
+    },
+    {
+      "id": "w1006895214",
+      "status": "accepted",
+      "owner": 936,
+      "old_triangles": 10,
+      "new_triangles": 14,
+      "peak": 76.638,
+      "eave": 75.138,
+      "roof_height": 1.5
+    },
+    {
+      "id": "w111314824",
+      "status": "accepted",
+      "owner": 936,
+      "old_triangles": 10,
+      "new_triangles": 14,
+      "peak": 74.779,
+      "eave": 73.279,
+      "roof_height": 1.5
+    }
+  ],
+  "changed_owners": [
+    936,
+    1015
+  ],
+  "sha": "60ff36a1fab86d0e4d37974d34a50f2aa99ef9f6a4d1f34ff0f0be95cc44f568",
+  "unchanged_payloads": 1718,
+  "policy": "OSM height and roof:height preserved, hipped geometry approximated from rectangular source outline; no invented heights"
+}

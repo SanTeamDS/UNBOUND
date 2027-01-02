@@ -1,0 +1,32 @@
+{
+  "accepted_corridors": 2492,
+  "coverage_cells": 1035,
+  "floor": "previously sampled T7 skin (<=2m), not live collision certification",
+  "hard_geometry_tested": {
+    "building_slab": 36740,
+    "parking": 1949,
+    "roadway": 39474,
+    "supplement": 119,
+    "water": 477
+  },
+  "inputs": {
+    "T6_road": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+    "T7_road": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "T7_terrain": "fb0c77fcb132306df1c7f74fa73bf38759c05eebfa980b6bb1619cea1d0bb4a3",
+    "graph": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "overlay": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b"
+  },
+  "linear_m": 85173.998,
+  "motion_is_synthetic": true,
+  "reject_counts": {
+    "geometry_or_density": 6711,
+    "length": 9310,
+    "source": 2035
+  },
+  "samples_sha256": "debed37a22d087f4249c5c6d896691bf728439709da8360193f517fbdeea0c94",
+  "source": "OSM contributors, ODbL 1.0; T7 district-opt strict support; T8 parking; T9 placements",
+  "source_edges_screened": 20580,
+  "synthetic_geometry": 0,
+  "t9_obstacles_tested": 430061,
+  "t9_pack_sha256": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03"
+}

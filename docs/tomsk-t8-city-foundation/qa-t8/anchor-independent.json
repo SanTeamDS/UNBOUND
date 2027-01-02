@@ -1,0 +1,12 @@
+{
+  "rows": 118486,
+  "confidence_counts": {
+    "mapped_geometry_anchor": 4565,
+    "procedural_candidate": 107789,
+    "mapped_point": 6132
+  },
+  "maximum_exact_source_point_error_m": 0.0007049331608144637,
+  "failures": 0,
+  "details": [],
+  "scope": "Stored source IDs, actual source point coordinate match, sector, proposal support, exclusion of new surface, lamp and bench source tags and hashes. No models or collisions."
+}

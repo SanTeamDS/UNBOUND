@@ -29,6 +29,7 @@ var _phase := 0.0
 var _cycle_dark := false
 var _elapsed := 0.0
 var _clouds := 0.0
+var sky_cover_override := -1.0
 var _wet := 0.0
 var _level := 1
 var _dark := false
@@ -119,10 +120,11 @@ func apply_weather(night: bool, rain: float, wet: float, quality: int) -> void:
 	_dark = _cycle_dark if _mode == CYCLE else night
 	# Reapplying vehicle or view settings must not invalidate sky radiance.
 	# Keep the dynamic light and weather inputs independent.
-	var weather := Vector3(float(_dark), _clouds, _level)
+	var cover := sky_cover_override if sky_cover_override >= 0.0 else _clouds
+	var weather := Vector3(float(_dark), cover, _level)
 	if _sky_weather != weather:
 		sky.set_shader_parameter("night", _dark)
-		sky.set_shader_parameter("cloud_cover", _clouds)
+		sky.set_shader_parameter("cloud_cover", cover)
 		sky.set_shader_parameter("detail", _level)
 		_sky_weather = weather
 	# VehicleView owns visibility, including the manual L override.
@@ -152,12 +154,13 @@ func _update_light() -> void:
 	sun.rotation = day_rotation.lerp(low_sun, evening).lerp(moon_rotation, moon)
 	var warm := Color("ffbe91") if morning else Color("ff8545")
 	var twilight := Color("9096c3") if morning else Color("aa7d9e")
-	var direct := day_color.lerp(warm, evening).lerp(Color("d4e4ff"), _clouds)
+	var cover := sky_cover_override if sky_cover_override >= 0.0 else _clouds
+	var direct := day_color.lerp(warm, evening).lerp(Color("d4e4ff"), cover)
 	sun.light_color = direct.lerp(Color("99bcff"), moon)
-	sun.light_energy = lerpf(lerpf(day_energy, 1.10, evening), 0.23, moon) * (1.0 - 0.84 * _clouds)
-	var diffuse := ambient.lerp(twilight, evening).lerp(Color("b2c2d4"), _clouds * (1.0 - 0.5 * evening))
+	sun.light_energy = lerpf(lerpf(day_energy, 1.10, evening), 0.23, moon) * (1.0 - 0.84 * cover)
+	var diffuse := ambient.lerp(twilight, evening).lerp(Color("b2c2d4"), cover * (1.0 - 0.5 * evening))
 	env.ambient_light_color = diffuse.lerp(Color("68789b"), moon)
-	env.ambient_light_energy = lerpf(lerpf(ambient_energy, 0.44, evening) + _clouds * 0.11, 0.29, moon)
+	env.ambient_light_energy = lerpf(lerpf(ambient_energy, 0.44, evening) + cover * 0.11, 0.29, moon)
 	env.ambient_light_sky_contribution = lerpf(lerpf(sky_mix, 0.40, evening), 0.32, moon)
 	cabin.light_color = diffuse.lerp(Color("ffd6ac"), lamps)
 	cabin.light_energy = lerpf(0.38 + 0.10 * _clouds, 0.16, lamps)

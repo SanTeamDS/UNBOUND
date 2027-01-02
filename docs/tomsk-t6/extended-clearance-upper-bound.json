@@ -1,0 +1,169 @@
+{
+  "status": "necessary condition only; cannot establish feasibility if pass",
+  "axis_total_m": 716.4867222053829,
+  "start_max_y": 18.112488260532306,
+  "end_max_y": 22.829776930148228,
+  "road_upper_bound": [
+    {
+      "id": 23306,
+      "way_id": 174246216,
+      "kind": "walk",
+      "public_motor": false,
+      "clearance_policy_m": 2.2,
+      "intersection_area_m2": 0.6405626335266777,
+      "minimum_possible_clearance_margin_zero_thickness_m": -0.5871364125979783,
+      "minimum_margin_per_provisional_structural_depth_m": {
+        "0.2": -0.7871364125979783,
+        "1.0": -1.5871364125979783,
+        "1.5": -2.087136412597978,
+        "2.0": -2.587136412597978
+      },
+      "worst_xz": [
+        -3179.102151361483,
+        2322.452741988536
+      ],
+      "worst_station_m": 702.0051232508351,
+      "upper_bound_top_y": 23.992000129589343,
+      "existing_lower_T3_y": 22.36113654218732,
+      "upper_bound_method": "highest available initial/end cross-section Y + max 8% longitudinal slope; no curvature or endpoint gradient restrictions. Failure here cannot pass stricter design."
+    },
+    {
+      "id": 19192,
+      "way_id": 158193372,
+      "kind": "walk",
+      "public_motor": false,
+      "clearance_policy_m": 2.2,
+      "intersection_area_m2": 0.9831966147784112,
+      "minimum_possible_clearance_margin_zero_thickness_m": -0.22630655778566244,
+      "minimum_margin_per_provisional_structural_depth_m": {
+        "0.2": -0.42630655778566245,
+        "1.0": -1.2263065577856624,
+        "1.5": -1.7263065577856624,
+        "2.0": -2.226306557785662
+      },
+      "worst_xz": [
+        -3188.3380666024277,
+        2309.4229747932236
+      ],
+      "worst_station_m": 701.6692582678528,
+      "upper_bound_top_y": 24.01235780469413,
+      "existing_lower_T3_y": 22.020664362479792,
+      "upper_bound_method": "highest available initial/end cross-section Y + max 8% longitudinal slope; no curvature or endpoint gradient restrictions. Failure here cannot pass stricter design."
+    },
+    {
+      "id": 23314,
+      "way_id": 174246322,
+      "kind": "motor",
+      "public_motor": false,
+      "clearance_policy_m": 2.2,
+      "intersection_area_m2": 54.668026694254266,
+      "minimum_possible_clearance_margin_zero_thickness_m": 0.7387057090613318,
+      "minimum_margin_per_provisional_structural_depth_m": {
+        "0.2": 0.5387057090613319,
+        "1.0": -0.2612942909386682,
+        "1.5": -0.7612942909386682,
+        "2.0": -1.2612942909386682
+      },
+      "worst_xz": [
+        -3187.776809959377,
+        2328.5331219651393
+      ],
+      "worst_station_m": 691.2939513524476,
+      "upper_bound_top_y": 24.84519859838307,
+      "existing_lower_T3_y": 21.88849288932174,
+      "upper_bound_method": "highest available initial/end cross-section Y + max 8% longitudinal slope; no curvature or endpoint gradient restrictions. Failure here cannot pass stricter design."
+    },
+    {
+      "id": 42509,
+      "way_id": 821435393,
+      "kind": "walk",
+      "public_motor": false,
+      "clearance_policy_m": 2.2,
+      "intersection_area_m2": 24.99875130643444,
+      "minimum_possible_clearance_margin_zero_thickness_m": 17.32457209746185,
+      "minimum_margin_per_provisional_structural_depth_m": {
+        "0.2": 17.12457209746185,
+        "1.0": 16.32457209746185,
+        "1.5": 15.82457209746185,
+        "2.0": 15.32457209746185
+      },
+      "worst_xz": [
+        -3287.830640719037,
+        2378.8030614721665
+      ],
+      "worst_station_m": 580.470506776298,
+      "upper_bound_top_y": 33.71107416447501,
+      "existing_lower_T3_y": 14.168502067013158,
+      "upper_bound_method": "highest available initial/end cross-section Y + max 8% longitudinal slope; no curvature or endpoint gradient restrictions. Failure here cannot pass stricter design."
+    },
+    {
+      "id": 53372,
+      "way_id": 1092128429,
+      "kind": "motor",
+      "public_motor": true,
+      "clearance_policy_m": 4.5,
+      "intersection_area_m2": 57.37041152630754,
+      "minimum_possible_clearance_margin_zero_thickness_m": 2.7408851174168634,
+      "minimum_margin_per_provisional_structural_depth_m": {
+        "0.2": 2.540885117416863,
+        "1.0": 1.7408851174168634,
+        "1.5": 1.2408851174168634,
+        "2.0": 0.7408851174168634
+      },
+      "worst_xz": [
+        -3710.2424793292,
+        2673.3887126659724
+      ],
+      "worst_station_m": 65.48267460227764,
+      "upper_bound_top_y": 23.351102228714527,
+      "existing_lower_T3_y": 16.092217111297664,
+      "upper_bound_method": "highest available initial/end cross-section Y + max 8% longitudinal slope; no curvature or endpoint gradient restrictions. Failure here cannot pass stricter design."
+    },
+    {
+      "id": 35063,
+      "way_id": 371904944,
+      "kind": "walk",
+      "public_motor": false,
+      "clearance_policy_m": 2.2,
+      "intersection_area_m2": 2.455055645993545,
+      "minimum_possible_clearance_margin_zero_thickness_m": 1.5758244201114877,
+      "minimum_margin_per_provisional_structural_depth_m": {
+        "0.2": 1.3758244201114878,
+        "1.0": 0.5758244201114877,
+        "1.5": 0.07582442011148771,
+        "2.0": -0.4241755798885123
+      },
+      "worst_xz": [
+        -3733.6702952225937,
+        2689.886249233587
+      ],
+      "worst_station_m": 36.785776008677466,
+      "upper_bound_top_y": 21.055350341226497,
+      "existing_lower_T3_y": 17.26152592111501,
+      "upper_bound_method": "highest available initial/end cross-section Y + max 8% longitudinal slope; no curvature or endpoint gradient restrictions. Failure here cannot pass stricter design."
+    },
+    {
+      "id": 60036,
+      "way_id": 1274573567,
+      "kind": "motor",
+      "public_motor": true,
+      "clearance_policy_m": 4.5,
+      "intersection_area_m2": 41.02665331168157,
+      "minimum_possible_clearance_margin_zero_thickness_m": 3.047544830332524,
+      "minimum_margin_per_provisional_structural_depth_m": {
+        "0.2": 2.8475448303325237,
+        "1.0": 2.047544830332524,
+        "1.5": 1.5475448303325239,
+        "2.0": 1.0475448303325239
+      },
+      "worst_xz": [
+        -3702.552285713426,
+        2679.656212615605
+      ],
+      "worst_station_m": 68.20528896885102,
+      "upper_bound_top_y": 23.568911378040372,
+      "existing_lower_T3_y": 16.00336654770785,
+      "upper_bound_method": "highest available initial/end cross-section Y + max 8% longitudinal slope; no curvature or endpoint gradient restrictions. Failure here cannot pass stricter design."
+    }
+  ]
+}

@@ -6,6 +6,8 @@ signal action_changed(action: String)
 signal weapon_changed(mode: int)
 signal attack_started(mode: int)
 signal test_hit(mode: int, target: Node)
+signal landed(speed: float, drop: float, variant: String)
+signal ledge_grabbed
 signal parkour_rejected(reason: String)
 
 const TERRAIN_PRESENTATION=preload("res://game/player/terrain_presentation.gd")
@@ -41,10 +43,8 @@ var _impact_elapsed := -1.0
 var _impact_duration := 0.0
 var _impact_heading := Vector3.ZERO
 var _impact_entry_speed := 0.0
-var _brace_room_shape := BoxShape3D.new()
-var _brace_room_query := PhysicsShapeQueryParameters3D.new()
-var _roll_room_shape := BoxShape3D.new()
-var _roll_room_query := PhysicsShapeQueryParameters3D.new()
+const TraversalCurve := preload("traversal_curve.gd")
+var _landing_space := preload("landing_space.gd").new(BODY_BLOCKERS, WORLD_MASK)
 const STEP_HEIGHT := 0.30
 const AIR_GRIP_SENSOR:=preload("res://game/player/air_grip_sensor.gd")
 # Per-frame last candidate, not an input buffer or forecast.
@@ -182,6 +182,7 @@ var _probe_ray := PhysicsRayQueryParameters3D.new()
 
 func _ready() -> void:
 	_probe_ray.exclude = [get_rid()]
+	_landing_space.exclude_actor(get_rid())
 	collision_layer = 2
 	collision_mask = BODY_BLOCKERS
 	floor_snap_length = STEP_HEIGHT + 0.03
@@ -464,6 +465,39 @@ func _push_doors(incoming: Vector3, intent_velocity: Vector3, delta: float) -> v
 					_door_camera_left = 1.10
 
 func _physics_process(delta: float) -> void:
+	_consume_frame_input(delta)
+	var try_attack := _attack_pending
+	_attack_pending = false
+	if not _parkour_points.is_empty():
+		_jump_context = "JUMP"
+		_jump_buffer = 0.0
+		_advance_parkour(delta)
+		_update_camera(delta)
+		return
+
+	var was_grounded := is_on_floor() or (grounded and _step_recent > 0.0)
+	_advance_recovery(delta, was_grounded)
+	var move_world: Vector3 = Basis(Vector3.UP, yaw) * Vector3(_move.x, 0.0, _move.y)
+	var input_strength := clampf(move_world.length(), 0.0, 1.0)
+	var direction := move_world.normalized() if input_strength > 0.01 else Vector3.ZERO
+	_face_movement(delta, direction, try_attack)
+	var parkour_dir := direction if input_strength > 0.12 else -Basis(Vector3.UP, yaw).z
+	if _try_traversal(delta, direction, parkour_dir, input_strength, was_grounded):
+		return
+	var target_vel := _advance_horizontal(delta, direction, input_strength, was_grounded)
+	# Capture planar velocity before wall contact constrains the capsule.
+	var horiz := Vector3(velocity.x, 0, velocity.z)
+	_advance_vertical(delta, horiz, was_grounded)
+	var before_y := velocity.y
+	var before_pos := global_position
+	_move_capsule(delta, was_grounded, horiz, target_vel, input_strength, before_y, before_pos)
+	_resolve_landing(delta, was_grounded, before_y, before_pos)
+	_update_terrain_context(delta, parkour_dir)
+	_update_camera(delta)
+	if try_attack and _attack_remaining <= 0.0:
+		_start_mock_action()
+
+func _consume_frame_input(delta: float) -> void:
 	_door_camera_left=maxf(0.0,_door_camera_left-delta)
 	_visual_wall_ttl=maxf(0.0,_visual_wall_ttl-delta)
 	_target_yaw = wrapf(_target_yaw - _look_delta.x * 0.0045, -PI, PI)
@@ -490,16 +524,8 @@ func _physics_process(delta: float) -> void:
 	if _parkour_pending:
 		_jump_buffer = 0.16  # legacy parkour button, now same contextual input
 	_parkour_pending = false
-	var try_attack := _attack_pending
-	_attack_pending = false
-	if not _parkour_points.is_empty():
-		_jump_context = "JUMP"
-		_jump_buffer = 0.0
-		_advance_parkour(delta)
-		_update_camera(delta)
-		return
 
-	var was_grounded := is_on_floor() or (grounded and _step_recent > 0.0)
+func _advance_recovery(delta: float, was_grounded: bool) -> void:
 	_step_recent = maxf(0.0,_step_recent-delta)
 	_post_parkour_grace = maxf(0.0, _post_parkour_grace - delta)
 	grounded = was_grounded
@@ -522,9 +548,8 @@ func _physics_process(delta: float) -> void:
 		_coyote = 0.11
 	else:
 		_coyote = maxf(0.0, _coyote - delta)
-	var move_world: Vector3 = Basis(Vector3.UP, yaw) * Vector3(_move.x, 0.0, _move.y)
-	var input_strength := clampf(move_world.length(), 0.0, 1.0)
-	var direction := move_world.normalized() if input_strength > 0.01 else Vector3.ZERO
+
+func _face_movement(delta: float, direction: Vector3, try_attack: bool) -> void:
 	# Body orientation follows intended movement (or camera when aiming). A bounded,
 	# speed-dependent angular velocity eliminates instant flips while remaining responsive.
 	if grounded and try_attack and _attack_remaining<=0.0 and weapon_mode in [1,2]:
@@ -543,14 +568,15 @@ func _physics_process(delta: float) -> void:
 	if face_dir.length_squared() > 0.001:
 		var turn_rate := deg_to_rad(900.0 if face_view else lerpf(700.0, 480.0, clampf(Vector2(velocity.x,velocity.z).length() / RUN_SPEED, 0.0, 1.0)))
 		rotation.y = rotate_toward(rotation.y, atan2(-face_dir.x, -face_dir.z), turn_rate * delta)
+
+func _try_traversal(delta: float, direction: Vector3, parkour_dir: Vector3, input_strength: float, was_grounded: bool) -> bool:
 	# Context jump: prefer a safely reachable obstacle, otherwise the normal jump.
 	# Ray/shape checks run on the buffered press only, not every rendered frame.
-	var parkour_dir := direction if input_strength > 0.12 else -Basis(Vector3.UP,yaw).z
 	_grip_retry_delay=maxf(0.,_grip_retry_delay-delta)
 	if _air_hanging:
 		_tick_air_hang(delta,direction)
 		_update_camera(delta)
-		return
+		return true
 	if was_grounded and not _air_grip.is_empty():_air_grip.clear()
 	# Airborne detection is not armed by the jump button. It also works
 	# while dropping from an unrelated platform, during descent or after
@@ -562,7 +588,7 @@ func _physics_process(delta: float) -> void:
 			_jump_buffer=0.
 			if not _air_hanging:_advance_parkour(delta)
 			_update_camera(delta)
-			return
+			return true
 	if _jump_buffer > 0.0 and was_grounded:
 		_air_wall_pose=_ground_wall_reach(parkour_dir)
 		# Close to a tall wall, start a normal jump and raise the arms;
@@ -574,7 +600,10 @@ func _physics_process(delta: float) -> void:
 			_jump_buffer = 0.0
 			_advance_parkour(delta)
 			_update_camera(delta)
-			return
+			return true
+	return false
+
+func _advance_horizontal(delta: float, direction: Vector3, input_strength: float, was_grounded: bool) -> Vector3:
 	if input_strength >= .035: _walking_latched=true
 	elif input_strength < .012: _walking_latched=false
 	var desired_speed := _analog_speed(input_strength) if _walking_latched else 0.0
@@ -641,6 +670,9 @@ func _physics_process(delta: float) -> void:
 		horiz = horiz.move_toward(target_vel, response * delta)
 	velocity.x = horiz.x
 	velocity.z = horiz.z
+	return target_vel
+
+func _advance_vertical(delta: float, horiz: Vector3, was_grounded: bool) -> void:
 	if _jump_buffer > 0.0 and _coyote > 0.0:
 		# Preserve actual takeoff momentum. Select a slightly higher and
 		# longer running jump only for a real moving/intended approach.
@@ -688,8 +720,9 @@ func _physics_process(delta: float) -> void:
 		var side:=Vector3(-n.z,0,n.x)
 		if dist>1.10 or dist<-.08 or absf(rel.dot(side))>.85 or not is_instance_valid(_air_wall_pose.owner):
 			_air_wall_pose.clear()
-	var before_y := velocity.y
-	var before_pos := global_position
+
+func _move_capsule(delta: float, was_grounded: bool, horiz: Vector3, target_vel: Vector3,
+		input_strength: float, before_y: float, before_pos: Vector3) -> void:
 	_last_ground_step_delta=0.0
 	var did_step := false
 	_foot_sweep_hit = null
@@ -756,6 +789,8 @@ func _physics_process(delta: float) -> void:
 		if before_pos.y-global_position.y>.10:
 			_step_down_count+=1
 			_step_recent=.10
+
+func _resolve_landing(delta: float, was_grounded: bool, before_y: float, before_pos: Vector3) -> void:
 	_visual_velocity = (global_position - before_pos) / maxf(delta, 0.0001)
 	if grounded:
 		# A single geometric stair rise isn't a jump animation.
@@ -779,6 +814,7 @@ func _physics_process(delta: float) -> void:
 		_land_remaining=clampf(.17+maxf(0.0,absf(before_y)-4.5)*.045+(.035 if _jump_kind=="run" else 0.0),.18,.28)
 		if _last_drop >= 1.55 and before_y <= -6.25:
 			_begin_heavy_impact(before_y)
+		landed.emit(-before_y, _last_drop, _landing_variant)
 		_jump_active=false
 	elif grounded:
 		_jump_active=false
@@ -803,6 +839,8 @@ func _physics_process(delta: float) -> void:
 		_set_action("land")
 	else:
 		_set_action("free" if Vector2(velocity.x, velocity.z).length() > 0.12 else "idle")
+
+func _update_terrain_context(delta: float, parkour_dir: Vector3) -> void:
 	# Gate optional shoe support probes near actual tiered surfaces only.
 	# This runs in physics, at most 10Hz, and never during parkour.
 	_terrain_probe_delay-=delta
@@ -842,9 +880,6 @@ func _physics_process(delta: float) -> void:
 	elif not grounded and _context_delay <= 0.0:
 		_context_delay=.17
 		_jump_context="GRAB" if not _air_grip.is_empty() else "JUMP"
-	_update_camera(delta)
-	if try_attack and _attack_remaining <= 0.0:
-		_start_mock_action()
 
 func _process(delta: float) -> void:
 	if is_instance_valid(rig) and rig.has_method("update_pose"):
@@ -1058,76 +1093,6 @@ static func _free_gait_speed(m:float)->float:
 
 # Predict clearance once at actual ground contact. Actual movement still
 # goes through move_and_slide, including all dynamic and static blockers.
-func _landing_corridor_clear(axis:Vector3, distance:float, min_floor:float, tolerance:float)->bool:
-	if not is_on_floor() or get_floor_normal().y < min_floor: return false
-	var origin := global_position
-	var floor := get_floor_normal()
-	var test := global_transform
-	test.origin += Vector3.UP * .04
-	# Sweep along the measured support plane, not horizontally into an
-	# uphill ramp. The sampled floor below validates the same path.
-	var travel := axis * distance
-	travel.y -= floor.dot(travel) / maxf(floor.y, .001)
-	if test_move(test, travel, null, .003): return false
-	for fraction in [.18, .38, .60, .82, 1.0]:
-		var place := origin + axis * (distance * float(fraction))
-		# A real continuous gentle slope is not a step or unsupported drop.
-		place.y -= floor.dot(place-origin) / maxf(floor.y,.001)
-		var floor_hit := _ray(place + Vector3.UP * .25, place - Vector3.UP * .25)
-		if floor_hit.is_empty() or Vector3(floor_hit.normal).y < min_floor or absf(Vector3(floor_hit.position).y - place.y) > tolerance:
-			return false
-	return true
-
-func _roll_corridor_clear(axis:Vector3, distance:float=2.35)->bool:
-	if not _landing_corridor_clear(axis, distance, .93, .13):return false
-	# The actual Denim tucked shoulder/leg envelope is wider than the
-	# .32m upright capsule (measured lateral extrema ~.55m in the tuck).
-	# Reject a narrow side-wall corridor and unsupported shoulder path
-	# before selecting a roll. The player still uses its original capsule.
-	var n := get_floor_normal()
-	var tangent := axis.slide(n).normalized()
-	var right := tangent.cross(n).normalized()
-	_roll_room_shape.size = Vector3(1.30, 1.35, 1.0)
-	_roll_room_query.shape = _roll_room_shape
-	_roll_room_query.collision_mask = BODY_BLOCKERS
-	_roll_room_query.exclude = [get_rid()]
-	_roll_room_query.margin = .001
-	_roll_room_query.transform = Transform3D(Basis(right, n, -tangent), global_position + n * .695)
-	var space := get_world_3d().direct_space_state
-	_roll_room_query.motion = Vector3.ZERO
-	if not space.intersect_shape(_roll_room_query, 1).is_empty():return false
-	_roll_room_query.motion = tangent * (distance / maxf(.001, Vector2(tangent.x,tangent.z).length()))
-	var fractions := space.cast_motion(_roll_room_query)
-	if fractions.size() == 2 and fractions[0] < .999:return false
-	# Both sides of the actual shoulder track need floor, not merely a
-	# centre-line ray on a narrow lip.
-	for fraction in [.20, .50, .80]:
-		for side in [-.48, .48]:
-			var p := global_position + tangent * (distance * float(fraction)) + right * float(side)
-			var floor_hit := _ray(p + Vector3.UP * .25, p - Vector3.UP * .25)
-			if floor_hit.is_empty() or Vector3(floor_hit.normal).y < .93 or absf(Vector3(floor_hit.position).y-p.y) > .13:return false
-	return true
-
-func _brace_room_clear()->bool:
-	if not is_on_floor() or get_floor_normal().y < .88:return false
-	var n := get_floor_normal()
-	var forward := (-global_basis.z).slide(n).normalized()
-	if forward.length_squared() < .9:return false
-	var right := forward.cross(n).normalized()
-	var anchor := global_position + right * .28 + forward * .49
-	var hit := _ray(anchor + Vector3.UP * .25, anchor - Vector3.UP * .32)
-	if hit.is_empty() or Vector3(hit.normal).y < .88 or absf((Vector3(hit.position) - anchor).dot(n)) > .10:
-		return false
-	# Cover the actual support palm/finger envelope, not a fictional wall
-	# plane. This is a one-off clearance check on the real surface.
-	_brace_room_shape.size = Vector3(.34, .235, .43)
-	_brace_room_query.shape = _brace_room_shape
-	_brace_room_query.collision_mask = BODY_BLOCKERS
-	_brace_room_query.exclude = [get_rid()]
-	_brace_room_query.margin = .001
-	_brace_room_query.transform = Transform3D(Basis(right, n, -forward), Vector3(hit.position) + n * .135)
-	return get_world_3d().direct_space_state.intersect_shape(_brace_room_query, 1).is_empty()
-
 func _moving_entry_speed(s:float)->float:
 	return minf(s * .78, 4.0)
 
@@ -1165,18 +1130,18 @@ func _begin_heavy_impact(vy:float)->void:
 	var roll_duration := 1.08
 	var roll_room := maxf(2.35, .64 * roll_duration * _rolling_entry_speed(speed) + .75)
 	var moving_room := maxf(.72, .72 * moving_duration * _moving_entry_speed(speed) + .35)
-	if _last_drop >= 3.65 and vy <= -10.0 and speed >= 3.0 and axis.dot(front) > .85 and not _aim and _roll_corridor_clear(axis, roll_room):
+	if _last_drop >= 3.65 and vy <= -10.0 and speed >= 3.0 and axis.dot(front) > .85 and not _aim and _landing_space.roll_clear(self, axis, roll_room):
 		_start_impact("roll", roll_duration, axis, speed)
 		var begin := axis * _rolling_entry_speed(speed)
 		velocity.x = begin.x
 		velocity.z = begin.z
-	elif speed >= 1.75 and forward_motion and not _aim and _landing_corridor_clear(axis, moving_room, .88, .16):
+	elif speed >= 1.75 and forward_motion and not _aim and _landing_space.corridor_clear(self, axis, moving_room, .88, .16):
 		_start_impact("moving", moving_duration, axis, speed)
 		var begin := axis * _moving_entry_speed(speed)
 		velocity.x = begin.x
 		velocity.z = begin.z
 	else:
-		var brace := _brace_room_clear() and not _aim
+		var brace := _landing_space.brace_clear(self) and not _aim
 		_start_impact("brace" if brace else "settle", lerpf(.78, .93, strength) if brace else moving_duration, front, speed)
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -1293,65 +1258,17 @@ func _footing(center: Vector3, direction: Vector3, required_y: float) -> bool:
 			return false
 	return true
 
-## Curve derivative at a waypoint, measured in metres per normalized action.
-## Repeated waypoints intentionally stop the climb at its grab/hang phase.
-func _curve_tangent(points: Array[Vector3], times: Array[float], i: int, start_tangent:Vector3=Vector3.ZERO,end_tangent:Vector3=Vector3.ZERO) -> Vector3:
-	if i <= 0:return start_tangent
-	if i >= points.size()-1:return end_tangent
-	if points[i].distance_squared_to(points[i-1]) < 0.000001 or points[i].distance_squared_to(points[i+1]) < 0.000001:
-		return Vector3.ZERO
-	var before := (points[i] - points[i-1]) / maxf(times[i]-times[i-1],0.0001)
-	var after := (points[i+1] - points[i]) / maxf(times[i+1]-times[i],0.0001)
-	var tangent := (points[i+1] - points[i-1]) / maxf(times[i+1]-times[i-1],0.0001) * 0.50
-	# Keep each axis within its neighbouring monotonic segment. In
-	# particular, the foot-height derivative at the low plant must not
-	# pull the initial capsule below the floor as the subsequent rise begins.
-	for axis in range(3):
-		if before[axis] * after[axis] <= 0.0:
-			tangent[axis] = 0.0
-		else:
-			var limit := 1.5 * minf(absf(before[axis]),absf(after[axis]))
-			tangent[axis] = clampf(tangent[axis],-limit,limit)
-	return tangent.limit_length(10.0)
-
-func _path_position(points: Array[Vector3], times: Array[float], t: float, smooth: bool,start_tangent:Vector3=Vector3.ZERO,end_tangent:Vector3=Vector3.ZERO) -> Vector3:
-	var seg := points.size()-2
-	for k in range(points.size()-1):
-		if t <= times[k+1]:
-			seg = k
-			break
-	var dt := maxf(times[seg+1] - times[seg], 0.0001)
-	var u := clampf((t - times[seg]) / dt, 0.0, 1.0)
-	if not smooth:
-		u = u*u*(3.0-2.0*u)
-		return points[seg].lerp(points[seg+1],u)
-	var u2 := u*u
-	var u3 := u2*u
-	var m0 := _curve_tangent(points,times,seg,start_tangent,end_tangent)*dt
-	var m1 := _curve_tangent(points,times,seg+1,start_tangent,end_tangent)*dt
-	return points[seg]*(2.0*u3-3.0*u2+1.0) + m0*(u3-2.0*u2+u) + points[seg+1]*(-2.0*u3+3.0*u2) + m1*(u3-u2)
-
 ## Verify the actual continuous curve at short intervals with a capsule sweep.
 ## Unsafe rounded bends fall back to the already checked straight-segment path.
 func _curve_clear(points: Array[Vector3], times: Array[float],start_tangent:Vector3=Vector3.ZERO,end_tangent:Vector3=Vector3.ZERO) -> bool:
 	var prev := points[0]
 	for k in range(1,37):
 		var t:=lerpf(times[0],times[-1],float(k)/36.0)
-		var next := _path_position(points,times,t,true,start_tangent,end_tangent)
+		var next := TraversalCurve.sample(points,times,t,true,start_tangent,end_tangent)
 		if not _free_at(next) or test_move(Transform3D(global_basis,prev),next-prev,null,0.002,false):
 			return false
 		prev = next
 	return true
-
-## Entry/exit Hermite derivatives in normalized metres, constrained to
-## the actual approved first/last segment. No overshoot into the wall.
-func _safe_endpoint_tangent(momentum:Vector3,segment:Vector3,span:float,duration:float)->Vector3:
-	var tangent:=momentum*duration
-	for axis in range(3):
-		var limit:=maxf(0.0,2.7*absf(segment[axis])/maxf(span,.001))
-		if tangent[axis]*segment[axis]<=0.0:tangent[axis]=0.0
-		else:tangent[axis]=clampf(tangent[axis],-limit,limit)
-	return tangent
 
 ## The front and rear of a real flat ledge are sampled on demand during
 ## traversal planning. The rig receives real obstacle depth, not a fixed prop.
@@ -1467,6 +1384,7 @@ func _begin_air_catch(raw_dir:Vector3)->bool:
 		var depth:=_measure_top_depth(edge,direction)
 		_air_grip["caught"]=true;_air_grip["weight"]=1.
 		if _begin_native_path(start,Vector3(edge.x,edge.y-2.,edge.z),edge.y,direction,"climb",depth,true):
+			ledge_grabbed.emit()
 			return true
 		# Hands contact a lip, but the body cannot stand above it. Hold
 		# outside the obstacle; press away to release, jump to retry.
@@ -1479,6 +1397,7 @@ func _begin_air_catch(raw_dir:Vector3)->bool:
 		velocity=Vector3.ZERO;_visual_velocity=Vector3.ZERO;grounded=false
 		last_parkour_reason="holding ledge: no safe top-out; move back to drop"
 		_set_action("climb")
+		ledge_grabbed.emit()
 		return true
 	# Descending catches are allowed only while the hands remain physically
 	# near their ledge; do not turn an unreachable falling jump into flight.
@@ -1518,8 +1437,8 @@ func _begin_air_catch(raw_dir:Vector3)->bool:
 			points.insert(1,brake)
 			times.insert(1,.235)
 		if not _path_clear(points):continue
-		var tangent:=_safe_endpoint_tangent(incoming,points[1]-start,times[1]-times[0],air_duration)
-		var end_tangent:=_safe_endpoint_tangent(direction*clampf(_analog_speed(_move.length())*.55,.6,2.6),points[-1]-points[-2],times[-1]-times[-2],air_duration) if moving_exit else Vector3.ZERO
+		var tangent:=TraversalCurve.endpoint_tangent(incoming,points[1]-start,times[1]-times[0],air_duration)
+		var end_tangent:=TraversalCurve.endpoint_tangent(direction*clampf(_analog_speed(_move.length())*.55,.6,2.6),points[-1]-points[-2],times[-1]-times[-2],air_duration) if moving_exit else Vector3.ZERO
 		var valid_curve:=false
 		for weight in [1.0,.75,.50,.25]:
 			if _curve_clear(points,times,tangent*float(weight),end_tangent):
@@ -1553,6 +1472,7 @@ func _begin_air_catch(raw_dir:Vector3)->bool:
 		_attack_remaining=0.0
 		last_parkour_reason=""
 		_set_action("climb")
+		ledge_grabbed.emit()
 		return true
 	return false
 
@@ -1777,17 +1697,17 @@ func _try_native_path(start:Vector3,edge:Vector3,top_y:float,direction:Vector3,k
 			times.insert(1,compression_t)
 	if not _path_clear(points):return _reject("native clip destination blocked",false)
 	var incoming:=velocity
-	var tangent:=_safe_endpoint_tangent(incoming+Vector3.UP*minf(2.8,maxf(0.0,incoming.dot(direction))*.48) if not airborne else incoming,points[1]-start,times[1]-times[0],dur)
+	var tangent:=TraversalCurve.endpoint_tangent(incoming+Vector3.UP*minf(2.8,maxf(0.0,incoming.dot(direction))*.48) if not airborne else incoming,points[1]-start,times[1]-times[0],dur)
 	var want:=_analog_speed(_move.length())
 	var moving:=want>.35 and (Basis(Vector3.UP,yaw)*Vector3(_move.x,0.,_move.y)).normalized().dot(direction)>.4
 	# Endpoint derivative is bounded by the validated last segment.
 	var exit_speed:=clampf(want,.65,4.2)
-	var end_tangent:=_safe_endpoint_tangent(direction*exit_speed,points[-1]-points[-2],times[-1]-times[-2],dur) if moving else Vector3.ZERO
+	var end_tangent:=TraversalCurve.endpoint_tangent(direction*exit_speed,points[-1]-points[-2],times[-1]-times[-2],dur) if moving else Vector3.ZERO
 	# A short diagonal terminal segment produces a legitimate forward
 	# derivative for the native exit while continuing to sweep geometry.
 	if moving and kind!="vault":
 		var alt:=points.duplicate();alt[-2]=Vector3(landing.x,apex,landing.z)-direction*.22
-		if _path_clear(alt):points.assign(alt);end_tangent=_safe_endpoint_tangent(direction*exit_speed,points[-1]-points[-2],times[-1]-times[-2],dur)
+		if _path_clear(alt):points.assign(alt);end_tangent=TraversalCurve.endpoint_tangent(direction*exit_speed,points[-1]-points[-2],times[-1]-times[-2],dur)
 	var smooth:=false
 	for w in [1.0,.65,.35,0.0]:
 		if _curve_clear(points,times,tangent*float(w),end_tangent):tangent*=float(w);smooth=true;break
@@ -2075,11 +1995,11 @@ func _begin_parkour(raw_dir: Vector3, close_wall: bool = false) -> bool:
 	_parkour_depth=_measure_top_depth(Vector3(wall_point.x,top_y,wall_point.z),direction)
 	var forward_speed:=maxf(0.0,incoming.dot(direction))
 	var launch_momentum:=incoming+Vector3.UP*minf(4.0,forward_speed*.58)
-	_parkour_start_tangent=_safe_endpoint_tangent(launch_momentum,points[1]-points[0],times[1]-times[0],_parkour_duration)
+	_parkour_start_tangent=TraversalCurve.endpoint_tangent(launch_momentum,points[1]-points[0],times[1]-times[0],_parkour_duration)
 	_parkour_end_tangent=Vector3.ZERO
 	if kind=="vault" or (_move.length()>.20 and (Basis(Vector3.UP,yaw)*Vector3(_move.x,0,_move.y)).normalized().dot(direction)>.4):
 		var exit_speed:=clampf(maxf(incoming.length()*.65,_analog_speed(_move.length())*.55),.65,2.8)
-		_parkour_end_tangent=_safe_endpoint_tangent(direction*exit_speed,points[-1]-points[-2],times[-1]-times[-2],_parkour_duration)
+		_parkour_end_tangent=TraversalCurve.endpoint_tangent(direction*exit_speed,points[-1]-points[-2],times[-1]-times[-2],_parkour_duration)
 	_parkour_smooth=_curve_clear(points,times,_parkour_start_tangent,_parkour_end_tangent)
 	if not _parkour_smooth:
 		_parkour_start_tangent=Vector3.ZERO
@@ -2110,7 +2030,7 @@ func _advance_parkour(delta: float) -> void:
 	_parkour_elapsed = minf(_parkour_duration,_parkour_elapsed+delta)
 	var t := _parkour_elapsed / maxf(_parkour_duration,0.001)
 	parkour_progress = clampf(t,0.0,1.0)
-	var desired := _path_position(_parkour_points,_parkour_times,t,_parkour_smooth,_parkour_start_tangent,_parkour_end_tangent)
+	var desired := TraversalCurve.sample(_parkour_points,_parkour_times,t,_parkour_smooth,_parkour_start_tangent,_parkour_end_tangent)
 	var motion := desired - global_position
 	rotation.y = rotate_toward(rotation.y,atan2(-_parkour_facing.x,-_parkour_facing.z),deg_to_rad(720.0)*delta)
 	var collision := move_and_collide(motion,false,0.002,false)

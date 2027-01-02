@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:105];(wr[\"landuse\"](56.372,84.810,56.577,85.170);wr[\"leisure\"](56.372,84.810,56.577,85.170);wr[\"natural\"~\"^(wood|scrub|grassland|heath|wetland|water|bare_rock|sand|scree|beach|shingle|fell)$\"](56.372,84.810,56.577,85.170);wr[\"amenity\"~\"^(parking|marketplace|school|kindergarten|college|university|hospital|clinic|community_centre|social_facility|grave_yard|place_of_worship|bus_station|fuel|prison|fire_station|police|sports_centre)$\"](56.372,84.810,56.577,85.170);wr[\"tourism\"~\"^(camp_site|caravan_site|zoo|theme_park|attraction|picnic_site)$\"](56.372,84.810,56.577,85.170);wr[\"waterway\"=\"riverbank\"](56.372,84.810,56.577,85.170);wr[\"man_made\"~\"^(courtyard|works|wastewater_plant|water_works)$\"](56.372,84.810,56.577,85.170);wr[\"aeroway\"~\"^(aerodrome|apron|runway|taxiway)$\"](56.372,84.810,56.577,85.170);wr[\"railway\"=\"yard\"](56.372,84.810,56.577,85.170););out geom;",
+  "timestamp": "2027-01-01T19:13:24Z",
+  "elements": 13350,
+  "raw_sha256": "4e1a009db68a4eacdd0d0f286b9d1c6398316fc2398859030e35680b3345af9d",
+  "archive_sha256": "4408f2693aad52c7aa4637cc917a729a139ff7d4e88dea67a6122e49888351ea",
+  "license": "ODbL-1.0, OpenStreetMap contributors",
+  "purpose": "supplement broad areal OSM tags; no point or guessed parcel creation"
+}

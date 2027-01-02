@@ -33,18 +33,19 @@ func check_desktop(host:Node) -> void:
 	check(ui.roles.is_empty() and not ui.jump_edge,"no hidden jump target")
 	click.pressed=false
 	root.push_input(click,true)
-	click.button_index=MOUSE_BUTTON_RIGHT
-	click.pressed=true
-	click.position=ui.size*0.5
-	root.push_input(click,true)
+	# World owns captured mouse look. RMB releases the cursor.
 	var motion:=InputEventMouseMotion.new()
 	motion.relative=Vector2(12,4)
+	motion.screen_relative=motion.relative
 	root.push_input(motion,true)
-	click.pressed=false
-	root.push_input(click,true)
 	key(KEY_SPACE)
 	var sample:Dictionary=ui.sample_controls()
-	check(sample.jump_pressed and sample.look_delta==motion.relative,"keyboard jump and mouse look after handoff")
+	check(sample.jump_pressed,"keyboard jump after handoff")
+	if DisplayServer.get_name()=="headless":
+		check(sample.look_delta==Vector2.ZERO,"uncaptured cursor does not turn the player")
+	else:
+		var expected:Vector2=motion.screen_relative*host.sensitivity*host.control_profile.mouse_sensitivity*host.control_profile.look_sensitivity
+		check(Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and sample.look_delta.is_equal_approx(expected),"captured mouse look after handoff")
 
 func run() -> void:
 	var host:=preload("res://game/World.tscn").instantiate()
@@ -75,9 +76,10 @@ func run() -> void:
 		check(host.session.state=="foot" and host.player.grounded and not host.driver.enabled,"exit on %d"%index)
 		check_desktop(host)
 		host.open_radial()
-		host.radial.choose(5)
-		host.radial.choose(2)
-		check(host.radial.page==6 and paused,"radial map picker")
+		check("car" not in host.radial.items and "locate" in host.radial.items and paused,"foot shortcuts after map change")
+		host.radial.close()
+		host.open_maps()
+		check(host.radial.page==6 and paused,"direct map picker")
 		host.radial.close()
 	for index in [2,3,1,0]:
 		host.select_map(index)

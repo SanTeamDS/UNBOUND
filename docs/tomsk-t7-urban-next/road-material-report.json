@@ -1,0 +1,578 @@
+{
+  "sectors": [
+    933,
+    934,
+    935,
+    936,
+    973,
+    974,
+    975,
+    976,
+    1013,
+    1014,
+    1015,
+    1016,
+    1053,
+    1054,
+    1055,
+    1056
+  ],
+  "pack_sha": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+  "source_motor_edges": {
+    "asphalt": 1601,
+    "gravel": 27,
+    "earth": 15,
+    "concrete": 6,
+    "paving": 14
+  },
+  "old_known": 32708,
+  "new_known": 9367,
+  "generic_fallback": 26441,
+  "rows": [
+    {
+      "sector": 933,
+      "group": 0,
+      "vertices": 1573,
+      "triangles": 543,
+      "old_known": 602,
+      "new_known": 91,
+      "fallback": 880,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 71,
+        "earth": 20,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 933,
+      "group": 1,
+      "vertices": 569,
+      "triangles": 178,
+      "old_known": 82,
+      "new_known": 0,
+      "fallback": 487,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 934,
+      "group": 0,
+      "vertices": 1279,
+      "triangles": 426,
+      "old_known": 68,
+      "new_known": 0,
+      "fallback": 1211,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 934,
+      "group": 1,
+      "vertices": 872,
+      "triangles": 281,
+      "old_known": 282,
+      "new_known": 0,
+      "fallback": 590,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 935,
+      "group": 0,
+      "vertices": 3314,
+      "triangles": 1155,
+      "old_known": 2198,
+      "new_known": 48,
+      "fallback": 1068,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 42,
+        "concrete": 6,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 935,
+      "group": 1,
+      "vertices": 3294,
+      "triangles": 1084,
+      "old_known": 2781,
+      "new_known": 0,
+      "fallback": 513,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 936,
+      "group": 0,
+      "vertices": 4396,
+      "triangles": 1529,
+      "old_known": 0,
+      "new_known": 3202,
+      "fallback": 1194,
+      "added_counts": {
+        "asphalt": 3147,
+        "paving": 50,
+        "gravel": 5,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 936,
+      "group": 1,
+      "vertices": 4731,
+      "triangles": 1545,
+      "old_known": 3610,
+      "new_known": 0,
+      "fallback": 1121,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 973,
+      "group": 0,
+      "vertices": 2650,
+      "triangles": 914,
+      "old_known": 700,
+      "new_known": 438,
+      "fallback": 1512,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 438,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 973,
+      "group": 1,
+      "vertices": 1483,
+      "triangles": 477,
+      "old_known": 345,
+      "new_known": 0,
+      "fallback": 1138,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 974,
+      "group": 0,
+      "vertices": 3562,
+      "triangles": 1203,
+      "old_known": 1514,
+      "new_known": 0,
+      "fallback": 2048,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 974,
+      "group": 1,
+      "vertices": 1559,
+      "triangles": 486,
+      "old_known": 553,
+      "new_known": 0,
+      "fallback": 1006,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 975,
+      "group": 0,
+      "vertices": 3719,
+      "triangles": 1268,
+      "old_known": 2607,
+      "new_known": 90,
+      "fallback": 1022,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 33,
+        "earth": 0,
+        "concrete": 57,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 975,
+      "group": 1,
+      "vertices": 3085,
+      "triangles": 999,
+      "old_known": 2477,
+      "new_known": 0,
+      "fallback": 608,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 976,
+      "group": 0,
+      "vertices": 3846,
+      "triangles": 1332,
+      "old_known": 0,
+      "new_known": 2381,
+      "fallback": 1465,
+      "added_counts": {
+        "asphalt": 2359,
+        "paving": 0,
+        "gravel": 13,
+        "earth": 9,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 976,
+      "group": 1,
+      "vertices": 2679,
+      "triangles": 868,
+      "old_known": 1984,
+      "new_known": 0,
+      "fallback": 695,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1013,
+      "group": 0,
+      "vertices": 1839,
+      "triangles": 632,
+      "old_known": 391,
+      "new_known": 238,
+      "fallback": 1210,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 65,
+        "earth": 173,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1013,
+      "group": 1,
+      "vertices": 758,
+      "triangles": 244,
+      "old_known": 446,
+      "new_known": 0,
+      "fallback": 312,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1014,
+      "group": 0,
+      "vertices": 2318,
+      "triangles": 792,
+      "old_known": 433,
+      "new_known": 61,
+      "fallback": 1824,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 61,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1014,
+      "group": 1,
+      "vertices": 937,
+      "triangles": 296,
+      "old_known": 396,
+      "new_known": 0,
+      "fallback": 541,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1015,
+      "group": 0,
+      "vertices": 2746,
+      "triangles": 954,
+      "old_known": 1853,
+      "new_known": 9,
+      "fallback": 884,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 9,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1015,
+      "group": 1,
+      "vertices": 2728,
+      "triangles": 917,
+      "old_known": 2262,
+      "new_known": 0,
+      "fallback": 466,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1016,
+      "group": 0,
+      "vertices": 2869,
+      "triangles": 1023,
+      "old_known": 0,
+      "new_known": 2159,
+      "fallback": 710,
+      "added_counts": {
+        "asphalt": 2102,
+        "paving": 0,
+        "gravel": 30,
+        "earth": 27,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1016,
+      "group": 1,
+      "vertices": 2323,
+      "triangles": 768,
+      "old_known": 1721,
+      "new_known": 0,
+      "fallback": 602,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1053,
+      "group": 0,
+      "vertices": 650,
+      "triangles": 216,
+      "old_known": 7,
+      "new_known": 0,
+      "fallback": 643,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1053,
+      "group": 1,
+      "vertices": 185,
+      "triangles": 58,
+      "old_known": 0,
+      "new_known": 0,
+      "fallback": 185,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1054,
+      "group": 0,
+      "vertices": 746,
+      "triangles": 259,
+      "old_known": 305,
+      "new_known": 0,
+      "fallback": 441,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1054,
+      "group": 1,
+      "vertices": 852,
+      "triangles": 266,
+      "old_known": 681,
+      "new_known": 0,
+      "fallback": 171,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1055,
+      "group": 0,
+      "vertices": 688,
+      "triangles": 238,
+      "old_known": 369,
+      "new_known": 0,
+      "fallback": 319,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1055,
+      "group": 1,
+      "vertices": 2316,
+      "triangles": 777,
+      "old_known": 1970,
+      "new_known": 0,
+      "fallback": 346,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1056,
+      "group": 0,
+      "vertices": 1204,
+      "triangles": 412,
+      "old_known": 0,
+      "new_known": 650,
+      "fallback": 554,
+      "added_counts": {
+        "asphalt": 650,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    },
+    {
+      "sector": 1056,
+      "group": 1,
+      "vertices": 2746,
+      "triangles": 913,
+      "old_known": 2071,
+      "new_known": 0,
+      "fallback": 675,
+      "added_counts": {
+        "asphalt": 0,
+        "paving": 0,
+        "gravel": 0,
+        "earth": 0,
+        "concrete": 0,
+        "grass": 0
+      }
+    }
+  ],
+  "policy": "Old masks unchanged; unique tagged motor surface applied to previously untagged group 0 vertices. Unknown group 0/1 use neutral generic aggregate shader only; review/bridge groups untouched. No changed geometry or support."
+}

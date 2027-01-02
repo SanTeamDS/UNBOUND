@@ -158,6 +158,9 @@ func _bind_module(script: Script) -> Node:
 	module.call("bind", self)
 	return module
 
+func apply_environment(state: Dictionary, forward: bool) -> void:
+	preload("LightingQuality.gd").apply_environment(get_viewport(), $Sun, $World.environment, state, forward)
+
 func apply_quality(ceiling: float, fps: int) -> void:
 	lighting_quality.apply(self,menu.state)
 	display_effects.apply(self,menu.state)
@@ -204,6 +207,12 @@ func set_cycle_night(active: bool) -> void:
 		cycle_night = active
 		apply_weather()
 
+func current_rain() -> float:
+	return RAIN_RATE[menu.state.weather]
+
+func _initial_water(index: int) -> float:
+	return ROAD_WATER[index]
+
 func apply_weather() -> void:
 	var mode: int = menu.state.night
 	if mode != 4:
@@ -216,13 +225,14 @@ func apply_weather() -> void:
 		_read()
 	if last_weather != weather:
 		last_weather = weather
-		road_water = ROAD_WATER[weather]
+		road_water = _initial_water(weather)
 	_apply_water()
 	view.paint.set_shader_parameter("beads", menu.state.weather_fx > 0)
 	$Night.set_time_mode(mode)
 	$Rain.set_wiper_mode(menu.state.wipers)
+	var rain := current_rain()
 	for module in weather_modules:
-		module.call("apply_weather", night, RAIN_RATE[weather], road_water, menu.state.weather_fx)
+		module.call("apply_weather", night, rain, road_water, menu.state.weather_fx)
 
 func _apply_water() -> void:
 	view.paint.set_shader_parameter("wetness", road_water)
@@ -276,10 +286,10 @@ func open_tuning() -> void:
 	if tuning.is_inside_tree():
 		tuning.open()
 
-func open_radial() -> void:
+func open_radial(source:InputEvent=null) -> void:
 	if not menu.visible and not radial.visible:
 		clear_drive_gestures()
-		radial.open()
+		radial.open(-1,false,source)
 
 func pause_game(active: bool) -> void:
 	clear_drive_gestures()
@@ -322,7 +332,7 @@ func _input(event: InputEvent) -> void:
 				JOY_BUTTON_A, JOY_BUTTON_B: pass
 				JOY_BUTTON_X: cycle_mode()
 				JOY_BUTTON_Y: change_view()
-				JOY_BUTTON_BACK: open_radial()
+				JOY_BUTTON_BACK: open_radial(event)
 				JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
 					var direction := -1 if event.button_index == JOY_BUTTON_DPAD_LEFT else 1
 					if car.manual and driver.bumper_pedals: shift(direction)
@@ -346,7 +356,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
-			KEY_TAB: open_radial()
+			KEY_TAB: open_radial(event)
 			KEY_R: reset()
 			KEY_I: ignition()
 			KEY_K: gearbox()
@@ -446,9 +456,12 @@ func _rotate(motion: Vector2) -> void:
 		orbit.y = clampf(orbit.y,-0.16,0.16)
 	idle = 2.4 if not rig.rc12 or camera_mode >= rig.HOOD else lerpf(1.85, 0.85, smoothstep(0.5,11.0,car.linear_velocity.length()))
 
+func _pad_reset_down() -> bool:
+	return pad >= 0 and Input.is_joy_button_pressed(pad, JOY_BUTTON_B)
+
 func _process(dt: float) -> void:
 	_dry_road(dt)
-	var reset_down := pad >= 0 and Input.is_joy_button_pressed(pad, JOY_BUTTON_B)
+	var reset_down := not radial.visible and _pad_reset_down()
 	if not reset_down:
 		reset_armed = true
 	elif not driver.focused:

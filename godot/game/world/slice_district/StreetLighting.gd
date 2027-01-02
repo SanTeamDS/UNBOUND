@@ -2,6 +2,7 @@ extends RefCounted
 
 const Profiles = preload("LampProfiles.gd")
 const SIZE := Vector2i(320, 224)
+const BOUNDS := Rect2i(Vector2i.ZERO, SIZE)
 const SCALE := 3.0
 var image := Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
 var main_lamps: Array[bool] = []
@@ -13,6 +14,8 @@ var pavement := ShaderMaterial.new()
 var texture: ImageTexture
 var lit_windows := 0
 var shop_lights: Array[OmniLight3D] = []
+var _flush_pending := false
+var _dirty_region := Rect2i()
 
 func _pixel(p: Vector3) -> Vector2:
 	return Vector2(p.x, p.z) * SCALE + Vector2(SIZE) * 0.5 - Vector2(0.5, 0.5)
@@ -21,32 +24,54 @@ func lamp(p: Vector3, main: bool) -> void:
 	emitters.append(p)
 	main_lamps.append(main)
 
-# Rebuild only on impact. Preserve the shop lighting and all remaining poles.
 func extinguish(index: int) -> void:
+	if index < 0 or index >= emitters.size() or disabled.has(index):
+		return
 	disabled[index] = true
+	var bounds := _lamp_bounds(_pixel(emitters[index]))
+	if _flush_pending:
+		_dirty_region = _dirty_region.merge(bounds)
+		return
+	_dirty_region = bounds
+	_flush_pending = true
+	_flush_extinguished.call_deferred()
+
+func _flush_extinguished() -> void:
+	if not _flush_pending:
+		return
+	_flush_pending = false
+	var region := _dirty_region.intersection(BOUNDS)
+	_dirty_region = Rect2i()
 	var count := 0
 	for i in emitters.size():
 		if disabled.has(i): continue
 		halos.multimesh.set_instance_transform(count, Transform3D(Basis.IDENTITY, emitters[i]))
 		count += 1
 	halos.multimesh.visible_instance_count = count
-	image = windows.duplicate()
-	_bake_lamps()
-	texture.update(image)
-	image = null
+	if region.has_area():
+		# Replay overlapping lamps in their original order, including RGBA8
+		# rounding at each addition. Pixels outside the damaged area stay valid.
+		image.blit_rect(windows, region, region.position)
+		_bake_lamps(region)
+		texture.update(image)
 
-func _bake_lamps() -> void:
+func _bake_lamps(region := BOUNDS) -> void:
 	for i in emitters.size():
 		if not disabled.has(i):
-			_bake_lamp(emitters[i], main_lamps[i])
+			_bake_lamp(emitters[i], main_lamps[i], region)
 
-func _bake_lamp(p: Vector3, main: bool) -> void:
+func _lamp_bounds(center: Vector2) -> Rect2i:
+	return Rect2i(Vector2i(center.round()) - Vector2i(35, 35), Vector2i(71, 71))
+
+func _bake_lamp(p: Vector3, main: bool, region: Rect2i) -> void:
 	var center := _pixel(p)
+	var area := _lamp_bounds(center).intersection(region)
+	if not area.has_area():
+		return
 	var curve: Array = Profiles.QUAY if main else Profiles.CROSSING
-	var origin := Vector2i(center.round())
 	var hue := Color(1.0,0.64,0.32) if main else Color(1.0,0.81,0.58)
-	for y in range(maxi(0,origin.y-35), mini(SIZE.y,origin.y+36)):
-		for x in range(maxi(0,origin.x-35), mini(SIZE.x,origin.x+36)):
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
 			var r := center.distance_to(Vector2(x,y)) / SCALE
 			if r >= 12.0:
 				continue
@@ -113,7 +138,6 @@ func finish(parent: Node3D, road: ShaderMaterial, stone: StandardMaterial3D, pai
 	windows = image.duplicate()
 	_bake_lamps()
 	texture = ImageTexture.create_from_image(image)
-	image = null
 	pavement.shader = preload("pavement_light.gdshader")
 	pavement.set_shader_parameter("tiles",stone.albedo_texture)
 	for mat: ShaderMaterial in [road, pavement, paint]:

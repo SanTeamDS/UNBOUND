@@ -60,7 +60,9 @@ func _touch_position(button:String, fallback:Vector2) -> Vector2:
 	var data:=_touch_data(button)
 	if data.is_empty(): return fallback
 	var action: String = TOUCH_ACTIONS.get(button, button)
-	if mirrored and data == control_profile.TOUCH_DEFAULTS.get(action, {}): return fallback
+	# Keep the default jump target in its own row below attack at every scale.
+	var default_position:Vector2=control_profile.TOUCH_DEFAULTS.get(action, {}).get("position",Vector2(-1,-1))
+	if (mirrored or button=="jump") and data.get("position")==default_position:return fallback
 	var p:Vector2=data.get("position", Vector2(-1,-1))
 	return Vector2(_safe.position.x + _safe.size.x*p.x, _safe.position.y + _safe.size.y*p.y) if p.x >= 0.0 and p.y >= 0.0 else fallback
 
@@ -98,6 +100,7 @@ var jump_edge:=false
 var _jump_keys:Dictionary={}
 var _jump_pad_held:=false
 var attack_edge:=false
+var _attack_axis_held:=false
 var aim_toggle:=false
 var weapon_mode:=0
 var mouse_look:=false
@@ -114,6 +117,8 @@ var gear_press_pos:=Vector2.ZERO
 var gear_canceled:=false
 var keyboard_blocked:=false
 var pad_blocked:=true
+var _app_focused := true
+var _app_paused := false
 var pad_id:=-1
 var menu_index:=0
 var menu_axis_held:=false
@@ -138,8 +143,7 @@ func _ready()->void:
 	_panel_style=_style(BACK,-0.025,Color("a58b73"))
 	_row_style=_style(Color("32291f"),-0.13,Color("65584b"))
 	_active_style=_style(ACCENT,-0.13,ACCENT)
-	_slot_style=_style(Color(INK,.84),0,Color(LIGHT,.6))
-	_slot_style.set_corner_radius_all(31)
+	_slot_style=_style(Color(INK,.88),.18,Color(LIGHT,.4))
 	_gear_style=_style(Color(INK,0.93),-0.18,ACCENT)
 	resized.connect(_layout)
 	# In World the driving input router owns device selection on every map.
@@ -191,7 +195,6 @@ func _layout()->void:
 		var point: Vector2 = _safe.end+(buttons[key]-_safe.end)*action_scale
 		buttons[key] = Vector2(_side_x(point.x),point.y)
 	hit_rects={
-		"weapon":Rect2(buttons.weapon-Vector2(66,36)*action_scale,Vector2(132,72)*action_scale),
 		"menu":Rect2(buttons.menu-Vector2(30,27),Vector2(60,54))
 	}
 	if is_instance_valid(control_profile):
@@ -206,6 +209,8 @@ func _layout()->void:
 			if not data.is_empty():
 				car_rect[key]=_scale_rect(car_rect[key],key)
 				touch_alphas[key]=float(data.get("alpha",0.76))
+	var half_slot:=Vector2(66,36)*action_scale*float(touch_scales.get("weapon",1.0))
+	hit_rects.weapon=Rect2(buttons.weapon-half_slot,half_slot*2)
 	if joystick_id==NO_POINTER:joy_origin=_default_joy()
 	if menu_open or picker_open:_layout_modal()
 	queue_redraw()
@@ -275,7 +280,7 @@ func _clear_gameplay()->void:
 	joy_value=Vector2.ZERO;look_sum=Vector2.ZERO
 	joy_origin=_default_joy();touch_origin=Vector2.ZERO
 	jump_edge=false;attack_edge=false;vehicle_edge=false;aim_toggle=false;mouse_look=false
-	_jump_keys.clear();_jump_pad_held=false
+	_jump_keys.clear();_jump_pad_held=false;_attack_axis_held=false
 	gear_pointer=NO_POINTER;gear_press_time=0.0;gear_canceled=false
 	keyboard_blocked=true
 
@@ -404,7 +409,26 @@ func _process(delta:float)->void:
 		if gear_press_time>=HOLD_GEAR:_set_picker(true)
 
 func _pad_event(event:InputEvent)->void:
-	if event.device!=pad_id:return
+	if event.device!=pad_id:
+		if driving_host and event is InputEventJoypadButton and event.pressed and event.device in Input.get_connected_joypads():
+			driving_host.driver.select_pad(event.device)
+		else:
+			return
+	var on_foot := vehicle_state in ["foot", "approach"]
+	if control_profile and on_foot and not is_modal_open() and not pad_blocked:
+		if event is InputEventJoypadMotion:
+			var binding: Dictionary = control_profile.pad.attack
+			if binding.get("kind") == "axis" and event.axis == binding.axis:
+				var strength: float = event.axis_value * int(binding.sign)
+				if strength >= 0.5 and not _attack_axis_held:
+					attack_edge = true
+					_attack_axis_held = true
+				elif strength <= 0.35:
+					_attack_axis_held = false
+		elif control_profile.event_matches(event, "attack"):
+			attack_edge = true
+		elif control_profile.event_matches(event, "weapon"):
+			set_weapon_mode((weapon_mode + 1) % WEAPON_NAMES.size())
 	if event is InputEventJoypadMotion:
 		if not menu_open or event.axis!=JOY_AXIS_LEFT_Y:return
 		if absf(event.axis_value)<0.35:menu_axis_held=false
@@ -418,7 +442,7 @@ func _pad_event(event:InputEvent)->void:
 	if not event.pressed:
 		if button==jump_button:_jump_pad_held=false
 		return
-	if button==JOY_BUTTON_START or (button==JOY_BUTTON_B and is_modal_open()):
+	if (not driving_host and button==JOY_BUTTON_START) or (button==JOY_BUTTON_B and is_modal_open()):
 		if picker_open:_set_picker(false)
 		else:_set_menu(not menu_open)
 		return
@@ -430,9 +454,9 @@ func _pad_event(event:InputEvent)->void:
 		queue_redraw()
 		return
 	if is_modal_open() or pad_blocked:return
-	if button==JOY_BUTTON_Y:
+	if not driving_host and button==JOY_BUTTON_Y:
 		vehicle_edge=vehicle_state=="drive" or (vehicle_state=="foot" and vehicle_near)
-	elif vehicle_state=="drive":
+	elif vehicle_state=="drive" and not driving_host:
 		match button:
 			JOY_BUTTON_BACK:vehicle_tool.emit("CAM")
 			JOY_BUTTON_DPAD_UP:vehicle_tool.emit("LIGHT")
@@ -442,6 +466,7 @@ func _pad_event(event:InputEvent)->void:
 		_jump_pad_held=true
 
 func _input(event:InputEvent)->void:
+	if not _app_focused or _app_paused: return
 	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:return
 	if driving_host:
 		driving_host.hud.observe_input(event)
@@ -450,13 +475,14 @@ func _input(event:InputEvent)->void:
 		# (in particular E, previously also a jump key) consume it.
 		if driving_host.has_method("_profile_action") and driving_host._profile_action(event) != "":
 			return
+		if event is InputEventMouse and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:return
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:return
 		if not visible:
 			if event is InputEventScreenTouch or event is InputEventScreenDrag:return
 			if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:return
 		if event is InputEventKey:
 			var code:int=event.physical_keycode if event.physical_keycode else event.keycode
-			if code in [KEY_ESCAPE,KEY_TAB,KEY_T,KEY_C,KEY_BACKSPACE]:return
-		if event is InputEventJoypadButton and event.button_index in [JOY_BUTTON_Y,JOY_BUTTON_START,JOY_BUTTON_BACK]:return
+			if vehicle_state == "drive" or code in [KEY_ESCAPE,KEY_TAB,KEY_T,KEY_C,KEY_BACKSPACE]:return
 		if event is InputEventScreenTouch or event is InputEventMouseButton:
 			if event.pressed and driving_host.over_toolbar(event.position):return
 	if is_instance_valid(graphics_overlay) and graphics_overlay.visible:return
@@ -474,7 +500,7 @@ func _input(event:InputEvent)->void:
 		elif event.button_index==MOUSE_BUTTON_RIGHT:
 			mouse_look=event.pressed and not is_modal_open();get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion:
-		if mouse_look and not is_modal_open():_add_look(event.relative,true);get_viewport().set_input_as_handled()
+		if not driving_host and mouse_look and not is_modal_open():_add_look(event.relative,true);get_viewport().set_input_as_handled()
 		elif visible and handle_drag(-100,event.position,event.relative):get_viewport().set_input_as_handled()
 	elif event is InputEventKey:
 		var key:int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
@@ -518,7 +544,7 @@ func _stick(x:int,y:int)->Vector2:
 func sample_controls()->Dictionary:
 	# Desktop shift accelerates keyboard only. Touch speed comes from magnitude,
 	# so it never applies the same speed multiplier twice in the controller.
-	if is_modal_open():
+	if is_modal_open() or not _app_focused or _app_paused:
 		return {"move":Vector2.ZERO,"look_delta":Vector2.ZERO,"sprint":false,"jump_pressed":false,"jump_held":false,"parkour_pressed":false,"aim":false,"attack_pressed":false,"weapon_mode":weapon_mode}
 	# Keep programmatic direct weapon changes compatible and reconcile stale aim.
 	if weapon_mode!=_previous_weapon:
@@ -555,8 +581,10 @@ func sample_controls()->Dictionary:
 				data.gas=maxf(data.gas,gas)
 				data.brake=maxf(data.brake,brake)
 				data.handbrake=maxf(data.handbrake,float(a))
-			elif left.length_squared()>v.length_squared():
-				data.move=left
+			else:
+				if left.length_squared()>v.length_squared():data.move=left
+				if control_profile and weapon_mode in [1,2]:
+					data.aim = data.aim or control_profile.pad_action_pressed(pad_id, "aim")
 	look_sum=Vector2.ZERO;jump_edge=false;attack_edge=false;vehicle_edge=false
 	return data
 
@@ -572,6 +600,11 @@ func release_all()->void:
 	queue_redraw()
 
 func _notification(what:int)->void:
+	match what:
+		NOTIFICATION_APPLICATION_FOCUS_OUT: _app_focused = false
+		NOTIFICATION_APPLICATION_FOCUS_IN: _app_focused = true
+		NOTIFICATION_APPLICATION_PAUSED: _app_paused = true
+		NOTIFICATION_APPLICATION_RESUMED: _app_paused = false
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT:
 		_clear_gameplay()
 		queue_redraw()
@@ -628,9 +661,9 @@ func _action(n:String,c:Vector2,radius:float)->void:
 	_disc(c+Vector2.DOWN*3,r+1,Color(INK,.32*alpha))
 	_disc(c,r,Color(ACCENT,alpha) if active else Color(INK,.81*alpha))
 	_ring(c,r-1,Color(LIGHT,.92*alpha if active else .6*alpha))
-	_ring(c,r-6,Color(fg,.18),1)
+	if active:_ring(c,r+4,Color(ACCENT,.8*alpha),2.5)
 	var sweep:=1.36 if contextual or active else .81
-	draw_arc(c,r-3,-PI*.5-sweep,-PI*.5+sweep,36,fg if active else ACCENT,4,true)
+	draw_arc(c,r-3,-PI*.5-sweep,-PI*.5+sweep,36,fg if active else Color(ACCENT,alpha),4,true)
 	var title:="ПРИЦЕЛ"
 	var icon:=c+Vector2.UP*8*local_scale
 	draw_set_transform(icon,-0.2 if n=="attack" else 0.0,Vector2.ONE*local_scale)
@@ -650,7 +683,7 @@ func _action(n:String,c:Vector2,radius:float)->void:
 	var px:=15 if title.length()<=7 else 12
 	var limit:=r*1.52
 	var width:=_bold.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
-	draw_set_transform(c+Vector2.DOWN*18*local_scale,0,Vector2(minf(action_scale,limit/width),action_scale))
+	draw_set_transform(c+Vector2.DOWN*18*local_scale,0,Vector2(minf(local_scale,limit/width),local_scale))
 	_center_text(title,Vector2.ZERO,px,fg)
 	draw_set_transform(Vector2.ZERO)
 
@@ -670,7 +703,7 @@ func _gear()->void:
 	var c:Vector2=buttons.weapon
 	var held:=gear_pointer!=NO_POINTER and not gear_canceled
 	var a:=c-Vector2(36,0)
-	draw_style_box(_slot_style,Rect2(c-Vector2(65,31),Vector2(130,62)))
+	draw_style_box(_slot_style,Rect2(c-Vector2(60,30),Vector2(120,60)))
 	# Four indexed slots around the current loadout.
 	for i in 4:
 		var start:=i*PI*.5-PI*.5
@@ -740,7 +773,8 @@ func _draw()->void:
 	_action("jump",buttons.jump,BTN_RADIUS)
 	_action("attack",buttons.attack,46)
 	if weapon_mode in [1,2]:_action("aim",buttons.aim,43)
-	draw_set_transform(buttons.weapon*(1.0-action_scale),0,Vector2.ONE*action_scale)
+	var slot_scale:=action_scale*float(touch_scales.get("weapon",1.0))
+	draw_set_transform(buttons.weapon*(1.0-slot_scale),0,Vector2.ONE*slot_scale)
 	_gear()
 	draw_set_transform(Vector2.ZERO)
 	_menu_icon()
@@ -753,11 +787,15 @@ func _draw()->void:
 func _draw_stick()->void:
 	var c:=joy_origin
 	var active:=joystick_id!=NO_POINTER
-	var knob:=c+joy_value*(RADIUS-25)
+	var knob:=c+joy_value*(RADIUS-32)
 	var strength:=joy_value.length()
 	_disc(c,RADIUS,Color(INK,.54 if active else .43))
 	_ring(c,RADIUS,Color(LIGHT,.57))
-	_ring(c,RADIUS-13,Color(INK,.43),2)
+	if active:
+		for i in 16:
+			if i%4==0:continue
+			var tick:=Vector2.from_angle(i*TAU/16)
+			_line(c+tick*54,c+tick*59,Color(LIGHT,.5),1.6)
 	for i in 4:
 		var a:=i*PI*.5
 		var axis:=Vector2.from_angle(a)
@@ -769,7 +807,12 @@ func _draw_stick()->void:
 	if strength>.05:
 		var arc:=get_sprint_arc()
 		var sweep:=SPRINT_ARC_SWEEP*.5 if arc.visible else .2+strength*.42
-		draw_arc(c,RADIUS+1,joy_value.angle()-sweep,joy_value.angle()+sweep,36,ACCENT,6 if arc.visible else 3,true)
+		draw_arc(c,RADIUS+4,joy_value.angle()-sweep,joy_value.angle()+sweep,36,ACCENT,6 if arc.visible else 3,true)
+		if arc.visible:
+			var forward:=joy_value.normalized()
+			var side:=forward.orthogonal()
+			var tip:=c+forward*(RADIUS+14)
+			draw_polyline([tip-forward*6-side*8,tip,tip-forward*6+side*8],ACCENT,3.5,true)
 		_line(c,knob,Color(ACCENT,.65),11)
 		_disc(c,5.5,ACCENT)
 	_disc(knob+Vector2.DOWN*4,32,Color(INK,.48))

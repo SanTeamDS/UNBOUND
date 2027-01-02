@@ -1,0 +1,15 @@
+{
+  "far": {
+    "fps": 1583.13016496216,
+    "p50_ms": 0.574,
+    "p95_ms": 0.882,
+    "p99_ms": 0.926
+  },
+  "near": {
+    "fps": 982.472687259294,
+    "p50_ms": 1.149,
+    "p95_ms": 1.349,
+    "p99_ms": 1.44
+  },
+  "note": "540 props, 100 frames/tier, synthetic model-only GPU microbenchmark; not actual city FPS"
+}

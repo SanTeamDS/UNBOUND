@@ -40,10 +40,19 @@ func pedal(request: float, spin: float, beta: float, speed: float, wetness: floa
 
 # The rear contact patches share longitudinal and lateral force. Scale
 # the torque budget with the pedal, independently of steering direction.
-func rear_torque(torque: float, capacity: float, lateral: float, speed: float, drive: float, strength: float) -> float:
-	var loaded := smoothstep(0.06, 0.20, lateral) * smoothstep(3.0, 6.0, speed)
+func rear_torque(torque: float, capacity: float, lateral: float, speed: float, drive: float, strength: float,
+		beta: float = 0.0) -> float:
+	var loaded := smoothstep(0.06, 0.20, lateral) * smoothstep(0.5, 2.5, speed)
+	# Tight turns generate substantial rear slip from yaw alone. Keep
+	# throttle authority until the body itself starts to slide.
+	var tight := 1.0 - smoothstep(6.0, 10.0, speed)
 	var share := lerpf(0.56, 0.125, smoothstep(0.21, 0.52, lateral))
-	return lerpf(torque, minf(torque, capacity * share * drive), loaded * strength)
+	share = lerpf(share, 1.0, tight * (1.0 - smoothstep(0.06, 0.24, absf(beta))))
+	# Don't multiply a partial pedal by the full cornering penalty while
+	# the rear axle is crossing neutral. Retain the full sliding budget.
+	var transition := (1.0 - smoothstep(0.08, 0.26, absf(beta))) * (1.0 - smoothstep(9.0, 15.0, speed))
+	var pedal := drive + 0.85 * drive * (1.0 - drive) * transition
+	return lerpf(torque, minf(torque, capacity * share * pedal), loaded * strength)
 
 # Return only the caster contribution in radians. The rack owns steering rate.
 func align(dt: float, speed: float, front_speed: float, beta: float,

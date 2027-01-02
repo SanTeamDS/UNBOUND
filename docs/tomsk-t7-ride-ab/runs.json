@@ -1,0 +1,10 @@
+[
+  {
+    "exit": 0,
+    "mode": "baseline"
+  },
+  {
+    "exit": 0,
+    "mode": "patch"
+  }
+]

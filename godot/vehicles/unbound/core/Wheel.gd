@@ -14,6 +14,7 @@ var ray := PhysicsRayQueryParameters3D.new()
 const TREAD_HALF_M := 0.108
 var offset := Vector3.ZERO
 var contact_point: Vector3 = Vector3.ZERO
+var contact_collider_id := 0
 var cornering_stiffness := 8.0
 var slide_falloff := 1.0
 var tire_kind := 0
@@ -192,6 +193,7 @@ func probe(state: PhysicsDirectBodyState3D, travel: float, weight_mass: float, f
 	forward = (-pose.basis.z).rotated(up, -angle)
 	var hit := _support(state.get_space_state(), zero, up, travel)
 	grounded = not hit.is_empty()
+	contact_collider_id = hit.collider_id if grounded else 0
 	load_n = 0
 	surface = "air"
 	if not grounded:
@@ -268,8 +270,10 @@ func prepare_contact(dt: float, capacity: float, relaxation_length: float) -> vo
 		return
 	var denom := maxf(absf(longitudinal), 2.5)
 	slip_angle = atan2(lateral, denom)
+	var lock_slip := 1.0 - absf(omega * rest.y) / denom
+	var sliding := smoothstep(0.45, 0.95, lock_slip) * smoothstep(2.5, 5.0, absf(longitudinal))
 	var rolling := flex.update(dt, slip_angle, longitudinal, cornering_stiffness, relaxation_length,
-			load_n if reference_n > 0 else capacity, reference_n, camber_rad)
+			load_n if reference_n > 0 else capacity, reference_n, camber_rad, sliding)
 	# At rest a displaced tread can support a cross slope even at zero
 	# velocity. Rolling or wheelspin replaces the rubber in the patch.
 	var sweep := maxf(absf(longitudinal), absf(omega * rest.y))
@@ -297,6 +301,10 @@ var _curve := Vector4.ZERO
 var _recovery := 0.0
 var _min_omega := 0.0
 var _regulate := false
+var _brake_reduction := 0.0
+var _longitudinal_sign := 0.0
+var _rolling_radius := 0.0
+var _street_compound := false
 var _dissipation := 0.0
 var _total := Vector2.ZERO
 
@@ -307,29 +315,40 @@ func begin_tire(dt: float, drive: float, brake: float, inertia: float, use_abs: 
 	_dissipation = 0.0
 	_denom = maxf(absf(longitudinal), 2.5)
 	var step := dt / (count * inertia)
-	_stiffness = minf(10.0, _denom / (limit_n * rest.y * rest.y * step))
+	# These inputs stay fixed while the independent or coupled hub solver substeps.
+	_rolling_radius = rest.y
+	_brake_reduction = brake * step
+	_longitudinal_sign = signf(longitudinal)
+	_street_compound = condition.street_compound
+	_stiffness = minf(10.0, _denom / (limit_n * _rolling_radius * _rolling_radius * step))
 	_curve = CURVES[tire_kind]
+	# Gross wheelspin renews the patch much faster than the road moves.
+	# A locked brake (slip = -1) and normal launch slip keep the base curve.
+	var overspeed := (absf(omega * _rolling_radius) - absf(longitudinal)) / _denom
+	_curve.y *= 1.0 - 0.24 * smoothstep(1.5, 4.0, overspeed)
 	_curve.z *= slide_falloff
 	_recovery = 1.0 - exp(-dt / (count * _curve.w))
 	_regulate = use_abs and brake > 0.0 and absf(longitudinal) > 1.5
 	if _regulate:
 		var target := 0.125 * sqrt(maxf(0.25, 1.0 - side_response * side_response / (_curve.x * _curve.x)))
-		_min_omega = (absf(longitudinal) - target * _denom) / rest.y
+		_min_omega = (absf(longitudinal) - target * _denom) / _rolling_radius
 
 func net_torque() -> float:
-	var ratio := (omega * rest.y - longitudinal) / _denom
+	var ratio := (omega * _rolling_radius - longitudinal) / _denom
 	var patch := contact.solve(ratio, side_response, _stiffness, limit_n, _curve, _recovery,
-			condition.street_compound and ratio * longitudinal > 0.0)
+			_street_compound and ratio * longitudinal > 0.0)
 	_dissipation += maxf(0.0, patch.x * ratio * _denom - patch.y * lateral)
 	_total += patch
-	return axle_torque_nm - patch.x * rest.y
+	return axle_torque_nm - patch.x * _rolling_radius
 
-func advance_hub(delta_omega: float, step: float) -> void:
+func advance_hub(delta_omega: float) -> void:
 	omega += delta_omega
-	var reduction := brake_request_nm * step
-	if _regulate and signf(longitudinal) * omega - reduction < _min_omega:
-		reduction = maxf(0.0, signf(longitudinal) * omega - _min_omega)
-		abs_active = true
+	var reduction := _brake_reduction
+	if _regulate:
+		var signed_omega := _longitudinal_sign * omega
+		if signed_omega - reduction < _min_omega:
+			reduction = maxf(0.0, signed_omega - _min_omega)
+			abs_active = true
 	omega = move_toward(omega, 0, reduction)
 
 func end_tire(dt: float, count: int) -> Vector2:
@@ -357,7 +376,7 @@ func tire(dt: float, drive: float, brake: float, inertia: float, use_abs: bool) 
 	var step := dt / (count * inertia)
 	begin_tire(dt, drive, brake, inertia, use_abs, count)
 	for j in count:
-		advance_hub(net_torque() * step, step)
+		advance_hub(net_torque() * step)
 	return end_tire(dt, count)
 
 func report() -> Dictionary:

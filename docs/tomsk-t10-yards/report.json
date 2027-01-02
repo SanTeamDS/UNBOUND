@@ -1,0 +1,53 @@
+{
+  "stats": {
+    "source_recreation_areas": 11,
+    "invalid_repaired": 1,
+    "source_service_areas": 2,
+    "marked_lots": 50,
+    "discarded_partial_sector_m2": 0.0,
+    "f32_degenerate_pruned": 1,
+    "survey_in_bound": 211,
+    "candidate_empty_bays": 1814,
+    "rendered_source_ids": 1878,
+    "exact_parking_surfaces": 50,
+    "existing_driveway_edges": 10044,
+    "existing_driveway_ways": 4805,
+    "driveway_edges_endpoint_within_8m": 6246,
+    "triangles": 21363,
+    "material_cells": 127,
+    "sectors_256m": 72,
+    "pack_bytes": 297240
+  },
+  "rendered_features_by_material": {
+    "rubber": 11,
+    "asphalt": 2,
+    "lot_asphalt": 47,
+    "lot_pavers": 2,
+    "lot_paved": 1,
+    "chalk": 1815
+  },
+  "actual_projected_m2": {
+    "rubber": 1190.1,
+    "asphalt": 1713.1,
+    "lot_asphalt": 64765.0,
+    "lot_pavers": 2298.9,
+    "lot_paved": 1153.3,
+    "chalk": 1683.0
+  },
+  "parking_lots_rendered": 50,
+  "parking_surface_m2": 68217.3,
+  "sha": "4348733b1629c689593848a6ab0c4887e3fa8a6210054af2675f355f4a21d1b6",
+  "qa": {
+    "road_pack_sha256": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "road_building_water_nearby_green_and_props_excluded": "full polygon checks prior to visual terrain clipping",
+    "cars": 0,
+    "traffic": 0,
+    "physics_objects": 0
+  },
+  "fixture_cells": [
+    "-1:-10",
+    "-2:-10",
+    "-3:8",
+    "-10:-4"
+  ]
+}

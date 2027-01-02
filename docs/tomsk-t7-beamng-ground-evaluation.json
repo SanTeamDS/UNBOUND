@@ -1,0 +1,2557 @@
+{
+  "status": "diagnostic_only_no_runtime_patch",
+  "upstream_commit": "8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b",
+  "spacing_m": 31.25,
+  "synthetic": {
+    "town_center_max_abs_m": 0.0,
+    "town_mean_abs_m": 0.0,
+    "hill_max_abs_m": 0.0,
+    "ridge_interior_max_abs_m": 0.0,
+    "flat_max_abs_m": 0.0,
+    "passes_reference_style_checks": true
+  },
+  "inputs_sha256": {
+    "T2": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+    "T3": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+    "T4": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+    "T5": "1e268d590010db4b8d79937012b43836772857323b228864c2d237311c34f8fd",
+    "T5_graph": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "T6_overlay": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b",
+    "footprints": "f9c8eb448e79cceef198bb9716fa4fad77e7885c2efb42dfd58c3b5478dcca09",
+    "road_source": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "GEDTM": "46f6cb4f03c998cc44950a6833bc88d37ef77dca50e83eeacdb3fe83f71221cf",
+    "ATL08": "8f6ebc2bb98f4f2c447d3c0b4e30b18dc5277cde9a683d1913bf3646a0f8b277"
+  },
+  "whole_sample": {
+    "T2": {
+      "n": 94,
+      "median_abs_m": 0.3396553674950198,
+      "mae_m": 1.6056204396581695,
+      "rmse_m": 3.3962542614219395,
+      "p95_abs_m": 6.0468324095735975,
+      "max_abs_m": 18.13226880311163
+    },
+    "GEDTM30": {
+      "n": 94,
+      "median_abs_m": 1.0368007000732362,
+      "mae_m": 1.520202542979138,
+      "rmse_m": 2.157520925162376,
+      "p95_abs_m": 4.000207458984384,
+      "max_abs_m": 11.156120673828127
+    },
+    "morphology_only": {
+      "n": 94,
+      "median_abs_m": 0.3730907440185547,
+      "mae_m": 1.304868738702003,
+      "rmse_m": 2.5676415319953128,
+      "p95_abs_m": 5.108370399475096,
+      "max_abs_m": 12.8018798828125
+    },
+    "protected_diagnostic": {
+      "n": 94,
+      "median_abs_m": 0.3396553674950198,
+      "mae_m": 1.6052406497057596,
+      "rmse_m": 3.395596051534687,
+      "p95_abs_m": 6.0468324095735975,
+      "max_abs_m": 18.13226880311163
+    }
+  },
+  "vegetated_sample": {
+    "T2": {
+      "n": 37,
+      "median_abs_m": 1.7417837181611873,
+      "mae_m": 3.1196330023289445,
+      "rmse_m": 5.076575713997504,
+      "p95_abs_m": 10.863438725204414,
+      "max_abs_m": 18.13226880311163
+    },
+    "GEDTM30": {
+      "n": 37,
+      "median_abs_m": 0.9507792944335876,
+      "mae_m": 1.9456717322437178,
+      "rmse_m": 2.9396050393994875,
+      "p95_abs_m": 5.084725855957016,
+      "max_abs_m": 11.156120673828127
+    },
+    "morphology_only": {
+      "n": 37,
+      "median_abs_m": 1.4518318176269531,
+      "mae_m": 2.5419025936642208,
+      "rmse_m": 3.8699545434702753,
+      "p95_abs_m": 9.81085052490234,
+      "max_abs_m": 12.8018798828125
+    },
+    "protected_diagnostic": {
+      "n": 37,
+      "median_abs_m": 1.7417837181611873,
+      "mae_m": 3.118668130557957,
+      "rmse_m": 5.07545698310899,
+      "p95_abs_m": 10.863438725204414,
+      "max_abs_m": 18.13226880311163
+    }
+  },
+  "other_sample": {
+    "T2": {
+      "n": 57,
+      "median_abs_m": 0.18669462366031553,
+      "mae_m": 0.622840355117491,
+      "rmse_m": 1.514242712214421,
+      "p95_abs_m": 2.922365020086496,
+      "max_abs_m": 8.346376157233522
+    },
+    "GEDTM30": {
+      "n": 57,
+      "median_abs_m": 1.0480921228027285,
+      "mae_m": 1.2440207885442358,
+      "rmse_m": 1.437791903865117,
+      "p95_abs_m": 2.516229449658203,
+      "max_abs_m": 3.9249652319335837
+    },
+    "morphology_only": {
+      "n": 57,
+      "median_abs_m": 0.16966629028320312,
+      "mae_m": 0.5018818503931949,
+      "rmse_m": 1.0727021400011176,
+      "p95_abs_m": 3.0224655151367172,
+      "max_abs_m": 5.03790283203125
+    },
+    "protected_diagnostic": {
+      "n": 57,
+      "median_abs_m": 0.18669462366031553,
+      "mae_m": 0.622840355117491,
+      "rmse_m": 1.514242712214421,
+      "p95_abs_m": 2.922365020086496,
+      "max_abs_m": 8.346376157233522
+    }
+  },
+  "track_sample": {
+    "0683": {
+      "T2": {
+        "n": 41,
+        "median_abs_m": 0.32224684453238694,
+        "mae_m": 1.0257310916004547,
+        "rmse_m": 1.8023026810884037,
+        "p95_abs_m": 4.033164978027344,
+        "max_abs_m": 5.581030288127579
+      },
+      "GEDTM30": {
+        "n": 41,
+        "median_abs_m": 0.9507792944335876,
+        "mae_m": 1.2873233972882512,
+        "rmse_m": 1.6477514592591658,
+        "p95_abs_m": 3.4307798742675715,
+        "max_abs_m": 4.594261026855463
+      },
+      "morphology_only": {
+        "n": 41,
+        "median_abs_m": 0.30590057373046875,
+        "mae_m": 1.0043419628608516,
+        "rmse_m": 1.7188360763961252,
+        "p95_abs_m": 4.17913818359375,
+        "max_abs_m": 5.239238739013672
+      },
+      "protected_diagnostic": {
+        "n": 41,
+        "median_abs_m": 0.32224684453238694,
+        "mae_m": 1.0257310916004547,
+        "rmse_m": 1.8023026810884037,
+        "p95_abs_m": 4.033164978027344,
+        "max_abs_m": 5.581030288127579
+      }
+    },
+    "1026": {
+      "T2": {
+        "n": 41,
+        "median_abs_m": 0.253173284545241,
+        "mae_m": 1.0753943730341669,
+        "rmse_m": 2.810956678054534,
+        "p95_abs_m": 3.1586047346408748,
+        "max_abs_m": 16.18229634876785
+      },
+      "GEDTM30": {
+        "n": 41,
+        "median_abs_m": 1.0480921228027285,
+        "mae_m": 1.417603493479659,
+        "rmse_m": 1.8762932734112465,
+        "p95_abs_m": 3.6899266711425724,
+        "max_abs_m": 7.0465851723632795
+      },
+      "morphology_only": {
+        "n": 41,
+        "median_abs_m": 0.19116592407226562,
+        "mae_m": 0.9044318780666445,
+        "rmse_m": 2.2485859601090707,
+        "p95_abs_m": 2.7940597534179688,
+        "max_abs_m": 12.8018798828125
+      },
+      "protected_diagnostic": {
+        "n": 41,
+        "median_abs_m": 0.253173284545241,
+        "mae_m": 1.0753943730341669,
+        "rmse_m": 2.810956678054534,
+        "p95_abs_m": 3.1586047346408748,
+        "max_abs_m": 16.18229634876785
+      }
+    },
+    "1125": {
+      "T2": {
+        "n": 12,
+        "median_abs_m": 4.74668080507341,
+        "mae_m": 5.398514773154037,
+        "rmse_m": 7.229029293796629,
+        "p95_abs_m": 13.403069337022702,
+        "max_abs_m": 18.13226880311163
+      },
+      "GEDTM30": {
+        "n": 12,
+        "median_abs_m": 1.395067239379884,
+        "mae_m": 2.666419709879557,
+        "rmse_m": 3.8933946296191975,
+        "p95_abs_m": 7.219431701416019,
+        "max_abs_m": 11.156120673828127
+      },
+      "morphology_only": {
+        "n": 12,
+        "median_abs_m": 2.738698959350586,
+        "mae_m": 3.6998278299967446,
+        "rmse_m": 4.926878813233091,
+        "p95_abs_m": 9.982815170288086,
+        "max_abs_m": 10.361137390136719
+      },
+      "protected_diagnostic": {
+        "n": 12,
+        "median_abs_m": 4.7288306773101425,
+        "mae_m": 5.395539751860159,
+        "rmse_m": 7.2266068042693075,
+        "p95_abs_m": 13.403069337022702,
+        "max_abs_m": 18.13226880311163
+      }
+    }
+  },
+  "candidate_sample_changed": 1,
+  "candidate_sample_changes": [
+    {
+      "index": 30,
+      "lonlat": [
+        85.10740661621094,
+        56.48150634765625
+      ],
+      "delta_m": 0.03570025552653533,
+      "prior_error_m": 5.903291541308761,
+      "after_error_m": 5.867591285782225
+    }
+  ],
+  "candidate_clusters": {
+    "count": 152,
+    "within_control_radius_m": {
+      "75": 2,
+      "150": 3,
+      "300": 8
+    },
+    "clusters": [
+      {
+        "cluster": 94,
+        "nodes": 1,
+        "max_lowering_m": 0.13546819630937534,
+        "peak_xz": [
+          7305.1812725,
+          -709.4655605000007
+        ],
+        "peak_lonlat": [
+          85.1072713380283,
+          56.48132654310754
+        ],
+        "nearest_control_m": 21.687076102927513,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 93,
+        "nodes": 1,
+        "max_lowering_m": 0.06264179843711949,
+        "peak_xz": [
+          7242.6812725,
+          -740.7155605000007
+        ],
+        "peak_lonlat": [
+          85.10625776238773,
+          56.48160805982083
+        ],
+        "nearest_control_m": 71.68668624709265,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 28,
+        "nodes": 4,
+        "max_lowering_m": 0.3766540035623222,
+        "peak_xz": [
+          3617.6812725,
+          -6553.215560500001
+        ],
+        "peak_lonlat": [
+          85.04748958761868,
+          56.5338442310093
+        ],
+        "nearest_control_m": 139.0897159456354,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 26,
+        "nodes": 1,
+        "max_lowering_m": 0.2506423460080514,
+        "peak_xz": [
+          3617.6812725,
+          -6615.715560500001
+        ],
+        "peak_lonlat": [
+          85.0474902899677,
+          56.53440551647254
+        ],
+        "nearest_control_m": 151.6486919818698,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 21,
+        "nodes": 49,
+        "max_lowering_m": 2.5303307939932362,
+        "peak_xz": [
+          -69.81872750000002,
+          -6865.715560500001
+        ],
+        "peak_lonlat": [
+          84.98755853979151,
+          56.53665910830496
+        ],
+        "nearest_control_m": 198.07994762613976,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 104,
+        "nodes": 1,
+        "max_lowering_m": 0.06623965725516207,
+        "peak_xz": [
+          7211.4312725,
+          -490.7155605000007
+        ],
+        "peak_lonlat": [
+          85.10574433563494,
+          56.47936333439009
+        ],
+        "nearest_control_m": 259.6785633843429,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 99,
+        "nodes": 2,
+        "max_lowering_m": 0.2521233558654785,
+        "peak_xz": [
+          7586.4312725,
+          -615.7155605000007
+        ],
+        "peak_lonlat": [
+          85.1118334805343,
+          56.48048058256544
+        ],
+        "nearest_control_m": 267.1402041094224,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 11,
+        "nodes": 6,
+        "max_lowering_m": 0.5625,
+        "peak_xz": [
+          430.1812725,
+          -7303.215560500001
+        ],
+        "peak_lonlat": [
+          84.99568481409554,
+          56.54058865277915
+        ],
+        "nearest_control_m": 293.79621018752925,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 9,
+        "nodes": 2,
+        "max_lowering_m": 0.039249635751534076,
+        "peak_xz": [
+          2898.9312725,
+          -7459.465560500001
+        ],
+        "peak_lonlat": [
+          85.03581597585796,
+          56.54198678060009
+        ],
+        "nearest_control_m": 352.52018367472385,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 98,
+        "nodes": 1,
+        "max_lowering_m": 0.017332834795077526,
+        "peak_xz": [
+          7680.1812725,
+          -646.9655605000007
+        ],
+        "peak_lonlat": [
+          85.11335582260602,
+          56.48075984790727
+        ],
+        "nearest_control_m": 375.86960365100344,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 13,
+        "nodes": 7,
+        "max_lowering_m": 0.7015632390975952,
+        "peak_xz": [
+          2898.9312725,
+          -7271.965560500001
+        ],
+        "peak_lonlat": [
+          85.03581438637708,
+          56.540302925875615
+        ],
+        "nearest_control_m": 402.7919457713941,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 23,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          3711.4312725,
+          -6959.465560500001
+        ],
+        "peak_lonlat": [
+          85.04901794646484,
+          56.53749199404828
+        ],
+        "nearest_control_m": 416.19954761384696,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 17,
+        "nodes": 8,
+        "max_lowering_m": 0.565102160373745,
+        "peak_xz": [
+          3305.1812725,
+          -7053.215560500001
+        ],
+        "peak_lonlat": [
+          85.04241578360495,
+          56.53833635030041
+        ],
+        "nearest_control_m": 430.07725317391595,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 12,
+        "nodes": 1,
+        "max_lowering_m": 0.06081696620621947,
+        "peak_xz": [
+          2867.6812725,
+          -7334.465560500001
+        ],
+        "peak_lonlat": [
+          85.03530693992091,
+          56.54086435615145
+        ],
+        "nearest_control_m": 434.40659620864216,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 101,
+        "nodes": 3,
+        "max_lowering_m": 0.29445697630406076,
+        "peak_xz": [
+          7742.6812725,
+          -584.4655605000007
+        ],
+        "peak_lonlat": [
+          85.1143684790189,
+          56.48019762854481
+        ],
+        "nearest_control_m": 453.0389232627347,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 10,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          555.1812725,
+          -7365.715560500001
+        ],
+        "peak_lonlat": [
+          84.99771667100312,
+          56.541149991749705
+        ],
+        "nearest_control_m": 493.50199965842774,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 128,
+        "nodes": 6,
+        "max_lowering_m": 0.5806411864563829,
+        "peak_xz": [
+          898.9312725,
+          3196.7844394999993
+        ],
+        "peak_lonlat": [
+          85.00329621676963,
+          56.44629207191618
+        ],
+        "nearest_control_m": 518.5170086348601,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 8,
+        "nodes": 1,
+        "max_lowering_m": 0.19151763588910362,
+        "peak_xz": [
+          2711.4312725,
+          -7553.215560500001
+        ],
+        "peak_lonlat": [
+          85.03276875519312,
+          56.542829548615245
+        ],
+        "nearest_control_m": 523.4369089507146,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 5,
+        "nodes": 2,
+        "max_lowering_m": 0.25429596044801656,
+        "peak_xz": [
+          430.1812725,
+          -7521.965560500001
+        ],
+        "peak_lonlat": [
+          84.99568459065974,
+          56.542553150200604
+        ],
+        "nearest_control_m": 523.5004603296644,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 15,
+        "nodes": 1,
+        "max_lowering_m": 0.05577978618482919,
+        "peak_xz": [
+          2773.9312725,
+          -7240.715560500001
+        ],
+        "peak_lonlat": [
+          85.03378226148261,
+          56.540022852170566
+        ],
+        "nearest_control_m": 564.5156694126108,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 121,
+        "nodes": 15,
+        "max_lowering_m": 1.5,
+        "peak_xz": [
+          7336.4312725,
+          665.5344394999993
+        ],
+        "peak_lonlat": [
+          85.10774353422234,
+          56.46897772341034
+        ],
+        "nearest_control_m": 567.5972161006413,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 42,
+        "nodes": 4,
+        "max_lowering_m": 0.32634097392776207,
+        "peak_xz": [
+          3430.1812725,
+          -6021.965560500001
+        ],
+        "peak_lonlat": [
+          85.04443670823922,
+          56.52907442923298
+        ],
+        "nearest_control_m": 601.2280962176634,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 2,
+        "nodes": 4,
+        "max_lowering_m": 0.1874778487820401,
+        "peak_xz": [
+          648.9312725,
+          -8084.465560500001
+        ],
+        "peak_lonlat": [
+          84.9992404823474,
+          56.54760478472587
+        ],
+        "nearest_control_m": 609.5673801628745,
+        "nearest_control_index": 24
+      },
+      {
+        "cluster": 31,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          273.9312725,
+          -6459.465560500001
+        ],
+        "peak_lonlat": [
+          84.9931463194153,
+          56.53301118564356
+        ],
+        "nearest_control_m": 628.2022441711495,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 77,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          4461.4312725,
+          -2959.4655605000007
+        ],
+        "peak_lonlat": [
+          85.0611504135263,
+          56.501564242620255
+        ],
+        "nearest_control_m": 640.4641092257806,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 24,
+        "nodes": 12,
+        "max_lowering_m": 0.9182910106073356,
+        "peak_xz": [
+          6211.4312725,
+          -6771.965560500001
+        ],
+        "peak_lonlat": [
+          85.08964842431354,
+          56.53578547412728
+        ],
+        "nearest_control_m": 668.7067666135525,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 25,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          6336.4312725,
+          -6709.465560500001
+        ],
+        "peak_lonlat": [
+          85.09167869928042,
+          56.53522270743545
+        ],
+        "nearest_control_m": 675.472684357147,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 4,
+        "nodes": 45,
+        "max_lowering_m": 1.9426274578121059,
+        "peak_xz": [
+          773.9312725,
+          -7615.715560500001
+        ],
+        "peak_lonlat": [
+          85.00127260761894,
+          56.543395145867485
+        ],
+        "nearest_control_m": 696.680017021184,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 122,
+        "nodes": 4,
+        "max_lowering_m": 0.5625,
+        "peak_xz": [
+          7617.6812725,
+          759.2844394999993
+        ],
+        "peak_lonlat": [
+          85.11230418572146,
+          56.468131744438004
+        ],
+        "nearest_control_m": 698.0165954559143,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 78,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          4523.9312725,
+          -2928.2155605000007
+        ],
+        "peak_lonlat": [
+          85.06216485554773,
+          56.50128309477676
+        ],
+        "nearest_control_m": 706.665366687075,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 29,
+        "nodes": 1,
+        "max_lowering_m": 0.5376176024501543,
+        "peak_xz": [
+          6492.6812725,
+          -6521.965560500001
+        ],
+        "peak_lonlat": [
+          85.09421401985266,
+          56.53353695380803
+        ],
+        "nearest_control_m": 799.6174659991766,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 44,
+        "nodes": 43,
+        "max_lowering_m": 2.798592006688598,
+        "peak_xz": [
+          3242.6812725,
+          -5740.715560500001
+        ],
+        "peak_lonlat": [
+          85.04138704374975,
+          56.52654969388321
+        ],
+        "nearest_control_m": 811.8099793461223,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 76,
+        "nodes": 1,
+        "max_lowering_m": 0.0007621007139433607,
+        "peak_xz": [
+          7398.9312725,
+          -3146.9655605000007
+        ],
+        "peak_lonlat": [
+          85.10885554666008,
+          56.503215469166705
+        ],
+        "nearest_control_m": 859.4582959945266,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 32,
+        "nodes": 1,
+        "max_lowering_m": 0.5679892758384062,
+        "peak_xz": [
+          6492.6812725,
+          -6459.465560500001
+        ],
+        "peak_lonlat": [
+          85.09421262653785,
+          56.53297566883218
+        ],
+        "nearest_control_m": 860.9022034768764,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 16,
+        "nodes": 4,
+        "max_lowering_m": 0.7138198837637901,
+        "peak_xz": [
+          2430.1812725,
+          -7146.965560500001
+        ],
+        "peak_lonlat": [
+          85.02819402053338,
+          56.53918231747004
+        ],
+        "nearest_control_m": 879.9159900753577,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 19,
+        "nodes": 1,
+        "max_lowering_m": 0.14429546892642975,
+        "peak_xz": [
+          4273.9312725,
+          -7021.965560500001
+        ],
+        "peak_lonlat": [
+          85.05816156420329,
+          56.53804933744923
+        ],
+        "nearest_control_m": 900.7985138686181,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 124,
+        "nodes": 53,
+        "max_lowering_m": 2.4375,
+        "peak_xz": [
+          7430.1812725,
+          1103.0344394999993
+        ],
+        "peak_lonlat": [
+          85.10925329750127,
+          56.46504735913898
+        ],
+        "nearest_control_m": 912.5334260851861,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 18,
+        "nodes": 9,
+        "max_lowering_m": 1.0695676803588867,
+        "peak_xz": [
+          4336.4312725,
+          -7053.215560500001
+        ],
+        "peak_lonlat": [
+          85.0591778786897,
+          56.53832950046251
+        ],
+        "nearest_control_m": 957.2400978519819,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 37,
+        "nodes": 1,
+        "max_lowering_m": 0.011304565502606275,
+        "peak_xz": [
+          398.9312725,
+          -6146.965560500001
+        ],
+        "peak_lonlat": [
+          84.99517816094622,
+          56.53020485164481
+        ],
+        "nearest_control_m": 960.7950285103824,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 70,
+        "nodes": 19,
+        "max_lowering_m": 1.13020432074749,
+        "peak_xz": [
+          4586.4312725,
+          -3834.4655605000007
+        ],
+        "peak_lonlat": [
+          85.06319328454362,
+          56.509421257803865
+        ],
+        "nearest_control_m": 972.067692778555,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 95,
+        "nodes": 1,
+        "max_lowering_m": 0.06961364771672328,
+        "peak_xz": [
+          8305.1812725,
+          -709.4655605000007
+        ],
+        "peak_lonlat": [
+          85.12350108699097,
+          56.481311464839024
+        ],
+        "nearest_control_m": 991.8984634058703,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 112,
+        "nodes": 13,
+        "max_lowering_m": 1.13020432074749,
+        "peak_xz": [
+          6336.4312725,
+          -84.46556050000072
+        ],
+        "peak_lonlat": [
+          85.09153524471976,
+          56.47572622775257
+        ],
+        "nearest_control_m": 997.843390749929,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 130,
+        "nodes": 1,
+        "max_lowering_m": 0.3087525170104251,
+        "peak_xz": [
+          -288.5687275,
+          4665.534439499999
+        ],
+        "peak_lonlat": [
+          84.98404660879821,
+          56.433100675492994
+        ],
+        "nearest_control_m": 1008.9326236006035,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 38,
+        "nodes": 243,
+        "max_lowering_m": 3.0,
+        "peak_xz": [
+          648.9312725,
+          -5928.215560500001
+        ],
+        "peak_lonlat": [
+          84.99924086983704,
+          56.52824044150241
+        ],
+        "nearest_control_m": 1018.1575110445744,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 79,
+        "nodes": 1,
+        "max_lowering_m": 0.002510024700682482,
+        "peak_xz": [
+          6211.4312725,
+          -2771.9655605000007
+        ],
+        "peak_lonlat": [
+          85.08956366247693,
+          56.49986314121516
+        ],
+        "nearest_control_m": 1043.0475507667427,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 74,
+        "nodes": 2,
+        "max_lowering_m": 0.5209343433380127,
+        "peak_xz": [
+          4836.4312725,
+          -3303.2155605000007
+        ],
+        "peak_lonlat": [
+          85.0672452831017,
+          56.50464818059374
+        ],
+        "nearest_control_m": 1045.3522423015127,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 100,
+        "nodes": 2,
+        "max_lowering_m": 0.03849012690954611,
+        "peak_xz": [
+          6242.6812725,
+          -584.4655605000007
+        ],
+        "peak_lonlat": [
+          85.0900245563263,
+          56.48021766032186
+        ],
+        "nearest_control_m": 1049.6224259700089,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 20,
+        "nodes": 6,
+        "max_lowering_m": 0.45703125,
+        "peak_xz": [
+          4492.6812725,
+          -7021.965560500001
+        ],
+        "peak_lonlat": [
+          85.06171713292414,
+          56.538047622945776
+        ],
+        "nearest_control_m": 1050.4973924799142,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 89,
+        "nodes": 8,
+        "max_lowering_m": 0.5969507102417992,
+        "peak_xz": [
+          6242.6812725,
+          -834.4655605000007
+        ],
+        "peak_lonlat": [
+          85.0900298714928,
+          56.48246281937917
+        ],
+        "nearest_control_m": 1058.3762047432713,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 85,
+        "nodes": 5,
+        "max_lowering_m": 0.41254789466223313,
+        "peak_xz": [
+          6273.9312725,
+          -1209.4655605000007
+        ],
+        "peak_lonlat": [
+          85.09054508590833,
+          56.485830187695264
+        ],
+        "nearest_control_m": 1062.502644228075,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 69,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          4367.6812725,
+          -3959.4655605000007
+        ],
+        "peak_lonlat": [
+          85.05964215825708,
+          56.51054558909189
+        ],
+        "nearest_control_m": 1070.229060377377,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 84,
+        "nodes": 1,
+        "max_lowering_m": 0.005748602693439229,
+        "peak_xz": [
+          6398.9312725,
+          -1553.2155605000007
+        ],
+        "peak_lonlat": [
+          85.09258156383346,
+          56.48891578249817
+        ],
+        "nearest_control_m": 1077.9530527674938,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 53,
+        "nodes": 64,
+        "max_lowering_m": 3.0,
+        "peak_xz": [
+          3836.4312725,
+          -5490.715560500001
+        ],
+        "peak_lonlat": [
+          85.05103193339961,
+          56.524300961661886
+        ],
+        "nearest_control_m": 1083.3305632408144,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 80,
+        "nodes": 5,
+        "max_lowering_m": 0.19532060623168945,
+        "peak_xz": [
+          8086.4312725,
+          -1646.9655605000007
+        ],
+        "peak_lonlat": [
+          85.11997739481755,
+          56.48973427712157
+        ],
+        "nearest_control_m": 1091.1800219364839,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 133,
+        "nodes": 2,
+        "max_lowering_m": 0.04449000209569931,
+        "peak_xz": [
+          -351.0687275,
+          4946.784439499999
+        ],
+        "peak_lonlat": [
+          84.9830346564167,
+          56.430574713906736
+        ],
+        "nearest_control_m": 1105.2311723447576,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 82,
+        "nodes": 1,
+        "max_lowering_m": 0.2109881301397352,
+        "peak_xz": [
+          8023.9312725,
+          -1615.7155605000007
+        ],
+        "peak_lonlat": [
+          85.11896193290498,
+          56.48945460871322
+        ],
+        "nearest_control_m": 1122.1296427964835,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 14,
+        "nodes": 1,
+        "max_lowering_m": 0.21304571628570557,
+        "peak_xz": [
+          2148.9312725,
+          -7271.965560500001
+        ],
+        "peak_lonlat": [
+          85.02362313522535,
+          56.54030584049229
+        ],
+        "nearest_control_m": 1125.0968585579003,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 132,
+        "nodes": 2,
+        "max_lowering_m": 0.06429278068753774,
+        "peak_xz": [
+          -257.3187275,
+          4884.284439499999
+        ],
+        "peak_lonlat": [
+          84.98455394384449,
+          56.431136207358385
+        ],
+        "nearest_control_m": 1143.328402066444,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 102,
+        "nodes": 1,
+        "max_lowering_m": 0.3021441462311858,
+        "peak_xz": [
+          6180.1812725,
+          -521.9655605000007
+        ],
+        "peak_lonlat": [
+          85.08900891186285,
+          56.479657101519145
+        ],
+        "nearest_control_m": 1152.149380646093,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 7,
+        "nodes": 3,
+        "max_lowering_m": 0.30045032501220703,
+        "peak_xz": [
+          2023.9312725,
+          -7553.215560500001
+        ],
+        "peak_lonlat": [
+          85.02159269723572,
+          56.54283199224678
+        ],
+        "nearest_control_m": 1179.5877554626009,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 113,
+        "nodes": 31,
+        "max_lowering_m": 2.680583953857422,
+        "peak_xz": [
+          6055.1812725,
+          71.78443949999928
+        ],
+        "peak_lonlat": [
+          85.08696808671758,
+          56.474326281886675
+        ],
+        "nearest_control_m": 1183.2485690237945,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 75,
+        "nodes": 3,
+        "max_lowering_m": 0.14511840352968214,
+        "peak_xz": [
+          5023.9312725,
+          -3240.7155605000007
+        ],
+        "peak_lonlat": [
+          85.07028919481562,
+          56.504085207267984
+        ],
+        "nearest_control_m": 1190.5316300158054,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 66,
+        "nodes": 1,
+        "max_lowering_m": 0.3387694833522708,
+        "peak_xz": [
+          4211.4312725,
+          -4178.215560500001
+        ],
+        "peak_lonlat": [
+          85.05710725874738,
+          56.512511287378544
+        ],
+        "nearest_control_m": 1204.987850038355,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 41,
+        "nodes": 2,
+        "max_lowering_m": 0.3867906332015991,
+        "peak_xz": [
+          742.6812725,
+          -6021.965560500001
+        ],
+        "peak_lonlat": [
+          85.00076430904893,
+          56.52908237070015
+        ],
+        "nearest_control_m": 1206.9395287095097,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 88,
+        "nodes": 5,
+        "max_lowering_m": 0.32401369215826464,
+        "peak_xz": [
+          6055.1812725,
+          -896.9655605000007
+        ],
+        "peak_lonlat": [
+          85.08698798339591,
+          56.48302627770702
+        ],
+        "nearest_control_m": 1238.42883563906,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 120,
+        "nodes": 2,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          8523.9312725,
+          571.7844394999993
+        ],
+        "peak_lonlat": [
+          85.12701291375551,
+          56.469801446881455
+        ],
+        "nearest_control_m": 1238.5750185969073,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 22,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          2148.9312725,
+          -6959.465560500001
+        ],
+        "peak_lonlat": [
+          85.02362138811031,
+          56.537499414622204
+        ],
+        "nearest_control_m": 1244.1129446472348,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 107,
+        "nodes": 28,
+        "max_lowering_m": 1.7274756441743295,
+        "peak_xz": [
+          8742.6812725,
+          -303.2155605000007
+        ],
+        "peak_lonlat": [
+          85.13058906867496,
+          56.47765582159983
+        ],
+        "nearest_control_m": 1249.2538124937723,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 63,
+        "nodes": 24,
+        "max_lowering_m": 1.7274756441743295,
+        "peak_xz": [
+          4555.1812725,
+          -4209.465560500001
+        ],
+        "peak_lonlat": [
+          85.06269128694022,
+          56.512789239389456
+        ],
+        "nearest_control_m": 1268.5892038540592,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 91,
+        "nodes": 1,
+        "max_lowering_m": 0.09944662795169279,
+        "peak_xz": [
+          3180.1812725,
+          -803.2155605000007
+        ],
+        "peak_lonlat": [
+          85.04032438637594,
+          56.48220825836388
+        ],
+        "nearest_control_m": 1285.7469012503655,
+        "nearest_control_index": 10
+      },
+      {
+        "cluster": 46,
+        "nodes": 1,
+        "max_lowering_m": 0.39948699863907217,
+        "peak_xz": [
+          4461.4312725,
+          -5803.215560500001
+        ],
+        "peak_lonlat": [
+          85.06119154578715,
+          56.52710280730648
+        ],
+        "nearest_control_m": 1289.49060704658,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 90,
+        "nodes": 1,
+        "max_lowering_m": 0.08320541346256505,
+        "peak_xz": [
+          6023.9312725,
+          -834.4655605000007
+        ],
+        "peak_lonlat": [
+          85.08647950401516,
+          56.48246534221614
+        ],
+        "nearest_control_m": 1293.8187697394037,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 43,
+        "nodes": 11,
+        "max_lowering_m": 1.0079376874006347,
+        "peak_xz": [
+          961.4312725,
+          -5896.965560500001
+        ],
+        "peak_lonlat": [
+          85.00431891210056,
+          56.52795972567729
+        ],
+        "nearest_control_m": 1298.4713085938204,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 131,
+        "nodes": 3,
+        "max_lowering_m": 0.28125,
+        "peak_xz": [
+          -38.56872750000002,
+          4853.034439499999
+        ],
+        "peak_lonlat": [
+          84.98809944342354,
+          56.43141724549328
+        ],
+        "nearest_control_m": 1315.8815092665632,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 40,
+        "nodes": 1,
+        "max_lowering_m": 0.08815830945968628,
+        "peak_xz": [
+          4680.1812725,
+          -6053.215560500001
+        ],
+        "peak_lonlat": [
+          85.06474991845664,
+          56.529346149709156
+        ],
+        "nearest_control_m": 1341.1057689365505,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 119,
+        "nodes": 8,
+        "max_lowering_m": 0.5596718918057739,
+        "peak_xz": [
+          8742.6812725,
+          478.0344394999993
+        ],
+        "peak_lonlat": [
+          85.13056498396512,
+          56.47063970092916
+        ],
+        "nearest_control_m": 1372.1865396293485,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 3,
+        "nodes": 3,
+        "max_lowering_m": 0.2119133101401544,
+        "peak_xz": [
+          1492.6812725,
+          -8084.465560500001
+        ],
+        "peak_lonlat": [
+          85.01295828102813,
+          56.547604111710235
+        ],
+        "nearest_control_m": 1418.4271312416429,
+        "nearest_control_index": 24
+      },
+      {
+        "cluster": 129,
+        "nodes": 14,
+        "max_lowering_m": 1.13020432074749,
+        "peak_xz": [
+          398.9312725,
+          3978.0344394999993
+        ],
+        "peak_lonlat": [
+          84.99518967817498,
+          56.43927584787658
+        ],
+        "nearest_control_m": 1421.4644928402736,
+        "nearest_control_index": 13
+      },
+      {
+        "cluster": 117,
+        "nodes": 5,
+        "max_lowering_m": 0.4206825410684821,
+        "peak_xz": [
+          5930.1812725,
+          196.78443949999928
+        ],
+        "peak_lonlat": [
+          85.084937232547,
+          56.47320510473545
+        ],
+        "nearest_control_m": 1432.9169751711802,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 35,
+        "nodes": 1,
+        "max_lowering_m": 0.18104483812186478,
+        "peak_xz": [
+          1305.1812725,
+          -6209.465560500001
+        ],
+        "peak_lonlat": [
+          85.00990548467101,
+          56.53076583644752
+        ],
+        "nearest_control_m": 1439.9855810437084,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 34,
+        "nodes": 1,
+        "max_lowering_m": 0.06376902133880419,
+        "peak_xz": [
+          1367.6812725,
+          -6240.715560500001
+        ],
+        "peak_lonlat": [
+          85.01092124781404,
+          56.53104639432032
+        ],
+        "nearest_control_m": 1472.4070453157863,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 33,
+        "nodes": 4,
+        "max_lowering_m": 0.17168176174163818,
+        "peak_xz": [
+          4961.4312725,
+          -6365.715560500001
+        ],
+        "peak_lonlat": [
+          85.06932544065808,
+          56.532150112395186
+        ],
+        "nearest_control_m": 1486.4316644186538,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 6,
+        "nodes": 1,
+        "max_lowering_m": 0.021503702759218868,
+        "peak_xz": [
+          1742.6812725,
+          -7553.215560500001
+        ],
+        "peak_lonlat": [
+          85.01702067308314,
+          56.54283270231852
+        ],
+        "nearest_control_m": 1492.0711931890642,
+        "nearest_control_index": 9
+      },
+      {
+        "cluster": 27,
+        "nodes": 4,
+        "max_lowering_m": 0.45703125,
+        "peak_xz": [
+          4992.6812725,
+          -6584.465560500001
+        ],
+        "peak_lonlat": [
+          85.06983691474701,
+          56.53411432674577
+        ],
+        "nearest_control_m": 1495.7161168632967,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 45,
+        "nodes": 11,
+        "max_lowering_m": 0.5739065408706665,
+        "peak_xz": [
+          6961.4312725,
+          -5771.965560500001
+        ],
+        "peak_lonlat": [
+          85.1018141142213,
+          56.52679552431425
+        ],
+        "nearest_control_m": 1495.8035409488773,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 114,
+        "nodes": 2,
+        "max_lowering_m": 0.16751575469970703,
+        "peak_xz": [
+          5898.9312725,
+          -21.96556050000072
+        ],
+        "peak_lonlat": [
+          85.0844345211633,
+          56.47516996726697
+        ],
+        "nearest_control_m": 1496.509002892081,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 30,
+        "nodes": 1,
+        "max_lowering_m": 0.1357860551208867,
+        "peak_xz": [
+          4961.4312725,
+          -6490.715560500001
+        ],
+        "peak_lonlat": [
+          85.06932749114553,
+          56.533272683142314
+        ],
+        "nearest_control_m": 1501.0708553257832,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 68,
+        "nodes": 1,
+        "max_lowering_m": 0.11388407430786174,
+        "peak_xz": [
+          4836.4312725,
+          -4146.965560500001
+        ],
+        "peak_lonlat": [
+          85.06725869739027,
+          56.51222556326767
+        ],
+        "nearest_control_m": 1501.4973033265057,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 36,
+        "nodes": 1,
+        "max_lowering_m": 0.012853615773025963,
+        "peak_xz": [
+          1367.6812725,
+          -6178.215560500001
+        ],
+        "peak_lonlat": [
+          85.01092108631676,
+          56.53048510836889
+        ],
+        "nearest_control_m": 1508.7568214614323,
+        "nearest_control_index": 23
+      },
+      {
+        "cluster": 49,
+        "nodes": 2,
+        "max_lowering_m": 0.008971694772416794,
+        "peak_xz": [
+          6836.4312725,
+          -5803.215560500001
+        ],
+        "peak_lonlat": [
+          85.09978370262326,
+          56.52707781439674
+        ],
+        "nearest_control_m": 1512.4775457808078,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 116,
+        "nodes": 2,
+        "max_lowering_m": 0.5368447785331227,
+        "peak_xz": [
+          5867.6812725,
+          103.03443949999928
+        ],
+        "peak_lonlat": [
+          85.08392494616741,
+          56.474047730072506
+        ],
+        "nearest_control_m": 1525.517702082271,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 86,
+        "nodes": 1,
+        "max_lowering_m": 0.41493773460388184,
+        "peak_xz": [
+          3961.4312725,
+          -1146.9655605000007
+        ],
+        "peak_lonlat": [
+          85.05300849839628,
+          56.485290589298124
+        ],
+        "nearest_control_m": 1533.8907857541321,
+        "nearest_control_index": 10
+      },
+      {
+        "cluster": 67,
+        "nodes": 1,
+        "max_lowering_m": 0.015509658073745464,
+        "peak_xz": [
+          4898.9312725,
+          -4178.215560500001
+        ],
+        "peak_lonlat": [
+          85.0682743877124,
+          56.51250565322425
+        ],
+        "nearest_control_m": 1566.882486568284,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 47,
+        "nodes": 1,
+        "max_lowering_m": 0.09914978320011869,
+        "peak_xz": [
+          4805.1812725,
+          -5803.215560500001
+        ],
+        "peak_lonlat": [
+          85.06677725631407,
+          56.52709993162353
+        ],
+        "nearest_control_m": 1570.082958341387,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 72,
+        "nodes": 1,
+        "max_lowering_m": 0.00721381213405307,
+        "peak_xz": [
+          5273.9312725,
+          -3678.2155605000007
+        ],
+        "peak_lonlat": [
+          85.07435675703897,
+          56.50801185820884
+        ],
+        "nearest_control_m": 1584.0322110300879,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 87,
+        "nodes": 1,
+        "max_lowering_m": 0.009068135794223053,
+        "peak_xz": [
+          4023.9312725,
+          -1146.9655605000007
+        ],
+        "peak_lonlat": [
+          85.0540229652663,
+          56.48529015220001
+        ],
+        "nearest_control_m": 1586.5599214841748,
+        "nearest_control_index": 10
+      },
+      {
+        "cluster": 39,
+        "nodes": 44,
+        "max_lowering_m": 1.9426274578121059,
+        "peak_xz": [
+          5805.1812725,
+          -5865.715560500001
+        ],
+        "peak_lonlat": [
+          85.08302781719144,
+          56.52765142427401
+        ],
+        "nearest_control_m": 1600.0414308792801,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 83,
+        "nodes": 1,
+        "max_lowering_m": 0.23420670698253354,
+        "peak_xz": [
+          4430.1812725,
+          -1553.2155605000007
+        ],
+        "peak_lonlat": [
+          85.06062281629939,
+          56.48893549161369
+        ],
+        "nearest_control_m": 1601.8962494748314,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 81,
+        "nodes": 2,
+        "max_lowering_m": 0.09516976855658385,
+        "peak_xz": [
+          4586.4312725,
+          -1615.7155605000007
+        ],
+        "peak_lonlat": [
+          85.06316015873216,
+          56.48949551719963
+        ],
+        "nearest_control_m": 1611.7947364625477,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 115,
+        "nodes": 1,
+        "max_lowering_m": 0.04569713957607746,
+        "peak_xz": [
+          5773.9312725,
+          103.03443949999928
+        ],
+        "peak_lonlat": [
+          85.0824036965627,
+          56.47404874882813
+        ],
+        "nearest_control_m": 1619.2433888950102,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 118,
+        "nodes": 7,
+        "max_lowering_m": 0.7483848945509407,
+        "peak_xz": [
+          5742.6812725,
+          196.78443949999928
+        ],
+        "peak_lonlat": [
+          85.08189480071103,
+          56.47320714839356
+        ],
+        "nearest_control_m": 1624.0225450786488,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 108,
+        "nodes": 2,
+        "max_lowering_m": 0.10546875,
+        "peak_xz": [
+          8992.6812725,
+          -365.7155605000007
+        ],
+        "peak_lonlat": [
+          85.13464809935624,
+          56.47821277849747
+        ],
+        "nearest_control_m": 1649.5624975032115,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 48,
+        "nodes": 10,
+        "max_lowering_m": 1.2267623033469752,
+        "peak_xz": [
+          4930.1812725,
+          -5678.215560500001
+        ],
+        "peak_lonlat": [
+          85.06880638885706,
+          56.52597625179682
+        ],
+        "nearest_control_m": 1650.759074515625,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 126,
+        "nodes": 1,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          2336.4312725,
+          1509.2844394999993
+        ],
+        "peak_lonlat": [
+          85.0266156553815,
+          56.46144417283295
+        ],
+        "nearest_control_m": 1685.269606241432,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 52,
+        "nodes": 1,
+        "max_lowering_m": 0.07530945552179125,
+        "peak_xz": [
+          6492.6812725,
+          -5615.715560500001
+        ],
+        "peak_lonlat": [
+          85.09419382170333,
+          56.52539831666045
+        ],
+        "nearest_control_m": 1696.9448882408337,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 92,
+        "nodes": 4,
+        "max_lowering_m": 0.3031438475320931,
+        "peak_xz": [
+          3898.9312725,
+          -803.2155605000007
+        ],
+        "peak_lonlat": [
+          85.05198981044003,
+          56.48220392306995
+        ],
+        "nearest_control_m": 1700.5350592437073,
+        "nearest_control_index": 10
+      },
+      {
+        "cluster": 109,
+        "nodes": 5,
+        "max_lowering_m": 0.3813553587127423,
+        "peak_xz": [
+          5586.4312725,
+          -303.2155605000007
+        ],
+        "peak_lonlat": [
+          85.07936880970597,
+          56.477699118139164
+        ],
+        "nearest_control_m": 1741.207323130215,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 96,
+        "nodes": 1,
+        "max_lowering_m": 0.19257838178735256,
+        "peak_xz": [
+          3805.1812725,
+          -646.9655605000007
+        ],
+        "peak_lonlat": [
+          85.05046637133655,
+          56.48080132511703
+        ],
+        "nearest_control_m": 1750.9819860898513,
+        "nearest_control_index": 10
+      },
+      {
+        "cluster": 73,
+        "nodes": 2,
+        "max_lowering_m": 0.0760086346854223,
+        "peak_xz": [
+          5898.9312725,
+          -3615.7155605000007
+        ],
+        "peak_lonlat": [
+          85.08450623769373,
+          56.50744408134177
+        ],
+        "nearest_control_m": 1778.5397920942942,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 51,
+        "nodes": 2,
+        "max_lowering_m": 0.15622258186340332,
+        "peak_xz": [
+          5961.4312725,
+          -5615.715560500001
+        ],
+        "peak_lonlat": [
+          85.08556175175866,
+          56.52540455928205
+        ],
+        "nearest_control_m": 1797.2886248798054,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 111,
+        "nodes": 1,
+        "max_lowering_m": 0.07865041197510436,
+        "peak_xz": [
+          5586.4312725,
+          -146.96556050000072
+        ],
+        "peak_lonlat": [
+          85.0793658815542,
+          56.47629589235418
+        ],
+        "nearest_control_m": 1819.0044754915866,
+        "nearest_control_index": 29
+      },
+      {
+        "cluster": 71,
+        "nodes": 4,
+        "max_lowering_m": 0.12558301588733722,
+        "peak_xz": [
+          5898.9312725,
+          -3709.4655605000007
+        ],
+        "peak_lonlat": [
+          85.08450811054854,
+          56.50828601249199
+        ],
+        "nearest_control_m": 1825.1111807486022,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 97,
+        "nodes": 15,
+        "max_lowering_m": 0.7462291717529297,
+        "peak_xz": [
+          3961.4312725,
+          -646.9655605000007
+        ],
+        "peak_lonlat": [
+          85.05300223916393,
+          56.48080026880102
+        ],
+        "nearest_control_m": 1835.9773818049032,
+        "nearest_control_index": 10
+      },
+      {
+        "cluster": 106,
+        "nodes": 2,
+        "max_lowering_m": 0.2300777691039895,
+        "peak_xz": [
+          5492.6812725,
+          -396.9655605000007
+        ],
+        "peak_lonlat": [
+          85.07784913722506,
+          56.47854201647001
+        ],
+        "nearest_control_m": 1850.920276660418,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 50,
+        "nodes": 16,
+        "max_lowering_m": 1.5,
+        "peak_xz": [
+          1742.6812725,
+          -5709.465560500001
+        ],
+        "peak_lonlat": [
+          85.01701324866389,
+          56.52627477734236
+        ],
+        "nearest_control_m": 1853.3571374754827,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 54,
+        "nodes": 5,
+        "max_lowering_m": 0.6147607196631798,
+        "peak_xz": [
+          6148.9312725,
+          -5428.215560500001
+        ],
+        "peak_lonlat": [
+          85.08860443518506,
+          56.52371856690225
+        ],
+        "nearest_control_m": 1913.631172000513,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 103,
+        "nodes": 1,
+        "max_lowering_m": 0.22568321228027344,
+        "peak_xz": [
+          5367.6812725,
+          -490.7155605000007
+        ],
+        "peak_lonlat": [
+          85.07582224293839,
+          56.47938520676773
+        ],
+        "nearest_control_m": 1960.4006517101493,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 105,
+        "nodes": 1,
+        "max_lowering_m": 0.13056972731646965,
+        "peak_xz": [
+          5367.6812725,
+          -428.2155605000007
+        ],
+        "peak_lonlat": [
+          85.07582112391337,
+          56.478823916598415
+        ],
+        "nearest_control_m": 1968.9908602481016,
+        "nearest_control_index": 30
+      },
+      {
+        "cluster": 57,
+        "nodes": 3,
+        "max_lowering_m": 0.1038050964256223,
+        "peak_xz": [
+          6461.4312725,
+          -5334.465560500001
+        ],
+        "peak_lonlat": [
+          85.09367982051461,
+          56.52287291430826
+        ],
+        "nearest_control_m": 1977.0815158506946,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 56,
+        "nodes": 36,
+        "max_lowering_m": 1.4622001647949219,
+        "peak_xz": [
+          6211.4312725,
+          -5053.215560500001
+        ],
+        "peak_lonlat": [
+          85.0896119792547,
+          56.52035012233412
+        ],
+        "nearest_control_m": 2006.9714754670865,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 123,
+        "nodes": 15,
+        "max_lowering_m": 1.3125218632634525,
+        "peak_xz": [
+          2367.6812725,
+          978.0344394999993
+        ],
+        "peak_lonlat": [
+          85.0271259718392,
+          56.46621504503515
+        ],
+        "nearest_control_m": 2048.0091054781574,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 127,
+        "nodes": 2,
+        "max_lowering_m": 0.13399411995147295,
+        "peak_xz": [
+          2992.6812725,
+          1759.2844394999993
+        ],
+        "peak_lonlat": [
+          85.03725868672693,
+          56.459196265530316
+        ],
+        "nearest_control_m": 2079.7017379416375,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 62,
+        "nodes": 1,
+        "max_lowering_m": 0.02342944529796686,
+        "peak_xz": [
+          6930.1812725,
+          -4396.965560500001
+        ],
+        "peak_lonlat": [
+          85.10127338737361,
+          56.5144476471223
+        ],
+        "nearest_control_m": 2085.500665564926,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 65,
+        "nodes": 2,
+        "max_lowering_m": 1.3695485042789959,
+        "peak_xz": [
+          6211.4312725,
+          -4240.715560500001
+        ],
+        "peak_lonlat": [
+          85.08959476325263,
+          56.513053397134456
+        ],
+        "nearest_control_m": 2122.4792909301755,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 64,
+        "nodes": 2,
+        "max_lowering_m": 0.2991954330854856,
+        "peak_xz": [
+          5617.6812725,
+          -4209.465560500001
+        ],
+        "peak_lonlat": [
+          85.07994969945511,
+          56.51277933342701
+        ],
+        "nearest_control_m": 2141.7069198970335,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 134,
+        "nodes": 10,
+        "max_lowering_m": 0.7146353064078558,
+        "peak_xz": [
+          523.9312725,
+          5634.284439499999
+        ],
+        "peak_lonlat": [
+          84.99721724763091,
+          56.42440159334441
+        ],
+        "nearest_control_m": 2189.603926357853,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 60,
+        "nodes": 2,
+        "max_lowering_m": 0.4016504294495533,
+        "peak_xz": [
+          5398.9312725,
+          -4615.715560500001
+        ],
+        "peak_lonlat": [
+          85.07640383681316,
+          56.51642993390265
+        ],
+        "nearest_control_m": 2229.0551370261423,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 55,
+        "nodes": 2,
+        "max_lowering_m": 0.4837331771850586,
+        "peak_xz": [
+          5367.6812725,
+          -5396.965560500001
+        ],
+        "peak_lonlat": [
+          85.07591021229224,
+          56.523446325664324
+        ],
+        "nearest_control_m": 2262.555705954502,
+        "nearest_control_index": 28
+      },
+      {
+        "cluster": 59,
+        "nodes": 18,
+        "max_lowering_m": 2.4375,
+        "peak_xz": [
+          6242.6812725,
+          -4428.215560500001
+        ],
+        "peak_lonlat": [
+          85.0901063616953,
+          56.514736890496614
+        ],
+        "nearest_control_m": 2281.0387854991814,
+        "nearest_control_index": 31
+      },
+      {
+        "cluster": 125,
+        "nodes": 2,
+        "max_lowering_m": 0.030123035273503955,
+        "peak_xz": [
+          2992.6812725,
+          1321.7844394999993
+        ],
+        "peak_lonlat": [
+          85.03726253352602,
+          56.463125310758635
+        ],
+        "nearest_control_m": 2290.114197945959,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 58,
+        "nodes": 1,
+        "max_lowering_m": 0.01704882622170162,
+        "peak_xz": [
+          5867.6812725,
+          -5053.215560500001
+        ],
+        "peak_lonlat": [
+          85.08402726453245,
+          56.52035402401148
+        ],
+        "nearest_control_m": 2385.4617430765575,
+        "nearest_control_index": 32
+      },
+      {
+        "cluster": 61,
+        "nodes": 3,
+        "max_lowering_m": 0.3167688846588135,
+        "peak_xz": [
+          5680.1812725,
+          -4615.715560500001
+        ],
+        "peak_lonlat": [
+          85.08097267771176,
+          56.51642704073337
+        ],
+        "nearest_control_m": 2412.018767355496,
+        "nearest_control_index": 27
+      },
+      {
+        "cluster": 135,
+        "nodes": 31,
+        "max_lowering_m": 1.9426274578121059,
+        "peak_xz": [
+          180.18127249999998,
+          6384.284439499999
+        ],
+        "peak_lonlat": [
+          84.991648071118,
+          56.41766579208425
+        ],
+        "nearest_control_m": 2469.570392869575,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 110,
+        "nodes": 1,
+        "max_lowering_m": 0.04394297174851006,
+        "peak_xz": [
+          4492.6812725,
+          -178.21556050000072
+        ],
+        "peak_lonlat": [
+          85.0616173677237,
+          56.47658661222637
+        ],
+        "nearest_control_m": 2562.1185541050772,
+        "nearest_control_index": 10
+      },
+      {
+        "cluster": 136,
+        "nodes": 5,
+        "max_lowering_m": 0.6987226009368896,
+        "peak_xz": [
+          711.4312725,
+          6946.784439499999
+        ],
+        "peak_lonlat": [
+          85.00025570633024,
+          56.41261440454401
+        ],
+        "nearest_control_m": 3250.1588899522385,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 138,
+        "nodes": 6,
+        "max_lowering_m": 0.5625,
+        "peak_xz": [
+          -944.8187275,
+          7509.284439499999
+        ],
+        "peak_lonlat": [
+          84.97342710986261,
+          56.40755988647748
+        ],
+        "nearest_control_m": 3268.225604846512,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 139,
+        "nodes": 1,
+        "max_lowering_m": 0.0717952388622507,
+        "peak_xz": [
+          -632.3187275,
+          7509.284439499999
+        ],
+        "peak_lonlat": [
+          84.97848910235143,
+          56.40756086743657
+        ],
+        "nearest_control_m": 3312.3150059233512,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 140,
+        "nodes": 12,
+        "max_lowering_m": 0.75,
+        "peak_xz": [
+          -944.8187275,
+          7728.034439499999
+        ],
+        "peak_lonlat": [
+          84.9734284786954,
+          56.40559534626221
+        ],
+        "nearest_control_m": 3457.33901323964,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 137,
+        "nodes": 1,
+        "max_lowering_m": 0.10558178207687896,
+        "peak_xz": [
+          711.4312725,
+          7196.784439499999
+        ],
+        "peak_lonlat": [
+          85.00025569127374,
+          56.410369217275644
+        ],
+        "nearest_control_m": 3518.4455961957724,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 141,
+        "nodes": 4,
+        "max_lowering_m": 0.3028896607531044,
+        "peak_xz": [
+          -632.3187275,
+          7759.284439499999
+        ],
+        "peak_lonlat": [
+          84.9784903687144,
+          56.405315678485074
+        ],
+        "nearest_control_m": 3533.1772874384924,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 143,
+        "nodes": 1,
+        "max_lowering_m": 0.10546875,
+        "peak_xz": [
+          -694.8187275,
+          7759.284439499999
+        ],
+        "peak_lonlat": [
+          84.97747802979241,
+          56.40531549883162
+        ],
+        "nearest_control_m": 3549.2413810714916,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 142,
+        "nodes": 2,
+        "max_lowering_m": 0.20082521472477666,
+        "peak_xz": [
+          -382.3187275,
+          7728.034439499999
+        ],
+        "peak_lonlat": [
+          84.9825395960239,
+          56.40559696316034
+        ],
+        "nearest_control_m": 3570.097378450139,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 1,
+        "nodes": 5,
+        "max_lowering_m": 0.2688813954591751,
+        "peak_xz": [
+          -3601.0687275,
+          -8803.2155605
+        ],
+        "peak_lonlat": [
+          84.93013156113096,
+          56.55403992350179
+        ],
+        "nearest_control_m": 3666.552899409015,
+        "nearest_control_index": 25
+      },
+      {
+        "cluster": 149,
+        "nodes": 72,
+        "max_lowering_m": 2.0558937701195044,
+        "peak_xz": [
+          4398.9312725,
+          10196.7844395
+        ],
+        "peak_lonlat": [
+          85.05994923728599,
+          56.38341241701172
+        ],
+        "nearest_control_m": 8020.495723229332,
+        "nearest_control_index": 18
+      },
+      {
+        "cluster": 146,
+        "nodes": 2,
+        "max_lowering_m": 0.11707878431479912,
+        "peak_xz": [
+          5367.6812725,
+          9665.5344395
+        ],
+        "peak_lonlat": [
+          85.075640928672,
+          56.3881748835122
+        ],
+        "nearest_control_m": 8136.124641824596,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 150,
+        "nodes": 32,
+        "max_lowering_m": 1.2132853463512032,
+        "peak_xz": [
+          5117.6812725,
+          10196.7844395
+        ],
+        "peak_lonlat": [
+          85.07158444575994,
+          56.38340624684331
+        ],
+        "nearest_control_m": 8223.942398292793,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 145,
+        "nodes": 2,
+        "max_lowering_m": 0.2594446902050869,
+        "peak_xz": [
+          5617.6812725,
+          9603.0344395
+        ],
+        "peak_lonlat": [
+          85.07968963394657,
+          56.3887336473433
+        ],
+        "nearest_control_m": 8242.803131455898,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 144,
+        "nodes": 18,
+        "max_lowering_m": 0.8077057620082785,
+        "peak_xz": [
+          5961.4312725,
+          9540.5344395
+        ],
+        "peak_lonlat": [
+          85.08525632682128,
+          56.3892912448376
+        ],
+        "nearest_control_m": 8263.601070068013,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 148,
+        "nodes": 5,
+        "max_lowering_m": 0.13884783842929324,
+        "peak_xz": [
+          5492.6812725,
+          9759.2844395
+        ],
+        "peak_lonlat": [
+          85.0776629819659,
+          56.38733168505643
+        ],
+        "nearest_control_m": 8265.034839295493,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 147,
+        "nodes": 1,
+        "max_lowering_m": 0.23342347837953578,
+        "peak_xz": [
+          5711.4312725,
+          9696.7844395
+        ],
+        "peak_lonlat": [
+          85.0812056894647,
+          56.38789071526787
+        ],
+        "nearest_control_m": 8372.52027745541,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 151,
+        "nodes": 3,
+        "max_lowering_m": 0.20082521472477666,
+        "peak_xz": [
+          5461.4312725,
+          10134.2844395
+        ],
+        "peak_lonlat": [
+          85.07715024348609,
+          56.38396420885712
+        ],
+        "nearest_control_m": 8613.711434331433,
+        "nearest_control_index": 21
+      },
+      {
+        "cluster": 152,
+        "nodes": 1,
+        "max_lowering_m": 0.13399411995147295,
+        "peak_xz": [
+          5492.6812725,
+          10259.2844395
+        ],
+        "peak_lonlat": [
+          85.07765384545775,
+          56.38284129540035
+        ],
+        "nearest_control_m": 8737.55398500302,
+        "nearest_control_index": 21
+      }
+    ]
+  },
+  "candidate_sample_worsened_gt1mm": 0,
+  "morphology_sample_worsened_gt1mm": 42,
+  "spatial": {
+    "city_grid_nodes": 181050,
+    "unmodified_full_T3_nodes": 93952,
+    "protected_allowed_grid_nodes": 4937,
+    "obstacle_grid_nodes": 107221,
+    "raw_morphology_cut_gt1m_city_nodes": 46964,
+    "raw_morphology_city_cut_quantiles_m": [
+      0.0,
+      12.348020172119138,
+      19.481338806152344,
+      34.70698547363281
+    ],
+    "tentative_changed_nodes": 2692,
+    "accepted_diagnostic_nodes": 1296,
+    "max_accepted_delta_m": 3.0,
+    "tentative_components": 165,
+    "rejected_components": 13,
+    "remaining_components": 152,
+    "max_grade_increase_pp": 4.8
+  },
+  "limits": "94 previous ATL08 controls, not new independent validation; grid slope gate not actual Godot collision; protected mask conservative, no terrain patch emitted to runtime."
+}

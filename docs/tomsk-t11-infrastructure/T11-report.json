@@ -1,0 +1,37 @@
+{
+  "source": "© OpenStreetMap contributors, ODbL 1.0; T5/T8 evidence, T9 lamp anchors (including proposals)",
+  "reference": "BeamNG.Earth MIT 8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b; independent meshes",
+  "rules": "No vehicle entities, controllers, colliders, phases, graph edits or duplicate lamps. Unattested controls remain data only. Painted stripe palette and pole offsets are estimated.",
+  "stats": {
+    "bus_shelter": 184,
+    "give_way": 115,
+    "signal": 55,
+    "stop": 1,
+    "stop_marker": 356,
+    "t9_light_socket": 4815,
+    "zebra": 8,
+    "zebra_bicolour": 366
+  },
+  "anchor_only_reasons": {
+    "ambiguous approach axes": 146,
+    "crossing signal arrangement unspecified": 6,
+    "direction unknown: no signed approach invented": 243,
+    "insufficient draped road coverage": 10,
+    "no nearby at-grade road": 5,
+    "pole footprint not clear": 15,
+    "stop point not clear": 22,
+    "stripe style not attested": 792,
+    "wet, outside city or building": 1
+  },
+  "examined_anchors": 2325,
+  "cells": 634,
+  "data_sha256": "eca166419f178810cc5790052d58e1fb351a5cb2ff2f965c51d252796f0bd858",
+  "inputs": {
+    "TomskT8ModelAnchors.json.gz": "05ed6882cdf91eafda7e0a52e90ca65c27dda07be850d78bb7e234ca0bda6699",
+    "nodes.json.gz": "d863b084f6bae9807ab54c18c32c8b770a5586f045081e3d33a244bc3a95712f",
+    "edges.json.gz": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "TomskT9Cells.pack": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "TomskT7Roads.t5r": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+    "TomskT7Terrain.json": "fb0c77fcb132306df1c7f74fa73bf38759c05eebfa980b6bb1619cea1d0bb4a3"
+  }
+}

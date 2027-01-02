@@ -1,0 +1,89 @@
+{
+  "cause": "all 2236 original ground triangles were backfaces from above with cull_disabled; Godot reversed visible normals",
+  "specific_playground_w699446425_backfaces": 59,
+  "headless_invariant": {
+    "cells": 332,
+    "ground_reordered": 2236,
+    "walls_gateposts_vertices_and_normals_unmodified": 145550,
+    "failures": 0
+  },
+  "vulkan_actual_ab": {
+    "engine": "Godot 4.8 Vulkan Forward+ RTX 4060",
+    "scope": "isolated actual source geometry and authorized textures, controlled camera and sun; not full integrated World or FPS benchmark",
+    "sand_faces_both": 3179,
+    "paved_faces_both": 135,
+    "exit_code": 0,
+    "images": {
+      "sand": {
+        "before": {
+          "mean_rgb_srgb": [
+            149.73,
+            135.76,
+            108.53
+          ],
+          "luma_stddev_8bit": 0.579,
+          "png": "before_sand.png",
+          "central_interior_roi": [
+            384,
+            345,
+            585,
+            473
+          ]
+        },
+        "after": {
+          "mean_rgb_srgb": [
+            218.43,
+            194.86,
+            145.5
+          ],
+          "luma_stddev_8bit": 6.41,
+          "png": "after_sand.png",
+          "central_interior_roi": [
+            384,
+            345,
+            585,
+            473
+          ]
+        }
+      },
+      "paved": {
+        "before": {
+          "mean_rgb_srgb": [
+            118.05,
+            116.89,
+            109.28
+          ],
+          "luma_stddev_8bit": 0.505,
+          "png": "before_paved.png",
+          "central_interior_roi": [
+            384,
+            345,
+            585,
+            473
+          ]
+        },
+        "after": {
+          "mean_rgb_srgb": [
+            135.69,
+            127.23,
+            113.74
+          ],
+          "luma_stddev_8bit": 9.05,
+          "png": "after_paved.png",
+          "central_interior_roi": [
+            384,
+            345,
+            585,
+            473
+          ]
+        }
+      }
+    }
+  },
+  "pack_sha256_unchanged": "193d162d1c5cf99ce6ec290bfdf42edfdbcebfda8295b56eb2735385b0f78233",
+  "candidate_sha256": "5af243bb3b703b20d4c656fdef02016b53f26f24c41c85a27c364b03e28bdcb3",
+  "approved_staging_runtime_sha256": "e107d84bf2d7dd2567a63978b2193485588618b5545f9ececcab79de54736c74",
+  "new_assets": 0,
+  "physics_positions_changed": 0,
+  "diff": "T18-material-winding.patch"
+}

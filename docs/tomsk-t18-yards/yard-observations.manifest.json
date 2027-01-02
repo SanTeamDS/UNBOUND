@@ -1,0 +1,8 @@
+{
+  "query": "[out:json][timeout:105];(wr[\"area:highway\"~\"^(service|footway|path|pedestrian|living_street)$\"](56.378,84.826,56.572,85.152);wr[\"highway\"~\"^(service|footway|path|pedestrian|living_street)$\"][\"area\"=\"yes\"](56.378,84.826,56.572,85.152);wr[\"landuse\"~\"^(residential|allotments|garages|courtyard)$\"](56.378,84.826,56.572,85.152);wr[\"man_made\"=\"courtyard\"](56.378,84.826,56.572,85.152);wr[\"place\"=\"courtyard\"](56.378,84.826,56.572,85.152);wr[\"leisure\"~\"^(playground|pitch|sports_centre|dog_park)$\"](56.378,84.826,56.572,85.152);wr[\"barrier\"~\"^(fence|wall|hedge)$\"](56.378,84.826,56.572,85.152);wr[\"highway\"~\"^(service|footway|path|pedestrian|living_street|track)$\"][\"surface\"](56.378,84.826,56.572,85.152);node[\"barrier\"~\"^(gate|lift_gate|swing_gate|kissing_gate|entrance|stile|turnstile)$\"](56.378,84.826,56.572,85.152);node[\"playground\"](56.378,84.826,56.572,85.152);node[\"fitness_station\"](56.378,84.826,56.572,85.152);node[\"entrance\"~\"^(main|yes|service|home)$\"](56.378,84.826,56.572,85.152););out geom;",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "timestamp": "2027-01-01T18:51:02Z",
+  "raw_sha256": "1e5be16d8fadca20da4b4ff6b16e1173c942edd3f18d242bf5e0725f3088df2a",
+  "elements": 24367,
+  "license": "OSM contributors ODbL 1.0"
+}

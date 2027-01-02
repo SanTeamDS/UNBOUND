@@ -1,0 +1,123 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "viewport": [
+    1280,
+    720
+  ],
+  "pairs": [
+    {
+      "name": "park_mixed",
+      "before": {
+        "fill": {
+          "active_cells": 95,
+          "errors": 0,
+          "grass_clumps": 1354,
+          "licensed_furniture_meshes": 5,
+          "loaded_cells": 193,
+          "narrow_verge_clumps": 824,
+          "peak_cell_us": 3589,
+          "pending": 0,
+          "physics_nodes": 0,
+          "ready": true,
+          "source_cells": 2850,
+          "visual_objects": 9211
+        },
+        "gpu_p50_ms": 2.16000008583069,
+        "gpu_p95_ms": 2.18199992179871,
+        "gpu_samples": 65,
+        "mean_fps": 254.502740798747,
+        "mesh_triangles_estimate": 1601496,
+        "name": "park_mixed",
+        "p50_ms": 2.492,
+        "p95_ms": 3.085,
+        "plant_batches": 276,
+        "plant_instances": 6096,
+        "surface_batch_count": 452
+      },
+      "after": {
+        "fill": {
+          "active_cells": 95,
+          "errors": 0,
+          "grass_clumps": 1354,
+          "licensed_furniture_meshes": 5,
+          "loaded_cells": 193,
+          "narrow_verge_clumps": 824,
+          "peak_cell_us": 4579,
+          "pending": 0,
+          "physics_nodes": 0,
+          "ready": true,
+          "source_cells": 2850,
+          "visual_objects": 9211
+        },
+        "gpu_p50_ms": 2.24900007247925,
+        "gpu_p95_ms": 2.32999992370605,
+        "gpu_samples": 65,
+        "mean_fps": 387.53912654643,
+        "mesh_triangles_estimate": 807538,
+        "name": "park_mixed",
+        "p50_ms": 2.609,
+        "p95_ms": 2.694,
+        "plant_batches": 375,
+        "plant_instances": 6096,
+        "surface_batch_count": 375
+      }
+    },
+    {
+      "name": "pine_path",
+      "before": {
+        "fill": {
+          "active_cells": 95,
+          "errors": 0,
+          "grass_clumps": 4769,
+          "licensed_furniture_meshes": 5,
+          "loaded_cells": 288,
+          "narrow_verge_clumps": 20,
+          "peak_cell_us": 2982,
+          "pending": 0,
+          "physics_nodes": 0,
+          "ready": true,
+          "source_cells": 2850,
+          "visual_objects": 6420
+        },
+        "gpu_p50_ms": 2.17199993133545,
+        "gpu_p95_ms": 2.22199988365173,
+        "gpu_samples": 65,
+        "mean_fps": 398.067230493175,
+        "mesh_triangles_estimate": 2069595,
+        "name": "pine_path",
+        "p50_ms": 2.519,
+        "p95_ms": 2.63,
+        "plant_batches": 256,
+        "plant_instances": 9749,
+        "surface_batch_count": 429
+      },
+      "after": {
+        "fill": {
+          "active_cells": 95,
+          "errors": 0,
+          "grass_clumps": 4769,
+          "licensed_furniture_meshes": 5,
+          "loaded_cells": 288,
+          "narrow_verge_clumps": 20,
+          "peak_cell_us": 2791,
+          "pending": 0,
+          "physics_nodes": 0,
+          "ready": true,
+          "source_cells": 2850,
+          "visual_objects": 6420
+        },
+        "gpu_p50_ms": 2.74699997901917,
+        "gpu_p95_ms": 2.79800009727478,
+        "gpu_samples": 65,
+        "mean_fps": 335.355786693082,
+        "mesh_triangles_estimate": 1200022,
+        "name": "pine_path",
+        "p50_ms": 3.075,
+        "p95_ms": 3.155,
+        "plant_batches": 347,
+        "plant_instances": 9749,
+        "surface_batch_count": 347
+      }
+    }
+  ]
+}

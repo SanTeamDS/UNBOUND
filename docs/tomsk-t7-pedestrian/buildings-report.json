@@ -1,0 +1,13 @@
+{
+  "status": "isolated_candidate",
+  "solid_prototypes": 1,
+  "solid_owner": 973,
+  "visual_only_prototypes": 118,
+  "visual_owner_count": 13,
+  "visual_triangles": 1306,
+  "solid_added_triangles": 10,
+  "unchanged_owner_payloads": 1719,
+  "old_vertex_index_prefix_identical": true,
+  "source_pack_sha256": "0ed98653743738a9c5ecfc3eab94a497ff8ea0632597635e11d9e06d335a5edd",
+  "new_pack_sha256": "6dd92bc5807c51797d118805ba64f2b182cc25032aeb934bcc8f9d167e0ff18a"
+}

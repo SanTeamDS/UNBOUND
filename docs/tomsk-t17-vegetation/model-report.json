@@ -1,0 +1,163 @@
+{
+  "pack_sha256": "14b0bd8c4aae57952bb84cfc6a6c0e85d608cb18629ee0637f587c382ca4280b",
+  "pack_bytes": 721268,
+  "atlas_pixels": [
+    2048,
+    2048
+  ],
+  "atlas": "original generated botanical cards and bark",
+  "models": [
+    {
+      "key": "tree:0:near",
+      "vertices": 808,
+      "triangles": 584,
+      "surfaces": 1,
+      "radius": 0.25,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "birch-like"
+    },
+    {
+      "key": "tree:0:far",
+      "vertices": 184,
+      "triangles": 120,
+      "surfaces": 1,
+      "radius": 0.25,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "birch-like"
+    },
+    {
+      "key": "tree:1:near",
+      "vertices": 808,
+      "triangles": 584,
+      "surfaces": 1,
+      "radius": 0.285,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "broad lime-like"
+    },
+    {
+      "key": "tree:1:far",
+      "vertices": 184,
+      "triangles": 120,
+      "surfaces": 1,
+      "radius": 0.285,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "broad lime-like"
+    },
+    {
+      "key": "tree:2:near",
+      "vertices": 808,
+      "triangles": 584,
+      "surfaces": 1,
+      "radius": 0.205,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "aspen/poplar-like"
+    },
+    {
+      "key": "tree:2:far",
+      "vertices": 184,
+      "triangles": 120,
+      "surfaces": 1,
+      "radius": 0.205,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "aspen/poplar-like"
+    },
+    {
+      "key": "pine:0:near",
+      "vertices": 1138,
+      "triangles": 716,
+      "surfaces": 1,
+      "radius": 0.207,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "spruce-like"
+    },
+    {
+      "key": "pine:0:far",
+      "vertices": 284,
+      "triangles": 162,
+      "surfaces": 1,
+      "radius": 0.207,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "spruce-like"
+    },
+    {
+      "key": "pine:1:near",
+      "vertices": 1138,
+      "triangles": 716,
+      "surfaces": 1,
+      "radius": 0.1622,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "pine-like"
+    },
+    {
+      "key": "pine:1:far",
+      "vertices": 284,
+      "triangles": 162,
+      "surfaces": 1,
+      "radius": 0.1787,
+      "height": 1.0,
+      "minimum_y": 0.0,
+      "species_model": "pine-like"
+    },
+    {
+      "key": "shrub:0:near",
+      "vertices": 348,
+      "triangles": 252,
+      "surfaces": 1,
+      "radius": 0.43,
+      "height": 1.0,
+      "minimum_y": 0.0265,
+      "species_model": "irregular shrub"
+    },
+    {
+      "key": "shrub:0:far",
+      "vertices": 48,
+      "triangles": 24,
+      "surfaces": 1,
+      "radius": 0.43,
+      "height": 1.0,
+      "minimum_y": 0.1963,
+      "species_model": "irregular shrub"
+    },
+    {
+      "key": "shrub:1:near",
+      "vertices": 348,
+      "triangles": 252,
+      "surfaces": 1,
+      "radius": 0.43,
+      "height": 1.0,
+      "minimum_y": 0.025,
+      "species_model": "irregular shrub"
+    },
+    {
+      "key": "shrub:1:far",
+      "vertices": 48,
+      "triangles": 24,
+      "surfaces": 1,
+      "radius": 0.43,
+      "height": 1.0,
+      "minimum_y": 0.1496,
+      "species_model": "irregular shrub"
+    },
+    {
+      "key": "grass:0:near",
+      "vertices": 24,
+      "triangles": 16,
+      "surfaces": 1,
+      "radius": 0.17,
+      "height": 0.28,
+      "minimum_y": 0.0,
+      "species_model": "tuft with fine blades"
+    }
+  ],
+  "source": "Procedural artwork and geometry authored for UNBOUND; no external model or image",
+  "collision_nodes": 0
+}

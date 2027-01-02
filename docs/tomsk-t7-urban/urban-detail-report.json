@@ -1,0 +1,8320 @@
+{
+  "source_features": 962,
+  "counts": {
+    "point_bench": 129,
+    "point_clearance_reject_bench": 43,
+    "point_clearance_reject_bollard": 5,
+    "point_tree": 21,
+    "point_clearance_reject_tree": 17,
+    "linear_fence": 215,
+    "segments_fence": 5425,
+    "linear_hedge": 17,
+    "segments_hedge": 454,
+    "protected_sector_skip": 8,
+    "area_parking_generic": 122,
+    "area_triangles": 32167,
+    "area_rejected_parking_generic": 42,
+    "area_asphalt": 39,
+    "area_rejected_asphalt": 8,
+    "area_paving": 2,
+    "area_rejected_sport_red": 1,
+    "area_rejected_paving": 1,
+    "area_grass": 69,
+    "area_rejected_grass": 19
+  },
+  "surface_sectors": 8,
+  "prop_sectors": 16,
+  "triangles": 32167,
+  "visual_area_m2": 83056.25972763241,
+  "records": [
+    {
+      "id": "n925522927",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2269.743763176649,
+        2452.9889554430856
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n925522928",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2287.662425413275,
+        2452.920707529731
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n925522929",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1578.0052274741465,
+        2625.5301847513556
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n928286020",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2072.471488223035,
+        2717.4228416301216
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n928286032",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2111.105271057718,
+        2690.5509472792387
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n1268402791",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2204.7812752480695,
+        962.9678773131833
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-07-27"
+      }
+    },
+    {
+      "id": "n1674538468",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2105.5419752736157,
+        935.2082079186644
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-07-27"
+      }
+    },
+    {
+      "id": "n1750842335",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2096.024477112037,
+        943.8998144039143
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-07-27"
+      }
+    },
+    {
+      "id": "n1750842338",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2103.8341360016957,
+        943.8723913044886
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-07-27"
+      }
+    },
+    {
+      "id": "n1750842342",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2094.6118344676456,
+        942.2193552086688
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-07-27"
+      }
+    },
+    {
+      "id": "n1750842345",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2105.398502867022,
+        941.9561319336007
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-07-27"
+      }
+    },
+    {
+      "id": "n1750842349",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2119.3723387202776,
+        942.3365966156371
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n1750842355",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2149.4393632854712,
+        941.5481956738464
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n1750842356",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2146.8135391945834,
+        941.5499581392248
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n1750842358",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2123.5888878480155,
+        933.7264134849088
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n1750842359",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2139.5718524752583,
+        933.6934779686674
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n1750842361",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2094.7553240632446,
+        935.471431564785
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "check_date": "2021-07-27"
+      }
+    },
+    {
+      "id": "n2361172735",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1737.049872509137,
+        1254.0312414433154
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no"
+      }
+    },
+    {
+      "id": "n5705888563",
+      "type": "tree",
+      "sector": 1055,
+      "position_xz": [
+        -2204.530138898057,
+        2631.984753108077
+      ],
+      "height_proxy": 6.890000000000001,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n5705888564",
+      "type": "tree",
+      "sector": 1055,
+      "position_xz": [
+        -2206.197138288736,
+        2644.031687008673
+      ],
+      "height_proxy": 6.92,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n5894185733",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2284.3265754616677,
+        953.704004859311
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n5894185734",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2279.8157247608196,
+        955.3328898023018
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n5894185735",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2275.179218459301,
+        953.5768083836
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n5894185738",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2310.6269265420015,
+        943.4300604509326
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n6202962085",
+      "type": "tree",
+      "sector": 974,
+      "position_xz": [
+        -2444.5014769904933,
+        1759.3744557394575
+      ],
+      "height_proxy": 7.55,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n6202962087",
+      "type": "tree",
+      "sector": 974,
+      "position_xz": [
+        -2444.8372059044464,
+        1763.1712485064559
+      ],
+      "height_proxy": 7.609999999999999,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n6202962088",
+      "type": "tree",
+      "sector": 974,
+      "position_xz": [
+        -2436.8921680098474,
+        1757.2421633491565
+      ],
+      "height_proxy": 7.640000000000001,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n6202962089",
+      "type": "tree",
+      "sector": 974,
+      "position_xz": [
+        -2436.728516951668,
+        1761.0393258501422
+      ],
+      "height_proxy": 7.67,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n6202962090",
+      "type": "tree",
+      "sector": 974,
+      "position_xz": [
+        -2436.7311999546464,
+        1764.669340101989
+      ],
+      "height_proxy": 7.7,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n7409725388",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2315.459946549982,
+        2453.9143388129487
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n7409725389",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2337.621642318367,
+        2454.8895543407534
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n7444222962",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -1937.4685404435459,
+        2707.5986905953428
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n7444222963",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -1932.7591965864904,
+        2710.57465866997
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n7688273780",
+      "type": "tree",
+      "sector": 1055,
+      "position_xz": [
+        -2277.339878053699,
+        2443.440933282277
+      ],
+      "height_proxy": 7.4,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n7775235393",
+      "type": "bench",
+      "sector": 1016,
+      "position_xz": [
+        -1568.1586821757073,
+        2258.1693355150833
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "brown",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n7775235394",
+      "type": "bench",
+      "sector": 1016,
+      "position_xz": [
+        -1561.1978492058543,
+        2258.885688003605
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "colour": "brown",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n8040317629",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1653.542805203264,
+        1245.7159573969511
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317630",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1649.5146691362947,
+        1240.6294820161945
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317632",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1635.2842863163132,
+        1246.2382519921332
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317633",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1639.1518919132495,
+        1250.8794282869965
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317635",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1723.3457275888527,
+        1241.890774039462
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317637",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1732.8977731855425,
+        1247.9538991856014
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317638",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1774.7246312730504,
+        1240.324497404145
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317639",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1780.450227952797,
+        1249.028745684841
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317640",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1782.6768458639135,
+        1240.6873095538922
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317641",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1789.526043005802,
+        1241.7299904332947
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317642",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1802.0805833476506,
+        1248.4036240830203
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood_|_concrete"
+      }
+    },
+    {
+      "id": "n8040317643",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1767.7710152896875,
+        1239.916549786927
+      ],
+      "height_proxy": 6.29,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317644",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1763.8260766787807,
+        1240.3308373869957
+      ],
+      "height_proxy": 6.32,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317645",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1759.7144806973238,
+        1240.3666270086067
+      ],
+      "height_proxy": 6.35,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317652",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1762.38963465083,
+        1250.6983799693994
+      ],
+      "height_proxy": 6.5600000000000005,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317653",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1766.2853393796363,
+        1250.4066076098986
+      ],
+      "height_proxy": 6.59,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317654",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1770.2674158270397,
+        1250.2372666904582
+      ],
+      "height_proxy": 6.62,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317655",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1742.910910374499,
+        1241.111242573021
+      ],
+      "height_proxy": 6.65,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317656",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1746.8005908972286,
+        1241.075597181074
+      ],
+      "height_proxy": 6.68,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317664",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1741.2772087172289,
+        1251.5679716674877
+      ],
+      "height_proxy": 6.92,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317665",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1745.3887772195199,
+        1251.465389806171
+      ],
+      "height_proxy": 6.95,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n8040317666",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1749.2352781811746,
+        1251.3629569089783
+      ],
+      "height_proxy": 6.98,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n9121172667",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2187.5643889288244,
+        2329.769970987051
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9121219454",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2241.386655078784,
+        2329.588264676535
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9121222400",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2261.175664399846,
+        2324.3967274654333
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9121236357",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2355.5485457316686,
+        2457.6938455512227
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9121243912",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2166.062362268364,
+        2281.9819457723743
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9121250287",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2214.0247514062257,
+        2324.228925616524
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9121253539",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2282.007577241361,
+        2329.281548983492
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9130213728",
+      "type": "bench",
+      "sector": 1054,
+      "position_xz": [
+        -2749.423404514836,
+        2528.299771419633
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9130213730",
+      "type": "bench",
+      "sector": 1014,
+      "position_xz": [
+        -2681.2121443787673,
+        2318.6267604288755
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9160157700",
+      "type": "bench",
+      "sector": 975,
+      "position_xz": [
+        -2406.006601665847,
+        1430.8862567805018
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9160182319",
+      "type": "bench",
+      "sector": 975,
+      "position_xz": [
+        -2357.7739217246567,
+        1429.9414040297047
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9160191032",
+      "type": "bench",
+      "sector": 974,
+      "position_xz": [
+        -2421.9546986368505,
+        1431.1863342544157
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9160192665",
+      "type": "bench",
+      "sector": 975,
+      "position_xz": [
+        -2373.6603734237174,
+        1430.25284269634
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9160192666",
+      "type": "bench",
+      "sector": 974,
+      "position_xz": [
+        -2431.195601844111,
+        1431.3688209407364
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9160194232",
+      "type": "bench",
+      "sector": 974,
+      "position_xz": [
+        -2453.135811937078,
+        1431.7979755834042
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9160198028",
+      "type": "bench",
+      "sector": 975,
+      "position_xz": [
+        -2386.815861314745,
+        1430.5105341246124
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9160198029",
+      "type": "bench",
+      "sector": 974,
+      "position_xz": [
+        -2439.678241216215,
+        1431.5295785328663
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9312769037",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1488.3636597589484,
+        960.2353978797215
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9312769039",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1508.7969536338455,
+        959.9464398967725
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9312769040",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1529.1316160296656,
+        959.6463001313583
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9344296388",
+      "type": "bench",
+      "sector": 976,
+      "position_xz": [
+        -1671.9558380428994,
+        1775.554564621873
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9344301852",
+      "type": "bench",
+      "sector": 976,
+      "position_xz": [
+        -1783.4825309122007,
+        1374.5075672198307
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9344301853",
+      "type": "bench",
+      "sector": 976,
+      "position_xz": [
+        -1783.6276965011457,
+        1380.286559612734
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9346432910",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1615.529719137001,
+        956.4154327036223
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474717",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1632.7391728344069,
+        955.9828789262003
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474718",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1669.3955500780935,
+        955.071773148053
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474719",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1687.073445042421,
+        954.627602116988
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474720",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1712.628724297248,
+        953.9895915180322
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474721",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1741.796003800137,
+        953.2602700896806
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474723",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1782.0828326821402,
+        952.2570189270031
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474724",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1801.8379130627764,
+        951.7554786130327
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474725",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1840.546777142872,
+        950.7971415014529
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474727",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1860.2586965939272,
+        950.2953546131837
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474728",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1879.329577497374,
+        949.8161357185281
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474729",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1882.6032118021112,
+        910.2736489953331
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474730",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1873.7643908619334,
+        910.5351242838598
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474731",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1868.5991696226388,
+        910.6941440494885
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474732",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1856.7277806795496,
+        911.0464983784334
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474733",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1844.3509664308285,
+        911.421392542781
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474734",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -1931.438858829476,
+        949.0046931593936
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474735",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -1951.5267723545703,
+        948.5245185347625
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474736",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -1973.648738514341,
+        947.9872924995457
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474737",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -1999.2532685541269,
+        947.3809270555674
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9346474738",
+      "type": "bench",
+      "sector": 935,
+      "position_xz": [
+        -2020.8574612816592,
+        946.8549188508493
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9383862844",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1428.2640036300736,
+        1006.8437798159689
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no"
+      }
+    },
+    {
+      "id": "n9383862845",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1423.183490997178,
+        991.7694941119105
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no"
+      }
+    },
+    {
+      "id": "n9385125580",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1499.9339499750113,
+        913.7852064492556
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9385125581",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1478.0323409712291,
+        899.0648539938701
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9385125582",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1490.7508455449502,
+        903.8909130352332
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9385125583",
+      "type": "bench",
+      "sector": 936,
+      "position_xz": [
+        -1496.8763403554294,
+        889.323127045742
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414753791",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1594.868874966131,
+        2623.0491359631965
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n9414810107",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1749.014485902415,
+        2749.790724415481
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414810108",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1748.4500185980305,
+        2744.045389128295
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414810109",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1741.8509050411262,
+        2742.4346132778655
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414810110",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1730.0195256180405,
+        2724.703341751624
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414810111",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1730.1085389702257,
+        2729.391126550598
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414810112",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1730.8040823565598,
+        2737.9424097622536
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414810113",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1730.4364680295762,
+        2742.0959757224014
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9414810114",
+      "type": "bench",
+      "sector": 1056,
+      "position_xz": [
+        -1734.80893672301,
+        2742.794976335251
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench"
+      }
+    },
+    {
+      "id": "n9481949428",
+      "type": "bench",
+      "sector": 1054,
+      "position_xz": [
+        -2583.2894795640714,
+        2547.483527954103
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9481949440",
+      "type": "bench",
+      "sector": 1054,
+      "position_xz": [
+        -2577.2155320309525,
+        2579.178450365777
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9481949441",
+      "type": "bench",
+      "sector": 1054,
+      "position_xz": [
+        -2572.048422341071,
+        2579.4942166644378
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9530395391",
+      "type": "bench",
+      "sector": 1054,
+      "position_xz": [
+        -2701.7125709302686,
+        2524.8084795785708
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9530395401",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2077.989380640189,
+        2187.9830576446234
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9530395402",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2089.9940292511346,
+        2187.9640501107515
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9530395403",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2042.9681152133776,
+        2188.039234980859
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9530395404",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2011.547622304367,
+        2188.081689666256
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9530395405",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2031.863661370472,
+        2188.057530154832
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9530395406",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -2021.3326193860385,
+        2188.0754287147547
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9530395407",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1962.2270671528308,
+        2186.5762721397773
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9530395408",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1964.0420549821602,
+        2180.3617974553104
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "seats": "2"
+      }
+    },
+    {
+      "id": "n9558886320",
+      "type": "bench",
+      "sector": 1016,
+      "position_xz": [
+        -1653.845698069174,
+        2036.7364175800806
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "lit": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9558886321",
+      "type": "bench",
+      "sector": 1016,
+      "position_xz": [
+        -1646.9218545984286,
+        2036.7625200795883
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9558886322",
+      "type": "bench",
+      "sector": 1016,
+      "position_xz": [
+        -1641.4777247736733,
+        2036.7766605773193
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "lit": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9558886323",
+      "type": "bench",
+      "sector": 1016,
+      "position_xz": [
+        -1635.7129950717272,
+        2036.802105452836
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "no",
+        "lit": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9663680719",
+      "type": "bench",
+      "sector": 1054,
+      "position_xz": [
+        -2574.8011301212346,
+        2582.7880557423846
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "n9974499496",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2181.162683303064,
+        2454.7981929639523
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9974499497",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2180.593490849619,
+        2442.895256393281
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9974499498",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2179.968059060887,
+        2429.8899919417945
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9974499499",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2179.342563074605,
+        2416.7845121274745
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9974499500",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2178.7483540911558,
+        2404.3471112412576
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n9974499501",
+      "type": "bench",
+      "sector": 1055,
+      "position_xz": [
+        -2178.1416428742855,
+        2391.6536133365216
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes"
+      }
+    },
+    {
+      "id": "n10836179644",
+      "type": "tree",
+      "sector": 934,
+      "position_xz": [
+        -2576.9319683900217,
+        934.625351678368
+      ],
+      "height_proxy": 6.32,
+      "tags": {
+        "genus": "Phellodendron",
+        "leaf_cycle": "deciduous",
+        "natural": "tree",
+        "species": "Phellodendron amurense"
+      }
+    },
+    {
+      "id": "n10980015298",
+      "type": "tree",
+      "sector": 936,
+      "position_xz": [
+        -1438.1142856285528,
+        1056.2115475626345
+      ],
+      "height_proxy": 6.0,
+      "tags": {
+        "denotation": "urban",
+        "genus": "Malus",
+        "height": "6",
+        "leaf_cycle": "deciduous",
+        "leaf_type": "broadleaved",
+        "natural": "tree"
+      }
+    },
+    {
+      "id": "n11089386349",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1963.608935851506,
+        2099.3214533976497
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n11089386350",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1952.7390275985467,
+        2099.3727993655198
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n11089386351",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1939.7851771599599,
+        2099.4699537831675
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n11089386352",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1978.911481811886,
+        2098.599184051462
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n11089386353",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1979.0560299731019,
+        2083.3998006097704
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n11089386354",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1979.27504844859,
+        2068.9686857246834
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n11089386355",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1962.2024409939695,
+        2058.813159139555
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "n11089386356",
+      "type": "bench",
+      "sector": 1015,
+      "position_xz": [
+        -1948.3361673896293,
+        2058.8329667851176
+      ],
+      "height_proxy": null,
+      "tags": {
+        "amenity": "bench",
+        "backrest": "yes",
+        "material": "wood",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "seats": "3"
+      }
+    },
+    {
+      "id": "w89704630",
+      "type": "fence",
+      "segments": 397,
+      "length_m": 965.3353461137478,
+      "tags": {
+        "barrier": "fence",
+        "man_made": "water_works",
+        "operator": "Томскводоканал"
+      }
+    },
+    {
+      "id": "w95537094",
+      "type": "fence",
+      "segments": 15,
+      "length_m": 35.67481192989933,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95537105",
+      "type": "fence",
+      "segments": 10,
+      "length_m": 19.849895407438126,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95537132",
+      "type": "fence",
+      "segments": 118,
+      "length_m": 275.60585795216554,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95537133",
+      "type": "fence",
+      "segments": 8,
+      "length_m": 19.42765578722933,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95537135",
+      "type": "fence",
+      "segments": 40,
+      "length_m": 93.60079988589014,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95537137",
+      "type": "fence",
+      "segments": 15,
+      "length_m": 36.75410593832403,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95545303",
+      "type": "fence",
+      "segments": 19,
+      "length_m": 47.12738804716163,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95545304",
+      "type": "fence",
+      "segments": 79,
+      "length_m": 187.28978180622872,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95545306",
+      "type": "fence",
+      "segments": 69,
+      "length_m": 164.0707285050519,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95545307",
+      "type": "fence",
+      "segments": 64,
+      "length_m": 149.95426506509997,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95545309",
+      "type": "fence",
+      "segments": 32,
+      "length_m": 77.84867320475607,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w95545312",
+      "type": "fence",
+      "segments": 19,
+      "length_m": 46.67679814359463,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w106386271",
+      "type": "fence",
+      "segments": 38,
+      "length_m": 92.18595550782433,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w110166825",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 29.884245567318786,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w110485907",
+      "type": "fence",
+      "segments": 50,
+      "length_m": 122.42997739972631,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "chain_link",
+        "leisure": "pitch",
+        "ref": "2",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "id": "w111301362",
+      "type": "fence",
+      "segments": 22,
+      "length_m": 52.37114990379141,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w111310866",
+      "type": "fence",
+      "segments": 39,
+      "length_m": 92.87379552417337,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "wood"
+      }
+    },
+    {
+      "id": "w111563027",
+      "type": "fence",
+      "segments": 55,
+      "length_m": 135.4903944125823,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w123424120",
+      "type": "fence",
+      "segments": 27,
+      "length_m": 64.46721441609803,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w123480776",
+      "type": "fence",
+      "segments": 107,
+      "length_m": 252.89709883398865,
+      "tags": {
+        "amenity": "kindergarten",
+        "barrier": "fence",
+        "name": "Детский сад №2",
+        "name:en": "Kindergarten #2",
+        "name:ru": "Детский сад №2"
+      }
+    },
+    {
+      "id": "w123881986",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 7.574622132169332,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w123881987",
+      "type": "fence",
+      "segments": 7,
+      "length_m": 16.586522396689396,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w129775793",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.345735711066695,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w130124396",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 9.643510705318654,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w136537209",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.067163925422028,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w136704130",
+      "type": "fence",
+      "segments": 24,
+      "length_m": 56.539562868307314,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w136704131",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.8674216891715665,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w136715144",
+      "type": "fence",
+      "segments": 7,
+      "length_m": 15.52750634871295,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w137520926",
+      "type": "fence",
+      "segments": 106,
+      "length_m": 258.8689160324453,
+      "tags": {
+        "amenity": "kindergarten",
+        "barrier": "fence",
+        "name": "Детский сад №108",
+        "name:en": "Kindergarten #108",
+        "name:ru": "Детский сад №108"
+      }
+    },
+    {
+      "id": "w138170475",
+      "type": "fence",
+      "segments": 86,
+      "length_m": 200.8001795226596,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w138233957",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.9430278945107118,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w140018051",
+      "type": "fence",
+      "segments": 36,
+      "length_m": 82.04995397454334,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w140482748",
+      "type": "fence",
+      "segments": 22,
+      "length_m": 51.600637671404805,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w143707521",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 19.515886471667905,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w144884973",
+      "type": "fence",
+      "segments": 18,
+      "length_m": 40.68533505607479,
+      "tags": {
+        "barrier": "fence",
+        "description": "Пропан",
+        "landuse": "industrial",
+        "substance": "gas"
+      }
+    },
+    {
+      "id": "w144990124",
+      "type": "fence",
+      "segments": 12,
+      "length_m": 28.631879043061172,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w145003163",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 4.858964169709246,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w148617383",
+      "type": "fence",
+      "segments": 18,
+      "length_m": 38.709448985391724,
+      "tags": {
+        "barrier": "fence",
+        "description": "Пропан",
+        "landuse": "industrial",
+        "substance": "gas"
+      }
+    },
+    {
+      "id": "w152076382",
+      "type": "fence",
+      "segments": 16,
+      "length_m": 36.6712130819905,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w152978449",
+      "type": "fence",
+      "segments": 32,
+      "length_m": 76.8550834759705,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w154860730",
+      "type": "fence",
+      "segments": 23,
+      "length_m": 54.3331477620115,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w154860731",
+      "type": "fence",
+      "segments": 36,
+      "length_m": 75.1797768910954,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w154966707",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.033028680745498,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w154974035",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 21.63868615757754,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w154974036",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 8.771697824103091,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155004300",
+      "type": "fence",
+      "segments": 32,
+      "length_m": 76.80690958580391,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155005780",
+      "type": "hedge",
+      "segments": 50,
+      "length_m": 122.11894718520819,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w155010343",
+      "type": "fence",
+      "segments": 11,
+      "length_m": 23.42054868810825,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155176633",
+      "type": "fence",
+      "segments": 14,
+      "length_m": 31.582525975886135,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155429340",
+      "type": "fence",
+      "segments": 10,
+      "length_m": 24.17548181460294,
+      "tags": {
+        "barrier": "fence",
+        "description": "Пропан",
+        "landuse": "industrial",
+        "substance": "gas"
+      }
+    },
+    {
+      "id": "w155430722",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.762037503073346,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155589946",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 31.022133091886705,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155589948",
+      "type": "fence",
+      "segments": 18,
+      "length_m": 43.310026960522094,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155612585",
+      "type": "fence",
+      "segments": 17,
+      "length_m": 41.682952393584046,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w155613084",
+      "type": "fence",
+      "segments": 14,
+      "length_m": 28.698073957885693,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w156030849",
+      "type": "fence",
+      "segments": 16,
+      "length_m": 37.181234581036485,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w156185928",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 2.4169584755871307,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w156186805",
+      "type": "fence",
+      "segments": 22,
+      "length_m": 54.37770695339238,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w156415226",
+      "type": "fence",
+      "segments": 84,
+      "length_m": 200.98217241020478,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w157827763",
+      "type": "fence",
+      "segments": 19,
+      "length_m": 44.071466790919395,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w158194316",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 9.620883417145627,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w158562655",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 10.494963987662848,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w158566998",
+      "type": "fence",
+      "segments": 52,
+      "length_m": 123.46120035575997,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w158571352",
+      "type": "fence",
+      "segments": 41,
+      "length_m": 93.02014089405264,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w158573446",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 3.7651255325963353,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w158816833",
+      "type": "fence",
+      "segments": 36,
+      "length_m": 83.52996667463327,
+      "tags": {
+        "barrier": "fence",
+        "landuse": "construction"
+      }
+    },
+    {
+      "id": "w159456662",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.406450554235354,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159473873",
+      "type": "fence",
+      "segments": 12,
+      "length_m": 25.683904768938714,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159474869",
+      "type": "fence",
+      "segments": 8,
+      "length_m": 18.41125361489814,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159515448",
+      "type": "fence",
+      "segments": 84,
+      "length_m": 194.23019674851665,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159515451",
+      "type": "fence",
+      "segments": 6,
+      "length_m": 13.00303763003956,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159515457",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 29.305277083745285,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159515458",
+      "type": "fence",
+      "segments": 39,
+      "length_m": 94.24991958187154,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159518150",
+      "type": "fence",
+      "segments": 16,
+      "length_m": 39.85160916322925,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159543914",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 3.930739007016831,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w159543915",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 5.118571551365041,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163220292",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 7.397798996529865,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163222514",
+      "type": "fence",
+      "segments": 8,
+      "length_m": 19.065533827038955,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163224638",
+      "type": "fence",
+      "segments": 27,
+      "length_m": 67.22482043695429,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163364023",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 2.0696318764893054,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163364024",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.7013357730549779,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163389064",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 2.407363835538664,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163389065",
+      "type": "fence",
+      "segments": 11,
+      "length_m": 23.89888059865919,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163389066",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 11.709901290587972,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163389067",
+      "type": "fence",
+      "segments": 7,
+      "length_m": 13.853395578848879,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163389070",
+      "type": "fence",
+      "segments": 12,
+      "length_m": 28.042062170119756,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163390829",
+      "type": "fence",
+      "segments": 22,
+      "length_m": 49.89666204374691,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163405389",
+      "type": "fence",
+      "segments": 28,
+      "length_m": 63.93794918160081,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163406096",
+      "type": "fence",
+      "segments": 7,
+      "length_m": 14.664886861237447,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163406806",
+      "type": "fence",
+      "segments": 6,
+      "length_m": 14.490435813035855,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163409777",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 8.869584432212935,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w163430637",
+      "type": "fence",
+      "segments": 14,
+      "length_m": 30.60765847209037,
+      "tags": {
+        "barrier": "fence",
+        "description": "Пропан",
+        "landuse": "industrial",
+        "substance": "gas"
+      }
+    },
+    {
+      "id": "w164338455",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 20.47705898059224,
+      "tags": {
+        "barrier": "fence",
+        "description": "Пропан",
+        "landuse": "industrial"
+      }
+    },
+    {
+      "id": "w164359650",
+      "type": "fence",
+      "segments": 18,
+      "length_m": 40.52101457565665,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w165222364",
+      "type": "fence",
+      "segments": 12,
+      "length_m": 27.269129420332586,
+      "tags": {
+        "barrier": "fence",
+        "description": "Пропан",
+        "landuse": "industrial",
+        "substance": "gas"
+      }
+    },
+    {
+      "id": "w166805909",
+      "type": "fence",
+      "segments": 12,
+      "length_m": 23.170569236160695,
+      "tags": {
+        "barrier": "fence",
+        "description": "Пропан",
+        "landuse": "industrial",
+        "substance": "gas"
+      }
+    },
+    {
+      "id": "w166805914",
+      "type": "fence",
+      "segments": 90,
+      "length_m": 212.97451945937945,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w169620589",
+      "type": "fence",
+      "segments": 18,
+      "length_m": 43.91580570485386,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w169620591",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 6.171718435688859,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w169620592",
+      "type": "fence",
+      "segments": 33,
+      "length_m": 82.18064101550982,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w169620593",
+      "type": "fence",
+      "segments": 60,
+      "length_m": 143.03237623110002,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w169620596",
+      "type": "fence",
+      "segments": 162,
+      "length_m": 402.27211012794294,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w169836863",
+      "type": "fence",
+      "segments": 162,
+      "length_m": 393.39849514201785,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w169836868",
+      "type": "fence",
+      "segments": 32,
+      "length_m": 68.09646410412951,
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "barrier": "fence",
+        "capacity": "10"
+      }
+    },
+    {
+      "id": "w181772861",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 29.701473618856646,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w183856150",
+      "type": "fence",
+      "segments": 51,
+      "length_m": 123.76616249362985,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w183856365",
+      "type": "fence",
+      "segments": 47,
+      "length_m": 117.06255926638877,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w203554129",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 7.016861972095558,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w203703088",
+      "type": "fence",
+      "segments": 26,
+      "length_m": 63.560741812172125,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w227451465",
+      "type": "fence",
+      "segments": 23,
+      "length_m": 56.535303556108715,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w227608606",
+      "type": "fence",
+      "segments": 65,
+      "length_m": 156.29888487506264,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w227634553",
+      "type": "fence",
+      "segments": 11,
+      "length_m": 14.663511420465293,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w260066524",
+      "type": "fence",
+      "segments": 53,
+      "length_m": 126.79475283750519,
+      "tags": {
+        "barrier": "fence",
+        "landuse": "industrial",
+        "man_made": "adit",
+        "name": "Копер Штольни"
+      }
+    },
+    {
+      "id": "w359680989",
+      "type": "fence",
+      "segments": 88,
+      "length_m": 210.1147048270934,
+      "tags": {
+        "amenity": "kindergarten",
+        "barrier": "fence",
+        "name": "Дом ребенка"
+      }
+    },
+    {
+      "id": "w490842465",
+      "type": "fence",
+      "segments": 30,
+      "length_m": 71.11878782142578,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w490842466",
+      "type": "fence",
+      "segments": 24,
+      "length_m": 55.82887147866121,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w686731302",
+      "type": "fence",
+      "segments": 17,
+      "length_m": 37.4334366256913,
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "barrier": "fence",
+        "capacity": "8"
+      }
+    },
+    {
+      "id": "w686731304",
+      "type": "fence",
+      "segments": 11,
+      "length_m": 26.489891683033697,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w741235658",
+      "type": "fence",
+      "segments": 19,
+      "length_m": 45.626501578942,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w754979753",
+      "type": "fence",
+      "segments": 64,
+      "length_m": 157.51408696524646,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w794352739",
+      "type": "fence",
+      "segments": 38,
+      "length_m": 93.09395080001481,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w797814829",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 22.242719842945213,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w797814839",
+      "type": "fence",
+      "segments": 21,
+      "length_m": 52.26785261405034,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w797868768",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.545771464600116,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w801521436",
+      "type": "fence",
+      "segments": 63,
+      "length_m": 155.7508122139849,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w801521437",
+      "type": "fence",
+      "segments": 78,
+      "length_m": 187.64833658431223,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w802976754",
+      "type": "hedge",
+      "segments": 58,
+      "length_m": 144.227173466179,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w802976755",
+      "type": "hedge",
+      "segments": 39,
+      "length_m": 95.68232007333752,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w802976756",
+      "type": "hedge",
+      "segments": 5,
+      "length_m": 12.460289197399788,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w809613723",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.9177627649095126,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w809613724",
+      "type": "fence",
+      "segments": 24,
+      "length_m": 56.43992671243598,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w809613727",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 3.7548127120558834,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w809613728",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 6.414707133505613,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w809613729",
+      "type": "fence",
+      "segments": 18,
+      "length_m": 43.0250853900058,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w809613730",
+      "type": "fence",
+      "segments": 19,
+      "length_m": 45.66738312135332,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w816082280",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.293917260533295,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w822445876",
+      "type": "hedge",
+      "segments": 7,
+      "length_m": 11.962296099493297,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w822445877",
+      "type": "hedge",
+      "segments": 4,
+      "length_m": 8.342888751880565,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w822445878",
+      "type": "hedge",
+      "segments": 36,
+      "length_m": 80.84475464690458,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w981910866",
+      "type": "fence",
+      "segments": 28,
+      "length_m": 64.36547795785968,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w982171675",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 7.451680906189093,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w982382858",
+      "type": "fence",
+      "segments": 42,
+      "length_m": 98.62281248012287,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w983525046",
+      "type": "fence",
+      "segments": 23,
+      "length_m": 55.62141683222778,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w983525048",
+      "type": "fence",
+      "segments": 10,
+      "length_m": 22.36879299313052,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w990868405",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 31.214421242491355,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009662212",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 21.45297138592415,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009662213",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 21.31268894004447,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009941792",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 2.087816406081726,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009941793",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 3.9643699698710235,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009941799",
+      "type": "hedge",
+      "segments": 6,
+      "length_m": 13.476748717042756,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1009941800",
+      "type": "hedge",
+      "segments": 16,
+      "length_m": 39.03788923816139,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1009941802",
+      "type": "fence",
+      "segments": 7,
+      "length_m": 10.03881602659707,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009941803",
+      "type": "fence",
+      "segments": 6,
+      "length_m": 10.37528364431581,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009941804",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 2.1987603024314075,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1009941805",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.5965545554140985,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1011170315",
+      "type": "fence",
+      "segments": 15,
+      "length_m": 35.90644934643383,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1011170319",
+      "type": "fence",
+      "segments": 6,
+      "length_m": 14.430454575897166,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1011170320",
+      "type": "fence",
+      "segments": 14,
+      "length_m": 33.639794507713816,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1011170321",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 2.485960423353166,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1012399781",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.5030335894082931,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1012399782",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 3.339000916853294,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1012698902",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 9.817981384658866,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1012700338",
+      "type": "fence",
+      "segments": 14,
+      "length_m": 28.454243982432278,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1014044417",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 21.897283731098405,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1014044421",
+      "type": "fence",
+      "segments": 54,
+      "length_m": 132.11830228923873,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "2",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1014044424",
+      "type": "fence",
+      "segments": 22,
+      "length_m": 53.09855239399736,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "2",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1014570046",
+      "type": "fence",
+      "segments": 21,
+      "length_m": 49.79081780812325,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "0.3",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1017366505",
+      "type": "fence",
+      "segments": 18,
+      "length_m": 41.73724091479048,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "split_rail",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1017508653",
+      "type": "fence",
+      "segments": 32,
+      "length_m": 74.65839004264888,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "2",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1021360444",
+      "type": "fence",
+      "segments": 51,
+      "length_m": 114.96798007498276,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1021360445",
+      "type": "fence",
+      "segments": 9,
+      "length_m": 21.03448572084527,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "railing",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1021360446",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 31.825395702784824,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1021360447",
+      "type": "hedge",
+      "segments": 56,
+      "length_m": 111.72708659363215,
+      "tags": {
+        "barrier": "hedge",
+        "height": "0.5"
+      }
+    },
+    {
+      "id": "w1021361864",
+      "type": "fence",
+      "segments": 8,
+      "length_m": 15.846259528364662,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1021370825",
+      "type": "hedge",
+      "segments": 11,
+      "length_m": 27.29834953267673,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1021370826",
+      "type": "hedge",
+      "segments": 6,
+      "length_m": 14.667444127534944,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1022219940",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 6.927192287227236,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1022219941",
+      "type": "fence",
+      "segments": 80,
+      "length_m": 197.95252438746058,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "2",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1024869811",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.766628445925226,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "wood",
+        "height": "2",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "w1024869812",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 10.202604950323035,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "wood",
+        "height": "2",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "w1026017452",
+      "type": "fence",
+      "segments": 39,
+      "length_m": 93.26620118128015,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1026127389",
+      "type": "fence",
+      "segments": 66,
+      "length_m": 157.69170641079404,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1026127390",
+      "type": "fence",
+      "segments": 29,
+      "length_m": 70.07946816044448,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1027304499",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 4.399559617072967,
+      "tags": {
+        "barrier": "fence",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1027304509",
+      "type": "fence",
+      "segments": 44,
+      "length_m": 99.23932851911339,
+      "tags": {
+        "amenity": "kindergarten",
+        "barrier": "fence",
+        "name": "Детский сад №50"
+      }
+    },
+    {
+      "id": "w1030087698",
+      "type": "fence",
+      "segments": 17,
+      "length_m": 40.34429902228497,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1036613933",
+      "type": "fence",
+      "segments": 8,
+      "length_m": 19.497218594758337,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1036613934",
+      "type": "fence",
+      "segments": 8,
+      "length_m": 19.992197875467397,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1038166813",
+      "type": "fence",
+      "segments": 64,
+      "length_m": 153.20512777860867,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1040769701",
+      "type": "fence",
+      "segments": 105,
+      "length_m": 242.95690501682986,
+      "tags": {
+        "barrier": "fence",
+        "height": "2"
+      }
+    },
+    {
+      "id": "w1040769726",
+      "type": "hedge",
+      "segments": 6,
+      "length_m": 14.667561437314822,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1067810405",
+      "type": "fence",
+      "segments": 20,
+      "length_m": 47.7621926185787,
+      "tags": {
+        "barrier": "fence",
+        "material": "concrete"
+      }
+    },
+    {
+      "id": "w1067810408",
+      "type": "fence",
+      "segments": 12,
+      "length_m": 26.825106903768482,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1067810409",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 11.107178345858035,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1079272683",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.9498081377309175,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1079273071",
+      "type": "fence",
+      "segments": 25,
+      "length_m": 62.16914666383917,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "wood"
+      }
+    },
+    {
+      "id": "w1079273072",
+      "type": "fence",
+      "segments": 16,
+      "length_m": 37.73186898378487,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1088759990",
+      "type": "hedge",
+      "segments": 52,
+      "length_m": 127.33266116237925,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1088759991",
+      "type": "hedge",
+      "segments": 51,
+      "length_m": 124.62409217119168,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1092398039",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 11.44933443952867,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "wood",
+        "height": "2",
+        "material": "wood"
+      }
+    },
+    {
+      "id": "w1164982604",
+      "type": "fence",
+      "segments": 46,
+      "length_m": 112.72233629511955,
+      "tags": {
+        "barrier": "fence",
+        "height": "2"
+      }
+    },
+    {
+      "id": "w1164982619",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 2.4122056182886813,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1196679551",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.8497624171217435,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1201733769",
+      "type": "fence",
+      "segments": 1,
+      "length_m": 1.7816442950032885,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal"
+      }
+    },
+    {
+      "id": "w1217869050",
+      "type": "fence",
+      "segments": 8,
+      "length_m": 18.907820503047553,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1217869051",
+      "type": "fence",
+      "segments": 5,
+      "length_m": 12.360526343184219,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1217869052",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 9.172736982182768,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1217869055",
+      "type": "fence",
+      "segments": 6,
+      "length_m": 14.164051211290053,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1217869065",
+      "type": "fence",
+      "segments": 42,
+      "length_m": 102.88798650328688,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal_bars",
+        "height": "2",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1217869066",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 31.279344052247424,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal_bars",
+        "height": "2",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1217869067",
+      "type": "fence",
+      "segments": 26,
+      "length_m": 62.53923104966655,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal_bars",
+        "height": "2",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1221539858",
+      "type": "fence",
+      "segments": 7,
+      "length_m": 15.48129408388186,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1221539859",
+      "type": "fence",
+      "segments": 2,
+      "length_m": 4.5042327358975625,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1221539860",
+      "type": "fence",
+      "segments": 7,
+      "length_m": 16.213059862780284,
+      "tags": {
+        "barrier": "fence",
+        "fence_type": "metal",
+        "height": "1",
+        "material": "metal"
+      }
+    },
+    {
+      "id": "w1232326863",
+      "type": "hedge",
+      "segments": 26,
+      "length_m": 61.2489562657827,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1232326864",
+      "type": "hedge",
+      "segments": 25,
+      "length_m": 60.720519702203184,
+      "tags": {
+        "barrier": "hedge",
+        "height": "1"
+      }
+    },
+    {
+      "id": "w1273335499",
+      "type": "fence",
+      "segments": 49,
+      "length_m": 113.18147200840254,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1275189783",
+      "type": "fence",
+      "segments": 15,
+      "length_m": 32.905483235943066,
+      "tags": {
+        "barrier": "fence",
+        "landuse": "construction"
+      }
+    },
+    {
+      "id": "w1287437527",
+      "type": "fence",
+      "segments": 24,
+      "length_m": 58.245943691305,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1287437529",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 5.728011946451658,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1321907581",
+      "type": "fence",
+      "segments": 34,
+      "length_m": 79.72848802800964,
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "barrier": "fence",
+        "capacity": "10"
+      }
+    },
+    {
+      "id": "w1321907582",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 31.929316636599356,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1321907583",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 7.498791488123569,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1321907584",
+      "type": "fence",
+      "segments": 3,
+      "length_m": 6.8263020410184625,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1388815582",
+      "type": "fence",
+      "segments": 13,
+      "length_m": 30.73311685047006,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1391851908",
+      "type": "fence",
+      "segments": 4,
+      "length_m": 7.5637322339038295,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1392537830",
+      "type": "fence",
+      "segments": 14,
+      "length_m": 33.468777864599105,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1508099218",
+      "type": "fence",
+      "segments": 42,
+      "length_m": 103.83819902172431,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1508099219",
+      "type": "fence",
+      "segments": 67,
+      "length_m": 161.64561842118363,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1508114836",
+      "type": "fence",
+      "segments": 45,
+      "length_m": 107.97725704271205,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1548764146",
+      "type": "fence",
+      "segments": 6,
+      "length_m": 13.429297973297983,
+      "tags": {
+        "barrier": "fence"
+      }
+    },
+    {
+      "id": "w1020304338",
+      "type": "parking_generic",
+      "source_area_m2": 14.171130645780256,
+      "visual_area_m2": 14.171130645780256,
+      "triangles": 2,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w143833507",
+      "type": "parking_generic",
+      "source_area_m2": 42.86119978231258,
+      "visual_area_m2": 42.86119978231317,
+      "triangles": 4,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w178561563",
+      "type": "parking_generic",
+      "source_area_m2": 47.736792952906725,
+      "visual_area_m2": 44.87512938505931,
+      "triangles": 7,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "capacity": "4",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w145660609",
+      "type": "parking_generic",
+      "source_area_m2": 54.075955785783286,
+      "visual_area_m2": 54.07595578578346,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w142084634",
+      "type": "parking_generic",
+      "source_area_m2": 54.908401545850126,
+      "visual_area_m2": 30.022428351317757,
+      "triangles": 10,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w140812711",
+      "type": "asphalt",
+      "source_area_m2": 57.23719824328899,
+      "visual_area_m2": 55.432808374241404,
+      "triangles": 43,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w147443623",
+      "type": "parking_generic",
+      "source_area_m2": 60.39530046794218,
+      "visual_area_m2": 55.0745872486806,
+      "triangles": 10,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "id": "w1029553883",
+      "type": "asphalt",
+      "source_area_m2": 61.98414229031837,
+      "visual_area_m2": 42.85813112211835,
+      "triangles": 11,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w142267193",
+      "type": "parking_generic",
+      "source_area_m2": 66.62615501604088,
+      "visual_area_m2": 58.00015876327113,
+      "triangles": 6,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w159513303",
+      "type": "parking_generic",
+      "source_area_m2": 68.4295215350473,
+      "visual_area_m2": 68.4295215350486,
+      "triangles": 10,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144057240",
+      "type": "parking_generic",
+      "source_area_m2": 68.84784836950833,
+      "visual_area_m2": 68.847848369509,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1215138791",
+      "type": "asphalt",
+      "source_area_m2": 69.53127612509499,
+      "visual_area_m2": 63.049281995688794,
+      "triangles": 6,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w158194320",
+      "type": "parking_generic",
+      "source_area_m2": 71.04972214373335,
+      "visual_area_m2": 71.04972214373257,
+      "triangles": 6,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1155731640",
+      "type": "asphalt",
+      "source_area_m2": 71.1892484148922,
+      "visual_area_m2": 71.09664975718704,
+      "triangles": 7,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1028483678",
+      "type": "asphalt",
+      "source_area_m2": 73.87364540942922,
+      "visual_area_m2": 73.63015390366022,
+      "triangles": 8,
+      "sectors": [
+        1014,
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "10",
+        "capacity:disabled": "10",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1028483677",
+      "type": "asphalt",
+      "source_area_m2": 73.9490296283258,
+      "visual_area_m2": 73.86736518794218,
+      "triangles": 11,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "10",
+        "capacity:disabled": "10",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w219555966",
+      "type": "parking_generic",
+      "source_area_m2": 75.24961700151223,
+      "visual_area_m2": 45.69437166401667,
+      "triangles": 8,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w142267326",
+      "type": "parking_generic",
+      "source_area_m2": 75.8128285570739,
+      "visual_area_m2": 75.42807554686752,
+      "triangles": 11,
+      "sectors": [
+        974,
+        1014
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1012833789",
+      "type": "parking_generic",
+      "source_area_m2": 78.25928661642286,
+      "visual_area_m2": 67.72554436402977,
+      "triangles": 23,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w159518151",
+      "type": "parking_generic",
+      "source_area_m2": 79.78500118702894,
+      "visual_area_m2": 79.78500118702767,
+      "triangles": 13,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w159543922",
+      "type": "parking_generic",
+      "source_area_m2": 81.21200272605708,
+      "visual_area_m2": 79.79621819084466,
+      "triangles": 24,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w138170493",
+      "type": "parking_generic",
+      "source_area_m2": 82.37658046249149,
+      "visual_area_m2": 82.37658046249265,
+      "triangles": 10,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w153168983",
+      "type": "parking_generic",
+      "source_area_m2": 83.45316241550873,
+      "visual_area_m2": 81.09524803719964,
+      "triangles": 15,
+      "sectors": [
+        974,
+        1014
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1155732346",
+      "type": "asphalt",
+      "source_area_m2": 85.69842791788555,
+      "visual_area_m2": 42.50905096015173,
+      "triangles": 11,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1012833788",
+      "type": "parking_generic",
+      "source_area_m2": 86.39163083197292,
+      "visual_area_m2": 86.11523398245149,
+      "triangles": 15,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w125455380",
+      "type": "parking_generic",
+      "source_area_m2": 87.27098162830262,
+      "visual_area_m2": 87.27098162830184,
+      "triangles": 10,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w165219498",
+      "type": "parking_generic",
+      "source_area_m2": 87.87931367493367,
+      "visual_area_m2": 87.87931367493472,
+      "triangles": 6,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w967149111",
+      "type": "asphalt",
+      "source_area_m2": 88.19188733108854,
+      "visual_area_m2": 88.19188733108525,
+      "triangles": 8,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1037788061",
+      "type": "asphalt",
+      "source_area_m2": 89.52480374674224,
+      "visual_area_m2": 89.52480374674332,
+      "triangles": 8,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1030087684",
+      "type": "asphalt",
+      "source_area_m2": 91.5876263914838,
+      "visual_area_m2": 91.58762639148372,
+      "triangles": 16,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w142084624",
+      "type": "parking_generic",
+      "source_area_m2": 91.72167492076929,
+      "visual_area_m2": 91.72167492077192,
+      "triangles": 10,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144884975",
+      "type": "parking_generic",
+      "source_area_m2": 94.21464859245592,
+      "visual_area_m2": 73.7137249381787,
+      "triangles": 16,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w143833504",
+      "type": "parking_generic",
+      "source_area_m2": 98.78668576201082,
+      "visual_area_m2": 98.78668576201085,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w142266779",
+      "type": "parking_generic",
+      "source_area_m2": 98.89037098338557,
+      "visual_area_m2": 96.89612693628612,
+      "triangles": 7,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w143707524",
+      "type": "parking_generic",
+      "source_area_m2": 100.39236500465988,
+      "visual_area_m2": 98.13084226627589,
+      "triangles": 8,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144396220",
+      "type": "asphalt",
+      "source_area_m2": 108.05269115794434,
+      "visual_area_m2": 108.05269115794512,
+      "triangles": 10,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w142292914",
+      "type": "asphalt",
+      "source_area_m2": 116.66701469868482,
+      "visual_area_m2": 116.54475012003338,
+      "triangles": 17,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w163231571",
+      "type": "parking_generic",
+      "source_area_m2": 118.4695143819379,
+      "visual_area_m2": 118.46951438193945,
+      "triangles": 10,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "id": "w863075708",
+      "type": "parking_generic",
+      "source_area_m2": 120.58681269537345,
+      "visual_area_m2": 120.58681269537148,
+      "triangles": 12,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w163231570",
+      "type": "parking_generic",
+      "source_area_m2": 126.86328767702017,
+      "visual_area_m2": 126.86328767701855,
+      "triangles": 14,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "id": "w146846753",
+      "type": "parking_generic",
+      "source_area_m2": 130.34146416194972,
+      "visual_area_m2": 93.8758048030638,
+      "triangles": 10,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w974194461",
+      "type": "parking_generic",
+      "source_area_m2": 131.19829187205335,
+      "visual_area_m2": 131.19829187205238,
+      "triangles": 12,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w143833508",
+      "type": "parking_generic",
+      "source_area_m2": 131.64002858346424,
+      "visual_area_m2": 131.64002858346495,
+      "triangles": 12,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w155610996",
+      "type": "asphalt",
+      "source_area_m2": 132.81459081260118,
+      "visual_area_m2": 85.85619034744954,
+      "triangles": 14,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w163249668",
+      "type": "parking_generic",
+      "source_area_m2": 133.3793948778508,
+      "visual_area_m2": 127.15303047271118,
+      "triangles": 11,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w159543918",
+      "type": "parking_generic",
+      "source_area_m2": 136.97427483526576,
+      "visual_area_m2": 136.9742748352656,
+      "triangles": 16,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w797941420",
+      "type": "parking_generic",
+      "source_area_m2": 139.81431298640405,
+      "visual_area_m2": 139.81431298640345,
+      "triangles": 18,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w967149110",
+      "type": "asphalt",
+      "source_area_m2": 143.43759234341854,
+      "visual_area_m2": 143.43759234341886,
+      "triangles": 10,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w159543916",
+      "type": "parking_generic",
+      "source_area_m2": 143.95192380668183,
+      "visual_area_m2": 138.46454312441807,
+      "triangles": 15,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144398971",
+      "type": "asphalt",
+      "source_area_m2": 149.08718386863416,
+      "visual_area_m2": 149.08718386863302,
+      "triangles": 12,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w974194462",
+      "type": "parking_generic",
+      "source_area_m2": 150.47621980162677,
+      "visual_area_m2": 149.33287866377663,
+      "triangles": 13,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w169836868",
+      "type": "parking_generic",
+      "source_area_m2": 150.47784311353558,
+      "visual_area_m2": 150.47784311353493,
+      "triangles": 14,
+      "sectors": [
+        1056
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "barrier": "fence",
+        "capacity": "10"
+      }
+    },
+    {
+      "id": "w169620594",
+      "type": "parking_generic",
+      "source_area_m2": 150.9561005652129,
+      "visual_area_m2": 150.95610056521235,
+      "triangles": 10,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w163389069",
+      "type": "parking_generic",
+      "source_area_m2": 151.9584839826166,
+      "visual_area_m2": 142.15383432971242,
+      "triangles": 37,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w155612586",
+      "type": "parking_generic",
+      "source_area_m2": 156.4340470030982,
+      "visual_area_m2": 107.37639316486779,
+      "triangles": 57,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w1040769723",
+      "type": "asphalt",
+      "source_area_m2": 156.50881244478845,
+      "visual_area_m2": 156.50881244478956,
+      "triangles": 10,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w140482996",
+      "type": "parking_generic",
+      "source_area_m2": 157.4438339004944,
+      "visual_area_m2": 62.39057969266457,
+      "triangles": 15,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "id": "w1037788047",
+      "type": "asphalt",
+      "source_area_m2": 159.04679341507375,
+      "visual_area_m2": 159.04679341507352,
+      "triangles": 10,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w686731302",
+      "type": "parking_generic",
+      "source_area_m2": 159.23653406540916,
+      "visual_area_m2": 157.81424029868685,
+      "triangles": 25,
+      "sectors": [
+        1056
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "barrier": "fence",
+        "capacity": "8"
+      }
+    },
+    {
+      "id": "w142084626",
+      "type": "parking_generic",
+      "source_area_m2": 159.60259902268513,
+      "visual_area_m2": 159.60259902268194,
+      "triangles": 12,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w136961875",
+      "type": "parking_generic",
+      "source_area_m2": 170.60893937655325,
+      "visual_area_m2": 97.16972415129077,
+      "triangles": 73,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1215138792",
+      "type": "asphalt",
+      "source_area_m2": 171.34122979205335,
+      "visual_area_m2": 114.5900721710737,
+      "triangles": 14,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w159473874",
+      "type": "parking_generic",
+      "source_area_m2": 187.4920014894495,
+      "visual_area_m2": 184.98659574385854,
+      "triangles": 16,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1030087699",
+      "type": "asphalt",
+      "source_area_m2": 189.19465830248544,
+      "visual_area_m2": 187.75660582506802,
+      "triangles": 15,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w142292157",
+      "type": "parking_generic",
+      "source_area_m2": 192.5156956334876,
+      "visual_area_m2": 158.607436237917,
+      "triangles": 23,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w1011047265",
+      "type": "asphalt",
+      "source_area_m2": 193.28989262406887,
+      "visual_area_m2": 168.29745100660114,
+      "triangles": 14,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1155733968",
+      "type": "parking_generic",
+      "source_area_m2": 193.2968182797985,
+      "visual_area_m2": 191.30717822931805,
+      "triangles": 12,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w1014044416",
+      "type": "parking_generic",
+      "source_area_m2": 194.177013077659,
+      "visual_area_m2": 194.17701307766097,
+      "triangles": 22,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w142267192",
+      "type": "parking_generic",
+      "source_area_m2": 194.51144562192286,
+      "visual_area_m2": 189.90604263325577,
+      "triangles": 17,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1421995243",
+      "type": "asphalt",
+      "source_area_m2": 195.64429758174558,
+      "visual_area_m2": 97.63530541989817,
+      "triangles": 40,
+      "sectors": [
+        936,
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "covered": "no",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1037788045",
+      "type": "asphalt",
+      "source_area_m2": 196.8878993705436,
+      "visual_area_m2": 191.04474341206736,
+      "triangles": 18,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w974194460",
+      "type": "parking_generic",
+      "source_area_m2": 199.9785540465983,
+      "visual_area_m2": 116.50518774309924,
+      "triangles": 16,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1321907581",
+      "type": "parking_generic",
+      "source_area_m2": 203.23501578238475,
+      "visual_area_m2": 203.23501578238802,
+      "triangles": 12,
+      "sectors": [
+        1056
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "barrier": "fence",
+        "capacity": "10"
+      }
+    },
+    {
+      "id": "w163219365",
+      "type": "parking_generic",
+      "source_area_m2": 205.85605384059858,
+      "visual_area_m2": 202.54831103065248,
+      "triangles": 17,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Томский политехнический университет"
+      }
+    },
+    {
+      "id": "w142292079",
+      "type": "parking_generic",
+      "source_area_m2": 206.09114865486183,
+      "visual_area_m2": 202.7229183823499,
+      "triangles": 91,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w816082284",
+      "type": "parking_generic",
+      "source_area_m2": 208.44159074945094,
+      "visual_area_m2": 207.96149823293692,
+      "triangles": 12,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w169620595",
+      "type": "parking_generic",
+      "source_area_m2": 210.10368980072892,
+      "visual_area_m2": 210.10368980073127,
+      "triangles": 12,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w142084627",
+      "type": "parking_generic",
+      "source_area_m2": 211.70624792041696,
+      "visual_area_m2": 159.5006404257605,
+      "triangles": 92,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w143001422",
+      "type": "parking_generic",
+      "source_area_m2": 214.23805951011076,
+      "visual_area_m2": 209.51719658347497,
+      "triangles": 21,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w125455381",
+      "type": "parking_generic",
+      "source_area_m2": 215.86333944423976,
+      "visual_area_m2": 215.71411857573008,
+      "triangles": 23,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w1420101035",
+      "type": "parking_generic",
+      "source_area_m2": 216.14565455571835,
+      "visual_area_m2": 187.0273126278613,
+      "triangles": 15,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "compacted"
+      }
+    },
+    {
+      "id": "w142084625",
+      "type": "parking_generic",
+      "source_area_m2": 228.92492915391458,
+      "visual_area_m2": 222.99419824833532,
+      "triangles": 30,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144884974",
+      "type": "parking_generic",
+      "source_area_m2": 231.7657241533531,
+      "visual_area_m2": 231.3535050031777,
+      "triangles": 12,
+      "sectors": [
+        974,
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144704632",
+      "type": "parking_generic",
+      "source_area_m2": 234.6812993888266,
+      "visual_area_m2": 167.79729129483877,
+      "triangles": 14,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w125623963",
+      "type": "parking_generic",
+      "source_area_m2": 236.841681475123,
+      "visual_area_m2": 236.84168147512003,
+      "triangles": 16,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "id": "w143009269",
+      "type": "parking_generic",
+      "source_area_m2": 239.8351703916728,
+      "visual_area_m2": 68.10697163056851,
+      "triangles": 21,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w155007785",
+      "type": "parking_generic",
+      "source_area_m2": 247.19281098218937,
+      "visual_area_m2": 222.65710203820245,
+      "triangles": 58,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w982168545",
+      "type": "asphalt",
+      "source_area_m2": 247.3805122604102,
+      "visual_area_m2": 246.5797403433129,
+      "triangles": 15,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w624175256",
+      "type": "asphalt",
+      "source_area_m2": 248.84531301540343,
+      "visual_area_m2": 248.84531301540719,
+      "triangles": 16,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1011047264",
+      "type": "asphalt",
+      "source_area_m2": 249.96730062863935,
+      "visual_area_m2": 240.99654360209604,
+      "triangles": 17,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1030087706",
+      "type": "asphalt",
+      "source_area_m2": 251.7244881177969,
+      "visual_area_m2": 111.91530216835372,
+      "triangles": 27,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w159513304",
+      "type": "parking_generic",
+      "source_area_m2": 251.98132668838656,
+      "visual_area_m2": 251.98132668838537,
+      "triangles": 18,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w144396219",
+      "type": "parking_generic",
+      "source_area_m2": 256.4805325105138,
+      "visual_area_m2": 249.47204004690184,
+      "triangles": 20,
+      "sectors": [
+        1015,
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w111321554",
+      "type": "parking_generic",
+      "source_area_m2": 280.85072601071874,
+      "visual_area_m2": 221.37393148515994,
+      "triangles": 49,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w143837936",
+      "type": "parking_generic",
+      "source_area_m2": 282.3567431183208,
+      "visual_area_m2": 184.82932556468128,
+      "triangles": 121,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w145672933",
+      "type": "asphalt",
+      "source_area_m2": 284.394146581446,
+      "visual_area_m2": 275.75606983227755,
+      "triangles": 18,
+      "sectors": [
+        1014,
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w971055852",
+      "type": "asphalt",
+      "source_area_m2": 284.6837395080708,
+      "visual_area_m2": 284.68373950807137,
+      "triangles": 16,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w125455014",
+      "type": "parking_generic",
+      "source_area_m2": 287.45517115951617,
+      "visual_area_m2": 254.91254307179645,
+      "triangles": 22,
+      "sectors": [
+        975,
+        1015
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w982382855",
+      "type": "asphalt",
+      "source_area_m2": 290.5849022646928,
+      "visual_area_m2": 284.7457718037685,
+      "triangles": 32,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w125623962",
+      "type": "parking_generic",
+      "source_area_m2": 295.8939054023421,
+      "visual_area_m2": 292.7469440171434,
+      "triangles": 38,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144396218",
+      "type": "asphalt",
+      "source_area_m2": 297.10087312038985,
+      "visual_area_m2": 284.0770800781437,
+      "triangles": 20,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w1194730626",
+      "type": "parking_generic",
+      "source_area_m2": 303.3345844734042,
+      "visual_area_m2": 258.1073508978252,
+      "triangles": 21,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w143837933",
+      "type": "parking_generic",
+      "source_area_m2": 305.6047736201222,
+      "visual_area_m2": 210.2291936635518,
+      "triangles": 98,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w624175258",
+      "type": "parking_generic",
+      "source_area_m2": 307.1616319068621,
+      "visual_area_m2": 307.16163190686166,
+      "triangles": 18,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1258633105",
+      "type": "parking_generic",
+      "source_area_m2": 309.0505368624082,
+      "visual_area_m2": 129.3898295227687,
+      "triangles": 84,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w543237950",
+      "type": "asphalt",
+      "source_area_m2": 341.6375505353736,
+      "visual_area_m2": 341.6375505353731,
+      "triangles": 34,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w942779928",
+      "type": "asphalt",
+      "source_area_m2": 357.1565500488318,
+      "visual_area_m2": 357.1565500488324,
+      "triangles": 26,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w143707528",
+      "type": "parking_generic",
+      "source_area_m2": 359.7726642803696,
+      "visual_area_m2": 330.9437404521626,
+      "triangles": 55,
+      "sectors": [
+        974,
+        1014
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w143837935",
+      "type": "parking_generic",
+      "source_area_m2": 363.70135129584276,
+      "visual_area_m2": 216.17433390237437,
+      "triangles": 102,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w159498821",
+      "type": "parking_generic",
+      "source_area_m2": 372.6199990518976,
+      "visual_area_m2": 129.61959586771727,
+      "triangles": 89,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w1040879958",
+      "type": "asphalt",
+      "source_area_m2": 373.09428535764937,
+      "visual_area_m2": 373.09428535765346,
+      "triangles": 38,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w310024402",
+      "type": "parking_generic",
+      "source_area_m2": 386.9275270607724,
+      "visual_area_m2": 337.73693523143487,
+      "triangles": 20,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w140812417",
+      "type": "parking_generic",
+      "source_area_m2": 394.7621522978398,
+      "visual_area_m2": 394.76215229784225,
+      "triangles": 22,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w490620526",
+      "type": "parking_generic",
+      "source_area_m2": 406.9280302551428,
+      "visual_area_m2": 265.77924414254574,
+      "triangles": 24,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w624175253",
+      "type": "parking_generic",
+      "source_area_m2": 421.68984917019236,
+      "visual_area_m2": 420.86493228815925,
+      "triangles": 36,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w543237949",
+      "type": "asphalt",
+      "source_area_m2": 422.0960132356248,
+      "visual_area_m2": 421.81812944117206,
+      "triangles": 25,
+      "sectors": [
+        976,
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "diagonal",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w111301518",
+      "type": "parking_generic",
+      "source_area_m2": 424.0610131989864,
+      "visual_area_m2": 406.40241796858646,
+      "triangles": 18,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w143837934",
+      "type": "parking_generic",
+      "source_area_m2": 441.9179161999443,
+      "visual_area_m2": 283.24259861787243,
+      "triangles": 127,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w159540168",
+      "type": "parking_generic",
+      "source_area_m2": 445.15001385978536,
+      "visual_area_m2": 436.0832658167197,
+      "triangles": 86,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1155762621",
+      "type": "paving",
+      "source_area_m2": 445.55106007925446,
+      "visual_area_m2": 232.46366156836717,
+      "triangles": 23,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "id": "w1030087701",
+      "type": "asphalt",
+      "source_area_m2": 446.05482153043613,
+      "visual_area_m2": 446.05482153043374,
+      "triangles": 32,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w125119291",
+      "type": "parking_generic",
+      "source_area_m2": 446.70566001758965,
+      "visual_area_m2": 296.28915130601786,
+      "triangles": 50,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w140482746",
+      "type": "parking_generic",
+      "source_area_m2": 464.6100396990493,
+      "visual_area_m2": 379.1333740505859,
+      "triangles": 84,
+      "sectors": [
+        976,
+        1016
+      ],
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w163220294",
+      "type": "parking_generic",
+      "source_area_m2": 474.6940410811088,
+      "visual_area_m2": 427.9687783331401,
+      "triangles": 114,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w144396525",
+      "type": "parking_generic",
+      "source_area_m2": 494.4518282800454,
+      "visual_area_m2": 464.5732615773457,
+      "triangles": 59,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w164428711",
+      "type": "parking_generic",
+      "source_area_m2": 496.78647962091304,
+      "visual_area_m2": 341.6389238228046,
+      "triangles": 46,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no"
+      }
+    },
+    {
+      "id": "w159498826",
+      "type": "parking_generic",
+      "source_area_m2": 502.7782815071911,
+      "visual_area_m2": 373.66093302477657,
+      "triangles": 86,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1201733760",
+      "type": "parking_generic",
+      "source_area_m2": 508.9606404494158,
+      "visual_area_m2": 426.5440238612759,
+      "triangles": 36,
+      "sectors": [
+        1015,
+        1016
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w125456342",
+      "type": "paving",
+      "source_area_m2": 519.2209029832205,
+      "visual_area_m2": 84.30378878860142,
+      "triangles": 13,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "id": "w143001427",
+      "type": "parking_generic",
+      "source_area_m2": 519.4844837500408,
+      "visual_area_m2": 458.2275773583388,
+      "triangles": 97,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w142291015",
+      "type": "parking_generic",
+      "source_area_m2": 539.6594614335571,
+      "visual_area_m2": 391.09780623019276,
+      "triangles": 95,
+      "sectors": [
+        1056
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w144121801",
+      "type": "parking_generic",
+      "source_area_m2": 552.2596012841701,
+      "visual_area_m2": 478.81823240282677,
+      "triangles": 122,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w125472267",
+      "type": "parking_generic",
+      "source_area_m2": 584.4266593456472,
+      "visual_area_m2": 386.2969965515307,
+      "triangles": 40,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w158403197",
+      "type": "parking_generic",
+      "source_area_m2": 629.0602014193086,
+      "visual_area_m2": 408.2544105689701,
+      "triangles": 146,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w158562671",
+      "type": "parking_generic",
+      "source_area_m2": 645.4608425679364,
+      "visual_area_m2": 457.276945747538,
+      "triangles": 101,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w125570810",
+      "type": "parking_generic",
+      "source_area_m2": 691.2729070299862,
+      "visual_area_m2": 387.3694122179087,
+      "triangles": 46,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w798118962",
+      "type": "parking_generic",
+      "source_area_m2": 795.2942495408961,
+      "visual_area_m2": 76.07430762186722,
+      "triangles": 12,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w142267350",
+      "type": "parking_generic",
+      "source_area_m2": 801.903098276988,
+      "visual_area_m2": 639.3691613905313,
+      "triangles": 111,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w142292188",
+      "type": "parking_generic",
+      "source_area_m2": 821.612725895598,
+      "visual_area_m2": 795.5040898198644,
+      "triangles": 64,
+      "sectors": [
+        974,
+        975
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w125455015",
+      "type": "parking_generic",
+      "source_area_m2": 847.9600601435608,
+      "visual_area_m2": 786.492867698707,
+      "triangles": 33,
+      "sectors": [
+        975,
+        1015
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w158562664",
+      "type": "parking_generic",
+      "source_area_m2": 877.8259643516456,
+      "visual_area_m2": 638.359211017241,
+      "triangles": 85,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w144396527",
+      "type": "parking_generic",
+      "source_area_m2": 880.2452300945866,
+      "visual_area_m2": 666.178225148494,
+      "triangles": 58,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "lane"
+      }
+    },
+    {
+      "id": "w159474866",
+      "type": "parking_generic",
+      "source_area_m2": 943.9699147589905,
+      "visual_area_m2": 115.96438547655343,
+      "triangles": 29,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w143001421",
+      "type": "parking_generic",
+      "source_area_m2": 953.5794352182232,
+      "visual_area_m2": 816.6723372105369,
+      "triangles": 135,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w111310682",
+      "type": "parking_generic",
+      "source_area_m2": 993.2703178244301,
+      "visual_area_m2": 764.261121144578,
+      "triangles": 73,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w125455012",
+      "type": "parking_generic",
+      "source_area_m2": 1003.5989523996719,
+      "visual_area_m2": 759.268104603476,
+      "triangles": 129,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w125454794",
+      "type": "parking_generic",
+      "source_area_m2": 1012.748335026946,
+      "visual_area_m2": 753.8836892225007,
+      "triangles": 151,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w125456914",
+      "type": "parking_generic",
+      "source_area_m2": 1016.0876860552075,
+      "visual_area_m2": 684.2765975420364,
+      "triangles": 140,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "street_side"
+      }
+    },
+    {
+      "id": "w140812596",
+      "type": "parking_generic",
+      "source_area_m2": 1027.6143870908409,
+      "visual_area_m2": 765.7056857390721,
+      "triangles": 132,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w624175255",
+      "type": "parking_generic",
+      "source_area_m2": 1048.977091029833,
+      "visual_area_m2": 842.5512899723292,
+      "triangles": 113,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w624246634",
+      "type": "parking_generic",
+      "source_area_m2": 1234.1296270046612,
+      "visual_area_m2": 1133.7906346167892,
+      "triangles": 116,
+      "sectors": [
+        1056
+      ],
+      "tags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w145121984",
+      "type": "parking_generic",
+      "source_area_m2": 1276.3644526880116,
+      "visual_area_m2": 939.6273042615908,
+      "triangles": 80,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w125121112",
+      "type": "parking_generic",
+      "source_area_m2": 1298.4898284559729,
+      "visual_area_m2": 863.3937014002049,
+      "triangles": 155,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w111563449",
+      "type": "parking_generic",
+      "source_area_m2": 1371.5853954472898,
+      "visual_area_m2": 912.1733136618473,
+      "triangles": 121,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w1030087700",
+      "type": "asphalt",
+      "source_area_m2": 1379.453354954545,
+      "visual_area_m2": 1379.453354954545,
+      "triangles": 52,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "orientation": "perpendicular",
+        "parking": "street_side",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w125121111",
+      "type": "parking_generic",
+      "source_area_m2": 1395.3532571599371,
+      "visual_area_m2": 1017.2469999198859,
+      "triangles": 78,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w156030843",
+      "type": "parking_generic",
+      "source_area_m2": 1705.3955337721768,
+      "visual_area_m2": 1358.5354358265706,
+      "triangles": 256,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      }
+    },
+    {
+      "id": "w490620525",
+      "type": "asphalt",
+      "source_area_m2": 1880.2945090802812,
+      "visual_area_m2": 893.8681932865273,
+      "triangles": 100,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "yes",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w125456331",
+      "type": "parking_generic",
+      "source_area_m2": 2228.459620257516,
+      "visual_area_m2": 72.3806881199513,
+      "triangles": 14,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w125472265",
+      "type": "parking_generic",
+      "source_area_m2": 2574.289819467635,
+      "visual_area_m2": 1963.5255982837411,
+      "triangles": 103,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w543237937",
+      "type": "asphalt",
+      "source_area_m2": 2654.257285800624,
+      "visual_area_m2": 1898.3280094616462,
+      "triangles": 83,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "capacity": "300",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w183246480",
+      "type": "asphalt",
+      "source_area_m2": 3940.1485188196984,
+      "visual_area_m2": 3102.8258028627583,
+      "triangles": 377,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": "w125452738",
+      "type": "parking_generic",
+      "source_area_m2": 6891.538202967325,
+      "visual_area_m2": 1324.5138542950663,
+      "triangles": 172,
+      "sectors": [
+        1056
+      ],
+      "tags": {
+        "access": "permissive",
+        "amenity": "parking",
+        "opening_hours": "08:00-22:00",
+        "parking": "surface"
+      }
+    },
+    {
+      "id": "w1040769724",
+      "type": "grass",
+      "source_area_m2": 14.207734033087197,
+      "visual_area_m2": 14.207734033087199,
+      "triangles": 2,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1014044414",
+      "type": "grass",
+      "source_area_m2": 19.361475016758185,
+      "visual_area_m2": 19.3614750167582,
+      "triangles": 10,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143819444",
+      "type": "grass",
+      "source_area_m2": 25.8556004570393,
+      "visual_area_m2": 22.75546978475262,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769709",
+      "type": "grass",
+      "source_area_m2": 29.715103684388833,
+      "visual_area_m2": 15.273157715322379,
+      "triangles": 5,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143819443",
+      "type": "grass",
+      "source_area_m2": 29.74350098454974,
+      "visual_area_m2": 25.748973147751876,
+      "triangles": 8,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143836421",
+      "type": "grass",
+      "source_area_m2": 31.888494146253883,
+      "visual_area_m2": 31.88849414625191,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769710",
+      "type": "grass",
+      "source_area_m2": 35.750276205304985,
+      "visual_area_m2": 18.949290332228095,
+      "triangles": 11,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1194768664",
+      "type": "grass",
+      "source_area_m2": 37.92198494768372,
+      "visual_area_m2": 37.92198494768326,
+      "triangles": 5,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass",
+        "note": "Геометрия создана с помощью снимков аэросъемки"
+      }
+    },
+    {
+      "id": "r16159677",
+      "type": "grass",
+      "source_area_m2": 38.47142627747486,
+      "visual_area_m2": 31.761108378228606,
+      "triangles": 29,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "id": "w143836417",
+      "type": "grass",
+      "source_area_m2": 39.09794925490638,
+      "visual_area_m2": 37.676590777361305,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w163389062",
+      "type": "grass",
+      "source_area_m2": 44.88112178324026,
+      "visual_area_m2": 44.881121783240346,
+      "triangles": 6,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143836415",
+      "type": "grass",
+      "source_area_m2": 45.8780860451658,
+      "visual_area_m2": 45.87808604516562,
+      "triangles": 8,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w144053218",
+      "type": "grass",
+      "source_area_m2": 46.011942528486216,
+      "visual_area_m2": 45.1250734344179,
+      "triangles": 7,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713439",
+      "type": "grass",
+      "source_area_m2": 51.55151739257279,
+      "visual_area_m2": 50.58775467272871,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1017366508",
+      "type": "grass",
+      "source_area_m2": 52.428461984179634,
+      "visual_area_m2": 52.42846198418054,
+      "triangles": 15,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713433",
+      "type": "grass",
+      "source_area_m2": 54.04159126166666,
+      "visual_area_m2": 49.03113310227696,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w987777618",
+      "type": "grass",
+      "source_area_m2": 64.73914146382079,
+      "visual_area_m2": 60.77096568894687,
+      "triangles": 7,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713438",
+      "type": "grass",
+      "source_area_m2": 65.41231525720036,
+      "visual_area_m2": 63.50317261501432,
+      "triangles": 7,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1009941795",
+      "type": "grass",
+      "source_area_m2": 72.76624150709415,
+      "visual_area_m2": 72.76624150709594,
+      "triangles": 4,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1014044412",
+      "type": "grass",
+      "source_area_m2": 74.93966658002316,
+      "visual_area_m2": 74.93966658002446,
+      "triangles": 10,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1011047267",
+      "type": "grass",
+      "source_area_m2": 83.4794360713393,
+      "visual_area_m2": 83.47943607133585,
+      "triangles": 16,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143833497",
+      "type": "grass",
+      "source_area_m2": 84.02860814515994,
+      "visual_area_m2": 48.06535907454575,
+      "triangles": 8,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713435",
+      "type": "grass",
+      "source_area_m2": 84.80329231688147,
+      "visual_area_m2": 77.21819780510334,
+      "triangles": 8,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143833502",
+      "type": "grass",
+      "source_area_m2": 91.34710919723813,
+      "visual_area_m2": 90.14002612421146,
+      "triangles": 13,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713434",
+      "type": "grass",
+      "source_area_m2": 94.19681613993573,
+      "visual_area_m2": 92.38236021233864,
+      "triangles": 6,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713436",
+      "type": "grass",
+      "source_area_m2": 101.78800789467392,
+      "visual_area_m2": 97.00220303060071,
+      "triangles": 28,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1030113848",
+      "type": "grass",
+      "source_area_m2": 106.24115830551462,
+      "visual_area_m2": 106.24115830551352,
+      "triangles": 18,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w822449203",
+      "type": "grass",
+      "source_area_m2": 111.71017446968243,
+      "visual_area_m2": 111.71017446968126,
+      "triangles": 8,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143833498",
+      "type": "grass",
+      "source_area_m2": 114.95359997743533,
+      "visual_area_m2": 113.42648015832461,
+      "triangles": 12,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143833499",
+      "type": "grass",
+      "source_area_m2": 120.15743234457018,
+      "visual_area_m2": 118.5868286389829,
+      "triangles": 12,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1017366507",
+      "type": "grass",
+      "source_area_m2": 123.35218715105172,
+      "visual_area_m2": 123.35218715105154,
+      "triangles": 15,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713437",
+      "type": "grass",
+      "source_area_m2": 126.11392873038386,
+      "visual_area_m2": 111.18030034999195,
+      "triangles": 11,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769712",
+      "type": "grass",
+      "source_area_m2": 129.68787958905415,
+      "visual_area_m2": 121.7858746100258,
+      "triangles": 17,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w143713440",
+      "type": "grass",
+      "source_area_m2": 132.92480934384264,
+      "visual_area_m2": 130.1077514702759,
+      "triangles": 14,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1509402110",
+      "type": "grass",
+      "source_area_m2": 138.807895400216,
+      "visual_area_m2": 138.8078954002174,
+      "triangles": 10,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1509402109",
+      "type": "grass",
+      "source_area_m2": 138.8346397198477,
+      "visual_area_m2": 138.834639719848,
+      "triangles": 10,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769718",
+      "type": "grass",
+      "source_area_m2": 142.02990016424275,
+      "visual_area_m2": 142.02990016424226,
+      "triangles": 21,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w967150512",
+      "type": "grass",
+      "source_area_m2": 146.20503570121647,
+      "visual_area_m2": 113.43796360503067,
+      "triangles": 15,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769711",
+      "type": "grass",
+      "source_area_m2": 163.06921860048254,
+      "visual_area_m2": 163.0692186004835,
+      "triangles": 16,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769714",
+      "type": "grass",
+      "source_area_m2": 165.6556793926418,
+      "visual_area_m2": 165.65567939264236,
+      "triangles": 10,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1011047260",
+      "type": "grass",
+      "source_area_m2": 183.04506721903616,
+      "visual_area_m2": 179.6544830435682,
+      "triangles": 15,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w967150513",
+      "type": "grass",
+      "source_area_m2": 186.59285678013026,
+      "visual_area_m2": 147.454748646852,
+      "triangles": 15,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w144052942",
+      "type": "grass",
+      "source_area_m2": 193.3392867500982,
+      "visual_area_m2": 193.33928675009972,
+      "triangles": 18,
+      "sectors": [
+        974
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1009941794",
+      "type": "grass",
+      "source_area_m2": 200.1807530048119,
+      "visual_area_m2": 200.18075300480913,
+      "triangles": 15,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1182399068",
+      "type": "grass",
+      "source_area_m2": 223.78336932773337,
+      "visual_area_m2": 134.47395885114315,
+      "triangles": 13,
+      "sectors": [
+        936
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w352062660",
+      "type": "grass",
+      "source_area_m2": 225.55513728500648,
+      "visual_area_m2": 215.85261595695385,
+      "triangles": 57,
+      "sectors": [
+        974,
+        1014
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1287437533",
+      "type": "grass",
+      "source_area_m2": 228.3177045546526,
+      "visual_area_m2": 225.0140266558542,
+      "triangles": 8,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "fenced": "yes",
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769729",
+      "type": "grass",
+      "source_area_m2": 235.5492895579988,
+      "visual_area_m2": 235.54928955799807,
+      "triangles": 19,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w797930829",
+      "type": "grass",
+      "source_area_m2": 276.2646315271751,
+      "visual_area_m2": 275.97470112219287,
+      "triangles": 18,
+      "sectors": [
+        936,
+        976
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769713",
+      "type": "grass",
+      "source_area_m2": 295.2644982995373,
+      "visual_area_m2": 295.26449829953816,
+      "triangles": 20,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769738",
+      "type": "grass",
+      "source_area_m2": 356.30094154138965,
+      "visual_area_m2": 342.9391800619896,
+      "triangles": 13,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1011047259",
+      "type": "grass",
+      "source_area_m2": 361.6234048466021,
+      "visual_area_m2": 346.87076763444213,
+      "triangles": 21,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1215138790",
+      "type": "grass",
+      "source_area_m2": 377.39515778322436,
+      "visual_area_m2": 268.38093587559706,
+      "triangles": 26,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1287437531",
+      "type": "grass",
+      "source_area_m2": 393.1272196927397,
+      "visual_area_m2": 370.6932736619692,
+      "triangles": 32,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "fenced": "yes",
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1012833785",
+      "type": "grass",
+      "source_area_m2": 399.7395251271543,
+      "visual_area_m2": 394.24425435026836,
+      "triangles": 62,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1011047266",
+      "type": "grass",
+      "source_area_m2": 401.52477395847677,
+      "visual_area_m2": 394.6086742777369,
+      "triangles": 25,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1011047258",
+      "type": "grass",
+      "source_area_m2": 411.2099535745983,
+      "visual_area_m2": 388.4972737706423,
+      "triangles": 21,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1011047257",
+      "type": "grass",
+      "source_area_m2": 424.379205758702,
+      "visual_area_m2": 383.7270165823526,
+      "triangles": 20,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1030113849",
+      "type": "grass",
+      "source_area_m2": 473.79896375590954,
+      "visual_area_m2": 469.09227480365934,
+      "triangles": 19,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1029553880",
+      "type": "grass",
+      "source_area_m2": 578.5540362346106,
+      "visual_area_m2": 497.28244108518385,
+      "triangles": 357,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1037788062",
+      "type": "grass",
+      "source_area_m2": 749.179879177192,
+      "visual_area_m2": 732.9719471740805,
+      "triangles": 47,
+      "sectors": [
+        1016
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1040769725",
+      "type": "grass",
+      "source_area_m2": 1129.7979890105914,
+      "visual_area_m2": 1101.0053022402174,
+      "triangles": 51,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "r16159676",
+      "type": "grass",
+      "source_area_m2": 1153.1702427639373,
+      "visual_area_m2": 1149.4000478401415,
+      "triangles": 121,
+      "sectors": [
+        1015
+      ],
+      "tags": {
+        "landuse": "grass",
+        "note": "Геометрия создана с помощью снимков аэросъемки",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "id": "w1040769730",
+      "type": "grass",
+      "source_area_m2": 1155.6185598495726,
+      "visual_area_m2": 1095.3163236738365,
+      "triangles": 163,
+      "sectors": [
+        975
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1012833779",
+      "type": "grass",
+      "source_area_m2": 2121.5803998162532,
+      "visual_area_m2": 1556.9487432397993,
+      "triangles": 318,
+      "sectors": [
+        976
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w987777635",
+      "type": "grass",
+      "source_area_m2": 2261.056449053463,
+      "visual_area_m2": 1922.0533314679303,
+      "triangles": 121,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1031119410",
+      "type": "grass",
+      "source_area_m2": 2404.5159921671698,
+      "visual_area_m2": 1937.2874917086092,
+      "triangles": 235,
+      "sectors": [
+        1056
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1030087693",
+      "type": "grass",
+      "source_area_m2": 5773.686329309536,
+      "visual_area_m2": 5398.386798761565,
+      "triangles": 10833,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "id": "w1030087692",
+      "type": "grass",
+      "source_area_m2": 7361.700288841916,
+      "visual_area_m2": 7109.195969695975,
+      "triangles": 12038,
+      "sectors": [
+        1014
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "w1020304338",
+      "type": "parking_generic",
+      "sector": 976,
+      "xz": [
+        -1503.802311368561,
+        1779.8096646529239
+      ],
+      "render_y": 73.88168939690296,
+      "physical_y": 73.85668905250841
+    },
+    {
+      "id": "w143833507",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2856.761747605326,
+        1800.0584063260046
+      ],
+      "render_y": 29.956413869533662,
+      "physical_y": 29.931413869533653
+    },
+    {
+      "id": "w178561563",
+      "type": "parking_generic",
+      "sector": 936,
+      "xz": [
+        -1567.9999951163888,
+        1215.634169058873
+      ],
+      "render_y": 70.34961092798592,
+      "physical_y": 70.32461076582752
+    },
+    {
+      "id": "w145660609",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2682.5973214417572,
+        1843.9999145749964
+      ],
+      "render_y": 49.91681700135479,
+      "physical_y": 49.89181700135477
+    },
+    {
+      "id": "w142084634",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2537.1899691489143,
+        1427.903743431211
+      ],
+      "render_y": 56.61790039861916,
+      "physical_y": 56.59290039861915
+    },
+    {
+      "id": "w140812711",
+      "type": "asphalt",
+      "sector": 975,
+      "xz": [
+        -2322.088859468591,
+        1497.5998805895244
+      ],
+      "render_y": 58.97889015160691,
+      "physical_y": 58.95388847321373
+    },
+    {
+      "id": "w147443623",
+      "type": "parking_generic",
+      "sector": 975,
+      "xz": [
+        -2210.5676735402767,
+        1772.4300423170646
+      ],
+      "render_y": 65.36017505545627,
+      "physical_y": 65.33517133420526
+    },
+    {
+      "id": "w1029553883",
+      "type": "asphalt",
+      "sector": 976,
+      "xz": [
+        -1655.2790747918186,
+        1379.1874032207936
+      ],
+      "render_y": 71.83360327011708,
+      "physical_y": 71.80860313290873
+    },
+    {
+      "id": "w142267193",
+      "type": "parking_generic",
+      "sector": 975,
+      "xz": [
+        -2368.8030557024135,
+        1594.6984847267101
+      ],
+      "render_y": 59.847541684532096,
+      "physical_y": 59.822541015910794
+    },
+    {
+      "id": "w159513303",
+      "type": "parking_generic",
+      "sector": 975,
+      "xz": [
+        -2057.189443075277,
+        1548.5622934691075
+      ],
+      "render_y": 67.66495097761123,
+      "physical_y": 67.63994977056235
+    },
+    {
+      "id": "w144057240",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2706.177743212178,
+        1434.459457876099
+      ],
+      "render_y": 49.60015652590346,
+      "physical_y": 49.57515652590346
+    },
+    {
+      "id": "w1215138791",
+      "type": "asphalt",
+      "sector": 1016,
+      "xz": [
+        -1593.1770198665347,
+        1904.3936556089093
+      ],
+      "render_y": 75.59813191803771,
+      "physical_y": 75.57313159049649
+    },
+    {
+      "id": "w158194320",
+      "type": "parking_generic",
+      "sector": 1014,
+      "xz": [
+        -2784.18201620073,
+        1939.3861126966603
+      ],
+      "render_y": 51.60342864892622,
+      "physical_y": 51.5784286489262
+    },
+    {
+      "id": "w1155731640",
+      "type": "asphalt",
+      "sector": 976,
+      "xz": [
+        -1678.842778537546,
+        1366.3056210736859
+      ],
+      "render_y": 71.17923440370568,
+      "physical_y": 71.15423442139182
+    },
+    {
+      "id": "w1028483678",
+      "type": "asphalt",
+      "sector": 1014,
+      "xz": [
+        -2415.7435363386794,
+        2235.1540161113494
+      ],
+      "render_y": 70.91412540499591,
+      "physical_y": 70.88912540499597
+    },
+    {
+      "id": "w1028483678",
+      "type": "asphalt",
+      "sector": 1015,
+      "xz": [
+        -2411.0993422547144,
+        2235.7516518004936
+      ],
+      "render_y": 71.055352691554,
+      "physical_y": 71.03034885670886
+    },
+    {
+      "id": "w1028483677",
+      "type": "asphalt",
+      "sector": 1014,
+      "xz": [
+        -2446.0493566610844,
+        2243.2428416769676
+      ],
+      "render_y": 72.04402739705746,
+      "physical_y": 72.0190273970575
+    },
+    {
+      "id": "w219555966",
+      "type": "parking_generic",
+      "sector": 976,
+      "xz": [
+        -1642.9548537670687,
+        1617.0264284578755
+      ],
+      "render_y": 73.86548375990972,
+      "physical_y": 73.84048372737043
+    },
+    {
+      "id": "w142267326",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2762.2571582696833,
+        1850.3966091876166
+      ],
+      "render_y": 42.85037335633353,
+      "physical_y": 42.82537335633347
+    },
+    {
+      "id": "w142267326",
+      "type": "parking_generic",
+      "sector": 1014,
+      "xz": [
+        -2758.5973854130048,
+        1854.2368840784927
+      ],
+      "render_y": 43.75355945880648,
+      "physical_y": 43.728559458806494
+    },
+    {
+      "id": "w1012833789",
+      "type": "parking_generic",
+      "sector": 976,
+      "xz": [
+        -1824.3593067750326,
+        1779.1595541667957
+      ],
+      "render_y": 72.83512774207965,
+      "physical_y": 72.81012781505761
+    },
+    {
+      "id": "w159518151",
+      "type": "parking_generic",
+      "sector": 975,
+      "xz": [
+        -1935.9725159820282,
+        1711.889819611811
+      ],
+      "render_y": 70.64104573439305,
+      "physical_y": 70.61604559543758
+    },
+    {
+      "id": "w159543922",
+      "type": "parking_generic",
+      "sector": 976,
+      "xz": [
+        -1857.2834592173333,
+        1567.308480939032
+      ],
+      "render_y": 69.3941306409592,
+      "physical_y": 69.36913039586888
+    },
+    {
+      "id": "w138170493",
+      "type": "parking_generic",
+      "sector": 936,
+      "xz": [
+        -1901.574263281077,
+        994.462002416982
+      ],
+      "render_y": 60.983528109761586,
+      "physical_y": 60.95852795517903
+    },
+    {
+      "id": "w153168983",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2555.050065705018,
+        1851.6313285859749
+      ],
+      "render_y": 57.11233857270134,
+      "physical_y": 57.08733857270136
+    },
+    {
+      "id": "w153168983",
+      "type": "parking_generic",
+      "sector": 1014,
+      "xz": [
+        -2555.067084184787,
+        1853.9176655806198
+      ],
+      "render_y": 57.304861604088295,
+      "physical_y": 57.279861604088275
+    },
+    {
+      "id": "w1155732346",
+      "type": "asphalt",
+      "sector": 975,
+      "xz": [
+        -2118.1709058587194,
+        1357.6199018525042
+      ],
+      "render_y": 65.21579097520046,
+      "physical_y": 65.1907890493827
+    },
+    {
+      "id": "w1012833788",
+      "type": "parking_generic",
+      "sector": 976,
+      "xz": [
+        -1878.6221598549744,
+        1779.5860507053294
+      ],
+      "render_y": 71.61824955132677,
+      "physical_y": 71.5932495956511
+    },
+    {
+      "id": "w125455380",
+      "type": "parking_generic",
+      "sector": 975,
+      "xz": [
+        -2371.8526837247136,
+        1776.1319580937454
+      ],
+      "render_y": 62.16561328669405,
+      "physical_y": 62.14061532622863
+    },
+    {
+      "id": "w165219498",
+      "type": "parking_generic",
+      "sector": 1016,
+      "xz": [
+        -1437.010905624834,
+        2145.1983806050825
+      ],
+      "render_y": 77.46195308873342,
+      "physical_y": 77.43695309340833
+    },
+    {
+      "id": "w967149111",
+      "type": "asphalt",
+      "sector": 1015,
+      "xz": [
+        -2142.3709734788267,
+        1937.4337338637743
+      ],
+      "render_y": 66.84624166701515,
+      "physical_y": 66.82123821989067
+    },
+    {
+      "id": "w1037788061",
+      "type": "asphalt",
+      "sector": 1016,
+      "xz": [
+        -1655.2357397236556,
+        2030.5836901755767
+      ],
+      "render_y": 76.96960289773374,
+      "physical_y": 76.94460284949496
+    },
+    {
+      "id": "w1030087684",
+      "type": "asphalt",
+      "sector": 1015,
+      "xz": [
+        -2148.6064431463233,
+        2162.723865388013
+      ],
+      "render_y": 71.08796509767224,
+      "physical_y": 71.06295850094222
+    },
+    {
+      "id": "w142084624",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2635.3436199039684,
+        1482.7252284289443
+      ],
+      "render_y": 53.75554791351703,
+      "physical_y": 53.73054791351703
+    },
+    {
+      "id": "w144884975",
+      "type": "parking_generic",
+      "sector": 975,
+      "xz": [
+        -2380.222611491226,
+        1619.2193844457263
+      ],
+      "render_y": 60.3328177882831,
+      "physical_y": 60.30781709289077
+    },
+    {
+      "id": "w143833504",
+      "type": "parking_generic",
+      "sector": 974,
+      "xz": [
+        -2879.3757209738396,
+        1800.4759660213228
+      ],
+      "render_y": 28.311855889896265,
+      "physical_y": 28.286855889896234
+    }
+  ],
+  "policy": "Visual-only mapped surfaces and markers; parking unknown surface is generic, details are nominal prototypes; no colliders, no invented lamps, steps, trees or parking spaces."
+}

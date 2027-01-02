@@ -1,0 +1,110 @@
+{
+  "at_grass_fixture": "grass",
+  "atlas_near_spawn": {
+    "grass": [
+      -120,
+      -110
+    ],
+    "gravel": [
+      74,
+      -56
+    ],
+    "hard": [
+      -120,
+      -120
+    ],
+    "soil": [
+      -94,
+      -110
+    ]
+  },
+  "capture_frames": 253440,
+  "capture_peak": 0.179921105504036,
+  "checks": {
+    "37_streams": true,
+    "actual_canopy_anchors": true,
+    "actual_mapped_water": true,
+    "bank_cache_cap": true,
+    "bounded_crossfade": true,
+    "disable_particles": true,
+    "distance_cutoff": true,
+    "existing_vehicle_boarding": true,
+    "expected_flag": true,
+    "limited_voices": true,
+    "live_mute": true,
+    "main_menu_entry": true,
+    "map_tomsk": true,
+    "mapped_surface_kinds": true,
+    "mix_below_ceiling": true,
+    "no_repeating_neighbor_variants": true,
+    "particle_pool": true,
+    "paused": true,
+    "physical_grass_lookup": true,
+    "resume": true,
+    "return_cleanup": true,
+    "save_keys": true,
+    "sound_controls": true,
+    "spam_same_tick": true,
+    "storm_pause_silent": true,
+    "storm_resumption": true,
+    "sustained_pause_quiet": false,
+    "takeoff_landing": true,
+    "ui_actual": true,
+    "vehicle_routed": true,
+    "walk_actual": true,
+    "wet_weather": true,
+    "world": true
+  },
+  "distance_m": 1.31936705112457,
+  "events": {
+    "confirm": 1,
+    "focus": 2,
+    "jump": 1,
+    "land": 2,
+    "step": 4,
+    "thud": 1
+  },
+  "failures": 1,
+  "fx_bursts": 1,
+  "observer_us": {
+    "max": 98.0,
+    "p50": 5.0,
+    "p95": 8.0,
+    "p99": 60.0
+  },
+  "phases": {
+    "engine_rain_active": 0.179921105504036,
+    "near": 0.120325602591038,
+    "out_of_range": 0.000154715919052251,
+    "pause_held": 0.0674173906445503,
+    "pause_tail": 0.0771293118596077,
+    "quiet": 0.0487960427999496,
+    "resumed": 0.0783262848854065,
+    "silence_before_near": 0.0,
+    "storm_pause_decay": 0.133559495210648,
+    "storm_pause_held": 0.0,
+    "storm_resumed": 0.169451624155045,
+    "tail": 0.0244877189397812
+  },
+  "rain_playback_observed": true,
+  "sample_rate": 44100.0,
+  "seat_preconditions": {
+    "can_board": true,
+    "door": "(-5.797065, 67.7746, -9.590557)",
+    "door_clear": true,
+    "foot": "(-5.797065, 67.75736, -9.590557)",
+    "grounded": true,
+    "modal": false,
+    "near": true
+  },
+  "seat_transitions": [
+    "enter",
+    "drive"
+  ],
+  "storm_seat_state": "drive",
+  "vehicle_playing_voices": 1,
+  "voices_peak": 4,
+  "walk_surfaces": [
+    "hard"
+  ]
+}

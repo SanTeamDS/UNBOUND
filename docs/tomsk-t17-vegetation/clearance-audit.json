@@ -1,0 +1,33 @@
+{
+  "stats": {
+    "tree": {
+      "active_existing_plants": 164169,
+      "source_centers_intersect_footprints": 0,
+      "old_max_envelope_possible_building_near": 2122,
+      "new_max_envelope_possible_building_near": 1407,
+      "new_envelope_expansions": 0
+    },
+    "pine": {
+      "active_existing_plants": 47338,
+      "source_centers_intersect_footprints": 0,
+      "old_max_envelope_possible_building_near": 242,
+      "new_max_envelope_possible_building_near": 202,
+      "new_envelope_expansions": 0
+    },
+    "shrub": {
+      "active_existing_plants": 76360,
+      "source_centers_intersect_footprints": 0,
+      "old_max_envelope_possible_building_near": 45,
+      "new_max_envelope_possible_building_near": 28,
+      "new_envelope_expansions": 0
+    },
+    "verge_grass": {
+      "active_existing_plants": 45097,
+      "source_centers_intersect_footprints": 0,
+      "old_max_envelope_possible_building_near": 0,
+      "new_max_envelope_possible_building_near": 0,
+      "new_envelope_expansions": 0
+    }
+  },
+  "method": "nearest mapped footprint; coarse horizontal canopy envelopes, not actual branch mesh intersections or road crown clearance; source exceptions unchanged. Existing footprint holes and overlaps tested in 2D only."
+}

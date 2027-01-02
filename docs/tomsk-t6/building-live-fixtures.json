@@ -1,0 +1,859 @@
+{
+  "scope": "Isolated Jolt prototypes. Old and proposed target prisms derived from exact accepted T4 DB and T6 proposal source rings; local terrain is actual T2/T3/T5 emitted support triangles. Does not include surrounding building colliders or gameplay controller, no runtime-route certification. Real integrated World gate required. Layer1 building, layer32 terrain; exact clockwise Godot top winding.",
+  "source_hashes": {
+    "integrated_T4_db": "8bdd042dca86000ac7a1f7120b3129354ceb81cda3593a150476481704ea8718",
+    "T4_raw_OSM": "e2a2e5a5051cb11bc27f0e7c5cbe4503627f858a4789b5c7feb15b836845f10d",
+    "T5_source_edges": "0d31f553a60e6aa07626d837f74ce836fcdfe2a4c05c4f9ca14de388ab401f60",
+    "T5_source_tags": "cde5631561ec0402e839f7129e4431cc5e6d3b73d30e1b2cea8f24ea77784526",
+    "terrain": {
+      "TomskElevationSmooth.tres": "0dfe50c2cccf9307810e7098654f49359b43c2649c18dda178f270a3de5eac6f",
+      "TomskBoundarySmooth.tres": "996587daf7f93ff36bb438e0fbf37267107d73ef7378fb8a6b25410e24b2294b",
+      "TomskIsland.tres": "02ae6dbb68eae75ce80862267c67944e6bb55856eb68bd6a356de1746200bf26",
+      "TomskBridgeData.tres": "a1e1bbc442d290f8297d043c1276d2cfdb7a9de816abdf4b6e9793100d08e769"
+    }
+  },
+  "cases": [
+    {
+      "osm_id": "w166604072",
+      "edge_id": 35189,
+      "action": "open_roof_surface_only",
+      "fixture_origin_xz": [
+        3040.5310197695508,
+        -1227.0532882175685
+      ],
+      "rays": [
+        {
+          "name": "ground_axis_false_wall_removed",
+          "from_world_xyz": [
+            3044.086221184227,
+            64.30548008758775,
+            -1229.298480067154
+          ],
+          "to_world_xyz": [
+            3037.3422479073747,
+            63.98543505795999,
+            -1224.357261835672
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": null,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            3.5552014146760484,
+            64.30548008758775,
+            -2.2451918495855807
+          ],
+          "to_local_xyz": [
+            -3.188771862176054,
+            63.98543505795999,
+            2.696026381896445
+          ]
+        },
+        {
+          "name": "unchanged_dry_terrain_support",
+          "from_world_xyz": [
+            3040.508106281301,
+            63.97330245290606,
+            -1227.1015287012926
+          ],
+          "to_world_xyz": [
+            3040.508106281301,
+            62.77330245290606,
+            -1227.1015287012926
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 63.37330245290606,
+          "new_expected_y": 63.37330245290606,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            -0.02291348824974193,
+            63.97330245290606,
+            -0.04824048372415746
+          ],
+          "to_local_xyz": [
+            -0.02291348824974193,
+            62.77330245290606,
+            -0.04824048372415746
+          ]
+        },
+        {
+          "name": "structural_top_collision_retained",
+          "from_world_xyz": [
+            3040.370718481551,
+            68.5,
+            -1227.230465
+          ],
+          "to_world_xyz": [
+            3040.370718481551,
+            67.25,
+            -1227.230465
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 67.5,
+          "new_expected_y": 67.5,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            -0.1603012879995731,
+            68.5,
+            -0.17717678243161572
+          ],
+          "to_local_xyz": [
+            -0.1603012879995731,
+            67.25,
+            -0.17717678243161572
+          ]
+        }
+      ]
+    },
+    {
+      "osm_id": "w125748438",
+      "edge_id": 13485,
+      "action": "open_roof_surface_only",
+      "fixture_origin_xz": [
+        -2364.5149281745958,
+        1756.8481178774912
+      ],
+      "rays": [
+        {
+          "name": "ground_axis_false_wall_removed",
+          "from_world_xyz": [
+            -2364.776200301775,
+            62.726093791164764,
+            1759.386369470605
+          ],
+          "to_world_xyz": [
+            -2364.7974941184634,
+            62.72920080225386,
+            1754.3135141618689
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": null,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            -0.26127212717938164,
+            62.726093791164764,
+            2.5382515931137277
+          ],
+          "to_local_xyz": [
+            -0.28256594386766665,
+            62.72920080225386,
+            -2.5346037156223247
+          ]
+        },
+        {
+          "name": "unchanged_dry_terrain_support",
+          "from_world_xyz": [
+            -2364.786847210119,
+            62.5273863500121,
+            1756.8499418162369
+          ],
+          "to_world_xyz": [
+            -2364.786847210119,
+            61.3273863500121,
+            1756.8499418162369
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 61.9273863500121,
+          "new_expected_y": 61.9273863500121,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            -0.27191903552329677,
+            62.5273863500121,
+            0.0018239387457015255
+          ],
+          "to_local_xyz": [
+            -0.27191903552329677,
+            61.3273863500121,
+            0.0018239387457015255
+          ]
+        },
+        {
+          "name": "structural_top_collision_retained",
+          "from_world_xyz": [
+            -2363.9710901035487,
+            65.954,
+            1756.84447
+          ],
+          "to_world_xyz": [
+            -2363.9710901035487,
+            64.704,
+            1756.84447
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 64.954,
+          "new_expected_y": 64.954,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            0.5438380710470483,
+            65.954,
+            -0.0036478774911756773
+          ],
+          "to_local_xyz": [
+            0.5438380710470483,
+            64.704,
+            -0.0036478774911756773
+          ]
+        }
+      ]
+    },
+    {
+      "osm_id": "w209431535",
+      "edge_id": 24489,
+      "action": "open_roof_surface_only",
+      "fixture_origin_xz": [
+        1753.5763383380083,
+        22.394380473115074
+      ],
+      "rays": [
+        {
+          "name": "ground_axis_false_wall_removed",
+          "from_world_xyz": [
+            1753.5256645184704,
+            79.76059043428802,
+            30.622280811148933
+          ],
+          "to_world_xyz": [
+            1750.3296282990473,
+            79.76832299703428,
+            20.86461424218156
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": null,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            -0.05067381953790573,
+            79.76059043428802,
+            8.227900338033859
+          ],
+          "to_local_xyz": [
+            -3.246710038961055,
+            79.76832299703428,
+            -1.5297662309335145
+          ]
+        },
+        {
+          "name": "unchanged_dry_terrain_support",
+          "from_world_xyz": [
+            1753.509798331864,
+            79.55198166374942,
+            25.16910389267998
+          ],
+          "to_world_xyz": [
+            1753.509798331864,
+            78.35198166374943,
+            25.16910389267998
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 78.95198166374942,
+          "new_expected_y": 78.95198166374942,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            -0.06654000614435063,
+            79.55198166374942,
+            2.774723419564907
+          ],
+          "to_local_xyz": [
+            -0.06654000614435063,
+            78.35198166374943,
+            2.774723419564907
+          ]
+        },
+        {
+          "name": "structural_top_collision_retained",
+          "from_world_xyz": [
+            1755.2915702734026,
+            82.786,
+            16.27059
+          ],
+          "to_world_xyz": [
+            1755.2915702734026,
+            81.536,
+            16.27059
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 81.786,
+          "new_expected_y": 81.786,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            1.7152319353942858,
+            82.786,
+            -6.123790473115076
+          ],
+          "to_local_xyz": [
+            1.7152319353942858,
+            81.536,
+            -6.123790473115076
+          ]
+        }
+      ]
+    },
+    {
+      "osm_id": "w799104173",
+      "edge_id": 17176,
+      "action": "open_roof_surface_only",
+      "fixture_origin_xz": [
+        -1027.7614055265817,
+        1737.3254863642414
+      ],
+      "rays": [
+        {
+          "name": "ground_axis_false_wall_removed",
+          "from_world_xyz": [
+            -1023.0099009407642,
+            76.60206802894855,
+            1745.361650471301
+          ],
+          "to_world_xyz": [
+            -1030.6369,
+            76.58270481139307,
+            1734.108
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": null,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            4.751504585817543,
+            76.60206802894855,
+            8.036164107059449
+          ],
+          "to_local_xyz": [
+            -2.8754944734182573,
+            76.58270481139307,
+            -3.217486364241495
+          ]
+        },
+        {
+          "name": "unchanged_dry_terrain_support",
+          "from_world_xyz": [
+            -1027.1319667003772,
+            76.39735188586037,
+            1739.2795352228102
+          ],
+          "to_world_xyz": [
+            -1027.1319667003772,
+            75.19735188586039,
+            1739.2795352228102
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 75.79735188586038,
+          "new_expected_y": 75.79735188586038,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            0.6294388262044777,
+            76.39735188586037,
+            1.9540488585687399
+          ],
+          "to_local_xyz": [
+            0.6294388262044777,
+            75.19735188586039,
+            1.9540488585687399
+          ]
+        },
+        {
+          "name": "structural_top_collision_retained",
+          "from_world_xyz": [
+            -1027.6573028915086,
+            89.506,
+            1732.43338
+          ],
+          "to_world_xyz": [
+            -1027.6573028915086,
+            88.256,
+            1732.43338
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 88.506,
+          "new_expected_y": 88.506,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            0.10410263507310447,
+            89.506,
+            -4.892106364241499
+          ],
+          "to_local_xyz": [
+            0.10410263507310447,
+            88.256,
+            -4.892106364241499
+          ]
+        },
+        {
+          "name": "internal_lower_roof_face_removed_only",
+          "from_world_xyz": [
+            -1029.432952044059,
+            88.206,
+            1737.8542049985047
+          ],
+          "to_world_xyz": [
+            -1029.432952044059,
+            83.791,
+            1737.8542049985047
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": 84.041,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            -1.6715465174772817,
+            88.206,
+            0.528718634263214
+          ],
+          "to_local_xyz": [
+            -1.6715465174772817,
+            83.791,
+            0.528718634263214
+          ]
+        }
+      ]
+    },
+    {
+      "osm_id": "w229369716",
+      "edge_id": 26509,
+      "action": "quarantine_above_ground",
+      "fixture_origin_xz": [
+        -113.20625714434736,
+        -4277.824640566511
+      ],
+      "rays": [
+        {
+          "name": "ground_axis_false_wall_removed",
+          "from_world_xyz": [
+            -109.3475451060717,
+            80.1922848376855,
+            -4282.4906399158635
+          ],
+          "to_world_xyz": [
+            -117.064969182623,
+            79.99276481668558,
+            -4273.158641217156
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": null,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            3.8587120382756552,
+            80.1922848376855,
+            -4.665999349352205
+          ],
+          "to_local_xyz": [
+            -3.858712038275641,
+            79.99276481668558,
+            4.665999349354934
+          ]
+        },
+        {
+          "name": "unchanged_dry_terrain_support",
+          "from_world_xyz": [
+            -113.20625714434736,
+            79.89240609510443,
+            -4277.82464056651
+          ],
+          "to_world_xyz": [
+            -113.20625714434736,
+            78.69240609510445,
+            -4277.82464056651
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 79.29240609510444,
+          "new_expected_y": 79.29240609510444,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            0.0,
+            79.89240609510443,
+            9.094947017729282e-13
+          ],
+          "to_local_xyz": [
+            0.0,
+            78.69240609510445,
+            9.094947017729282e-13
+          ]
+        },
+        {
+          "name": "no_false_roof_or_deck_at_span",
+          "from_world_xyz": [
+            -113.20625714434736,
+            86.015,
+            -4277.82464056651
+          ],
+          "to_world_xyz": [
+            -113.20625714434736,
+            79.39240609510443,
+            -4277.82464056651
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": 85.215,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            0.0,
+            86.015,
+            9.094947017729282e-13
+          ],
+          "to_local_xyz": [
+            0.0,
+            79.39240609510443,
+            9.094947017729282e-13
+          ]
+        }
+      ]
+    },
+    {
+      "osm_id": "w1006948311",
+      "edge_id": 915,
+      "action": "remove_documented_demolished_span",
+      "fixture_origin_xz": [
+        -293.37226491483244,
+        -2768.5670868403276
+      ],
+      "rays": [
+        {
+          "name": "ground_axis_false_wall_removed",
+          "from_world_xyz": [
+            -288.6230001331939,
+            69.63579011009202,
+            -2761.6510993575307
+          ],
+          "to_world_xyz": [
+            -283.83875199630717,
+            69.6191490573973,
+            -2770.1882322166757
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": null,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            4.749264781638544,
+            69.63579011009202,
+            6.915987482796936
+          ],
+          "to_local_xyz": [
+            9.533512918525275,
+            69.6191490573973,
+            -1.6211453763480677
+          ]
+        },
+        {
+          "name": "unchanged_dry_terrain_support",
+          "from_world_xyz": [
+            -286.23087606475053,
+            69.42755639875752,
+            -2765.919665787103
+          ],
+          "to_world_xyz": [
+            -286.23087606475053,
+            68.22755639875753,
+            -2765.919665787103
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 68.82755639875752,
+          "new_expected_y": 68.82755639875752,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            7.14138885008191,
+            69.42755639875752,
+            2.6474210532246616
+          ],
+          "to_local_xyz": [
+            7.14138885008191,
+            68.22755639875753,
+            2.6474210532246616
+          ]
+        },
+        {
+          "name": "no_false_roof_or_deck_at_span",
+          "from_world_xyz": [
+            -286.23087606475053,
+            75.185,
+            -2765.919665787103
+          ],
+          "to_world_xyz": [
+            -286.23087606475053,
+            68.92755639875752,
+            -2765.919665787103
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": 74.385,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            7.14138885008191,
+            75.185,
+            2.6474210532246616
+          ],
+          "to_local_xyz": [
+            7.14138885008191,
+            68.92755639875752,
+            2.6474210532246616
+          ]
+        },
+        {
+          "name": "retained_source_end_top_collision",
+          "from_world_xyz": [
+            -314.7964314650782,
+            74.885,
+            -2776.5093500000003
+          ],
+          "to_world_xyz": [
+            -314.7964314650782,
+            74.185,
+            -2776.5093500000003
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 74.385,
+          "new_expected_y": 74.385,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            -21.42416655024573,
+            74.885,
+            -7.9422631596726205
+          ],
+          "to_local_xyz": [
+            -21.42416655024573,
+            74.185,
+            -7.9422631596726205
+          ]
+        }
+      ]
+    },
+    {
+      "osm_id": "w1215786706",
+      "edge_id": 2142,
+      "action": "split_spans_unresolved",
+      "fixture_origin_xz": [
+        1586.8351995522987,
+        -121.83061247287694
+      ],
+      "rays": [
+        {
+          "name": "ground_axis_false_wall_removed",
+          "from_world_xyz": [
+            1581.8930505357016,
+            83.83426081580879,
+            -125.43074713868697
+          ],
+          "to_world_xyz": [
+            1588.7973964681985,
+            83.69664050557873,
+            -125.70015278898487
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": null,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            -4.942149016597114,
+            83.83426081580879,
+            -3.6001346658100317
+          ],
+          "to_local_xyz": [
+            1.9621969158997672,
+            83.69664050557873,
+            -3.86954031610793
+          ]
+        },
+        {
+          "name": "unchanged_dry_terrain_support",
+          "from_world_xyz": [
+            1585.34522350195,
+            83.57907898019026,
+            -125.56544996383592
+          ],
+          "to_world_xyz": [
+            1585.34522350195,
+            82.37907898019027,
+            -125.56544996383592
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 82.97907898019027,
+          "new_expected_y": 82.97907898019027,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            -1.4899760503487869,
+            83.57907898019026,
+            -3.7348374909589808
+          ],
+          "to_local_xyz": [
+            -1.4899760503487869,
+            82.37907898019027,
+            -3.7348374909589808
+          ]
+        },
+        {
+          "name": "no_false_roof_or_deck_at_span",
+          "from_world_xyz": [
+            1585.34522350195,
+            93.31099999999999,
+            -125.56544996383592
+          ],
+          "to_world_xyz": [
+            1585.34522350195,
+            83.07907898019026,
+            -125.56544996383592
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": false,
+          "old_expected_y": 92.511,
+          "new_expected_y": null,
+          "new_expected_normal_y": null,
+          "from_local_xyz": [
+            -1.4899760503487869,
+            93.31099999999999,
+            -3.7348374909589808
+          ],
+          "to_local_xyz": [
+            -1.4899760503487869,
+            83.07907898019026,
+            -3.7348374909589808
+          ]
+        },
+        {
+          "name": "retained_source_end_top_collision",
+          "from_world_xyz": [
+            1591.3051277033453,
+            93.011,
+            -110.62610000000001
+          ],
+          "to_world_xyz": [
+            1591.3051277033453,
+            92.31099999999999,
+            -110.62610000000001
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 92.511,
+          "new_expected_y": 92.511,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            4.469928151046588,
+            93.011,
+            11.204512472876928
+          ],
+          "to_local_xyz": [
+            4.469928151046588,
+            92.31099999999999,
+            11.204512472876928
+          ]
+        }
+      ]
+    },
+    {
+      "osm_id": "r1736188",
+      "edge_id": 40146,
+      "action": "mapped_passage_unchanged_control",
+      "fixture_origin_xz": [
+        849.6847652253566,
+        -3325.77056292677
+      ],
+      "rays": [
+        {
+          "name": "mapped_arch_underside_retained",
+          "from_world_xyz": [
+            849.6847652253566,
+            93.7557188285469,
+            -3325.77056292677
+          ],
+          "to_world_xyz": [
+            849.6847652253566,
+            97.18599999999999,
+            -3325.77056292677
+          ],
+          "mask": 1,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 97.086,
+          "new_expected_y": 97.086,
+          "new_expected_normal_y": -1.0,
+          "from_local_xyz": [
+            0.0,
+            93.7557188285469,
+            0.0
+          ],
+          "to_local_xyz": [
+            0.0,
+            97.18599999999999,
+            0.0
+          ]
+        },
+        {
+          "name": "mapped_arch_ground_retained",
+          "from_world_xyz": [
+            849.6847652253566,
+            93.9557188285469,
+            -3325.77056292677
+          ],
+          "to_world_xyz": [
+            849.6847652253566,
+            93.1557188285469,
+            -3325.77056292677
+          ],
+          "mask": 32,
+          "old_hit_expected": true,
+          "new_hit_expected": true,
+          "old_expected_y": 93.5557188285469,
+          "new_expected_y": 93.5557188285469,
+          "new_expected_normal_y": 1.0,
+          "from_local_xyz": [
+            0.0,
+            93.9557188285469,
+            0.0
+          ],
+          "to_local_xyz": [
+            0.0,
+            93.1557188285469,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

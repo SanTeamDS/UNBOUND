@@ -1,0 +1,720 @@
+{
+  "source_evidence": {
+    "baseline": "c1ff1b87611fcb88488af9e5947f2156e8c40262",
+    "graph_sha256": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "issue": 35899,
+    "owner_cell": [
+      21,
+      18
+    ],
+    "owner_sid": 741,
+    "sector_note": "Owner sector for both edges. The full cross street can reference other sectors.",
+    "osm_snapshot": "2026-12-31T23:01:43Z",
+    "lonlat": [
+      84.999799878,
+      56.489754582
+    ],
+    "world_xz": [
+      683.3196239376703,
+      -1642.7745638176068
+    ],
+    "old_node_lonlat": [
+      84.9997915,
+      56.4897597
+    ],
+    "old_node_approx_distance_m": 0.768,
+    "osm_history": [
+      {
+        "way": 110520819,
+        "before": 8,
+        "after": 9,
+        "sole_removed_node": 1271755692,
+        "tags_unchanged": true
+      },
+      {
+        "way": 160755757,
+        "before": 14,
+        "after": 15,
+        "sole_removed_node": 1271755692,
+        "tags_unchanged": true
+      }
+    ],
+    "source_changeset": 193472338,
+    "changeset_warning": "1",
+    "matching_source_relations": [],
+    "edges": [
+      {
+        "edge": 9930,
+        "way": 110520819,
+        "name": "Дальняя улица",
+        "end_nodes": [
+          "n1261931777",
+          "n3318486183"
+        ],
+        "split_between_osm_nodes": [
+          3324542249,
+          1261931782
+        ],
+        "parts_m": [
+          188.4288,
+          162.4117
+        ],
+        "length_m": 350.8405,
+        "handoff": "blocked_geometric",
+        "conflicts": {
+          "centerline_wet_m": 0.0,
+          "footprint_wet_m2_sum": 0.0,
+          "water_ids": [],
+          "footprint_building_m2_sum": 0.0,
+          "building_ids": []
+        }
+      },
+      {
+        "edge": 20320,
+        "way": 160755757,
+        "name": "улица Льва Толстого",
+        "end_nodes": [
+          "n1261930706",
+          "n1271755707"
+        ],
+        "split_between_osm_nodes": [
+          2590097527,
+          1271755707
+        ],
+        "parts_m": [
+          57.7191,
+          82.8543
+        ],
+        "length_m": 140.5734,
+        "handoff": "provisional_clean_skin_only",
+        "conflicts": {
+          "centerline_wet_m": 0.0,
+          "footprint_wet_m2_sum": 0.0,
+          "water_ids": [],
+          "footprint_building_m2_sum": 0.0,
+          "building_ids": []
+        }
+      }
+    ],
+    "imagery_metadata_at_run": {
+      "SRC_DATE": 20250514,
+      "SRC_RES": 0.46,
+      "SRC_ACC": 8.47,
+      "SRC_DESC": "GE01",
+      "NICE_DESC": "Vantor"
+    },
+    "imagery_observed": "GeoEye-1, 2025-05-14, SRC_RES 0.46 m, SRC_ACC 8.47 m. Visual review: four roads meet on a continuous paved or compact surface at this date; no visible grade separation. Do not infer surfacing material, current signs, gates or legal turns from pixels. No imagery stored.",
+    "proposal": "Game-only derived junction at the computed intersection. Keep immutable source ways/IDs and preserve other topology; never un-delete the OSM node. Record old OSM node as historical provenance only. Split both edges while preserving per-mode direction/access; use one dry physical terrain surface, union overlapping road skins before triangulation. No terrain reshaping or bridge.",
+    "regressions": [
+      "degree=4 with distinct four arms at one junction: no phantom duplicates; previous endpoints unchanged; 2 edges become 4 derived parts; no winding or length regressions",
+      "Preserve legal/conditional filters; verify straight connectivity both ways on both streets and modeled cross-street turns as candidates only. No turn-sign survey.",
+      "No extra surface or second collider at center. Check both skin coverage and Z-offset by rays through four approaches and center plus representative drives and turns in actual Jolt. Retain all other unresolved cases and raw OSM unchanged."
+    ],
+    "other_grade_candidates": [
+      {
+        "edge": 5759,
+        "way": 66709383,
+        "name": "улица Тургенева",
+        "length_m": 40.314,
+        "T2_endpoint_pct": 17.88,
+        "compare_DTM_endpoint_pct": 9.9,
+        "candidate_cap_pct": 12.0
+      },
+      {
+        "edge": 5760,
+        "way": 66709383,
+        "name": "улица Тургенева",
+        "length_m": 145.2202,
+        "T2_endpoint_pct": 17.45,
+        "compare_DTM_endpoint_pct": 13.8,
+        "candidate_cap_pct": 12.0
+      },
+      {
+        "edge": 18079,
+        "way": 149738187,
+        "name": "Иркутский тракт",
+        "length_m": 10.9571,
+        "T2_endpoint_pct": -10.82,
+        "compare_DTM_endpoint_pct": -2.25,
+        "candidate_cap_pct": 10.0
+      },
+      {
+        "edge": 54929,
+        "way": 1182066027,
+        "name": "Иркутский тракт",
+        "length_m": 13.2711,
+        "T2_endpoint_pct": 10.23,
+        "compare_DTM_endpoint_pct": 3.01,
+        "candidate_cap_pct": 10.0
+      }
+    ],
+    "grade_caveat": "Turgeneva is the steepest tertiary case: analyze full chain and stable controls; 185.5 m spans multiple DEM cells; alternative model also predicts a substantial upslope, not a basis for flattening. Irkutskiy two short links share one node, both below 30 m DEM resolution; evaluate over a longer anchored chain, not standalone proof of bad road. No adopted height edits.",
+    "urls": {
+      "110520819": {
+        "history": "https://api.openstreetmap.org/api/0.6/way/110520819/history.json",
+        "raw": "https://api.openstreetmap.org/api/0.6/way/110520819.json"
+      },
+      "160755757": {
+        "history": "https://api.openstreetmap.org/api/0.6/way/160755757/history.json",
+        "raw": "https://api.openstreetmap.org/api/0.6/way/160755757.json"
+      },
+      "node_v4": "https://api.openstreetmap.org/api/0.6/node/1271755692/4.json",
+      "node_v5": "https://api.openstreetmap.org/api/0.6/node/1271755692/5.json",
+      "changeset": "https://api.openstreetmap.org/api/0.6/changeset/193472338.json?include_discussion=true",
+      "imagery_metadata": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/3/query?f=json&geometry=84.999799878%2C56.489754582&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=SRC_DATE%2CSRC_RES%2CSRC_ACC%2CSRC_DESC%2CNICE_DESC&returnGeometry=false",
+      "imagery_view_only": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=9461999.439949118%2C7656401.1863184%2C9462269.439949118%2C7656671.1863184&bboxSR=3857&imageSR=3857&size=512%2C512&format=jpg&f=image"
+    },
+    "attribution": "© OpenStreetMap contributors, ODbL; Esri/Vantor metadata and view-only QA; no imagery delivered."
+  },
+  "independent_mesh_qa": {
+    "state": "PROVISIONAL_GAME_DERIVED_JUNCTION_CANDIDATE_ONLY",
+    "issue": 35899,
+    "source_graph_sha256": "d89c8cbd014373329ecc87b95e6966f020b58140c6fdd32a82fdadff2d878f7b",
+    "road_pack_sha256": "4962b67f6be59c8aa5a5ac471cad4c685b8b62066d08d4ad83311da6faf5e1ea",
+    "world_xz": [
+      683.3196239376703,
+      -1642.7745638176068
+    ],
+    "actual_world_y": 39.318752684868414,
+    "lonlat": [
+      84.99979987780488,
+      56.48975458197573
+    ],
+    "derived_node": {
+      "id": "t6-derived-junction-35899",
+      "xz": [
+        683.3196239376703,
+        -1642.7745638176068
+      ],
+      "world_y": 39.318752684868414,
+      "provenance": "mathematical intersection and source node history; not a new OSM node"
+    },
+    "derived_parts": [
+      {
+        "id": "t6-9930-0",
+        "source_edge_id": 9930,
+        "source_osm_way": 110520819,
+        "u": "n1261931777",
+        "v": "t6-derived-junction-35899",
+        "geometry_xz": [
+          [
+            494.9069,
+            -1644.819
+          ],
+          [
+            586.8839,
+            -1643.1343
+          ],
+          [
+            683.3196239376703,
+            -1642.7745638176068
+          ]
+        ],
+        "source_arc_direction": "same",
+        "length_m": 188.42882254095178,
+        "classification": {
+          "kind": "motor",
+          "highway": "residential",
+          "motor_access_tag": null,
+          "motor_candidate_public": true,
+          "foot_candidate_public": true,
+          "bicycle_candidate_public": true,
+          "oneway_motor": 0,
+          "oneway_foot": 0,
+          "oneway_bicycle": 0,
+          "width_candidate_m": 5.5,
+          "width_source": "estimated_from_class",
+          "lanes_osm": null,
+          "structure": "at_grade",
+          "layer": 0.0,
+          "sidewalk": null,
+          "bridge": null,
+          "tunnel": null,
+          "covered": null
+        },
+        "source_tags": {
+          "highway": "residential",
+          "name": "Дальняя улица",
+          "name:en": "Dalnaya ulitsa",
+          "name:ru": "Дальняя улица",
+          "oneway": "no",
+          "surface": "asphalt"
+        }
+      },
+      {
+        "id": "t6-9930-1",
+        "source_edge_id": 9930,
+        "source_osm_way": 110520819,
+        "u": "t6-derived-junction-35899",
+        "v": "n3318486183",
+        "geometry_xz": [
+          [
+            683.3196239376703,
+            -1642.7745638176068
+          ],
+          [
+            757.2982,
+            -1642.4986
+          ],
+          [
+            806.7764,
+            -1643.68
+          ],
+          [
+            825.8113,
+            -1641.743
+          ],
+          [
+            845.0558,
+            -1637.0558
+          ]
+        ],
+        "source_arc_direction": "same",
+        "length_m": 162.41167938837802,
+        "classification": {
+          "kind": "motor",
+          "highway": "residential",
+          "motor_access_tag": null,
+          "motor_candidate_public": true,
+          "foot_candidate_public": true,
+          "bicycle_candidate_public": true,
+          "oneway_motor": 0,
+          "oneway_foot": 0,
+          "oneway_bicycle": 0,
+          "width_candidate_m": 5.5,
+          "width_source": "estimated_from_class",
+          "lanes_osm": null,
+          "structure": "at_grade",
+          "layer": 0.0,
+          "sidewalk": null,
+          "bridge": null,
+          "tunnel": null,
+          "covered": null
+        },
+        "source_tags": {
+          "highway": "residential",
+          "name": "Дальняя улица",
+          "name:en": "Dalnaya ulitsa",
+          "name:ru": "Дальняя улица",
+          "oneway": "no",
+          "surface": "asphalt"
+        }
+      },
+      {
+        "id": "t6-20320-0",
+        "source_edge_id": 20320,
+        "source_osm_way": 160755757,
+        "u": "n1261930706",
+        "v": "t6-derived-junction-35899",
+        "geometry_xz": [
+          [
+            686.7585,
+            -1700.2558
+          ],
+          [
+            684.3683,
+            -1687.7066
+          ],
+          [
+            683.3196239376703,
+            -1642.7745638176068
+          ]
+        ],
+        "source_arc_direction": "same",
+        "length_m": 57.71907062509211,
+        "classification": {
+          "kind": "motor",
+          "highway": "residential",
+          "motor_access_tag": null,
+          "motor_candidate_public": true,
+          "foot_candidate_public": true,
+          "bicycle_candidate_public": true,
+          "oneway_motor": 0,
+          "oneway_foot": 0,
+          "oneway_bicycle": 0,
+          "width_candidate_m": 6.0,
+          "width_source": "estimated_from_osm_lanes",
+          "lanes_osm": 2.0,
+          "structure": "at_grade",
+          "layer": 0.0,
+          "sidewalk": null,
+          "bridge": null,
+          "tunnel": null,
+          "covered": null
+        },
+        "source_tags": {
+          "highway": "residential",
+          "lanes": "2",
+          "name": "улица Льва Толстого",
+          "name:en": "ulitsa Lva Tolstogo",
+          "name:eo": "Lev Tolstojo strato",
+          "name:ru": "улица Льва Толстого",
+          "oneway": "no",
+          "postal_code": "634021",
+          "surface": "asphalt"
+        }
+      },
+      {
+        "id": "t6-20320-1",
+        "source_edge_id": 20320,
+        "source_osm_way": 160755757,
+        "u": "t6-derived-junction-35899",
+        "v": "n1271755707",
+        "geometry_xz": [
+          [
+            683.3196239376703,
+            -1642.7745638176068
+          ],
+          [
+            681.3864,
+            -1559.9428
+          ]
+        ],
+        "source_arc_direction": "same",
+        "length_m": 82.8543206593897,
+        "classification": {
+          "kind": "motor",
+          "highway": "residential",
+          "motor_access_tag": null,
+          "motor_candidate_public": true,
+          "foot_candidate_public": true,
+          "bicycle_candidate_public": true,
+          "oneway_motor": 0,
+          "oneway_foot": 0,
+          "oneway_bicycle": 0,
+          "width_candidate_m": 6.0,
+          "width_source": "estimated_from_osm_lanes",
+          "lanes_osm": 2.0,
+          "structure": "at_grade",
+          "layer": 0.0,
+          "sidewalk": null,
+          "bridge": null,
+          "tunnel": null,
+          "covered": null
+        },
+        "source_tags": {
+          "highway": "residential",
+          "lanes": "2",
+          "name": "улица Льва Толстого",
+          "name:en": "ulitsa Lva Tolstogo",
+          "name:eo": "Lev Tolstojo strato",
+          "name:ru": "улица Льва Толстого",
+          "oneway": "no",
+          "postal_code": "634021",
+          "surface": "asphalt"
+        }
+      }
+    ],
+    "modes": {
+      "motor": {
+        "source_arcs": [
+          [
+            "9930+",
+            "n1261931777",
+            "n3318486183"
+          ],
+          [
+            "9930-",
+            "n3318486183",
+            "n1261931777"
+          ],
+          [
+            "20320+",
+            "n1261930706",
+            "n1271755707"
+          ],
+          [
+            "20320-",
+            "n1271755707",
+            "n1261930706"
+          ]
+        ],
+        "derived_arcs": [
+          [
+            "t6-9930-0+",
+            "n1261931777",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-9930-1+",
+            "t6-derived-junction-35899",
+            "n3318486183"
+          ],
+          [
+            "t6-9930-1-",
+            "n3318486183",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-9930-0-",
+            "t6-derived-junction-35899",
+            "n1261931777"
+          ],
+          [
+            "t6-20320-0+",
+            "n1261930706",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-20320-1+",
+            "t6-derived-junction-35899",
+            "n1271755707"
+          ],
+          [
+            "t6-20320-1-",
+            "n1271755707",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-20320-0-",
+            "t6-derived-junction-35899",
+            "n1261930706"
+          ]
+        ],
+        "ordered_endpoint_pairs_reachable": 12,
+        "all_12_pair_candidates": true
+      },
+      "foot": {
+        "source_arcs": [
+          [
+            "9930+",
+            "n1261931777",
+            "n3318486183"
+          ],
+          [
+            "9930-",
+            "n3318486183",
+            "n1261931777"
+          ],
+          [
+            "20320+",
+            "n1261930706",
+            "n1271755707"
+          ],
+          [
+            "20320-",
+            "n1271755707",
+            "n1261930706"
+          ]
+        ],
+        "derived_arcs": [
+          [
+            "t6-9930-0+",
+            "n1261931777",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-9930-1+",
+            "t6-derived-junction-35899",
+            "n3318486183"
+          ],
+          [
+            "t6-9930-1-",
+            "n3318486183",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-9930-0-",
+            "t6-derived-junction-35899",
+            "n1261931777"
+          ],
+          [
+            "t6-20320-0+",
+            "n1261930706",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-20320-1+",
+            "t6-derived-junction-35899",
+            "n1271755707"
+          ],
+          [
+            "t6-20320-1-",
+            "n1271755707",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-20320-0-",
+            "t6-derived-junction-35899",
+            "n1261930706"
+          ]
+        ],
+        "ordered_endpoint_pairs_reachable": 12,
+        "all_12_pair_candidates": true
+      },
+      "bicycle": {
+        "source_arcs": [
+          [
+            "9930+",
+            "n1261931777",
+            "n3318486183"
+          ],
+          [
+            "9930-",
+            "n3318486183",
+            "n1261931777"
+          ],
+          [
+            "20320+",
+            "n1261930706",
+            "n1271755707"
+          ],
+          [
+            "20320-",
+            "n1271755707",
+            "n1261930706"
+          ]
+        ],
+        "derived_arcs": [
+          [
+            "t6-9930-0+",
+            "n1261931777",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-9930-1+",
+            "t6-derived-junction-35899",
+            "n3318486183"
+          ],
+          [
+            "t6-9930-1-",
+            "n3318486183",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-9930-0-",
+            "t6-derived-junction-35899",
+            "n1261931777"
+          ],
+          [
+            "t6-20320-0+",
+            "n1261930706",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-20320-1+",
+            "t6-derived-junction-35899",
+            "n1271755707"
+          ],
+          [
+            "t6-20320-1-",
+            "n1271755707",
+            "t6-derived-junction-35899"
+          ],
+          [
+            "t6-20320-0-",
+            "t6-derived-junction-35899",
+            "n1261930706"
+          ]
+        ],
+        "ordered_endpoint_pairs_reachable": 12,
+        "all_12_pair_candidates": true
+      }
+    },
+    "exact_mesh": {
+      "radius_m": 45,
+      "planned_corridor_area_m2": 1000.4088116574277,
+      "actual_cover_m2": 1000.408493887869,
+      "uncovered_area_m2": 0.00031776955684204245,
+      "source_building_actual_projection_overlap_m2": 0.0,
+      "wet_overlap_m2": 0.0,
+      "all_groups_intersection_sum_m2": 0.0,
+      "skin_center_y": [
+        null,
+        null,
+        39.336753503914615
+      ],
+      "approach_probes": [
+        {
+          "edge": 9930,
+          "part": 0,
+          "probe_count": 213,
+          "solid_count": 213,
+          "water_count": 0,
+          "skin_count": 213,
+          "residual_skin": {
+            "n": 213,
+            "min": -1.700317070457008e-06,
+            "max": 1.6248545342718856e-06,
+            "median": -4.1021017010284266e-08,
+            "p95_abs": 1.4908310852761175e-06,
+            "max_abs": 1.700317070457008e-06
+          },
+          "max_skin_groups": 1,
+          "group_counts": [
+            0,
+            0,
+            213
+          ]
+        },
+        {
+          "edge": 9930,
+          "part": 1,
+          "probe_count": 213,
+          "solid_count": 213,
+          "water_count": 0,
+          "skin_count": 213,
+          "residual_skin": {
+            "n": 213,
+            "min": -1.520425953343424e-06,
+            "max": 1.636181068648962e-06,
+            "median": 1.8113330281857576e-07,
+            "p95_abs": 1.3317826706056575e-06,
+            "max_abs": 1.636181068648962e-06
+          },
+          "max_skin_groups": 1,
+          "group_counts": [
+            0,
+            0,
+            213
+          ]
+        },
+        {
+          "edge": 20320,
+          "part": 0,
+          "probe_count": 213,
+          "solid_count": 213,
+          "water_count": 0,
+          "skin_count": 213,
+          "residual_skin": {
+            "n": 213,
+            "min": -1.2491245790884065e-06,
+            "max": 2.3181224768804853e-06,
+            "median": 5.462509029725837e-07,
+            "p95_abs": 2.0424419382165935e-06,
+            "max_abs": 2.3181224768804853e-06
+          },
+          "max_skin_groups": 1,
+          "group_counts": [
+            195,
+            0,
+            18
+          ]
+        },
+        {
+          "edge": 20320,
+          "part": 1,
+          "probe_count": 213,
+          "solid_count": 213,
+          "water_count": 0,
+          "skin_count": 213,
+          "residual_skin": {
+            "n": 213,
+            "min": -1.3331989088087581e-06,
+            "max": 1.5669752648946045e-06,
+            "median": 3.019012460199477e-07,
+            "p95_abs": 1.5096259936071831e-06,
+            "max_abs": 1.5669752648946045e-06
+          },
+          "max_skin_groups": 1,
+          "group_counts": [
+            195,
+            0,
+            18
+          ]
+        }
+      ]
+    },
+    "policy": "Retain source IDs/OSM tags/raw evidence. Derived overlay only. No duplicate collider, no height changes. All cross-street turns remain candidates; no post-imagery signs/gates surveyed. Existing actual skin may be group2 review, do not claim independent collision. Do not silently weld 26 other crossings."
+  }
+}

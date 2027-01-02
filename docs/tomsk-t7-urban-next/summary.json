@@ -1,0 +1,293 @@
+{
+  "method": "Real Vulkan Forward+, VSync disabled, uncapped frame_post_draw interval (not display refresh or GPU timer), 60Hz real-time physics without --fixed-fps, shared map streaming; ordinary vehicle adapter commands and diagnostic seated-focus camera. Short deterministic endpoint-constrained route segment. One run per variant, independent profiles. Background work can affect wall times. No Android conclusions.",
+  "base": {
+    "passed": true,
+    "crossed": true,
+    "all_four_contact_pct": 100.0,
+    "last_progress_m": 145.285960858349,
+    "target_m": 146.97190856115,
+    "max_lateral_m": 0.0207648741943017,
+    "viewport": [
+      1280,
+      720
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "physics_hz": 60,
+    "visited_sectors": [
+      1014,
+      1013
+    ],
+    "all_frames": {
+      "n": 12700,
+      "median_ms": 1.902,
+      "p95_ms": 2.483,
+      "p99_ms": 3.134,
+      "max_ms": 30.409,
+      "over16_7": 1,
+      "over33_3": 0,
+      "over50": 0,
+      "median_draw_calls": 299.0,
+      "median_primitives": 1791281.0,
+      "duration_s": 24.715
+    },
+    "sectors": {
+      "1014": {
+        "n": 9936,
+        "median_ms": 1.914,
+        "p95_ms": 2.461,
+        "p99_ms": 3.045,
+        "max_ms": 30.409,
+        "over16_7": 1,
+        "over33_3": 0,
+        "over50": 0,
+        "median_draw_calls": 299.0,
+        "median_primitives": 1805640.0,
+        "duration_s": 19.616
+      },
+      "1013": {
+        "n": 2756,
+        "median_ms": 1.749,
+        "p95_ms": 2.575,
+        "p99_ms": 3.338,
+        "max_ms": 12.83,
+        "over16_7": 0,
+        "over33_3": 0,
+        "over50": 0,
+        "median_draw_calls": 307.0,
+        "median_primitives": 1734782.0,
+        "duration_s": 5.084
+      }
+    },
+    "transition_window_pm_60ticks": {
+      "n": 1082,
+      "median_ms": 1.792,
+      "p95_ms": 2.383,
+      "p99_ms": 2.79,
+      "max_ms": 12.83,
+      "over16_7": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "median_draw_calls": 310.0,
+      "median_primitives": 1770017.0,
+      "duration_s": 2.017
+    },
+    "transitions": [
+      {
+        "buildings": {
+          "cache_hits": 1,
+          "cached_inactive": 24,
+          "cached_raw_bytes": 2571120,
+          "cached_visual_shapes": 0,
+          "collision_owners": 13,
+          "collision_triangles": 21177,
+          "entry_raw_bytes": 5161852,
+          "errors": 0,
+          "mesh_builds": 64,
+          "mobile_policy": false,
+          "overview": false,
+          "pending_visual": 0,
+          "prefetched_shapes": 5,
+          "read_bytes_total": 1937059,
+          "ready": true,
+          "resident_owners": 50,
+          "sector_reads": 65,
+          "shape_builds": 38,
+          "visual_owners": 26,
+          "visual_triangles": 46765
+        },
+        "progress_m": 0.0231770054085505,
+        "sector": 1014,
+        "stream_us": 59,
+        "tick": 0,
+        "urban": {
+          "active_sectors": 0,
+          "physics_nodes": 0,
+          "prop_sources": 0,
+          "surface_sources": 0
+        }
+      },
+      {
+        "buildings": {
+          "cache_hits": 2,
+          "cached_inactive": 24,
+          "cached_raw_bytes": 2566104,
+          "cached_visual_shapes": 2,
+          "collision_owners": 12,
+          "collision_triangles": 19512,
+          "entry_raw_bytes": 4062432,
+          "errors": 0,
+          "mesh_builds": 64,
+          "mobile_policy": false,
+          "overview": false,
+          "pending_visual": 5,
+          "prefetched_shapes": 6,
+          "read_bytes_total": 1937059,
+          "ready": true,
+          "resident_owners": 39,
+          "sector_reads": 65,
+          "shape_builds": 39,
+          "visual_owners": 17,
+          "visual_triangles": 28648
+        },
+        "progress_m": 129.494283653466,
+        "sector": 1013,
+        "stream_us": 8664,
+        "tick": 1177,
+        "urban": {
+          "active_sectors": 0,
+          "physics_nodes": 0,
+          "prop_sources": 0,
+          "surface_sources": 0
+        }
+      }
+    ]
+  },
+  "urban": {
+    "passed": true,
+    "crossed": true,
+    "all_four_contact_pct": 100.0,
+    "last_progress_m": 145.322374240592,
+    "target_m": 146.97190856115,
+    "max_lateral_m": 0.0212528585867386,
+    "viewport": [
+      1280,
+      720
+    ],
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "physics_hz": 60,
+    "visited_sectors": [
+      1014,
+      1013
+    ],
+    "all_frames": {
+      "n": 12086,
+      "median_ms": 1.947,
+      "p95_ms": 2.813,
+      "p99_ms": 3.506,
+      "max_ms": 16.649,
+      "over16_7": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "median_draw_calls": 304.0,
+      "median_primitives": 1816944.0,
+      "duration_s": 24.68
+    },
+    "sectors": {
+      "1014": {
+        "n": 9542,
+        "median_ms": 1.958,
+        "p95_ms": 2.795,
+        "p99_ms": 3.484,
+        "max_ms": 11.823,
+        "over16_7": 0,
+        "over33_3": 0,
+        "over50": 0,
+        "median_draw_calls": 304.0,
+        "median_primitives": 1831303.0,
+        "duration_s": 19.583
+      },
+      "1013": {
+        "n": 2536,
+        "median_ms": 1.881,
+        "p95_ms": 2.897,
+        "p99_ms": 3.529,
+        "max_ms": 16.649,
+        "over16_7": 0,
+        "over33_3": 0,
+        "over50": 0,
+        "median_draw_calls": 311.0,
+        "median_primitives": 1759885.0,
+        "duration_s": 5.082
+      }
+    },
+    "transition_window_pm_60ticks": {
+      "n": 980,
+      "median_ms": 1.935,
+      "p95_ms": 2.885,
+      "p99_ms": 3.71,
+      "max_ms": 16.649,
+      "over16_7": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "median_draw_calls": 314.0,
+      "median_primitives": 1795120.0,
+      "duration_s": 2.015
+    },
+    "transitions": [
+      {
+        "buildings": {
+          "cache_hits": 1,
+          "cached_inactive": 24,
+          "cached_raw_bytes": 2571120,
+          "cached_visual_shapes": 0,
+          "collision_owners": 13,
+          "collision_triangles": 21181,
+          "entry_raw_bytes": 5165020,
+          "errors": 0,
+          "mesh_builds": 64,
+          "mobile_policy": false,
+          "overview": false,
+          "pending_visual": 0,
+          "prefetched_shapes": 5,
+          "read_bytes_total": 1937830,
+          "ready": true,
+          "resident_owners": 50,
+          "sector_reads": 65,
+          "shape_builds": 38,
+          "visual_owners": 26,
+          "visual_triangles": 46777
+        },
+        "progress_m": 0.222691899025138,
+        "sector": 1014,
+        "stream_us": 107,
+        "tick": 0,
+        "urban": {
+          "active_sectors": 16,
+          "physics_nodes": 0,
+          "prop_sources": 16,
+          "surface_sources": 8
+        }
+      },
+      {
+        "buildings": {
+          "cache_hits": 2,
+          "cached_inactive": 24,
+          "cached_raw_bytes": 2568216,
+          "cached_visual_shapes": 2,
+          "collision_owners": 12,
+          "collision_triangles": 19516,
+          "entry_raw_bytes": 4065600,
+          "errors": 0,
+          "mesh_builds": 64,
+          "mobile_policy": false,
+          "overview": false,
+          "pending_visual": 5,
+          "prefetched_shapes": 6,
+          "read_bytes_total": 1937830,
+          "ready": true,
+          "resident_owners": 39,
+          "sector_reads": 65,
+          "shape_builds": 39,
+          "visual_owners": 17,
+          "visual_triangles": 28652
+        },
+        "progress_m": 129.470579909022,
+        "sector": 1013,
+        "stream_us": 11114,
+        "tick": 1175,
+        "urban": {
+          "active_sectors": 12,
+          "physics_nodes": 0,
+          "prop_sources": 16,
+          "surface_sources": 8
+        }
+      }
+    ]
+  },
+  "delta_pct": {
+    "median_ms": 2.37,
+    "p95_ms": 13.29,
+    "p99_ms": 11.87,
+    "max_ms": -45.25
+  }
+}

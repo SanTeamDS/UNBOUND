@@ -1,10 +1,12 @@
 config_version=5
 
 [autoload]
+CityAudioFX="*res://game/audio_fx/CityAudioFX.gd"
 ControlProfile="*res://game/ui/ControlProfile.gd"
 
 [application]
 config/name="UNBOUND"
+config/version="0.9.0"
 run/main_scene="res://game/ui/shell/MainMenu.tscn"
 config/icon="res://game/ui/shell/Breakout.svg"
 boot_splash/show_image=false
@@ -51,6 +53,19 @@ lights_and_shadows/positional_shadow/atlas_quadrant_2_subdiv=2
 lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv=2
 
 [shader_globals]
+
+weather_air={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+weather_flash={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+weather_surface={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
 
 riverside_sun={
 "type": "vec4",

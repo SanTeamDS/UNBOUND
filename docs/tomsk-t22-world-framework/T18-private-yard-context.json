@@ -1,0 +1,455 @@
+{
+  "policy": "Existing T18 point proposals only; no inferred plots or areas painted into T22. Future artist context, not surveyed boundaries.",
+  "count": 26,
+  "records": [
+    {
+      "source_id": "w37347436",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -971.192,
+        -5613.331
+      ],
+      "source_area_m2": 875.16,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w27243375"
+        ],
+        "clear_radius_m": 7.36
+      }
+    },
+    {
+      "source_id": "w122630038",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1407.455,
+        3235.672
+      ],
+      "source_area_m2": 2459.49,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w418928512",
+          "w418928505"
+        ],
+        "clear_radius_m": 9.01
+      }
+    },
+    {
+      "source_id": "w124858907",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        6738.511,
+        1190.849
+      ],
+      "source_area_m2": 655.78,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w124858900"
+        ],
+        "clear_radius_m": 6.64
+      }
+    },
+    {
+      "source_id": "w125570610",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        8562.703,
+        -2095.117
+      ],
+      "source_area_m2": 1322.93,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w628485989"
+        ],
+        "clear_radius_m": 11.57
+      }
+    },
+    {
+      "source_id": "w127468805",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -504.027,
+        8343.978
+      ],
+      "source_area_m2": 1373.36,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w127468803"
+        ],
+        "clear_radius_m": 9.72
+      }
+    },
+    {
+      "source_id": "w127468806",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -366.627,
+        8337.123
+      ],
+      "source_area_m2": 1006.15,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w127468743"
+        ],
+        "clear_radius_m": 10.63
+      }
+    },
+    {
+      "source_id": "w137325712",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        641.533,
+        5835.738
+      ],
+      "source_area_m2": 1510.22,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w123084432"
+        ],
+        "clear_radius_m": 9.55
+      }
+    },
+    {
+      "source_id": "w141305831",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -482.138,
+        8347.264
+      ],
+      "source_area_m2": 1252.64,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w170406811"
+        ],
+        "clear_radius_m": 9.74
+      }
+    },
+    {
+      "source_id": "w160774004",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -1517.677,
+        -1123.409
+      ],
+      "source_area_m2": 968.39,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w160773991"
+        ],
+        "clear_radius_m": 10.94
+      }
+    },
+    {
+      "source_id": "w375407282",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -35.607,
+        -4149.08
+      ],
+      "source_area_m2": 1567.76,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w598970983",
+          "w375407284"
+        ],
+        "clear_radius_m": 11.87
+      }
+    },
+    {
+      "source_id": "w462507414",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        2320.762,
+        2815.629
+      ],
+      "source_area_m2": 836.25,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w122651672"
+        ],
+        "clear_radius_m": 5.24
+      }
+    },
+    {
+      "source_id": "w462558431",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        2275.239,
+        2744.934
+      ],
+      "source_area_m2": 939.4,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w122651234"
+        ],
+        "clear_radius_m": 8.59
+      }
+    },
+    {
+      "source_id": "w462558435",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        2348.948,
+        2759.483
+      ],
+      "source_area_m2": 568.67,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w122651401"
+        ],
+        "clear_radius_m": 8.39
+      }
+    },
+    {
+      "source_id": "w462691106",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -3330.917,
+        -5489.232
+      ],
+      "source_area_m2": 2294.54,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w388369695",
+          "w388369696"
+        ],
+        "clear_radius_m": 11.9
+      }
+    },
+    {
+      "source_id": "w469342693",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1986.328,
+        2942.481
+      ],
+      "source_area_m2": 1012.67,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w469342695"
+        ],
+        "clear_radius_m": 9.31
+      }
+    },
+    {
+      "source_id": "w469349411",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1551.309,
+        3489.245
+      ],
+      "source_area_m2": 1009.14,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w469349412"
+        ],
+        "clear_radius_m": 11.2
+      }
+    },
+    {
+      "source_id": "w469355818",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1474.984,
+        3367.524
+      ],
+      "source_area_m2": 2005.86,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w469355821",
+          "w469355820"
+        ],
+        "clear_radius_m": 11.28
+      }
+    },
+    {
+      "source_id": "w469355847",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1297.539,
+        3434.118
+      ],
+      "source_area_m2": 1063.53,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w469355848"
+        ],
+        "clear_radius_m": 11.03
+      }
+    },
+    {
+      "source_id": "w469357084",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1238.708,
+        3512.571
+      ],
+      "source_area_m2": 602.75,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w469357085"
+        ],
+        "clear_radius_m": 7.12
+      }
+    },
+    {
+      "source_id": "w469359863",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1473.043,
+        3236.868
+      ],
+      "source_area_m2": 1862.68,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w122630039"
+        ],
+        "clear_radius_m": 13.29
+      }
+    },
+    {
+      "source_id": "w469364815",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1713.606,
+        3353.623
+      ],
+      "source_area_m2": 2182.53,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w469364818",
+          "w469364817"
+        ],
+        "clear_radius_m": 10.14
+      }
+    },
+    {
+      "source_id": "w469369768",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        1625.059,
+        3141.608
+      ],
+      "source_area_m2": 2299.21,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w224702503",
+          "w122630040"
+        ],
+        "clear_radius_m": 11.57
+      }
+    },
+    {
+      "source_id": "w804135325",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -1747.897,
+        5040.771
+      ],
+      "source_area_m2": 624.14,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w803748391"
+        ],
+        "clear_radius_m": 5.79
+      }
+    },
+    {
+      "source_id": "w806414333",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        2006.169,
+        6729.368
+      ],
+      "source_area_m2": 2094.41,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w123181832",
+          "w123181835"
+        ],
+        "clear_radius_m": 5.89
+      }
+    },
+    {
+      "source_id": "w983166249",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        -1965.735,
+        -1599.401
+      ],
+      "source_area_m2": 993.28,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w338427313"
+        ],
+        "clear_radius_m": 7.38
+      }
+    },
+    {
+      "source_id": "w1087715729",
+      "kind": "private_yard_candidate",
+      "world_xz": [
+        4576.685,
+        -1874.228
+      ],
+      "source_area_m2": 1692.24,
+      "confidence": "derived_proposal_not_primary_zone",
+      "basis": "PROPOSAL: enclosed house plot; possible yard furnishing, not a surveyed yard feature",
+      "source_details": {
+        "house_ids": [
+          "w787915830"
+        ],
+        "clear_radius_m": 13.55
+      }
+    }
+  ]
+}

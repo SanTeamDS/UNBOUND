@@ -1,0 +1,28 @@
+{
+  "changed_road_owners": [
+    872,
+    1459
+  ],
+  "unchanged_owner_payloads": 1718,
+  "seams": [
+    {
+      "sector": 1459,
+      "canonical_boundary_queries": 1204,
+      "misses": 0,
+      "max_abs_error_m": 6.784777249180252e-05
+    },
+    {
+      "sector": 872,
+      "canonical_boundary_queries": 1204,
+      "misses": 0,
+      "max_abs_error_m": 2.1840257787175688e-05
+    }
+  ],
+  "baseline_checks": 7,
+  "patch_checks": 7,
+  "measured_patch_y_delta_range_m": [
+    -0.17111206054689632,
+    0.0012969970702982891
+  ],
+  "source_hashes_unchanged": true
+}

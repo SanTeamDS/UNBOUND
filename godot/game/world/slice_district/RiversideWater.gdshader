@@ -34,7 +34,11 @@ void fragment() {
 		float age = fract(TIME * 1.8 + seed.x * 17.0);
 		float radius = length(delta);
 		float wave = (radius - age * 0.32) * 115.0;
-		float ring = sin(wave) * (1.0 - smoothstep(0.0, 6.0, abs(wave))) * (1.0 - age);
+		// Keep the normal normalization outside the branch even on flat water.
+		float ring = 0.0;
+		if (abs(wave) < 6.0) {
+			ring = sin(wave) * (1.0 - smoothstep(0.0, 6.0, abs(wave))) * (1.0 - age);
+		}
 		vec3 slope = vec3(delta.x, 0.0, delta.y) / max(0.01, radius);
 		NORMAL = normalize(NORMAL + mat3(VIEW_MATRIX) * slope * ring * rainfall * 0.14);
 	}
@@ -52,6 +56,8 @@ void fragment() {
 			delta += path * along;
 			float r = length(delta);
 			float phase = (r - (age+along*0.10)*1.12 - 0.08) * 26.0;
+			// Outside this support both foam and normal contributions vanish.
+			if (abs(phase) >= 5.5) { continue; }
 			float weight = wakes[i].w * (1.0-smoothstep(0.08,0.70,age)) * (1.0-smoothstep(0.1,5.5,abs(phase)));
 			tilt += delta / max(0.04,r) * weight * sin(phase);
 			foam += weight * (0.25 + 0.23 * cos(phase));

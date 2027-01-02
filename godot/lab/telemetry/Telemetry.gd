@@ -3,19 +3,23 @@ extends Control
 const HZ := 15
 const LIMIT := HZ * 300
 const HISTORY := HZ * 4
-const PANEL := Vector2(414, 304)
-const Settings := preload("res://lab/Settings.gd")
+const PANEL := Vector2(414, 238)
+const Settings := preload("res://shared/SettingsCatalog.gd")
 const MODES := Settings.MODES
 const CHANNELS := ["Газ", "Тормоз", "Ручник", "Руль", "Продольное", "Боковое", "Крен"]
 const UNITS := ["%", "%", "%", "%", " g", " g", "°"]
 const RANGES := [100, 100, 100, 100, 1.5, 1.5, 12]
 const CORNERS := ["ПЛ", "ПП", "ЗЛ", "ЗП"]
-const MINT := Color("60efac")
-const SKY := Color("62bcff")
-const AMBER := Color("ffac51")
-const RED := Color("ff7069")
-const MUTED := Color("b4c5d6")
-const LINE := Color("ffffff25")
+const Style := preload("res://game/ui/shell/BreakoutStyle.gd")
+const INK := Color("141310")
+const PAPER := Color("fff0df")
+const ORANGE := Color("ff4815")
+const MINT := Color("79eab3")
+const SKY := Color("8edcff")
+const AMBER := Color("ffb365")
+const RED := Color("ff836d")
+const MUTED := Color("c4b5a7")
+const LINE := Color("fff0df44")
 const COLORS := [MINT, RED, AMBER, SKY, MINT, SKY, AMBER]
 
 var recording := false
@@ -29,7 +33,8 @@ var _notice := ""
 var _remaining := 0.0
 var _values := PackedFloat32Array()
 var _graphs: Array[PackedVector2Array] = []
-var _box := StyleBoxFlat.new()
+var _bold: Font
+var _body: Font
 
 func bind(lab: Node) -> void:
 	_lab = lab
@@ -39,10 +44,8 @@ func bind(lab: Node) -> void:
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	_box.bg_color = Color("101923ee")
-	_box.set_corner_radius_all(15)
-	_box.set_border_width_all(1)
-	_box.border_color = LINE
+	_bold = Style.font(true)
+	_body = Style.font()
 	_values.resize(CHANNELS.size())
 	for i in CHANNELS.size():
 		_graphs.append(PackedVector2Array())
@@ -218,13 +221,16 @@ func _update_graphs() -> void:
 			points.remove_at(0)
 		for j in points.size():
 			points[j].x -= 3
-		var amplitude := 20 if i < 3 else 10
-		var base := 57 + 29 * i if i < 3 else 47 + 29 * i
+		var amplitude := 16 if i < 3 else 8
+		var base := _channel_baseline(i) + (2 if i < 3 else -6)
 		points.append(Vector2(394, base - amplitude * clampf(_values[i] / RANGES[i], -1, 1)))
 
-func _label(x: int, y: int, value: String, color := Color.WHITE, width := -1, px := 17) -> void:
+func _channel_baseline(i: int) -> int:
+	return 57 + i * 26 + (7 if i >= 4 else 0)
+
+func _label(x: int, y: int, value: String, color := PAPER, width := -1, px := 17, bold := false) -> void:
 	var align := HORIZONTAL_ALIGNMENT_RIGHT if width > 0 else HORIZONTAL_ALIGNMENT_LEFT
-	draw_string(ThemeDB.fallback_font, Vector2(x, y), value, align, width, px, color)
+	draw_string(_bold if bold else _body, Vector2(x, y), value, align, width, px, color)
 
 func _draw() -> void:
 	if not _lab or _lab.menu.visible:
@@ -241,63 +247,99 @@ func _draw() -> void:
 	if driver and driver.buttons.visible and driver.regions.size() >= 5:
 		right = driver.left_handed
 		bottom = driver.regions[0].position.y - 10
-	var factor := minf(1, minf((bottom - y) / PANEL.y, (area.size.x - 48) / PANEL.x))
+	var full := level > 0 and _supported()
+	var strengths := PackedFloat32Array()
+	var uniform := true
+	if full:
+		for key in Settings.CATEGORIES["Помощники"]:
+			var amount: float = _lab.car.get_assist_strength(key.trim_prefix("aid_"))
+			strengths.append(amount)
+			uniform = uniform and amount == strengths[0]
+	var height := PANEL.y + (34 if uniform else 58) if full else 38.0
+	var factor := minf(1, minf((bottom - y) / height, (area.size.x - 48) / PANEL.x))
 	if factor <= 0:
 		return
 	var x := area.end.x - 24 - PANEL.x * factor if right else area.position.x + 24
 	draw_set_transform(Vector2(x, y), 0, Vector2.ONE * factor)
-	var full := level > 0 and _supported()
-	draw_style_box(_box, Rect2(0, 0, PANEL.x, PANEL.y if full else 38))
+	draw_rect(Rect2(0, 0, PANEL.x, height), Color("141310f5"))
+	draw_rect(Rect2(0, 0, PANEL.x, 36), INK)
+	draw_rect(Rect2(0, 0, 7, 36), ORANGE)
 	if _remaining > 0:
-		_label(15, 25, _notice, MINT, -1, 15)
+		var px := 15
+		while px > 10 and _body.get_string_size(_notice, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > PANEL.x - 25:
+			px -= 1
+		_label(15, 23, _notice, MINT if _notice.begins_with("Сохранено") else RED, -1, px)
 	elif not _supported():
-		_label(15, 25, "Телеметрия недоступна", MUTED)
+		_label(15, 24, "ТЕЛЕМЕТРИЯ НЕДОСТУПНА", MUTED, -1, 18, true)
 	else:
-		var title := ["Телеметрия", "Динамика", "Колёса"][level] as String
+		var title := ["ТЕЛЕМЕТРИЯ", "ДИНАМИКА", "КОЛЁСА"][level] as String
 		var changed: bool = _lab.car.assist_choices.values().any(func(v): return v != 0)
-		_label(15, 25, title + "   /   " + MODES[_lab.car.drive_mode] + (" *" if changed else ""), AMBER)
+		draw_colored_polygon([Vector2(7,0), Vector2(151,0), Vector2(138,36), Vector2(7,36)], PAPER)
+		draw_line(Vector2(158,2), Vector2(147,34), ORANGE, 5, true)
+		_label(16, 25, title, INK, -1, 20, true)
+		_label(169, 24, MODES[_lab.car.drive_mode].to_upper() + (" *" if changed else ""), PAPER, -1, 17, true)
 		if recording:
 			var seconds := floori(sample_count / float(HZ))
-			_label(250, 25, "● CSV  %02d:%02d" % [floori(seconds / 60.0), seconds % 60], RED, 148)
+			draw_circle(Vector2(302,18), 5, ORANGE, true, -1, true)
+			_label(311, 24, "CSV  %02d:%02d" % [floori(seconds / 60.0), seconds % 60], RED, 89, 17, true)
 		else:
-			_label(234, 25, "4 с   ·   15 Гц" if level == 1 else "Перед / зад", MUTED, 164, 15)
+			_label(280, 24, "4 с   /   15 Гц" if level == 1 else "ПЕРЕД / ЗАД", MUTED, 120, 16, true)
 	if full:
 		if level == 1:
 			_draw_dynamics()
 		else:
 			_draw_wheels()
-		_draw_assists()
+		_draw_assists(strengths, uniform)
 
-func _draw_assists() -> void:
-	draw_line(Vector2(15,244),Vector2(399,244),LINE)
-	var keys: Array = Settings.CATEGORIES["Помощники"]
-	for i in keys.size():
-		var key: String = keys[i].trim_prefix("aid_")
-		var amount: float = _lab.car.get_assist_strength(key)
+func _draw_assists(strengths: PackedFloat32Array, uniform: bool) -> void:
+	draw_rect(Rect2(0,PANEL.y,PANEL.x,34 if uniform else 58),INK)
+	draw_rect(Rect2(15,PANEL.y,PANEL.x - 30,1),LINE)
+	if uniform:
+		var strength := strengths[0]
+		var summary := "ВСЕ ВЫКЛ." if strength <= 0 else ("ВСЕ 50%" if strength < 1 else "ВСЕ ВКЛ.")
+		var tint := MUTED if strength <= 0 else (AMBER if strength < 1 else MINT)
+		_label(15, 261, "ПОМОЩНИКИ", MUTED, -1, 16, true)
+		for i in strengths.size():
+			var x := 158 + i * 12
+			draw_line(Vector2(x, 261), Vector2(x + 4, 250), tint, 6, true)
+		_label(281, 261, summary, tint, 118, 16, true)
+		return
+	for i in strengths.size():
+		var amount := strengths[i]
 		var marker := "−" if amount <= 0 else ("½" if amount < 1 else "+")
 		var color := MUTED if amount <= 0 else (AMBER if amount < 1 else MINT)
-		_label(10 + (i % 5) * 80, 265 + int(i >= 5) * 23, marker + Settings.AID_NAMES[i], color, -1, 13)
+		var x: int = [14, 81, 158, 255, 350][i % 5]
+		var y := 260 + int(i >= 5) * 24
+		_label(x, y, marker, color, -1, 15)
+		_label(x + 14, y, Settings.AID_NAMES[i], MUTED if amount <= 0 else PAPER, -1, 15, true)
 
 func _draw_dynamics() -> void:
+	draw_line(Vector2(15, 155), Vector2(399, 155), LINE)
+	for tick in 5:
+		var x := 394 - tick * 45
+		draw_line(Vector2(x, 43), Vector2(x, 230), Color("fff0df19"))
 	for i in CHANNELS.size():
-		var y := 53 + i * 29
-		_label(15, y, CHANNELS[i], MUTED)
+		var y := _channel_baseline(i)
+		_label(15, y, CHANNELS[i], PAPER, -1, 16)
 		var fmt := "%.0f" if i < 4 else "%.2f"
-		_label(120, y, (fmt % _values[i]) + UNITS[i], COLORS[i], 81)
-		var baseline := y + 4 if i < 3 else y - 6
+		var value := 0.0 if absf(_values[i]) < (0.5 if i < 4 else 0.005) else _values[i]
+		_label(110, y, (fmt % value) + UNITS[i], COLORS[i], 91, 19, true)
+		var baseline := y + 2 if i < 3 else y - 6
 		draw_line(Vector2(217, baseline), Vector2(394, baseline), LINE)
 		if _graphs[i].size() > 1:
-			draw_polyline(_graphs[i], COLORS[i], 2)
+			draw_polyline(_graphs[i], COLORS[i], 2, true)
+			draw_circle(_graphs[i][-1], 2.5, COLORS[i], true, -1, true)
 
 func _draw_wheels() -> void:
 	var car = _lab.car
 	var reference: float = car.mass * 9.81 * 0.5
 	for i in 4:
 		var x := 52 + i * 89
-		_label(x, 51, ["Ход, мм", "Нагр., кН", "Букс, %", "Увод, °"][i], MUTED, 79, 15)
+		_label(x, 57, ["Ход, мм", "Нагр., кН", "Букс, %", "Увод, °"][i], PAPER, 79, 16, true)
 		var wheel = car.wheels[i]
-		var y := 80 + i * 44
-		_label(15, y, CORNERS[i], Color.WHITE if wheel.grounded else RED)
+		var y := 81 + i * 44
+		draw_rect(Rect2(6, y - 14, 4, 19), MINT if wheel.grounded else RED)
+		_label(16, y, CORNERS[i], PAPER if wheel.grounded else RED, -1, 18, true)
 		_bar(52, y, wheel.compression * 1000, car.spec.travel * 1000, SKY, true)
 		_bar(141, y, wheel.load_n / 1000, reference / 1000, MINT, false)
 		_bar(230, y, wheel.slip * 100, 100, AMBER, true)
@@ -305,7 +347,7 @@ func _draw_wheels() -> void:
 	draw_line(Vector2(15, 145), Vector2(399, 145), LINE)
 
 func _bar(x: int, y: int, value: float, limit: float, color: Color, signed_value: bool) -> void:
-	_label(x, y, "%.1f" % value, color, 79)
+	_label(x, y, "%.1f" % value, color, 79, 19, true)
 	draw_rect(Rect2(x, y + 8, 79, 4), LINE)
 	var start := x + 39 if signed_value else x
 	var length := clampf(value / limit, -1, 1) * (39 if signed_value else 79)

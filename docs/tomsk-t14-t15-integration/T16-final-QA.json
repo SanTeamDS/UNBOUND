@@ -1,0 +1,110 @@
+{
+  "baseline_files_verified": 9,
+  "baseline_changed": [],
+  "citywide_checks": 1015,
+  "citywide_failures": 0,
+  "anchors_failures": 0,
+  "visual_frames": 13,
+  "visual_failures": 0,
+  "visual_p95_ms_range": [
+    2.782,
+    5.183
+  ],
+  "visual_device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "walk_passed": 3,
+  "walk_identical_to_T9": true,
+  "crosscheck": {
+    "street_triangles": 2888,
+    "yard_triangles": 21363,
+    "surface_overlap_pairs": 0,
+    "surface_overlap_m2": 0.0,
+    "max_intersection_m2": 0.0,
+    "overlap_by_yard_material": {},
+    "t15_non_degenerate_surface_triangles": 130463,
+    "t15_old_surface_overlap_pairs": 0,
+    "t15_old_surface_overlap_m2": 0.0,
+    "t15_old_surface_max_overlap": 0.0,
+    "T9_vegetation_checked": 333091,
+    "T9_visual_exclusions": 127,
+    "exclusions_by_kind": {
+      "tree": 1,
+      "verge_grass": 126
+    },
+    "source_T9_pack_sha256": "93896afec3756ceac8752921ae52ddbf9151712b0d6bc9d8656e6f610f7e4b03",
+    "source_baseline_preserved": true
+  },
+  "new_people": 0,
+  "new_vehicles": 0,
+  "lane_proposals_default": false,
+  "audio_status": "integrated and verified, opt-out legacy mode available",
+  "audio_modes": {
+    "off": {
+      "checks": 6,
+      "failures": 0,
+      "peak_dbfs": null,
+      "phases": {},
+      "observer_us": null,
+      "voices_peak": null,
+      "rain_playback_observed": null
+    },
+    "on": {
+      "checks": 33,
+      "failures": 0,
+      "peak_dbfs": -15.271830350641222,
+      "phases": {
+        "engine_rain_active": 0.169454842805862,
+        "near": 0.156570360064507,
+        "out_of_range": 0.000225440366193652,
+        "pause_held": 0.0,
+        "pause_tail": 0.0737338438630104,
+        "quiet": 0.063592866063118,
+        "resumed": 0.0816531106829643,
+        "silence_before_near": 0.0,
+        "storm_pause_decay": 0.142241314053535,
+        "storm_pause_held": 0.0,
+        "storm_resumed": 0.172348886728287,
+        "tail": 0.0063057504594326
+      },
+      "observer_us": {
+        "max": 195.0,
+        "p50": 5.0,
+        "p95": 18.0,
+        "p99": 61.0
+      },
+      "voices_peak": 4,
+      "rain_playback_observed": true
+    },
+    "vulkan": {
+      "checks": 34,
+      "failures": 0,
+      "peak_dbfs": -14.586482361162009,
+      "phases": {
+        "engine_rain_active": 0.186498731374741,
+        "near": 0.155776128172874,
+        "out_of_range": 0.0,
+        "pause_held": 0.0,
+        "pause_tail": 0.0823100358247757,
+        "quiet": 0.0783259123563766,
+        "resumed": 0.0920303612947464,
+        "silence_before_near": 0.0,
+        "storm_pause_decay": 0.140194818377495,
+        "storm_pause_held": 0.0,
+        "storm_resumed": 0.180295437574387,
+        "tail": 0.00027714209863916
+      },
+      "observer_us": {
+        "max": 104.0,
+        "p50": 5.0,
+        "p95": 7.0,
+        "p99": 60.0
+      },
+      "voices_peak": 4,
+      "rain_playback_observed": true
+    }
+  },
+  "known_existing_limitations": [
+    "Godot source-run masks are loaded from raw PNG; export portability must be addressed before packaging. Warnings are present in pre-audio city visual QA too.",
+    "Headless smoke exit cleanup warnings present in both enabled and disabled runs; Vulkan smoke exits without them.",
+    "Audio agent reports unchanged dry braking threshold failure in old WeatherTest; no gameplay physics changed."
+  ]
+}

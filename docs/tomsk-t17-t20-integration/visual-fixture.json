@@ -1,0 +1,272 @@
+[
+  {
+    "name": "verified_walk_61182",
+    "kind": "road",
+    "xz": [
+      -2727.759419755149,
+      2208.9455960783685
+    ],
+    "yaw": 1.598367437929095,
+    "camera_height": 2.2
+  },
+  {
+    "name": "t10_parking",
+    "kind": "yard",
+    "xz": [
+      -299.17,
+      -2412.69
+    ],
+    "yaw": 0,
+    "camera_height": 2.2,
+    "camera_xyz": [
+      -299.17,
+      110.89,
+      -2389.69
+    ],
+    "target_xyz": [
+      -299.17,
+      70.89,
+      -2412.69
+    ]
+  },
+  {
+    "name": "t14-commercial",
+    "xz": [
+      -2302.2677292698695,
+      2115.3157440241384
+    ],
+    "yaw": -1.2005355395308654,
+    "camera_height": 2.7,
+    "source": "w39662381",
+    "distance": 17.3,
+    "facade_normal": [
+      -0.9997694492340088,
+      0.021472737193107605
+    ],
+    "height": 10.5,
+    "source_type": "retail",
+    "material": "brick",
+    "levels": 3.0,
+    "entrance_geometry": "decorative only",
+    "kind": "buildings"
+  },
+  {
+    "name": "t15_confirmed_lane",
+    "kind": "road",
+    "xz": [
+      1285.76,
+      -3778.91
+    ],
+    "yaw": -1.118,
+    "camera_height": 2.2,
+    "camera_xyz": [
+      1280,
+      99,
+      -3770
+    ],
+    "target_xyz": [
+      1331,
+      94,
+      -3800
+    ]
+  },
+  {
+    "name": "park_mixed",
+    "kind": "grass",
+    "xz": [
+      -2306.964933333333,
+      559.9272
+    ],
+    "yaw": 1.047197551196598,
+    "camera_height": 2.3,
+    "target_distance": 30.0,
+    "target_height": 3.0,
+    "near_counts": {
+      "tree": 5,
+      "pine": 2,
+      "shrub": 6,
+      "verge_grass": 8
+    }
+  },
+  {
+    "name": "pine_path",
+    "kind": "road",
+    "xz": [
+      -395.39686829907197,
+      3754.272965329866
+    ],
+    "yaw": 2.0943951023931953,
+    "camera_height": 2.3,
+    "target_distance": 30.0,
+    "target_height": 3.0,
+    "near_counts": {
+      "tree": 2,
+      "pine": 8,
+      "shrub": 0,
+      "verge_grass": 0
+    }
+  },
+  {
+    "name": "t19_bench_readable",
+    "kind": "road",
+    "xz": [
+      -2230.9189439405927,
+      -1018.4296556458436
+    ],
+    "yaw": 2.645801106161896,
+    "camera_height": 2.2,
+    "target": [
+      -2234.265,
+      -1012.243
+    ],
+    "sources": {
+      "bench": "osm:n14052887782",
+      "lamp": "proposal:furniture:v1:street_lamp:804168703:0:0:1",
+      "fence": "osm:w405980300:panel:0:6:1"
+    }
+  },
+  {
+    "name": "t19_shelter_close",
+    "kind": "infra",
+    "xz": [
+      -2061.978371953965,
+      929.5018803738119
+    ],
+    "camera_height": 2.05,
+    "camera_xyz": [
+      -2061.978371953965,
+      58.12095424597655,
+      929.5018803738119
+    ],
+    "target_xyz": [
+      -2058.327,
+      57.638299999999994,
+      935.495
+    ],
+    "yaw": -2.594391663171565,
+    "source": "osm:n920043153"
+  },
+  {
+    "name": "t19_signal_close",
+    "kind": "infra",
+    "xz": [
+      -2306.5702923116287,
+      2138.90933132254
+    ],
+    "camera_height": 2.05,
+    "camera_xyz": [
+      -2306.5702923116287,
+      67.45005615473757,
+      2138.90933132254
+    ],
+    "target_xyz": [
+      -2309.1127,
+      67.54350000000001,
+      2132.4637
+    ],
+    "yaw": 0.37570314608118466,
+    "source": "osm:n1416111369"
+  },
+  {
+    "name": "t19_fence_wood",
+    "kind": "road",
+    "xz": [
+      -1951.4088748217762,
+      587.7715343005061
+    ],
+    "camera_height": 1.85,
+    "camera_xyz": [
+      -1951.4088748217762,
+      49.473121687621884,
+      587.7715343005061
+    ],
+    "target_xyz": [
+      -1947.236,
+      48.353,
+      589.441
+    ],
+    "yaw": -1.9513679368943284,
+    "source": "osm:w1012358954:panel:0:1:14"
+  },
+  {
+    "name": "t19_fence_iron",
+    "kind": "road",
+    "xz": [
+      -2604.099402220197,
+      497.03007536380346
+    ],
+    "camera_height": 1.85,
+    "camera_xyz": [
+      -2604.099402220197,
+      43.00724359586811,
+      497.03007536380346
+    ],
+    "target_xyz": [
+      -2600.334,
+      41.998,
+      499.484
+    ],
+    "yaw": -2.1483679368943567,
+    "source": "osm:w227611974:panel:0:0:21"
+  },
+  {
+    "name": "t18_playground",
+    "kind": "yard",
+    "xz": [
+      2478.35,
+      -3856.15
+    ],
+    "yaw": 0.0,
+    "camera_height": 2.2,
+    "camera_xyz": [
+      2478.35,
+      133.70999999999998,
+      -3838.15
+    ],
+    "target_xyz": [
+      2478.35,
+      108.71,
+      -3856.15
+    ]
+  },
+  {
+    "name": "t18_sports_paved",
+    "kind": "yard",
+    "xz": [
+      3647.59,
+      459.94
+    ],
+    "yaw": 0.0,
+    "camera_height": 2.2,
+    "camera_xyz": [
+      3647.59,
+      140.66,
+      484.94
+    ],
+    "target_xyz": [
+      3647.59,
+      105.66,
+      459.94
+    ]
+  },
+  {
+    "name": "t18_open_gate",
+    "kind": "yard",
+    "xz": [
+      -1322.27,
+      667.23
+    ],
+    "yaw": 0.0,
+    "camera_height": 2.2,
+    "camera_xyz": [
+      -1322.27,
+      67.95,
+      674.73
+    ],
+    "target_xyz": [
+      -1322.27,
+      64.15,
+      667.23
+    ]
+  }
+]

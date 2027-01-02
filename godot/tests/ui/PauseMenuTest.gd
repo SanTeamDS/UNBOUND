@@ -38,6 +38,24 @@ func _run() -> void:
 	_key(KEY_ENTER)
 	_check(_requests == ["settings"], "Enter requests Settings exactly once")
 
+	menu.stats.sample(300, false, Vector3(3, 10, 4))
+	menu.stats.sample(600, true, Vector3(20, 0, 0))
+	_check(menu.stats.foot_meters == 1500 and menu.stats.drive_meters == 12000 and menu.stats.peak_kmh == 72, "Horizontal distances and top speed")
+	_key(KEY_DOWN)
+	_key(KEY_ENTER)
+	var report := menu._statistics
+	_check(report.visible and report.back.has_focus() and paused, "Statistics opens in pause")
+	if DisplayServer.get_name() != "headless":
+		for i in 32: await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("user://statistics.png")
+	_pad(JOY_BUTTON_B)
+	_check(not report.visible and menu._stats_button.has_focus(), "B restores Statistics focus")
+	_pad(JOY_BUTTON_A)
+	var point := report.back.get_global_transform_with_canvas() * (report.back.size / 2.0)
+	_touch(point, true)
+	_touch(point, false)
+	_check(not report.visible and menu._stats_button.has_focus(), "Touch returns to pause")
+
 	var maps_point := maps.get_global_transform_with_canvas() * (maps.size / 2.0)
 	_mouse(maps_point, true, InputEvent.DEVICE_ID_EMULATION)
 	_touch(maps_point, true)

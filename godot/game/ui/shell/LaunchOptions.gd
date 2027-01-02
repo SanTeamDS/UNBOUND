@@ -1,6 +1,6 @@
 extends RefCounted
 ## Only edit independent fields. Leave renderer presets, migration and vehicle data to Settings.
-const Settings := preload("res://lab/Settings.gd")
+const Settings := preload("res://shared/SettingsCatalog.gd")
 const KEYS := ["sens", "engine_volume", "road_volume", "effects_volume"]
 var path := Settings.profile_for(OS.has_feature("mobile") or RenderingServer.get_current_rendering_method() == "mobile")
 var values := {}

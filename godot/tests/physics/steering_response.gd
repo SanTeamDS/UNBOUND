@@ -27,8 +27,53 @@ func run() -> void:
 	var no_tcs := await bend(3, {"aid_tcs":1}, 1, 60.0)
 	check(no_tcs.z < 12.0, "Allow selected countersteer to catch a powered slide")
 	check_assists()
+	for side in [-1, 1]:
+		await sustained_wet_turn(side)
+		for model in ["VehicleSpec", "Hatch", "Offroad"]:
+			await leave_straight(model, side)
 	print("Steering response failures ", failures)
 	quit(int(failures > 0))
+
+func leave_straight(model: String, side: int) -> void:
+	car = Sport.instantiate()
+	car.spec = load("res://vehicles/unbound/core/%s.tres" % model)
+	root.add_child(car)
+	await start(50.0, 0, 1.0)
+	car.gear = 4
+	var origin := car.position
+	var driver := preload("res://vehicles/unbound/core/DriverInput.tscn").instantiate()
+	car.add_child(driver)
+	driver.bind_vehicle(car)
+	driver.held_mask = 4 | (2 if side == 1 else 1)
+	await ticks(HZ)
+	# Measure the path, since body yaw alone can be a skid.
+	var offset := side * (car.position.x - origin.x)
+	check(offset > 0.85 and side * car.linear_velocity.x > 2.5, model + " wet Comfort turn-in")
+	check(absf(beta()) < 8, model + " wet Comfort sideslip")
+	car.free()
+
+func sustained_wet_turn(side: int) -> void:
+	car = Sport.instantiate()
+	root.add_child(car)
+	await start(32.0, 1, 1.0)
+	car.gear = 3
+	var driver := preload("res://vehicles/unbound/core/DriverInput.tscn").instantiate()
+	car.add_child(driver)
+	driver.bind_vehicle(car)
+	driver.held_mask = 4 | (2 if side == 1 else 1)
+	var heading := 0.0
+	var peak := 0.0
+	for tick in 300:
+		await physics_frame
+		if tick >= 180:
+			heading -= side * rad_to_deg(car.angular_velocity.dot(car.global_basis.y)) / HZ
+		peak = maxf(peak, absf(beta()))
+	check(side * car.steer > 0.99 and car.linear_velocity.length() > 35, "Held motorway turn")
+	check(heading > 15 and peak < 8, "Sustained wet response without a spin")
+	driver.held_mask = 0
+	await ticks(90)
+	check(absf(car.steering) < 0.01 and absf(car.angular_velocity.y) < 0.05, "Clear lock on release")
+	car.free()
 
 # Accelerate under engine power, then hold full steer and throttle for 2 s.
 func bend(mode: int, settings: Dictionary, side := 1, entry := 140.0) -> Vector4:
@@ -103,6 +148,34 @@ func check_assists() -> void:
 	wheels[0].force = Vector2.ZERO
 	wheels[1].slip_angle = 0.16
 	check(grip.road_angle(1, 40, 1, 0, 0, base, false, wheels, 0) == base, "Excess slip")
+	for w in wheels:
+		w.paved = true
+		w.slip_angle = 0.0
+		w.force = Vector2.ZERO
+		w.hydro = 0.0
+	var dt := 1.0 / HZ
+	for tick in 60:
+		check(grip.sustained_angle(dt, 30, 0.4, 0, 0, base, wheels, false) == base, "Small steering input")
+	for tick in 5:
+		grip.sustained_angle(dt, 30, 1, 0, 0, base, wheels, false)
+	var tap := absf(grip._corner_angle)
+	check(tap < deg_to_rad(0.1), "Brief tap retains speed damping")
+	for tick in 36:
+		grip.sustained_angle(dt, 30, 1, 0, 0, base, wheels, false)
+	var held := absf(grip._corner_angle)
+	check(held > deg_to_rad(1.0), "Deliberate full lock uses spare grip")
+	# A crest can unload the inside wheel and briefly reverse body yaw
+	# without a change of steering input or direction of the turn.
+	var old_limit := wheels[1].limit_n
+	wheels[1].limit_n = 0.0
+	var retained := grip.sustained_angle(dt, 55, 1, -0.07, 0.06, base, wheels, false)
+	check(retained > base + held * 0.9, "Inside wheel unload preserves steering")
+	wheels[1].limit_n = old_limit
+	held = retained - base
+	wheels[0].hydro = 0.8
+	var flooded := grip.sustained_angle(dt, 30, 1, 0, 0, base, wheels, false) - base
+	check(flooded < held and flooded > held * 0.9, "Puddle does not snap steering back")
+	check(grip.sustained_angle(dt, 30, -1, 0, 0, base, wheels, false) == base, "No carry through reversal")
 	var driver := Driver.new()
 	driver.bind_vehicle(car)
 	driver.steer = 1.0

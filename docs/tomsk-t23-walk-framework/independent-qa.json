@@ -1,0 +1,14 @@
+{
+  "unique_edge_ids": 52624,
+  "unique_tiled_features": 7589,
+  "unique_proposals": 46,
+  "owner_tiles": 762,
+  "reference_tiles": 720,
+  "source_edges_exact": 52511,
+  "sidewalk_edges_checked": 113,
+  "source_graph_topology_matches": true,
+  "supported_state_policy_geometry_matches": true,
+  "no_proposal_edges_in_graph": true,
+  "runtime_sites": 20,
+  "source_probe_coords_match": true
+}

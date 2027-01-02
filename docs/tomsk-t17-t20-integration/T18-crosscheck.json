@@ -1,0 +1,13 @@
+{
+  "new_footprints": 41,
+  "old_triangles": 154714,
+  "overlap_pairs_gt1e5": 0,
+  "overlap_m2": 0.0,
+  "overlap_max": 0.0,
+  "T9_vegetation_checked": 332964,
+  "additional_excluded": 2,
+  "kind": {
+    "verge_grass": 2
+  },
+  "source_preserved": true
+}

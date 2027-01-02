@@ -37,6 +37,42 @@ func key(code: Key) -> void:
 	event.pressed = false
 	root.push_input(event)
 
+func navigation(panel: Node) -> void:
+	key(KEY_DOWN)
+	check(panel.sliders.front_grip.has_focus(),"Down goes to next tire setting, not its reset button")
+	panel.sliders.grip.grab_focus()
+	var start:int = panel.sliders.grip.selected
+	var point:Vector2 = panel.sliders.grip.get_global_rect().get_center()
+	for down in [true,false]:
+		var tap := InputEventScreenTouch.new()
+		tap.position = point
+		tap.pressed = down
+		root.push_input(tap,true)
+	check(panel.sliders.grip.selected == roundi((panel.sliders.grip.item_count-1)*.5),"Touch sets value at rail midpoint")
+	key(KEY_DELETE)
+	check(panel.sliders.grip.selected == start,"Delete resets only the current field")
+	panel.sliders.grip.choose(start)
+	var motion := InputEventJoypadMotion.new()
+	motion.axis = JOY_AXIS_LEFT_X
+	for value in [.7,.85,.98,.0]:
+		motion.axis_value = value
+		root.push_input(motion)
+	check(panel.sliders.grip.selected == start + 1,"One stick tilt changes value once")
+	panel.sliders.grip.choose(start)
+	key(KEY_PAGEDOWN)
+	check(panel.sliders.mass_kg.has_focus(),"Changing section focuses its first setting")
+	key(KEY_PAGEUP)
+	panel.sliders.load_sensitivity.grab_focus()
+	key(KEY_DOWN)
+	var focus := root.gui_get_focus_owner()
+	check(focus is Button and focus.text=="Сбросить износ шин","Last field leads to tire action")
+	key(KEY_DOWN)
+	key(KEY_RIGHT)
+	key(KEY_RIGHT)
+	key(KEY_RIGHT)
+	check(panel.done.has_focus(),"Profile actions and Close are reachable")
+	panel.sliders.grip.grab_focus()
+
 func run() -> void:
 	for path in ["res://lab/DrivingLab.tscn","res://game/World.tscn"]:
 		var lab = load(path).instantiate()
@@ -56,6 +92,7 @@ func run() -> void:
 			continue
 		check(paused and not lab.menu.visible, "tuning open paused " + path)
 		check(panel.sliders.size() >= 6, "initial lazy physics controls")
+		navigation(panel)
 		for i in panel.pages.size():
 			panel._select(i)
 			await process_frame
@@ -104,11 +141,12 @@ func run() -> void:
 		check(is_equal_approx(car.spec.frequency.x,2.2) and is_equal_approx(car.axle_grip.y,1.3),"Axle overrides")
 		check(is_equal_approx(car.gravity_scale,0.8) and is_equal_approx(car.power_scale,1.5),"Power and gravity")
 		check(car.wheels[3].condition.cold_bar == 2.75 and car.wheels[0].condition.cold_bar < 2.5,"Pressure split")
+		var saved_power:float = car.power_scale
 		panel._save()
 		panel._restore()
 		check(car.axle_grip == Vector2.ONE and car.power_scale == 1.0,"Reset")
 		panel._load_profile()
-		check(car.power_scale == 1.5 and car.wheels[2].condition.cold_bar == 2.75,"Profile")
+		check(car.power_scale == saved_power and car.wheels[2].condition.cold_bar == 2.75,"Profile restores exact saved values")
 		car.wheels[2].condition.temperature_c = 160.0
 		panel._renew()
 		check(car.wheels[2].condition.temperature_c == 20.0 and car.wheels[2].condition.pressure_bar == 2.75,"New tires")
@@ -147,4 +185,4 @@ func run() -> void:
 	var deadline := Time.get_ticks_msec() + 100
 	while Time.get_ticks_msec() < deadline:
 		await process_frame
-	quit(int(failures != 0))
+	quit(1 if failures else 0)

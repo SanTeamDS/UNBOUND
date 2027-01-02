@@ -86,8 +86,14 @@ var sliders := {}
 var reset_buttons := {}
 var readouts := {}
 var control_profile: Node
-var nav_index := 0
-var nav_axis_held := false
+var nav_axis := -1
+var renew_button: Button
+var actions: HBoxContainer
+var finger := -1
+var origin := Vector2.ZERO
+var start_scroll := 0
+var gesture := Vector2i.ZERO
+var drag_field: Field
 var definitions := {}
 var pages: Array[Control] = []
 var tabs: Array[Button] = []
@@ -106,6 +112,7 @@ var backdrop: ColorRect
 
 func setup(host: Node) -> void:
 	lab = host
+	Input.joy_connection_changed.connect(_pad_connection)
 	control_profile = get_node_or_null("/root/ControlProfile")
 	car = host.car
 	model = ["Sport", "Hatch", "Offroad"][host.vehicle_id]
@@ -330,8 +337,9 @@ func _build() -> void:
 	tires.size_flags_horizontal = SIZE_EXPAND_FILL
 	tires.modulate = ORANGE
 	info.add_child(tires)
-	_button(info,"Сбросить износ шин",_renew).custom_minimum_size.x = 174
-	var actions := HBoxContainer.new()
+	renew_button = _button(info,"Сбросить износ шин",_renew)
+	renew_button.custom_minimum_size.x = 174
+	actions = HBoxContainer.new()
 	actions.add_theme_constant_override("separation",8)
 	stack.add_child(actions)
 	_button(actions,"Сохранить профиль",_save).custom_minimum_size.x = 145
@@ -367,11 +375,13 @@ func _row(page: Control, field: Array) -> void:
 	title.add_theme_color_override("font_color",INK)
 	row.add_child(title)
 	var slider: Field = Field.new()
-	slider.configure(title, false)
+	slider.configure(title, key.begins_with("aid_"))
 	var count := int(round((float(field[3]) - float(field[2])) / float(field[4]))) + 1
 	for i in count:
 		var value := float(field[2]) + float(field[4]) * i
-		slider.add_item(field[5] % value)
+		if slider.binary: slider.add_item(["Выкл.","Вкл."][i])
+		elif key == "differential_type": slider.add_item(["Открытый","Самоблокирующийся","Заблокированный"][i])
+		else: slider.add_item(field[5] % value)
 	slider.item_selected.connect(func(index: int):
 		_change(float(field[2]) + float(field[4]) * index, key))
 	row.add_child(slider)
@@ -381,7 +391,8 @@ func _row(page: Control, field: Array) -> void:
 	reset_buttons[key] = undo
 	undo.custom_minimum_size.x = 44
 	undo.tooltip_text = "Сбросить к значению по умолчанию: " + (field[5] % defaults[key])
-	var hint: String = FIELD_HINTS.get(key, "Изменение применяется к текущему автомобилю и сохраняется в профиле.")
+	var hint: String = FIELD_HINTS.get(key, "Изменение действует сразу. Для повторного использования сохраните профиль.")
+	hint += "  ·  Del / X — сброс параметра"
 	slider.tooltip_text = hint
 	title.tooltip_text = hint
 	slider.mouse_entered.connect(func(): status.text = hint)
@@ -395,6 +406,8 @@ func _select(index: int) -> void:
 		pages[i].visible = index == i
 		tabs[i].set_pressed_no_signal(index == i)
 	status.text = HINTS[index]
+	content_scroll.scroll_vertical = 0
+	if visible: _focus_first()
 
 func _build_page(index: int) -> void:
 	if index < 0 or index >= pages.size() or pages[index].get_child_count() > 0:
@@ -439,6 +452,7 @@ func _load_profile() -> void:
 
 func open() -> void:
 	if visible or not lab.is_node_ready() or lab.radial.visible: return
+	nav_axis = -1
 	from_menu = lab.menu.visible
 	if from_menu:
 		if lab.menu.editing or lab.menu.confirmation.visible or lab.menu.comparing: return
@@ -463,6 +477,7 @@ func open() -> void:
 
 func close() -> void:
 	if not visible: return
+	_clear_pointer()
 	hide()
 	Input.mouse_mode = mouse_mode
 	if from_menu:
@@ -471,33 +486,36 @@ func close() -> void:
 	else:
 		lab.pause_game(false)
 
-func _focusables() -> Array[Control]:
-	var result:Array[Control]=[]
-	if not tabs.is_empty(): result.append_array(tabs)
-	for field in GROUPS.values()[selected]:
-		var key:String=field[0]
-		if sliders.has(key): result.append(sliders[key])
-		if reset_buttons.has(key): result.append(reset_buttons[key])
-	return result
+func _pad_connection(_id:int, connected:bool) -> void:
+	if not connected: nav_axis = -1
+
+func _notification(what:int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		nav_axis = -1
+		_clear_pointer()
 
 func _focus_first() -> void:
-	var fields:=_focusables()
-	nav_index=0
-	if not sliders.is_empty() and not GROUPS.values()[selected].is_empty():
-		var first_key:String=GROUPS.values()[selected][0][0]
-		if sliders.has(first_key):
-			nav_index=fields.find(sliders[first_key])
-	fields[nav_index].grab_focus() if not fields.is_empty() else tabs[selected].grab_focus()
+	sliders[GROUPS.values()[selected][0][0]].grab_focus()
 
 func _move_focus(delta:int) -> void:
-	var fields:=_focusables()
-	if fields.is_empty(): return
-	nav_index=posmod(nav_index+delta,fields.size())
-	fields[nav_index].grab_focus()
+	var focus := _active_control()
+	var rows: Array[Control] = [tabs[selected]]
+	var column := reset_buttons if focus in reset_buttons.values() else sliders
+	for field in GROUPS.values()[selected]:
+		rows.append(column[field[0]])
+	rows.append(renew_button)
+	rows.append(actions.get_child(0))
+	var index := rows.find(focus)
+	if focus.get_parent() == actions: index = rows.size()-1
+	if focus in tabs: index = 0
+	rows[clampi(index+delta,0,rows.size()-1)].grab_focus()
 
 func _active_control() -> Control:
 	var focus:=get_viewport().gui_get_focus_owner()
-	return focus if focus else (_focusables()[nav_index] if not _focusables().is_empty() else null)
+	if not focus or not is_ancestor_of(focus) or not focus.is_visible_in_tree():
+		_focus_first()
+		return get_viewport().gui_get_focus_owner()
+	return focus
 
 func _activate_control() -> void:
 	var focus:=_active_control()
@@ -510,7 +528,64 @@ func _activate_control() -> void:
 func _change_active(delta:int) -> void:
 	var focus:=_active_control()
 	if focus is Field: focus.step(delta)
-	elif focus in tabs: _select(posmod(tabs.find(focus)+(1 if delta>0 else -1),tabs.size()))
+	elif focus in tabs:
+		tabs[clampi(tabs.find(focus)+delta,0,tabs.size()-1)].grab_focus()
+	elif focus.get_parent() == actions:
+		var buttons := actions.get_children().filter(func(node): return node is Button)
+		buttons[clampi(buttons.find(focus)+delta,0,buttons.size()-1)].grab_focus()
+	elif delta < 0 and focus in reset_buttons.values():
+		sliders[reset_buttons.find_key(focus)].grab_focus()
+
+func _reset_focused() -> void:
+	var focus := _active_control()
+	if focus is Field: reset_buttons[sliders.find_key(focus)].pressed.emit()
+
+func _clear_pointer() -> void:
+	finger = -1
+	gesture = Vector2i.ZERO
+	drag_field = null
+
+func _field_at(point:Vector2) -> Field:
+	if content_scroll.get_global_rect().has_point(point):
+		for field:Field in sliders.values():
+			if field.is_visible_in_tree() and field.get_global_rect().has_point(point): return field
+	return null
+
+func _touch(event:InputEvent) -> void:
+	var point:Vector2 = event.position
+	if event is InputEventScreenTouch and event.pressed and not event.canceled:
+		if finger >= 0: return
+		_clear_pointer()
+		finger = event.index
+		origin = point
+		start_scroll = content_scroll.scroll_vertical
+		return
+	if event.index != finger: return
+	if event is InputEventScreenTouch and event.canceled:
+		_clear_pointer()
+		return
+	var delta := point-origin
+	if gesture == Vector2i.ZERO and delta.length() > 14:
+		gesture = Vector2i.DOWN if absf(delta.y) >= absf(delta.x) else Vector2i.RIGHT
+		if gesture == Vector2i.RIGHT:
+			drag_field = _field_at(origin)
+			if drag_field and drag_field.binary: drag_field = null
+			if drag_field: drag_field.grab_focus()
+	if drag_field:
+		drag_field.point(point.x)
+	elif gesture == Vector2i.DOWN and content_scroll.get_global_rect().has_point(origin):
+		content_scroll.scroll_vertical = start_scroll-roundi(delta.y)
+	elif event is InputEventScreenTouch and gesture == Vector2i.ZERO:
+		for button:BaseButton in stack.find_children("*","BaseButton",true,false):
+			if not button.is_visible_in_tree() or button.disabled: continue
+			if content_scroll.is_ancestor_of(button) and not content_scroll.get_global_rect().has_point(origin): continue
+			var bounds := button.get_global_rect()
+			if not bounds.has_point(origin) or not bounds.has_point(point): continue
+			button.grab_focus()
+			if button is Field: button.tap(point.x)
+			else: button.pressed.emit()
+			break
+	if event is InputEventScreenTouch: _clear_pointer()
 
 func _input(event: InputEvent) -> void:
 	if lab and lab.menu.assignments_panel and lab.menu.assignments_panel.is_visible_in_tree(): return
@@ -520,17 +595,44 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if not visible: return
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		get_viewport().set_input_as_handled()
+		_touch(event)
+		return
+	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			var field := _field_at(event.position)
+			if field:
+				field.grab_focus()
+				if field.tap(event.position.x): drag_field = field
+				get_viewport().set_input_as_handled()
+		elif drag_field:
+			drag_field = null
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventMouseMotion and drag_field and finger < 0:
+		if event.button_mask & MOUSE_BUTTON_MASK_LEFT: drag_field.point(event.position.x)
+		else: drag_field = null
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventJoypadMotion:
-		if event.axis == JOY_AXIS_LEFT_Y:
-			if absf(event.axis_value)<0.35: nav_axis_held=false
-			elif not nav_axis_held and absf(event.axis_value)>.65:
-				nav_axis_held=true; _move_focus(1 if event.axis_value>0 else -1)
-		elif event.axis == JOY_AXIS_LEFT_X and absf(event.axis_value)>.65: _change_active(1 if event.axis_value>0 else -1)
+		if event.axis not in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]: return
+		get_viewport().set_input_as_handled()
+		if event.axis == nav_axis and absf(event.axis_value)<.35: nav_axis = -1
+		if nav_axis == -1 and absf(event.axis_value)>.65:
+			nav_axis = event.axis
+			var step := 1 if event.axis_value>0 else -1
+			if event.axis == JOY_AXIS_LEFT_Y: _move_focus(step)
+			else: _change_active(step)
 		return
 	if event is InputEventJoypadButton and event.pressed:
 		if control_profile and control_profile.event_matches(event,"pause"): close()
 		elif event.button_index == JOY_BUTTON_B: close()
 		elif event.button_index == JOY_BUTTON_A: _activate_control()
+		elif event.button_index == JOY_BUTTON_X: _reset_focused()
 		elif event.button_index == JOY_BUTTON_DPAD_UP: _move_focus(-1)
 		elif event.button_index == JOY_BUTTON_DPAD_DOWN: _move_focus(1)
 		elif event.button_index == JOY_BUTTON_DPAD_LEFT: _change_active(-1)
@@ -543,6 +645,7 @@ func _input(event: InputEvent) -> void:
 		var code: Key = event.keycode if event.keycode else event.physical_keycode
 		match code:
 			KEY_ESCAPE: close()
+			KEY_DELETE: _reset_focused()
 			KEY_ENTER,KEY_KP_ENTER,KEY_SPACE: _activate_control()
 			KEY_UP: _move_focus(-1)
 			KEY_DOWN: _move_focus(1)

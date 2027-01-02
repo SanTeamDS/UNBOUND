@@ -1,0 +1,60 @@
+{
+  "stats": {
+    "unknown_or_vegetated_surface_not_painted": 777,
+    "mapped_area_already_or_blocked": 68,
+    "new_mapped_play_surface": 37,
+    "new_mapped_area_surface": 4,
+    "invalid_repaired": 1,
+    "audited_existing_internal_edges": 7103,
+    "already_rendered_or_partly": 7103,
+    "private_yard_candidates": 26,
+    "mapped_fence_wall_hedge_lines": 6514,
+    "wall_sources_rendered": 301,
+    "unsupported_wall_shape": 8,
+    "wall_segments": 13907,
+    "mapped_gate_anchors": 1683,
+    "open_gate_posts_planned": 648,
+    "mapped_play_equipment_anchors": 13,
+    "wall_segments_rendered": 13907,
+    "gate_posts_rendered": 648
+  },
+  "surface_m2": {
+    "asphalt": 2926.3,
+    "sand": 5379.8,
+    "earth": 1405.2,
+    "gravel": 618.8,
+    "rubber": 577.7,
+    "pavers": 1671.7,
+    "paved": 3654.6
+  },
+  "triangles": {
+    "asphalt": 431,
+    "sand": 631,
+    "earth": 406,
+    "gravel": 104,
+    "rubber": 232,
+    "pavers": 283,
+    "paved": 149,
+    "wall_neutral": 137860,
+    "wall_brick": 1210,
+    "gatepost": 6480
+  },
+  "cells": 332,
+  "pack_bytes": 974149,
+  "sha256": "193d162d1c5cf99ce6ec290bfdf42edfdbcebfda8295b56eb2735385b0f78233",
+  "source_sha256": "cf94a2a6ec0051e1f6f8a65bac19f36006517b78f5862113b3867a81415fdbc1",
+  "current_roads_sha256": "d1dc8b45628d4f6f23378039865b371132a58a272b655a1c43e9378923c897fb",
+  "constraints": "mapped geometry only, T7/T10/T15 exact polygons excluded; unknown courtyard material and private-yard proposals in registry only",
+  "fixture_cells": [
+    "-4:-25",
+    "-6:9",
+    "-5:9",
+    "25:-19",
+    "9:-8",
+    "-4:4",
+    "-6:8",
+    "-4:-26",
+    "24:-13",
+    "-7:9"
+  ]
+}

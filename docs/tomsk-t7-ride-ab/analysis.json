@@ -1,0 +1,2581 @@
+{
+  "status": "diagnostic_simulation_comparison",
+  "runs_T6": 40,
+  "runs_T7": 40,
+  "T6_failures": 0,
+  "T7_failures": 0,
+  "paired_total": 40,
+  "paired_matched": 40,
+  "unusable": [],
+  "distance_window_m": [
+    10.0,
+    "route length minus 3"
+  ],
+  "distance_step_m": 0.25,
+  "physics_hz": 60.0,
+  "matching": {
+    "mae_target_kmh_max": 1.6,
+    "pair_speed_p95_diff_kmh_max": 1.0,
+    "pair_lateral_p95_diff_m_max": 0.25,
+    "absolute_lateral_m_max": 1.25
+  },
+  "scenarios": [
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.2572657384136301,
+        "T7_median": 0.23193863240077256,
+        "median_paired_change_pct": -9.844725601252346,
+        "range_paired_change_pct": [
+          -9.844725601252346,
+          -9.844725601252346
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.021114234198070445,
+        "T7_median": 0.021757888123951814,
+        "median_paired_change_pct": 3.048436044818481,
+        "range_paired_change_pct": [
+          3.048436044818481,
+          3.048436044818481
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 1.7899228710819628,
+        "T7_median": 1.1865447589049798,
+        "median_paired_change_pct": -33.70972693433747,
+        "range_paired_change_pct": [
+          -33.70972693433747,
+          -33.70972693433747
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 0.5455395824311644,
+        "T7_median": 0.48657920202702704,
+        "median_paired_change_pct": -10.807718138688305,
+        "range_paired_change_pct": [
+          -10.807718138688305,
+          -10.807718138688305
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 2.3297857425082937,
+        "T7_median": 2.134036114130213,
+        "median_paired_change_pct": -8.402044222630224,
+        "range_paired_change_pct": [
+          -8.402044222630224,
+          -8.402044222630224
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 5.988748298973627,
+        "T7_median": 5.797393186935952,
+        "median_paired_change_pct": -3.1952438553891294,
+        "range_paired_change_pct": [
+          -3.1952438553891294,
+          -3.1952438553891294
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.0649409205231409,
+      "median_lateral_pair_p95_diff_m": 0.034941628040534356
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.6412238786114229,
+        "T7_median": 0.4792893601504423,
+        "median_paired_change_pct": -25.253975072115452,
+        "range_paired_change_pct": [
+          -25.253975072115452,
+          -25.253975072115452
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.04344866700002572,
+        "T7_median": 0.04227999944158838,
+        "median_paired_change_pct": -2.68976619797483,
+        "range_paired_change_pct": [
+          -2.68976619797483,
+          -2.68976619797483
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 2.9875984291466797,
+        "T7_median": 1.9174101227160063,
+        "median_paired_change_pct": -35.82102253067328,
+        "range_paired_change_pct": [
+          -35.82102253067328,
+          -35.82102253067328
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 1.4150896971839564,
+        "T7_median": 0.9995807584375364,
+        "median_paired_change_pct": -29.362728000443173,
+        "range_paired_change_pct": [
+          -29.362728000443173,
+          -29.362728000443173
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 3.3693288920431645,
+        "T7_median": 2.747972770484742,
+        "median_paired_change_pct": -18.44153959044442,
+        "range_paired_change_pct": [
+          -18.44153959044442,
+          -18.44153959044442
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 10.195884589558709,
+        "T7_median": 9.170975195171462,
+        "median_paired_change_pct": -10.052187089650122,
+        "range_paired_change_pct": [
+          -10.052187089650122,
+          -10.052187089650122
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.09843268364099841,
+      "median_lateral_pair_p95_diff_m": 0.041579950020115046
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.22985916794139852,
+        "T7_median": 0.2495462198369991,
+        "median_paired_change_pct": 8.564832141313449,
+        "range_paired_change_pct": [
+          8.564832141313449,
+          8.564832141313449
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.01818828880663083,
+        "T7_median": 0.02046285276816341,
+        "median_paired_change_pct": 12.50565122268872,
+        "range_paired_change_pct": [
+          12.50565122268872,
+          12.50565122268872
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 1.5651688300369502,
+        "T7_median": 1.5301422106858622,
+        "median_paired_change_pct": -2.237881222708804,
+        "range_paired_change_pct": [
+          -2.237881222708804,
+          -2.237881222708804
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 0.49808878932391726,
+        "T7_median": 0.6394911004000199,
+        "median_paired_change_pct": 28.38897684648467,
+        "range_paired_change_pct": [
+          28.38897684648467,
+          28.38897684648467
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 2.012875139695339,
+        "T7_median": 2.037100000380398,
+        "median_paired_change_pct": 1.2034954482435412,
+        "range_paired_change_pct": [
+          1.2034954482435412,
+          1.2034954482435412
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 5.312315569292155,
+        "T7_median": 5.517904490109041,
+        "median_paired_change_pct": 3.8700434515843485,
+        "range_paired_change_pct": [
+          3.8700434515843485,
+          3.8700434515843485
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.05202715770547943,
+      "median_lateral_pair_p95_diff_m": 0.022229739929892557
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.5641121438617448,
+        "T7_median": 0.558730564849273,
+        "median_paired_change_pct": -0.9539909876130515,
+        "range_paired_change_pct": [
+          -0.9539909876130515,
+          -0.9539909876130515
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.03733786064701227,
+        "T7_median": 0.037343680471957,
+        "median_paired_change_pct": 0.015586926631239173,
+        "range_paired_change_pct": [
+          0.015586926631239173,
+          0.015586926631239173
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 2.590253311665731,
+        "T7_median": 2.4942495432712843,
+        "median_paired_change_pct": -3.706346709878694,
+        "range_paired_change_pct": [
+          -3.706346709878694,
+          -3.706346709878694
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 1.226541120298041,
+        "T7_median": 1.2226276329264492,
+        "median_paired_change_pct": -0.31906695232858384,
+        "range_paired_change_pct": [
+          -0.31906695232858384,
+          -0.31906695232858384
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 2.973258488331716,
+        "T7_median": 2.9044936221667306,
+        "median_paired_change_pct": -2.312777931513421,
+        "range_paired_change_pct": [
+          -2.312777931513421,
+          -2.312777931513421
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 9.20252959790699,
+        "T7_median": 9.306812097548594,
+        "median_paired_change_pct": 1.1331938521047746,
+        "range_paired_change_pct": [
+          1.1331938521047746,
+          1.1331938521047746
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.10908595781500949,
+      "median_lateral_pair_p95_diff_m": 0.022162471351632226
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.4047688526372847,
+        "T7_median": 0.3925818064197562,
+        "median_paired_change_pct": -3.0108656182716076,
+        "range_paired_change_pct": [
+          -3.0108656182716076,
+          -3.0108656182716076
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.026676800500993966,
+        "T7_median": 0.026527339063142762,
+        "median_paired_change_pct": -0.5602674797738016,
+        "range_paired_change_pct": [
+          -0.5602674797738016,
+          -0.5602674797738016
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 2.250092523175733,
+        "T7_median": 1.9274854337115823,
+        "median_paired_change_pct": -14.337503286701736,
+        "range_paired_change_pct": [
+          -14.337503286701736,
+          -14.337503286701736
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 1.072716534417075,
+        "T7_median": 1.0183754890697667,
+        "median_paired_change_pct": -5.06574137750545,
+        "range_paired_change_pct": [
+          -5.06574137750545,
+          -5.06574137750545
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 2.143653226292499,
+        "T7_median": 1.9404885445689868,
+        "median_paired_change_pct": -9.477497536991585,
+        "range_paired_change_pct": [
+          -9.477497536991585,
+          -9.477497536991585
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 6.2987934439683135,
+        "T7_median": 6.0260322353221,
+        "median_paired_change_pct": -4.330372333568233,
+        "range_paired_change_pct": [
+          -4.330372333568233,
+          -4.330372333568233
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.010080444064291604,
+      "median_lateral_pair_p95_diff_m": 0.04723929785645761
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.8689337968799261,
+        "T7_median": 0.7894883058692356,
+        "median_paired_change_pct": -9.142870411526726,
+        "range_paired_change_pct": [
+          -9.142870411526726,
+          -9.142870411526726
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.0535448562745587,
+        "T7_median": 0.050370497512623874,
+        "median_paired_change_pct": -5.928410276531249,
+        "range_paired_change_pct": [
+          -5.928410276531249,
+          -5.928410276531249
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 3.71635222328437,
+        "T7_median": 3.1369475072000874,
+        "median_paired_change_pct": -15.590683586289,
+        "range_paired_change_pct": [
+          -15.590683586289,
+          -15.590683586289
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 2.0613362816185212,
+        "T7_median": 2.0533338878575207,
+        "median_paired_change_pct": -0.3882138898131271,
+        "range_paired_change_pct": [
+          -0.3882138898131271,
+          -0.3882138898131271
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 3.8538034812877204,
+        "T7_median": 3.1842814881330637,
+        "median_paired_change_pct": -17.37301853624723,
+        "range_paired_change_pct": [
+          -17.37301853624723,
+          -17.37301853624723
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 12.960892172611334,
+        "T7_median": 11.765432020772067,
+        "median_paired_change_pct": -9.223594609987472,
+        "range_paired_change_pct": [
+          -9.223594609987472,
+          -9.223594609987472
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.010631218099159411,
+      "median_lateral_pair_p95_diff_m": 0.025187414789118637
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.4090765202030838,
+        "T7_median": 0.39315005736268155,
+        "median_paired_change_pct": -3.893272298418804,
+        "range_paired_change_pct": [
+          -3.893272298418804,
+          -3.893272298418804
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.027589476683085923,
+        "T7_median": 0.027185635374087278,
+        "median_paired_change_pct": -1.4637512470333514,
+        "range_paired_change_pct": [
+          -1.4637512470333514,
+          -1.4637512470333514
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 2.3718908281025426,
+        "T7_median": 2.020107199165473,
+        "median_paired_change_pct": -14.831358373205084,
+        "range_paired_change_pct": [
+          -14.831358373205084,
+          -14.831358373205084
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 1.014777137167104,
+        "T7_median": 1.0625328002849306,
+        "median_paired_change_pct": 4.706024738707004,
+        "range_paired_change_pct": [
+          4.706024738707004,
+          4.706024738707004
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 2.2893156893957927,
+        "T7_median": 2.05055838180105,
+        "median_paired_change_pct": -10.42919981288193,
+        "range_paired_change_pct": [
+          -10.42919981288193,
+          -10.42919981288193
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 6.879769654380332,
+        "T7_median": 6.647896392521075,
+        "median_paired_change_pct": -3.370363740472382,
+        "range_paired_change_pct": [
+          -3.370363740472382,
+          -3.370363740472382
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.009298995133260312,
+      "median_lateral_pair_p95_diff_m": 0.0055375649037512865
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "pairs": 5,
+      "matched": 5,
+      "vertical_accel_rms_mps2": {
+        "T6_median": 0.8751799840244179,
+        "T7_median": 0.7937709467384129,
+        "median_paired_change_pct": -9.30197659590598,
+        "range_paired_change_pct": [
+          -9.30197659590598,
+          -9.30197659590598
+        ]
+      },
+      "suspension_rate_rms_mps": {
+        "T6_median": 0.05390498100660943,
+        "T7_median": 0.049475037178215664,
+        "median_paired_change_pct": -8.218060271370097,
+        "range_paired_change_pct": [
+          -8.218060271370097,
+          -8.218060271370097
+        ]
+      },
+      "pitch_rate_rms_deg_s": {
+        "T6_median": 3.861131665120804,
+        "T7_median": 3.2457803495277537,
+        "median_paired_change_pct": -15.937071536611214,
+        "range_paired_change_pct": [
+          -15.937071536611214,
+          -15.937071536611214
+        ]
+      },
+      "vertical_accel_p95_mps2": {
+        "T6_median": 2.027253990690207,
+        "T7_median": 1.9876877029417144,
+        "median_paired_change_pct": -1.951718330815666,
+        "range_paired_change_pct": [
+          -1.951718330815666,
+          -1.951718330815666
+        ]
+      },
+      "compression_variation_rms_mm": {
+        "T6_median": 3.95666487636829,
+        "T7_median": 3.2366301319581323,
+        "median_paired_change_pct": -18.198021993489043,
+        "range_paired_change_pct": [
+          -18.198021993489043,
+          -18.198021993489043
+        ]
+      },
+      "load_cv_pct": {
+        "T6_median": 13.590531749880444,
+        "T7_median": 12.390884677264562,
+        "median_paired_change_pct": -8.827079725018372,
+        "range_paired_change_pct": [
+          -8.827079725018372,
+          -8.827079725018372
+        ]
+      },
+      "all_four_contact_pct": {
+        "T6_median": 100.0,
+        "T7_median": 100.0
+      },
+      "median_speed_pair_p95_diff_kmh": 0.006995698481792445,
+      "median_lateral_pair_p95_diff_m": 0.0013194824849106237
+    }
+  ],
+  "pairs": [
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.0649409205231409,
+      "lateral_pair_p95_diff_m": 0.034941628040534356,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.2572657384136301,
+        "vertical_accel_p95_mps2": 0.5455395824311644,
+        "suspension_rate_rms_mps": 0.021114234198070445,
+        "compression_variation_rms_mm": 2.3297857425082937,
+        "pitch_rate_rms_deg_s": 1.7899228710819628,
+        "load_cv_pct": 5.988748298973627,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.785920216499242,
+        "mae_target_kmh": 0.2140797835007571,
+        "max_abs_lateral_m": 0.823585045579285,
+        "mean_gas": 0.06411498706504751,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.23193863240077256,
+        "vertical_accel_p95_mps2": 0.48657920202702704,
+        "suspension_rate_rms_mps": 0.021757888123951814,
+        "compression_variation_rms_mm": 2.134036114130213,
+        "pitch_rate_rms_deg_s": 1.1865447589049798,
+        "load_cv_pct": 5.797393186935952,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 179,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.798709469708616,
+        "mae_target_kmh": 0.20129053029137733,
+        "max_abs_lateral_m": 0.7884223945875315,
+        "mean_gas": 0.06521424602093727,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.844725601252346,
+        "suspension_rate_rms_mps": 3.048436044818481,
+        "pitch_rate_rms_deg_s": -33.70972693433747,
+        "vertical_accel_p95_mps2": -10.807718138688305,
+        "compression_variation_rms_mm": -8.402044222630224,
+        "load_cv_pct": -3.1952438553891294
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.09843268364099841,
+      "lateral_pair_p95_diff_m": 0.041579950020115046,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.6412238786114229,
+        "vertical_accel_p95_mps2": 1.4150896971839564,
+        "suspension_rate_rms_mps": 0.04344866700002572,
+        "compression_variation_rms_mm": 3.3693288920431645,
+        "pitch_rate_rms_deg_s": 2.9875984291466797,
+        "load_cv_pct": 10.195884589558709,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.592916754970155,
+        "mae_target_kmh": 0.40708324502984744,
+        "max_abs_lateral_m": 0.7407044730889856,
+        "mean_gas": 0.07229920737535044,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.4792893601504423,
+        "vertical_accel_p95_mps2": 0.9995807584375364,
+        "suspension_rate_rms_mps": 0.04227999944158838,
+        "compression_variation_rms_mm": 2.747972770484742,
+        "pitch_rate_rms_deg_s": 1.9174101227160063,
+        "load_cv_pct": 9.170975195171462,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.594952709758715,
+        "mae_target_kmh": 0.4050472902412793,
+        "max_abs_lateral_m": 0.6989017397681812,
+        "mean_gas": 0.07409765541463308,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -25.253975072115452,
+        "suspension_rate_rms_mps": -2.68976619797483,
+        "pitch_rate_rms_deg_s": -35.82102253067328,
+        "vertical_accel_p95_mps2": -29.362728000443173,
+        "compression_variation_rms_mm": -18.44153959044442,
+        "load_cv_pct": -10.052187089650122
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.05202715770547943,
+      "lateral_pair_p95_diff_m": 0.022229739929892557,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.22985916794139852,
+        "vertical_accel_p95_mps2": 0.49808878932391726,
+        "suspension_rate_rms_mps": 0.01818828880663083,
+        "compression_variation_rms_mm": 2.012875139695339,
+        "pitch_rate_rms_deg_s": 1.5651688300369502,
+        "load_cv_pct": 5.312315569292155,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.691734437662927,
+        "mae_target_kmh": 0.30826556233707625,
+        "max_abs_lateral_m": 0.30084538256837423,
+        "mean_gas": 0.018935159827460715,
+        "mean_brake": 0.00025197781091300533
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.2495462198369991,
+        "vertical_accel_p95_mps2": 0.6394911004000199,
+        "suspension_rate_rms_mps": 0.02046285276816341,
+        "compression_variation_rms_mm": 2.037100000380398,
+        "pitch_rate_rms_deg_s": 1.5301422106858622,
+        "load_cv_pct": 5.517904490109041,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.70867192058787,
+        "mae_target_kmh": 0.29132807941212524,
+        "max_abs_lateral_m": 0.28567257497171733,
+        "mean_gas": 0.022608462683208125,
+        "mean_brake": 8.158650182551172e-06
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": 8.564832141313449,
+        "suspension_rate_rms_mps": 12.50565122268872,
+        "pitch_rate_rms_deg_s": -2.237881222708804,
+        "vertical_accel_p95_mps2": 28.38897684648467,
+        "compression_variation_rms_mm": 1.2034954482435412,
+        "load_cv_pct": 3.8700434515843485
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.10908595781500949,
+      "lateral_pair_p95_diff_m": 0.022162471351632226,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.5641121438617448,
+        "vertical_accel_p95_mps2": 1.226541120298041,
+        "suspension_rate_rms_mps": 0.03733786064701227,
+        "compression_variation_rms_mm": 2.973258488331716,
+        "pitch_rate_rms_deg_s": 2.590253311665731,
+        "load_cv_pct": 9.20252959790699,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.30492214253981,
+        "mae_target_kmh": 0.6950778574601878,
+        "max_abs_lateral_m": 0.2682400818543903,
+        "mean_gas": 0.03857655627828768,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.558730564849273,
+        "vertical_accel_p95_mps2": 1.2226276329264492,
+        "suspension_rate_rms_mps": 0.037343680471957,
+        "compression_variation_rms_mm": 2.9044936221667306,
+        "pitch_rate_rms_deg_s": 2.4942495432712843,
+        "load_cv_pct": 9.306812097548594,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.33307099054704,
+        "mae_target_kmh": 0.6669290094529677,
+        "max_abs_lateral_m": 0.25251705192236346,
+        "mean_gas": 0.0421653884208773,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -0.9539909876130515,
+        "suspension_rate_rms_mps": 0.015586926631239173,
+        "pitch_rate_rms_deg_s": -3.706346709878694,
+        "vertical_accel_p95_mps2": -0.31906695232858384,
+        "compression_variation_rms_mm": -2.312777931513421,
+        "load_cv_pct": 1.1331938521047746
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010080444064291604,
+      "lateral_pair_p95_diff_m": 0.04723929785645761,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4047688526372847,
+        "vertical_accel_p95_mps2": 1.072716534417075,
+        "suspension_rate_rms_mps": 0.026676800500993966,
+        "compression_variation_rms_mm": 2.143653226292499,
+        "pitch_rate_rms_deg_s": 2.250092523175733,
+        "load_cv_pct": 6.2987934439683135,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.9893635874345,
+        "mae_target_kmh": 0.052955223709860895,
+        "max_abs_lateral_m": 0.04153560734938058,
+        "mean_gas": 0.13734813400704773,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.3925818064197562,
+        "vertical_accel_p95_mps2": 1.0183754890697667,
+        "suspension_rate_rms_mps": 0.026527339063142762,
+        "compression_variation_rms_mm": 1.9404885445689868,
+        "pitch_rate_rms_deg_s": 1.9274854337115823,
+        "load_cv_pct": 6.0260322353221,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.991042549156457,
+        "mae_target_kmh": 0.05011918992191594,
+        "max_abs_lateral_m": 0.009256128546696085,
+        "mean_gas": 0.13768203265944795,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.0108656182716076,
+        "suspension_rate_rms_mps": -0.5602674797738016,
+        "pitch_rate_rms_deg_s": -14.337503286701736,
+        "vertical_accel_p95_mps2": -5.06574137750545,
+        "compression_variation_rms_mm": -9.477497536991585,
+        "load_cv_pct": -4.330372333568233
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010631218099159411,
+      "lateral_pair_p95_diff_m": 0.025187414789118637,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8689337968799261,
+        "vertical_accel_p95_mps2": 2.0613362816185212,
+        "suspension_rate_rms_mps": 0.0535448562745587,
+        "compression_variation_rms_mm": 3.8538034812877204,
+        "pitch_rate_rms_deg_s": 3.71635222328437,
+        "load_cv_pct": 12.960892172611334,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05511380194491,
+        "mae_target_kmh": 0.09392641916827757,
+        "max_abs_lateral_m": 0.03108974768851391,
+        "mean_gas": 0.1319978968753955,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7894883058692356,
+        "vertical_accel_p95_mps2": 2.0533338878575207,
+        "suspension_rate_rms_mps": 0.050370497512623874,
+        "compression_variation_rms_mm": 3.1842814881330637,
+        "pitch_rate_rms_deg_s": 3.1369475072000874,
+        "load_cv_pct": 11.765432020772067,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05708529149443,
+        "mae_target_kmh": 0.09419552616034531,
+        "max_abs_lateral_m": 0.004030383430904264,
+        "mean_gas": 0.13226868851255427,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.142870411526726,
+        "suspension_rate_rms_mps": -5.928410276531249,
+        "pitch_rate_rms_deg_s": -15.590683586289,
+        "vertical_accel_p95_mps2": -0.3882138898131271,
+        "compression_variation_rms_mm": -17.37301853624723,
+        "load_cv_pct": -9.223594609987472
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.009298995133260312,
+      "lateral_pair_p95_diff_m": 0.0055375649037512865,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4090765202030838,
+        "vertical_accel_p95_mps2": 1.014777137167104,
+        "suspension_rate_rms_mps": 0.027589476683085923,
+        "compression_variation_rms_mm": 2.2893156893957927,
+        "pitch_rate_rms_deg_s": 2.3718908281025426,
+        "load_cv_pct": 6.879769654380332,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.690934798500187,
+        "mae_target_kmh": 0.3090652014998131,
+        "max_abs_lateral_m": 0.03917625992226694,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07289055947819766
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.39315005736268155,
+        "vertical_accel_p95_mps2": 1.0625328002849306,
+        "suspension_rate_rms_mps": 0.027185635374087278,
+        "compression_variation_rms_mm": 2.05055838180105,
+        "pitch_rate_rms_deg_s": 2.020107199165473,
+        "load_cv_pct": 6.647896392521075,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.69163266828219,
+        "mae_target_kmh": 0.30836733171780734,
+        "max_abs_lateral_m": 0.044010809021978986,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07295076000531937
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.893272298418804,
+        "suspension_rate_rms_mps": -1.4637512470333514,
+        "pitch_rate_rms_deg_s": -14.831358373205084,
+        "vertical_accel_p95_mps2": 4.706024738707004,
+        "compression_variation_rms_mm": -10.42919981288193,
+        "load_cv_pct": -3.370363740472382
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 0,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.006995698481792445,
+      "lateral_pair_p95_diff_m": 0.0013194824849106237,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8751799840244179,
+        "vertical_accel_p95_mps2": 2.027253990690207,
+        "suspension_rate_rms_mps": 0.05390498100660943,
+        "compression_variation_rms_mm": 3.95666487636829,
+        "pitch_rate_rms_deg_s": 3.861131665120804,
+        "load_cv_pct": 13.590531749880444,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.185289695270704,
+        "mae_target_kmh": 0.8147103047292917,
+        "max_abs_lateral_m": 0.028355734448009748,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04052737109668947
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7937709467384129,
+        "vertical_accel_p95_mps2": 1.9876877029417144,
+        "suspension_rate_rms_mps": 0.049475037178215664,
+        "compression_variation_rms_mm": 3.2366301319581323,
+        "pitch_rate_rms_deg_s": 3.2457803495277537,
+        "load_cv_pct": 12.390884677264562,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.18545339205348,
+        "mae_target_kmh": 0.8145466079465251,
+        "max_abs_lateral_m": 0.02916394153911538,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04057323481864283
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.30197659590598,
+        "suspension_rate_rms_mps": -8.218060271370097,
+        "pitch_rate_rms_deg_s": -15.937071536611214,
+        "vertical_accel_p95_mps2": -1.951718330815666,
+        "compression_variation_rms_mm": -18.198021993489043,
+        "load_cv_pct": -8.827079725018372
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.0649409205231409,
+      "lateral_pair_p95_diff_m": 0.034941628040534356,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.2572657384136301,
+        "vertical_accel_p95_mps2": 0.5455395824311644,
+        "suspension_rate_rms_mps": 0.021114234198070445,
+        "compression_variation_rms_mm": 2.3297857425082937,
+        "pitch_rate_rms_deg_s": 1.7899228710819628,
+        "load_cv_pct": 5.988748298973627,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.785920216499242,
+        "mae_target_kmh": 0.2140797835007571,
+        "max_abs_lateral_m": 0.823585045579285,
+        "mean_gas": 0.06411498706504751,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.23193863240077256,
+        "vertical_accel_p95_mps2": 0.48657920202702704,
+        "suspension_rate_rms_mps": 0.021757888123951814,
+        "compression_variation_rms_mm": 2.134036114130213,
+        "pitch_rate_rms_deg_s": 1.1865447589049798,
+        "load_cv_pct": 5.797393186935952,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 179,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.798709469708616,
+        "mae_target_kmh": 0.20129053029137733,
+        "max_abs_lateral_m": 0.7884223945875315,
+        "mean_gas": 0.06521424602093727,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.844725601252346,
+        "suspension_rate_rms_mps": 3.048436044818481,
+        "pitch_rate_rms_deg_s": -33.70972693433747,
+        "vertical_accel_p95_mps2": -10.807718138688305,
+        "compression_variation_rms_mm": -8.402044222630224,
+        "load_cv_pct": -3.1952438553891294
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.09843268364099841,
+      "lateral_pair_p95_diff_m": 0.041579950020115046,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.6412238786114229,
+        "vertical_accel_p95_mps2": 1.4150896971839564,
+        "suspension_rate_rms_mps": 0.04344866700002572,
+        "compression_variation_rms_mm": 3.3693288920431645,
+        "pitch_rate_rms_deg_s": 2.9875984291466797,
+        "load_cv_pct": 10.195884589558709,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.592916754970155,
+        "mae_target_kmh": 0.40708324502984744,
+        "max_abs_lateral_m": 0.7407044730889856,
+        "mean_gas": 0.07229920737535044,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.4792893601504423,
+        "vertical_accel_p95_mps2": 0.9995807584375364,
+        "suspension_rate_rms_mps": 0.04227999944158838,
+        "compression_variation_rms_mm": 2.747972770484742,
+        "pitch_rate_rms_deg_s": 1.9174101227160063,
+        "load_cv_pct": 9.170975195171462,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.594952709758715,
+        "mae_target_kmh": 0.4050472902412793,
+        "max_abs_lateral_m": 0.6989017397681812,
+        "mean_gas": 0.07409765541463308,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -25.253975072115452,
+        "suspension_rate_rms_mps": -2.68976619797483,
+        "pitch_rate_rms_deg_s": -35.82102253067328,
+        "vertical_accel_p95_mps2": -29.362728000443173,
+        "compression_variation_rms_mm": -18.44153959044442,
+        "load_cv_pct": -10.052187089650122
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.05202715770547943,
+      "lateral_pair_p95_diff_m": 0.022229739929892557,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.22985916794139852,
+        "vertical_accel_p95_mps2": 0.49808878932391726,
+        "suspension_rate_rms_mps": 0.01818828880663083,
+        "compression_variation_rms_mm": 2.012875139695339,
+        "pitch_rate_rms_deg_s": 1.5651688300369502,
+        "load_cv_pct": 5.312315569292155,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.691734437662927,
+        "mae_target_kmh": 0.30826556233707625,
+        "max_abs_lateral_m": 0.30084538256837423,
+        "mean_gas": 0.018935159827460715,
+        "mean_brake": 0.00025197781091300533
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.2495462198369991,
+        "vertical_accel_p95_mps2": 0.6394911004000199,
+        "suspension_rate_rms_mps": 0.02046285276816341,
+        "compression_variation_rms_mm": 2.037100000380398,
+        "pitch_rate_rms_deg_s": 1.5301422106858622,
+        "load_cv_pct": 5.517904490109041,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.70867192058787,
+        "mae_target_kmh": 0.29132807941212524,
+        "max_abs_lateral_m": 0.28567257497171733,
+        "mean_gas": 0.022608462683208125,
+        "mean_brake": 8.158650182551172e-06
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": 8.564832141313449,
+        "suspension_rate_rms_mps": 12.50565122268872,
+        "pitch_rate_rms_deg_s": -2.237881222708804,
+        "vertical_accel_p95_mps2": 28.38897684648467,
+        "compression_variation_rms_mm": 1.2034954482435412,
+        "load_cv_pct": 3.8700434515843485
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.10908595781500949,
+      "lateral_pair_p95_diff_m": 0.022162471351632226,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.5641121438617448,
+        "vertical_accel_p95_mps2": 1.226541120298041,
+        "suspension_rate_rms_mps": 0.03733786064701227,
+        "compression_variation_rms_mm": 2.973258488331716,
+        "pitch_rate_rms_deg_s": 2.590253311665731,
+        "load_cv_pct": 9.20252959790699,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.30492214253981,
+        "mae_target_kmh": 0.6950778574601878,
+        "max_abs_lateral_m": 0.2682400818543903,
+        "mean_gas": 0.03857655627828768,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.558730564849273,
+        "vertical_accel_p95_mps2": 1.2226276329264492,
+        "suspension_rate_rms_mps": 0.037343680471957,
+        "compression_variation_rms_mm": 2.9044936221667306,
+        "pitch_rate_rms_deg_s": 2.4942495432712843,
+        "load_cv_pct": 9.306812097548594,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.33307099054704,
+        "mae_target_kmh": 0.6669290094529677,
+        "max_abs_lateral_m": 0.25251705192236346,
+        "mean_gas": 0.0421653884208773,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -0.9539909876130515,
+        "suspension_rate_rms_mps": 0.015586926631239173,
+        "pitch_rate_rms_deg_s": -3.706346709878694,
+        "vertical_accel_p95_mps2": -0.31906695232858384,
+        "compression_variation_rms_mm": -2.312777931513421,
+        "load_cv_pct": 1.1331938521047746
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010080444064291604,
+      "lateral_pair_p95_diff_m": 0.04723929785645761,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4047688526372847,
+        "vertical_accel_p95_mps2": 1.072716534417075,
+        "suspension_rate_rms_mps": 0.026676800500993966,
+        "compression_variation_rms_mm": 2.143653226292499,
+        "pitch_rate_rms_deg_s": 2.250092523175733,
+        "load_cv_pct": 6.2987934439683135,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.9893635874345,
+        "mae_target_kmh": 0.052955223709860895,
+        "max_abs_lateral_m": 0.04153560734938058,
+        "mean_gas": 0.13734813400704773,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.3925818064197562,
+        "vertical_accel_p95_mps2": 1.0183754890697667,
+        "suspension_rate_rms_mps": 0.026527339063142762,
+        "compression_variation_rms_mm": 1.9404885445689868,
+        "pitch_rate_rms_deg_s": 1.9274854337115823,
+        "load_cv_pct": 6.0260322353221,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.991042549156457,
+        "mae_target_kmh": 0.05011918992191594,
+        "max_abs_lateral_m": 0.009256128546696085,
+        "mean_gas": 0.13768203265944795,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.0108656182716076,
+        "suspension_rate_rms_mps": -0.5602674797738016,
+        "pitch_rate_rms_deg_s": -14.337503286701736,
+        "vertical_accel_p95_mps2": -5.06574137750545,
+        "compression_variation_rms_mm": -9.477497536991585,
+        "load_cv_pct": -4.330372333568233
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010631218099159411,
+      "lateral_pair_p95_diff_m": 0.025187414789118637,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8689337968799261,
+        "vertical_accel_p95_mps2": 2.0613362816185212,
+        "suspension_rate_rms_mps": 0.0535448562745587,
+        "compression_variation_rms_mm": 3.8538034812877204,
+        "pitch_rate_rms_deg_s": 3.71635222328437,
+        "load_cv_pct": 12.960892172611334,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05511380194491,
+        "mae_target_kmh": 0.09392641916827757,
+        "max_abs_lateral_m": 0.03108974768851391,
+        "mean_gas": 0.1319978968753955,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7894883058692356,
+        "vertical_accel_p95_mps2": 2.0533338878575207,
+        "suspension_rate_rms_mps": 0.050370497512623874,
+        "compression_variation_rms_mm": 3.1842814881330637,
+        "pitch_rate_rms_deg_s": 3.1369475072000874,
+        "load_cv_pct": 11.765432020772067,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05708529149443,
+        "mae_target_kmh": 0.09419552616034531,
+        "max_abs_lateral_m": 0.004030383430904264,
+        "mean_gas": 0.13226868851255427,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.142870411526726,
+        "suspension_rate_rms_mps": -5.928410276531249,
+        "pitch_rate_rms_deg_s": -15.590683586289,
+        "vertical_accel_p95_mps2": -0.3882138898131271,
+        "compression_variation_rms_mm": -17.37301853624723,
+        "load_cv_pct": -9.223594609987472
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.009298995133260312,
+      "lateral_pair_p95_diff_m": 0.0055375649037512865,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4090765202030838,
+        "vertical_accel_p95_mps2": 1.014777137167104,
+        "suspension_rate_rms_mps": 0.027589476683085923,
+        "compression_variation_rms_mm": 2.2893156893957927,
+        "pitch_rate_rms_deg_s": 2.3718908281025426,
+        "load_cv_pct": 6.879769654380332,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.690934798500187,
+        "mae_target_kmh": 0.3090652014998131,
+        "max_abs_lateral_m": 0.03917625992226694,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07289055947819766
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.39315005736268155,
+        "vertical_accel_p95_mps2": 1.0625328002849306,
+        "suspension_rate_rms_mps": 0.027185635374087278,
+        "compression_variation_rms_mm": 2.05055838180105,
+        "pitch_rate_rms_deg_s": 2.020107199165473,
+        "load_cv_pct": 6.647896392521075,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.69163266828219,
+        "mae_target_kmh": 0.30836733171780734,
+        "max_abs_lateral_m": 0.044010809021978986,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07295076000531937
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.893272298418804,
+        "suspension_rate_rms_mps": -1.4637512470333514,
+        "pitch_rate_rms_deg_s": -14.831358373205084,
+        "vertical_accel_p95_mps2": 4.706024738707004,
+        "compression_variation_rms_mm": -10.42919981288193,
+        "load_cv_pct": -3.370363740472382
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 1,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.006995698481792445,
+      "lateral_pair_p95_diff_m": 0.0013194824849106237,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8751799840244179,
+        "vertical_accel_p95_mps2": 2.027253990690207,
+        "suspension_rate_rms_mps": 0.05390498100660943,
+        "compression_variation_rms_mm": 3.95666487636829,
+        "pitch_rate_rms_deg_s": 3.861131665120804,
+        "load_cv_pct": 13.590531749880444,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.185289695270704,
+        "mae_target_kmh": 0.8147103047292917,
+        "max_abs_lateral_m": 0.028355734448009748,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04052737109668947
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7937709467384129,
+        "vertical_accel_p95_mps2": 1.9876877029417144,
+        "suspension_rate_rms_mps": 0.049475037178215664,
+        "compression_variation_rms_mm": 3.2366301319581323,
+        "pitch_rate_rms_deg_s": 3.2457803495277537,
+        "load_cv_pct": 12.390884677264562,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.18545339205348,
+        "mae_target_kmh": 0.8145466079465251,
+        "max_abs_lateral_m": 0.02916394153911538,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04057323481864283
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.30197659590598,
+        "suspension_rate_rms_mps": -8.218060271370097,
+        "pitch_rate_rms_deg_s": -15.937071536611214,
+        "vertical_accel_p95_mps2": -1.951718330815666,
+        "compression_variation_rms_mm": -18.198021993489043,
+        "load_cv_pct": -8.827079725018372
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.0649409205231409,
+      "lateral_pair_p95_diff_m": 0.034941628040534356,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.2572657384136301,
+        "vertical_accel_p95_mps2": 0.5455395824311644,
+        "suspension_rate_rms_mps": 0.021114234198070445,
+        "compression_variation_rms_mm": 2.3297857425082937,
+        "pitch_rate_rms_deg_s": 1.7899228710819628,
+        "load_cv_pct": 5.988748298973627,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.785920216499242,
+        "mae_target_kmh": 0.2140797835007571,
+        "max_abs_lateral_m": 0.823585045579285,
+        "mean_gas": 0.06411498706504751,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.23193863240077256,
+        "vertical_accel_p95_mps2": 0.48657920202702704,
+        "suspension_rate_rms_mps": 0.021757888123951814,
+        "compression_variation_rms_mm": 2.134036114130213,
+        "pitch_rate_rms_deg_s": 1.1865447589049798,
+        "load_cv_pct": 5.797393186935952,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 179,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.798709469708616,
+        "mae_target_kmh": 0.20129053029137733,
+        "max_abs_lateral_m": 0.7884223945875315,
+        "mean_gas": 0.06521424602093727,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.844725601252346,
+        "suspension_rate_rms_mps": 3.048436044818481,
+        "pitch_rate_rms_deg_s": -33.70972693433747,
+        "vertical_accel_p95_mps2": -10.807718138688305,
+        "compression_variation_rms_mm": -8.402044222630224,
+        "load_cv_pct": -3.1952438553891294
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.09843268364099841,
+      "lateral_pair_p95_diff_m": 0.041579950020115046,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.6412238786114229,
+        "vertical_accel_p95_mps2": 1.4150896971839564,
+        "suspension_rate_rms_mps": 0.04344866700002572,
+        "compression_variation_rms_mm": 3.3693288920431645,
+        "pitch_rate_rms_deg_s": 2.9875984291466797,
+        "load_cv_pct": 10.195884589558709,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.592916754970155,
+        "mae_target_kmh": 0.40708324502984744,
+        "max_abs_lateral_m": 0.7407044730889856,
+        "mean_gas": 0.07229920737535044,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.4792893601504423,
+        "vertical_accel_p95_mps2": 0.9995807584375364,
+        "suspension_rate_rms_mps": 0.04227999944158838,
+        "compression_variation_rms_mm": 2.747972770484742,
+        "pitch_rate_rms_deg_s": 1.9174101227160063,
+        "load_cv_pct": 9.170975195171462,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.594952709758715,
+        "mae_target_kmh": 0.4050472902412793,
+        "max_abs_lateral_m": 0.6989017397681812,
+        "mean_gas": 0.07409765541463308,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -25.253975072115452,
+        "suspension_rate_rms_mps": -2.68976619797483,
+        "pitch_rate_rms_deg_s": -35.82102253067328,
+        "vertical_accel_p95_mps2": -29.362728000443173,
+        "compression_variation_rms_mm": -18.44153959044442,
+        "load_cv_pct": -10.052187089650122
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.05202715770547943,
+      "lateral_pair_p95_diff_m": 0.022229739929892557,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.22985916794139852,
+        "vertical_accel_p95_mps2": 0.49808878932391726,
+        "suspension_rate_rms_mps": 0.01818828880663083,
+        "compression_variation_rms_mm": 2.012875139695339,
+        "pitch_rate_rms_deg_s": 1.5651688300369502,
+        "load_cv_pct": 5.312315569292155,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.691734437662927,
+        "mae_target_kmh": 0.30826556233707625,
+        "max_abs_lateral_m": 0.30084538256837423,
+        "mean_gas": 0.018935159827460715,
+        "mean_brake": 0.00025197781091300533
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.2495462198369991,
+        "vertical_accel_p95_mps2": 0.6394911004000199,
+        "suspension_rate_rms_mps": 0.02046285276816341,
+        "compression_variation_rms_mm": 2.037100000380398,
+        "pitch_rate_rms_deg_s": 1.5301422106858622,
+        "load_cv_pct": 5.517904490109041,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.70867192058787,
+        "mae_target_kmh": 0.29132807941212524,
+        "max_abs_lateral_m": 0.28567257497171733,
+        "mean_gas": 0.022608462683208125,
+        "mean_brake": 8.158650182551172e-06
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": 8.564832141313449,
+        "suspension_rate_rms_mps": 12.50565122268872,
+        "pitch_rate_rms_deg_s": -2.237881222708804,
+        "vertical_accel_p95_mps2": 28.38897684648467,
+        "compression_variation_rms_mm": 1.2034954482435412,
+        "load_cv_pct": 3.8700434515843485
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.10908595781500949,
+      "lateral_pair_p95_diff_m": 0.022162471351632226,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.5641121438617448,
+        "vertical_accel_p95_mps2": 1.226541120298041,
+        "suspension_rate_rms_mps": 0.03733786064701227,
+        "compression_variation_rms_mm": 2.973258488331716,
+        "pitch_rate_rms_deg_s": 2.590253311665731,
+        "load_cv_pct": 9.20252959790699,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.30492214253981,
+        "mae_target_kmh": 0.6950778574601878,
+        "max_abs_lateral_m": 0.2682400818543903,
+        "mean_gas": 0.03857655627828768,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.558730564849273,
+        "vertical_accel_p95_mps2": 1.2226276329264492,
+        "suspension_rate_rms_mps": 0.037343680471957,
+        "compression_variation_rms_mm": 2.9044936221667306,
+        "pitch_rate_rms_deg_s": 2.4942495432712843,
+        "load_cv_pct": 9.306812097548594,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.33307099054704,
+        "mae_target_kmh": 0.6669290094529677,
+        "max_abs_lateral_m": 0.25251705192236346,
+        "mean_gas": 0.0421653884208773,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -0.9539909876130515,
+        "suspension_rate_rms_mps": 0.015586926631239173,
+        "pitch_rate_rms_deg_s": -3.706346709878694,
+        "vertical_accel_p95_mps2": -0.31906695232858384,
+        "compression_variation_rms_mm": -2.312777931513421,
+        "load_cv_pct": 1.1331938521047746
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010080444064291604,
+      "lateral_pair_p95_diff_m": 0.04723929785645761,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4047688526372847,
+        "vertical_accel_p95_mps2": 1.072716534417075,
+        "suspension_rate_rms_mps": 0.026676800500993966,
+        "compression_variation_rms_mm": 2.143653226292499,
+        "pitch_rate_rms_deg_s": 2.250092523175733,
+        "load_cv_pct": 6.2987934439683135,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.9893635874345,
+        "mae_target_kmh": 0.052955223709860895,
+        "max_abs_lateral_m": 0.04153560734938058,
+        "mean_gas": 0.13734813400704773,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.3925818064197562,
+        "vertical_accel_p95_mps2": 1.0183754890697667,
+        "suspension_rate_rms_mps": 0.026527339063142762,
+        "compression_variation_rms_mm": 1.9404885445689868,
+        "pitch_rate_rms_deg_s": 1.9274854337115823,
+        "load_cv_pct": 6.0260322353221,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.991042549156457,
+        "mae_target_kmh": 0.05011918992191594,
+        "max_abs_lateral_m": 0.009256128546696085,
+        "mean_gas": 0.13768203265944795,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.0108656182716076,
+        "suspension_rate_rms_mps": -0.5602674797738016,
+        "pitch_rate_rms_deg_s": -14.337503286701736,
+        "vertical_accel_p95_mps2": -5.06574137750545,
+        "compression_variation_rms_mm": -9.477497536991585,
+        "load_cv_pct": -4.330372333568233
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010631218099159411,
+      "lateral_pair_p95_diff_m": 0.025187414789118637,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8689337968799261,
+        "vertical_accel_p95_mps2": 2.0613362816185212,
+        "suspension_rate_rms_mps": 0.0535448562745587,
+        "compression_variation_rms_mm": 3.8538034812877204,
+        "pitch_rate_rms_deg_s": 3.71635222328437,
+        "load_cv_pct": 12.960892172611334,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05511380194491,
+        "mae_target_kmh": 0.09392641916827757,
+        "max_abs_lateral_m": 0.03108974768851391,
+        "mean_gas": 0.1319978968753955,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7894883058692356,
+        "vertical_accel_p95_mps2": 2.0533338878575207,
+        "suspension_rate_rms_mps": 0.050370497512623874,
+        "compression_variation_rms_mm": 3.1842814881330637,
+        "pitch_rate_rms_deg_s": 3.1369475072000874,
+        "load_cv_pct": 11.765432020772067,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05708529149443,
+        "mae_target_kmh": 0.09419552616034531,
+        "max_abs_lateral_m": 0.004030383430904264,
+        "mean_gas": 0.13226868851255427,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.142870411526726,
+        "suspension_rate_rms_mps": -5.928410276531249,
+        "pitch_rate_rms_deg_s": -15.590683586289,
+        "vertical_accel_p95_mps2": -0.3882138898131271,
+        "compression_variation_rms_mm": -17.37301853624723,
+        "load_cv_pct": -9.223594609987472
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.009298995133260312,
+      "lateral_pair_p95_diff_m": 0.0055375649037512865,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4090765202030838,
+        "vertical_accel_p95_mps2": 1.014777137167104,
+        "suspension_rate_rms_mps": 0.027589476683085923,
+        "compression_variation_rms_mm": 2.2893156893957927,
+        "pitch_rate_rms_deg_s": 2.3718908281025426,
+        "load_cv_pct": 6.879769654380332,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.690934798500187,
+        "mae_target_kmh": 0.3090652014998131,
+        "max_abs_lateral_m": 0.03917625992226694,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07289055947819766
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.39315005736268155,
+        "vertical_accel_p95_mps2": 1.0625328002849306,
+        "suspension_rate_rms_mps": 0.027185635374087278,
+        "compression_variation_rms_mm": 2.05055838180105,
+        "pitch_rate_rms_deg_s": 2.020107199165473,
+        "load_cv_pct": 6.647896392521075,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.69163266828219,
+        "mae_target_kmh": 0.30836733171780734,
+        "max_abs_lateral_m": 0.044010809021978986,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07295076000531937
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.893272298418804,
+        "suspension_rate_rms_mps": -1.4637512470333514,
+        "pitch_rate_rms_deg_s": -14.831358373205084,
+        "vertical_accel_p95_mps2": 4.706024738707004,
+        "compression_variation_rms_mm": -10.42919981288193,
+        "load_cv_pct": -3.370363740472382
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 2,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.006995698481792445,
+      "lateral_pair_p95_diff_m": 0.0013194824849106237,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8751799840244179,
+        "vertical_accel_p95_mps2": 2.027253990690207,
+        "suspension_rate_rms_mps": 0.05390498100660943,
+        "compression_variation_rms_mm": 3.95666487636829,
+        "pitch_rate_rms_deg_s": 3.861131665120804,
+        "load_cv_pct": 13.590531749880444,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.185289695270704,
+        "mae_target_kmh": 0.8147103047292917,
+        "max_abs_lateral_m": 0.028355734448009748,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04052737109668947
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7937709467384129,
+        "vertical_accel_p95_mps2": 1.9876877029417144,
+        "suspension_rate_rms_mps": 0.049475037178215664,
+        "compression_variation_rms_mm": 3.2366301319581323,
+        "pitch_rate_rms_deg_s": 3.2457803495277537,
+        "load_cv_pct": 12.390884677264562,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.18545339205348,
+        "mae_target_kmh": 0.8145466079465251,
+        "max_abs_lateral_m": 0.02916394153911538,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04057323481864283
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.30197659590598,
+        "suspension_rate_rms_mps": -8.218060271370097,
+        "pitch_rate_rms_deg_s": -15.937071536611214,
+        "vertical_accel_p95_mps2": -1.951718330815666,
+        "compression_variation_rms_mm": -18.198021993489043,
+        "load_cv_pct": -8.827079725018372
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.0649409205231409,
+      "lateral_pair_p95_diff_m": 0.034941628040534356,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.2572657384136301,
+        "vertical_accel_p95_mps2": 0.5455395824311644,
+        "suspension_rate_rms_mps": 0.021114234198070445,
+        "compression_variation_rms_mm": 2.3297857425082937,
+        "pitch_rate_rms_deg_s": 1.7899228710819628,
+        "load_cv_pct": 5.988748298973627,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.785920216499242,
+        "mae_target_kmh": 0.2140797835007571,
+        "max_abs_lateral_m": 0.823585045579285,
+        "mean_gas": 0.06411498706504751,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.23193863240077256,
+        "vertical_accel_p95_mps2": 0.48657920202702704,
+        "suspension_rate_rms_mps": 0.021757888123951814,
+        "compression_variation_rms_mm": 2.134036114130213,
+        "pitch_rate_rms_deg_s": 1.1865447589049798,
+        "load_cv_pct": 5.797393186935952,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 179,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.798709469708616,
+        "mae_target_kmh": 0.20129053029137733,
+        "max_abs_lateral_m": 0.7884223945875315,
+        "mean_gas": 0.06521424602093727,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.844725601252346,
+        "suspension_rate_rms_mps": 3.048436044818481,
+        "pitch_rate_rms_deg_s": -33.70972693433747,
+        "vertical_accel_p95_mps2": -10.807718138688305,
+        "compression_variation_rms_mm": -8.402044222630224,
+        "load_cv_pct": -3.1952438553891294
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.09843268364099841,
+      "lateral_pair_p95_diff_m": 0.041579950020115046,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.6412238786114229,
+        "vertical_accel_p95_mps2": 1.4150896971839564,
+        "suspension_rate_rms_mps": 0.04344866700002572,
+        "compression_variation_rms_mm": 3.3693288920431645,
+        "pitch_rate_rms_deg_s": 2.9875984291466797,
+        "load_cv_pct": 10.195884589558709,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.592916754970155,
+        "mae_target_kmh": 0.40708324502984744,
+        "max_abs_lateral_m": 0.7407044730889856,
+        "mean_gas": 0.07229920737535044,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.4792893601504423,
+        "vertical_accel_p95_mps2": 0.9995807584375364,
+        "suspension_rate_rms_mps": 0.04227999944158838,
+        "compression_variation_rms_mm": 2.747972770484742,
+        "pitch_rate_rms_deg_s": 1.9174101227160063,
+        "load_cv_pct": 9.170975195171462,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.594952709758715,
+        "mae_target_kmh": 0.4050472902412793,
+        "max_abs_lateral_m": 0.6989017397681812,
+        "mean_gas": 0.07409765541463308,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -25.253975072115452,
+        "suspension_rate_rms_mps": -2.68976619797483,
+        "pitch_rate_rms_deg_s": -35.82102253067328,
+        "vertical_accel_p95_mps2": -29.362728000443173,
+        "compression_variation_rms_mm": -18.44153959044442,
+        "load_cv_pct": -10.052187089650122
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.05202715770547943,
+      "lateral_pair_p95_diff_m": 0.022229739929892557,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.22985916794139852,
+        "vertical_accel_p95_mps2": 0.49808878932391726,
+        "suspension_rate_rms_mps": 0.01818828880663083,
+        "compression_variation_rms_mm": 2.012875139695339,
+        "pitch_rate_rms_deg_s": 1.5651688300369502,
+        "load_cv_pct": 5.312315569292155,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.691734437662927,
+        "mae_target_kmh": 0.30826556233707625,
+        "max_abs_lateral_m": 0.30084538256837423,
+        "mean_gas": 0.018935159827460715,
+        "mean_brake": 0.00025197781091300533
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.2495462198369991,
+        "vertical_accel_p95_mps2": 0.6394911004000199,
+        "suspension_rate_rms_mps": 0.02046285276816341,
+        "compression_variation_rms_mm": 2.037100000380398,
+        "pitch_rate_rms_deg_s": 1.5301422106858622,
+        "load_cv_pct": 5.517904490109041,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.70867192058787,
+        "mae_target_kmh": 0.29132807941212524,
+        "max_abs_lateral_m": 0.28567257497171733,
+        "mean_gas": 0.022608462683208125,
+        "mean_brake": 8.158650182551172e-06
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": 8.564832141313449,
+        "suspension_rate_rms_mps": 12.50565122268872,
+        "pitch_rate_rms_deg_s": -2.237881222708804,
+        "vertical_accel_p95_mps2": 28.38897684648467,
+        "compression_variation_rms_mm": 1.2034954482435412,
+        "load_cv_pct": 3.8700434515843485
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.10908595781500949,
+      "lateral_pair_p95_diff_m": 0.022162471351632226,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.5641121438617448,
+        "vertical_accel_p95_mps2": 1.226541120298041,
+        "suspension_rate_rms_mps": 0.03733786064701227,
+        "compression_variation_rms_mm": 2.973258488331716,
+        "pitch_rate_rms_deg_s": 2.590253311665731,
+        "load_cv_pct": 9.20252959790699,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.30492214253981,
+        "mae_target_kmh": 0.6950778574601878,
+        "max_abs_lateral_m": 0.2682400818543903,
+        "mean_gas": 0.03857655627828768,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.558730564849273,
+        "vertical_accel_p95_mps2": 1.2226276329264492,
+        "suspension_rate_rms_mps": 0.037343680471957,
+        "compression_variation_rms_mm": 2.9044936221667306,
+        "pitch_rate_rms_deg_s": 2.4942495432712843,
+        "load_cv_pct": 9.306812097548594,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.33307099054704,
+        "mae_target_kmh": 0.6669290094529677,
+        "max_abs_lateral_m": 0.25251705192236346,
+        "mean_gas": 0.0421653884208773,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -0.9539909876130515,
+        "suspension_rate_rms_mps": 0.015586926631239173,
+        "pitch_rate_rms_deg_s": -3.706346709878694,
+        "vertical_accel_p95_mps2": -0.31906695232858384,
+        "compression_variation_rms_mm": -2.312777931513421,
+        "load_cv_pct": 1.1331938521047746
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010080444064291604,
+      "lateral_pair_p95_diff_m": 0.04723929785645761,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4047688526372847,
+        "vertical_accel_p95_mps2": 1.072716534417075,
+        "suspension_rate_rms_mps": 0.026676800500993966,
+        "compression_variation_rms_mm": 2.143653226292499,
+        "pitch_rate_rms_deg_s": 2.250092523175733,
+        "load_cv_pct": 6.2987934439683135,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.9893635874345,
+        "mae_target_kmh": 0.052955223709860895,
+        "max_abs_lateral_m": 0.04153560734938058,
+        "mean_gas": 0.13734813400704773,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.3925818064197562,
+        "vertical_accel_p95_mps2": 1.0183754890697667,
+        "suspension_rate_rms_mps": 0.026527339063142762,
+        "compression_variation_rms_mm": 1.9404885445689868,
+        "pitch_rate_rms_deg_s": 1.9274854337115823,
+        "load_cv_pct": 6.0260322353221,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.991042549156457,
+        "mae_target_kmh": 0.05011918992191594,
+        "max_abs_lateral_m": 0.009256128546696085,
+        "mean_gas": 0.13768203265944795,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.0108656182716076,
+        "suspension_rate_rms_mps": -0.5602674797738016,
+        "pitch_rate_rms_deg_s": -14.337503286701736,
+        "vertical_accel_p95_mps2": -5.06574137750545,
+        "compression_variation_rms_mm": -9.477497536991585,
+        "load_cv_pct": -4.330372333568233
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010631218099159411,
+      "lateral_pair_p95_diff_m": 0.025187414789118637,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8689337968799261,
+        "vertical_accel_p95_mps2": 2.0613362816185212,
+        "suspension_rate_rms_mps": 0.0535448562745587,
+        "compression_variation_rms_mm": 3.8538034812877204,
+        "pitch_rate_rms_deg_s": 3.71635222328437,
+        "load_cv_pct": 12.960892172611334,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05511380194491,
+        "mae_target_kmh": 0.09392641916827757,
+        "max_abs_lateral_m": 0.03108974768851391,
+        "mean_gas": 0.1319978968753955,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7894883058692356,
+        "vertical_accel_p95_mps2": 2.0533338878575207,
+        "suspension_rate_rms_mps": 0.050370497512623874,
+        "compression_variation_rms_mm": 3.1842814881330637,
+        "pitch_rate_rms_deg_s": 3.1369475072000874,
+        "load_cv_pct": 11.765432020772067,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05708529149443,
+        "mae_target_kmh": 0.09419552616034531,
+        "max_abs_lateral_m": 0.004030383430904264,
+        "mean_gas": 0.13226868851255427,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.142870411526726,
+        "suspension_rate_rms_mps": -5.928410276531249,
+        "pitch_rate_rms_deg_s": -15.590683586289,
+        "vertical_accel_p95_mps2": -0.3882138898131271,
+        "compression_variation_rms_mm": -17.37301853624723,
+        "load_cv_pct": -9.223594609987472
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.009298995133260312,
+      "lateral_pair_p95_diff_m": 0.0055375649037512865,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4090765202030838,
+        "vertical_accel_p95_mps2": 1.014777137167104,
+        "suspension_rate_rms_mps": 0.027589476683085923,
+        "compression_variation_rms_mm": 2.2893156893957927,
+        "pitch_rate_rms_deg_s": 2.3718908281025426,
+        "load_cv_pct": 6.879769654380332,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.690934798500187,
+        "mae_target_kmh": 0.3090652014998131,
+        "max_abs_lateral_m": 0.03917625992226694,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07289055947819766
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.39315005736268155,
+        "vertical_accel_p95_mps2": 1.0625328002849306,
+        "suspension_rate_rms_mps": 0.027185635374087278,
+        "compression_variation_rms_mm": 2.05055838180105,
+        "pitch_rate_rms_deg_s": 2.020107199165473,
+        "load_cv_pct": 6.647896392521075,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.69163266828219,
+        "mae_target_kmh": 0.30836733171780734,
+        "max_abs_lateral_m": 0.044010809021978986,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07295076000531937
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.893272298418804,
+        "suspension_rate_rms_mps": -1.4637512470333514,
+        "pitch_rate_rms_deg_s": -14.831358373205084,
+        "vertical_accel_p95_mps2": 4.706024738707004,
+        "compression_variation_rms_mm": -10.42919981288193,
+        "load_cv_pct": -3.370363740472382
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 3,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.006995698481792445,
+      "lateral_pair_p95_diff_m": 0.0013194824849106237,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8751799840244179,
+        "vertical_accel_p95_mps2": 2.027253990690207,
+        "suspension_rate_rms_mps": 0.05390498100660943,
+        "compression_variation_rms_mm": 3.95666487636829,
+        "pitch_rate_rms_deg_s": 3.861131665120804,
+        "load_cv_pct": 13.590531749880444,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.185289695270704,
+        "mae_target_kmh": 0.8147103047292917,
+        "max_abs_lateral_m": 0.028355734448009748,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04052737109668947
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7937709467384129,
+        "vertical_accel_p95_mps2": 1.9876877029417144,
+        "suspension_rate_rms_mps": 0.049475037178215664,
+        "compression_variation_rms_mm": 3.2366301319581323,
+        "pitch_rate_rms_deg_s": 3.2457803495277537,
+        "load_cv_pct": 12.390884677264562,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.18545339205348,
+        "mae_target_kmh": 0.8145466079465251,
+        "max_abs_lateral_m": 0.02916394153911538,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04057323481864283
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.30197659590598,
+        "suspension_rate_rms_mps": -8.218060271370097,
+        "pitch_rate_rms_deg_s": -15.937071536611214,
+        "vertical_accel_p95_mps2": -1.951718330815666,
+        "compression_variation_rms_mm": -18.198021993489043,
+        "load_cv_pct": -8.827079725018372
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.0649409205231409,
+      "lateral_pair_p95_diff_m": 0.034941628040534356,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.2572657384136301,
+        "vertical_accel_p95_mps2": 0.5455395824311644,
+        "suspension_rate_rms_mps": 0.021114234198070445,
+        "compression_variation_rms_mm": 2.3297857425082937,
+        "pitch_rate_rms_deg_s": 1.7899228710819628,
+        "load_cv_pct": 5.988748298973627,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.785920216499242,
+        "mae_target_kmh": 0.2140797835007571,
+        "max_abs_lateral_m": 0.823585045579285,
+        "mean_gas": 0.06411498706504751,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.23193863240077256,
+        "vertical_accel_p95_mps2": 0.48657920202702704,
+        "suspension_rate_rms_mps": 0.021757888123951814,
+        "compression_variation_rms_mm": 2.134036114130213,
+        "pitch_rate_rms_deg_s": 1.1865447589049798,
+        "load_cv_pct": 5.797393186935952,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 179,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.798709469708616,
+        "mae_target_kmh": 0.20129053029137733,
+        "max_abs_lateral_m": 0.7884223945875315,
+        "mean_gas": 0.06521424602093727,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.844725601252346,
+        "suspension_rate_rms_mps": 3.048436044818481,
+        "pitch_rate_rms_deg_s": -33.70972693433747,
+        "vertical_accel_p95_mps2": -10.807718138688305,
+        "compression_variation_rms_mm": -8.402044222630224,
+        "load_cv_pct": -3.1952438553891294
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 0,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.09843268364099841,
+      "lateral_pair_p95_diff_m": 0.041579950020115046,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.6412238786114229,
+        "vertical_accel_p95_mps2": 1.4150896971839564,
+        "suspension_rate_rms_mps": 0.04344866700002572,
+        "compression_variation_rms_mm": 3.3693288920431645,
+        "pitch_rate_rms_deg_s": 2.9875984291466797,
+        "load_cv_pct": 10.195884589558709,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.592916754970155,
+        "mae_target_kmh": 0.40708324502984744,
+        "max_abs_lateral_m": 0.7407044730889856,
+        "mean_gas": 0.07229920737535044,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.4792893601504423,
+        "vertical_accel_p95_mps2": 0.9995807584375364,
+        "suspension_rate_rms_mps": 0.04227999944158838,
+        "compression_variation_rms_mm": 2.747972770484742,
+        "pitch_rate_rms_deg_s": 1.9174101227160063,
+        "load_cv_pct": 9.170975195171462,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 108,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.594952709758715,
+        "mae_target_kmh": 0.4050472902412793,
+        "max_abs_lateral_m": 0.6989017397681812,
+        "mean_gas": 0.07409765541463308,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -25.253975072115452,
+        "suspension_rate_rms_mps": -2.68976619797483,
+        "pitch_rate_rms_deg_s": -35.82102253067328,
+        "vertical_accel_p95_mps2": -29.362728000443173,
+        "compression_variation_rms_mm": -18.44153959044442,
+        "load_cv_pct": -10.052187089650122
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 30.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.05202715770547943,
+      "lateral_pair_p95_diff_m": 0.022229739929892557,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.22985916794139852,
+        "vertical_accel_p95_mps2": 0.49808878932391726,
+        "suspension_rate_rms_mps": 0.01818828880663083,
+        "compression_variation_rms_mm": 2.012875139695339,
+        "pitch_rate_rms_deg_s": 1.5651688300369502,
+        "load_cv_pct": 5.312315569292155,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.691734437662927,
+        "mae_target_kmh": 0.30826556233707625,
+        "max_abs_lateral_m": 0.30084538256837423,
+        "mean_gas": 0.018935159827460715,
+        "mean_brake": 0.00025197781091300533
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.2495462198369991,
+        "vertical_accel_p95_mps2": 0.6394911004000199,
+        "suspension_rate_rms_mps": 0.02046285276816341,
+        "compression_variation_rms_mm": 2.037100000380398,
+        "pitch_rate_rms_deg_s": 1.5301422106858622,
+        "load_cv_pct": 5.517904490109041,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 180,
+        "distance_samples": 100,
+        "mean_speed_kmh": 29.70867192058787,
+        "mae_target_kmh": 0.29132807941212524,
+        "max_abs_lateral_m": 0.28567257497171733,
+        "mean_gas": 0.022608462683208125,
+        "mean_brake": 8.158650182551172e-06
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": 8.564832141313449,
+        "suspension_rate_rms_mps": 12.50565122268872,
+        "pitch_rate_rms_deg_s": -2.237881222708804,
+        "vertical_accel_p95_mps2": 28.38897684648467,
+        "compression_variation_rms_mm": 1.2034954482435412,
+        "load_cv_pct": 3.8700434515843485
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 1,
+      "sector": 1459.0,
+      "speed_kmh": 50.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.10908595781500949,
+      "lateral_pair_p95_diff_m": 0.022162471351632226,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.5641121438617448,
+        "vertical_accel_p95_mps2": 1.226541120298041,
+        "suspension_rate_rms_mps": 0.03733786064701227,
+        "compression_variation_rms_mm": 2.973258488331716,
+        "pitch_rate_rms_deg_s": 2.590253311665731,
+        "load_cv_pct": 9.20252959790699,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.30492214253981,
+        "mae_target_kmh": 0.6950778574601878,
+        "max_abs_lateral_m": 0.2682400818543903,
+        "mean_gas": 0.03857655627828768,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.558730564849273,
+        "vertical_accel_p95_mps2": 1.2226276329264492,
+        "suspension_rate_rms_mps": 0.037343680471957,
+        "compression_variation_rms_mm": 2.9044936221667306,
+        "pitch_rate_rms_deg_s": 2.4942495432712843,
+        "load_cv_pct": 9.306812097548594,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 109,
+        "distance_samples": 100,
+        "mean_speed_kmh": 49.33307099054704,
+        "mae_target_kmh": 0.6669290094529677,
+        "max_abs_lateral_m": 0.25251705192236346,
+        "mean_gas": 0.0421653884208773,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -0.9539909876130515,
+        "suspension_rate_rms_mps": 0.015586926631239173,
+        "pitch_rate_rms_deg_s": -3.706346709878694,
+        "vertical_accel_p95_mps2": -0.31906695232858384,
+        "compression_variation_rms_mm": -2.312777931513421,
+        "load_cv_pct": 1.1331938521047746
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010080444064291604,
+      "lateral_pair_p95_diff_m": 0.04723929785645761,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4047688526372847,
+        "vertical_accel_p95_mps2": 1.072716534417075,
+        "suspension_rate_rms_mps": 0.026676800500993966,
+        "compression_variation_rms_mm": 2.143653226292499,
+        "pitch_rate_rms_deg_s": 2.250092523175733,
+        "load_cv_pct": 6.2987934439683135,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.9893635874345,
+        "mae_target_kmh": 0.052955223709860895,
+        "max_abs_lateral_m": 0.04153560734938058,
+        "mean_gas": 0.13734813400704773,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.3925818064197562,
+        "vertical_accel_p95_mps2": 1.0183754890697667,
+        "suspension_rate_rms_mps": 0.026527339063142762,
+        "compression_variation_rms_mm": 1.9404885445689868,
+        "pitch_rate_rms_deg_s": 1.9274854337115823,
+        "load_cv_pct": 6.0260322353221,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 240,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.991042549156457,
+        "mae_target_kmh": 0.05011918992191594,
+        "max_abs_lateral_m": 0.009256128546696085,
+        "mean_gas": 0.13768203265944795,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.0108656182716076,
+        "suspension_rate_rms_mps": -0.5602674797738016,
+        "pitch_rate_rms_deg_s": -14.337503286701736,
+        "vertical_accel_p95_mps2": -5.06574137750545,
+        "compression_variation_rms_mm": -9.477497536991585,
+        "load_cv_pct": -4.330372333568233
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 2,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.010631218099159411,
+      "lateral_pair_p95_diff_m": 0.025187414789118637,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8689337968799261,
+        "vertical_accel_p95_mps2": 2.0613362816185212,
+        "suspension_rate_rms_mps": 0.0535448562745587,
+        "compression_variation_rms_mm": 3.8538034812877204,
+        "pitch_rate_rms_deg_s": 3.71635222328437,
+        "load_cv_pct": 12.960892172611334,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05511380194491,
+        "mae_target_kmh": 0.09392641916827757,
+        "max_abs_lateral_m": 0.03108974768851391,
+        "mean_gas": 0.1319978968753955,
+        "mean_brake": 0.0
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7894883058692356,
+        "vertical_accel_p95_mps2": 2.0533338878575207,
+        "suspension_rate_rms_mps": 0.050370497512623874,
+        "compression_variation_rms_mm": 3.1842814881330637,
+        "pitch_rate_rms_deg_s": 3.1369475072000874,
+        "load_cv_pct": 11.765432020772067,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 143,
+        "distance_samples": 132,
+        "mean_speed_kmh": 50.05708529149443,
+        "mae_target_kmh": 0.09419552616034531,
+        "max_abs_lateral_m": 0.004030383430904264,
+        "mean_gas": 0.13226868851255427,
+        "mean_brake": 0.0
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.142870411526726,
+        "suspension_rate_rms_mps": -5.928410276531249,
+        "pitch_rate_rms_deg_s": -15.590683586289,
+        "vertical_accel_p95_mps2": -0.3882138898131271,
+        "compression_variation_rms_mm": -17.37301853624723,
+        "load_cv_pct": -9.223594609987472
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 30.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.009298995133260312,
+      "lateral_pair_p95_diff_m": 0.0055375649037512865,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.4090765202030838,
+        "vertical_accel_p95_mps2": 1.014777137167104,
+        "suspension_rate_rms_mps": 0.027589476683085923,
+        "compression_variation_rms_mm": 2.2893156893957927,
+        "pitch_rate_rms_deg_s": 2.3718908281025426,
+        "load_cv_pct": 6.879769654380332,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.690934798500187,
+        "mae_target_kmh": 0.3090652014998131,
+        "max_abs_lateral_m": 0.03917625992226694,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07289055947819766
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.39315005736268155,
+        "vertical_accel_p95_mps2": 1.0625328002849306,
+        "suspension_rate_rms_mps": 0.027185635374087278,
+        "compression_variation_rms_mm": 2.05055838180105,
+        "pitch_rate_rms_deg_s": 2.020107199165473,
+        "load_cv_pct": 6.647896392521075,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 243,
+        "distance_samples": 132,
+        "mean_speed_kmh": 29.69163266828219,
+        "mae_target_kmh": 0.30836733171780734,
+        "max_abs_lateral_m": 0.044010809021978986,
+        "mean_gas": 0.0,
+        "mean_brake": 0.07295076000531937
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -3.893272298418804,
+        "suspension_rate_rms_mps": -1.4637512470333514,
+        "pitch_rate_rms_deg_s": -14.831358373205084,
+        "vertical_accel_p95_mps2": 4.706024738707004,
+        "compression_variation_rms_mm": -10.42919981288193,
+        "load_cv_pct": -3.370363740472382
+      },
+      "contact_change_pp": 0.0
+    },
+    {
+      "route": 3,
+      "sector": 872.0,
+      "speed_kmh": 50.0,
+      "repeat": 4,
+      "valid_matched": true,
+      "speed_pair_p95_diff_kmh": 0.006995698481792445,
+      "lateral_pair_p95_diff_m": 0.0013194824849106237,
+      "T6": {
+        "vertical_accel_rms_mps2": 0.8751799840244179,
+        "vertical_accel_p95_mps2": 2.027253990690207,
+        "suspension_rate_rms_mps": 0.05390498100660943,
+        "compression_variation_rms_mm": 3.95666487636829,
+        "pitch_rate_rms_deg_s": 3.861131665120804,
+        "load_cv_pct": 13.590531749880444,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.185289695270704,
+        "mae_target_kmh": 0.8147103047292917,
+        "max_abs_lateral_m": 0.028355734448009748,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04052737109668947
+      },
+      "T7": {
+        "vertical_accel_rms_mps2": 0.7937709467384129,
+        "vertical_accel_p95_mps2": 1.9876877029417144,
+        "suspension_rate_rms_mps": 0.049475037178215664,
+        "compression_variation_rms_mm": 3.2366301319581323,
+        "pitch_rate_rms_deg_s": 3.2457803495277537,
+        "load_cv_pct": 12.390884677264562,
+        "all_four_contact_pct": 100.0,
+        "time_samples": 146,
+        "distance_samples": 132,
+        "mean_speed_kmh": 49.18545339205348,
+        "mae_target_kmh": 0.8145466079465251,
+        "max_abs_lateral_m": 0.02916394153911538,
+        "mean_gas": 0.0,
+        "mean_brake": 0.04057323481864283
+      },
+      "relative_change_pct": {
+        "vertical_accel_rms_mps2": -9.30197659590598,
+        "suspension_rate_rms_mps": -8.218060271370097,
+        "pitch_rate_rms_deg_s": -15.937071536611214,
+        "vertical_accel_p95_mps2": -1.951718330815666,
+        "compression_variation_rms_mm": -18.198021993489043,
+        "load_cv_pct": -8.827079725018372
+      },
+      "contact_change_pp": 0.0
+    }
+  ],
+  "sha256": {
+    "baseline": "07c9c895ccbb2b90d4a72a79036ecf36f88d544eb8ae9f2706cbf9d8781e8a48",
+    "patch": "01b3eab71dcf1c90f547adf9e5717e6f6213f2c9d8ff2798608abcac027d1cff"
+  },
+  "limits": "Repeated deterministic simulation routes; pair and scenario descriptive statistics only. Equal-distance RMS of actual chassis acceleration and suspension metrics, not standardized ride-comfort or surveyed road data. No runtime terrain changes.",
+  "matched_speed_p95_max_kmh": 0.10908595781500949,
+  "matched_lateral_p95_max_m": 0.04723929785645761,
+  "minimum_all_four_contact_pct_each_mode": {
+    "T6": 100.0,
+    "T7": 100.0
+  },
+  "median_paired_changes_pct": {
+    "vertical_accel_rms_mps2": -6.518071354972765,
+    "suspension_rate_rms_mps": -1.0120093634035765,
+    "pitch_rate_rms_deg_s": -15.211020979747042,
+    "vertical_accel_p95_mps2": -1.1699661103143966,
+    "compression_variation_rms_mm": -9.953348674936757,
+    "load_cv_pct": -3.8503680370203073
+  }
+}

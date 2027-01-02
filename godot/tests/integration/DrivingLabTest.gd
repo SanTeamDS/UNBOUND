@@ -133,6 +133,8 @@ func run() -> void:
 		finger_event.position = center + Vector2(0,210)*scale
 		finger_event.pressed = down
 		root.push_input(finger_event, true)
+	check(paused and lab.radial.page==13 and not lab.has_node("TestCourse"), "Changing track requires confirmation")
+	lab.radial.choose(1)
 	check(not paused and not lab.radial.visible, "Radial resume")
 	await ticks(3)
 	check(lab.has_node("TestCourse"), "Course missing")

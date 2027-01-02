@@ -1,0 +1,145 @@
+{
+  "tests": [
+    {
+      "seconds": 12.5,
+      "exit": 0,
+      "test": "TomskT6GeometryTest",
+      "pass_lines": 9,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 30.5,
+      "exit": 0,
+      "test": "TomskT6CorrectionsTest",
+      "pass_lines": 16,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 19.6,
+      "exit": 0,
+      "test": "TomskRoadsTest",
+      "pass_lines": 14,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 23.2,
+      "exit": 0,
+      "test": "TomskProvisionalBridgeTest",
+      "pass_lines": 7,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 21.7,
+      "exit": 0,
+      "test": "TomskBuildingsTest",
+      "pass_lines": 21,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 18.9,
+      "exit": 0,
+      "test": "TomskIslandTest",
+      "pass_lines": 18,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 23.9,
+      "exit": 0,
+      "test": "TomskStructuralQualityTest",
+      "pass_lines": 16,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 20.3,
+      "exit": 0,
+      "test": "TomskFlatTest",
+      "pass_lines": 47,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 14.4,
+      "exit": 0,
+      "test": "TomskRefinementTest",
+      "pass_lines": 26,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 55.9,
+      "exit": 0,
+      "test": "LabSwitchTest",
+      "pass_lines": 59,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 8.2,
+      "exit": 0,
+      "test": "WorldIntegrationTest",
+      "pass_lines": 27,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    },
+    {
+      "seconds": 4.8,
+      "exit": 0,
+      "test": "character_smoke",
+      "pass_lines": 0,
+      "warnings_or_errors": 0,
+      "fail_lines": 0,
+      "result": "15/15"
+    },
+    {
+      "seconds": 17.2,
+      "exit": 0,
+      "test": "DrivingLabTest",
+      "pass_lines": 0,
+      "warnings_or_errors": 0,
+      "fail_lines": 0,
+      "result": "integration failures: 0"
+    },
+    {
+      "seconds": 38.0,
+      "exit": 0,
+      "test": "PolygonFleetTest",
+      "pass_lines": 30,
+      "warnings_or_errors": 0,
+      "fail_lines": 0
+    }
+  ],
+  "import_warning_or_error_lines": 0,
+  "import_exit": 0,
+  "all_exit_zero": true,
+  "engine": "Godot 4.8 stable official; Jolt Physics",
+  "qualification": "Normal actual World where applicable; historical T1-T3 baseline flags; no Android device, no APK installation; concurrent unrelated local project edits were not modified.",
+  "test_program_count": 14,
+  "isolated_profile": true,
+  "map_test_checks": 174,
+  "post_final_metadata_targeted": [
+    {
+      "warnings_or_errors": 0,
+      "test": "TomskT6CorrectionsTest",
+      "residual_live_api_count": 71,
+      "exit": 0,
+      "checks": 18,
+      "failures": 0
+    },
+    {
+      "test": "TomskRoadsTest",
+      "exit": 0,
+      "warnings_or_errors": 0,
+      "failures": 0,
+      "checks": 14
+    }
+  ],
+  "post_final_metadata_import_exit": 0,
+  "final_overlay_sha256": "7342f66ee04f4a1d83586ca4c993430a4477280c1456680bec2d044d5cd5950b"
+}

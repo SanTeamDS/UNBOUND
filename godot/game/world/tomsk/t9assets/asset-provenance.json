@@ -1,0 +1,1259 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "8c09ea1d64a49fd1f9ee9e0eda95ba7edce76d9b",
+  "upstream_repository": "https://github.com/TecnaGamer/BeamNG.Earth",
+  "license_scope": "Original upstream geometry only, with numeric base color/metal/roughness; all external textures, collision geometry, stock game assets intentionally excluded. UNBOUND bench separate.",
+  "files": [
+    {
+      "name": "bne_lamp_eu_concrete",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/city_lamps/bne_lamp_eu_concrete.dae",
+      "source_sha256": "1b7883bf353bac75e24fa873b19f33042e9d068ebc36365456ff740826607f0f",
+      "materials_source_sha256": "f0eb9512bc5caab8fb999ad24ae7085a6ee19c7378728e169297a0f007257b8b",
+      "generator": "tools/build_city_lamps.py",
+      "authoring_tool": "BeamNG.Earth tools/build_city_lamps.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_lamp_eu_concrete.glb",
+          "triangles": 168,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.17,
+            0.0,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            2.74,
+            8.96,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.91,
+            8.96,
+            0.32
+          ],
+          "sha256": "2eb1008d92fa349a0f081292bed7dda8f22dd75dac890f1c9940b5c606635cda",
+          "source_geom_id": "bne_lamp_eu_concrete96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_lamp_eu_concrete_lod1.glb",
+          "triangles": 84,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.17,
+            0.0,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            2.62,
+            8.91,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.79,
+            8.91,
+            0.32
+          ],
+          "sha256": "a64776a1d3f5bec5c09d881e80839d3ff2a5cb931b701bd7c79e77ff6ff424ad",
+          "source_geom_id": "bne_lamp_eu_concrete2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_lamp_eu_steel",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/city_lamps/bne_lamp_eu_steel.dae",
+      "source_sha256": "b769a4d419fd4967669f0050fd82ebfaea6f6638eb8167fab3839fbeb9ba5e3b",
+      "materials_source_sha256": "f0eb9512bc5caab8fb999ad24ae7085a6ee19c7378728e169297a0f007257b8b",
+      "generator": "tools/build_city_lamps.py",
+      "authoring_tool": "BeamNG.Earth tools/build_city_lamps.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_lamp_eu_steel.glb",
+          "triangles": 184,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.19,
+            0.0,
+            -0.19
+          ],
+          "bounds_max_xyz_m": [
+            2.74,
+            8.96,
+            0.19
+          ],
+          "dimensions_xyz_m": [
+            2.93,
+            8.96,
+            0.38
+          ],
+          "sha256": "939ef38f9fc2c55b10c06a8dc39355a06fb760ccb7eeae8be2a5aa012c92fbf8",
+          "source_geom_id": "bne_lamp_eu_steel96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_lamp_eu_steel_lod1.glb",
+          "triangles": 80,
+          "surfaces": 2,
+          "bounds_min_xyz_m": [
+            -0.135,
+            0.0,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            2.62,
+            8.91,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.755,
+            8.91,
+            0.32
+          ],
+          "sha256": "499c63bd928ce578ce50236673dea4d5d4e6091487e7f87cd7da4b7e6e6640cc",
+          "source_geom_id": "bne_lamp_eu_steel2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_brick",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_brick.dae",
+      "source_sha256": "81595cbe060734c806d9a37c8848ec8d5bcf7a876dd6f6c634af7399e401b780",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_brick.glb",
+          "triangles": 96,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.05,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.11,
+            0.32
+          ],
+          "sha256": "77a65a2eba5d16ab29737cdb32b7e4b6c3426ac6bf1e6d2f0cc1d29108be5249",
+          "source_geom_id": "bne_fr_fence_brick48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_brick_lod1.glb",
+          "triangles": 96,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.05,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.11,
+            0.32
+          ],
+          "sha256": "f32f7acfb4884097a1c37429f4f0e5d0f2a15504eedf2ce1ee12b2f65e4bf803",
+          "source_geom_id": "bne_fr_fence_brick2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_dark_stone",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_dark_stone.dae",
+      "source_sha256": "2bf9143f32cff7601022134d3d8c9e82bca547488a21113078c91123dbb95000",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_dark_stone.glb",
+          "triangles": 24,
+          "surfaces": 1,
+          "bounds_min_xyz_m": [
+            -1.1,
+            -0.02,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.1,
+            0.94,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.2,
+            0.96,
+            0.32
+          ],
+          "sha256": "f34f12282c689a1ec9c2ffda808cdebfd911eacc0c5d45695d3b9991f98fc30b",
+          "source_geom_id": "bne_fr_fence_dark_stone48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_dark_stone_lod1.glb",
+          "triangles": 24,
+          "surfaces": 1,
+          "bounds_min_xyz_m": [
+            -1.1,
+            -0.02,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.1,
+            0.94,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.2,
+            0.96,
+            0.32
+          ],
+          "sha256": "87099bb2e06c022af8099b52275c321b51c0f83c0957e21ca8f4fe57ecc55cee",
+          "source_geom_id": "bne_fr_fence_dark_stone2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_iron",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_iron.dae",
+      "source_sha256": "2dc3c015fe94f5e1b55bd6b8f13895c6f126a01f1710411f4bebeab49e2c42fa",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_iron.glb",
+          "triangles": 408,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.23,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.29,
+            0.32
+          ],
+          "sha256": "3ea525d03c49505da6b250fdc6dbdcae98517e86343c8fbe8f183d5e5f176064",
+          "source_geom_id": "bne_fr_fence_iron48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_iron_lod1.glb",
+          "triangles": 240,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.23,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.29,
+            0.32
+          ],
+          "sha256": "c6e6eebaf51037f5b738b57d2aa30889058499e528e282b4dbd974589bcfe6fe",
+          "source_geom_id": "bne_fr_fence_iron2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_limestone",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_limestone.dae",
+      "source_sha256": "b3931c4c1a6df40d88dcca47d11e5fdf4714853009092c4cc9ca2a5410cc41ed",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_limestone.glb",
+          "triangles": 24,
+          "surfaces": 1,
+          "bounds_min_xyz_m": [
+            -1.1,
+            -0.02,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.1,
+            0.95,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.2,
+            0.97,
+            0.32
+          ],
+          "sha256": "891b9d14007d6e724f1ecc49d5e3125fa6f8eb433cd3f3432bb221ac544891e9",
+          "source_geom_id": "bne_fr_fence_limestone48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_limestone_lod1.glb",
+          "triangles": 24,
+          "surfaces": 1,
+          "bounds_min_xyz_m": [
+            -1.1,
+            -0.02,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.1,
+            0.95,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.2,
+            0.97,
+            0.32
+          ],
+          "sha256": "4fc4edd41d6cb8e3f9ce17188914972a4d214a5c002155a44f71d43f7b877699",
+          "source_geom_id": "bne_fr_fence_limestone2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_mesh",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_mesh.dae",
+      "source_sha256": "dcfef50d0dba121b4f6d38b1972d03d01d21c794b5454700450a922ea78e431f",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_mesh.glb",
+          "triangles": 528,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.14,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.2,
+            0.32
+          ],
+          "sha256": "2d632ac6678fc4cc877776177b11b0ff717f887d397cf83a6c59b0d08b31d639",
+          "source_geom_id": "bne_fr_fence_mesh48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_mesh_lod1.glb",
+          "triangles": 360,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.14,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.2,
+            0.32
+          ],
+          "sha256": "1ee5084dee9aba0e677ba4fdc2f7f09373fa9e8815940b1ee1916b51a392b4f1",
+          "source_geom_id": "bne_fr_fence_mesh2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_rails",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_rails.dae",
+      "source_sha256": "f552c5892f91638038146229fa03fa516b6672f3d76f1d7b9460f53c00639266",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_rails.glb",
+          "triangles": 120,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.19,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.25,
+            0.32
+          ],
+          "sha256": "3885d97c227823825ebde4791ba0bacceab558bff4d460f72479976dfbcef42f",
+          "source_geom_id": "bne_fr_fence_rails48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_rails_lod1.glb",
+          "triangles": 120,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.19,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.25,
+            0.32
+          ],
+          "sha256": "bfb6fd9572d9f6a70607d57960f0eaedfaf872db32b47444ac1e1f60c05e77c3",
+          "source_geom_id": "bne_fr_fence_rails2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_slats",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_slats.dae",
+      "source_sha256": "c9cf4c319c6df72676b56afc3f1f88e4c7e54f7442b66414518ae63859b74b74",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_slats.glb",
+          "triangles": 312,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.12,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.18,
+            0.32
+          ],
+          "sha256": "c424c1158933614d6bcd0eeac0b7df7e247d820afb78889af517b11f3a40dd42",
+          "source_geom_id": "bne_fr_fence_slats48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_slats_lod1.glb",
+          "triangles": 240,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.12,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.18,
+            0.32
+          ],
+          "sha256": "d5d263f5776d603b77f7b2aac5a1cef16a28d0c2c7f8cf78998d50ca59500149",
+          "source_geom_id": "bne_fr_fence_slats2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_fence_wood",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_fences/bne_fr_fence_wood.dae",
+      "source_sha256": "83aa7bfd65e141b834fd3087a0d2222ade17a2138e7131611e3f3ef2c8b68a6d",
+      "materials_source_sha256": "c8f4a4d38948422119f5c59ace0bfa7b7debe3909a1fdd622bf1bb15a3b19c80",
+      "generator": "tools/build_french_fences.py",
+      "authoring_tool": "BeamNG.Earth tools/build_rail_crossing_props.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_fence_wood.glb",
+          "triangles": 252,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.16,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.22,
+            0.32
+          ],
+          "sha256": "919652abd64e8d2a383aaf63aec659868e47566cae79b81b29160162f82e3e3c",
+          "source_geom_id": "bne_fr_fence_wood48-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_fence_wood_lod1.glb",
+          "triangles": 240,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.132,
+            -0.06,
+            -0.16
+          ],
+          "bounds_max_xyz_m": [
+            1.132,
+            1.16,
+            0.16
+          ],
+          "dimensions_xyz_m": [
+            2.264,
+            1.22,
+            0.32
+          ],
+          "sha256": "89fddc0ff170faf3e40ba1c56275ce7b6c6b7bb6b83402c35beb1ca286921ac3",
+          "source_geom_id": "bne_fr_fence_wood2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_j1",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_j1.dae",
+      "source_sha256": "d48fa9fec6c49b8eb8c5aee595b23c7710b23448dfbda2099999488954d6188f",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_j1.glb",
+          "triangles": 240,
+          "surfaces": 2,
+          "bounds_min_xyz_m": [
+            -0.1,
+            0.0,
+            -0.1
+          ],
+          "bounds_max_xyz_m": [
+            0.1,
+            1.3,
+            0.1
+          ],
+          "dimensions_xyz_m": [
+            0.2,
+            1.3,
+            0.2
+          ],
+          "sha256": "6c0be27775e6458c3c9c5f89a403ef9d5e613d5390391af49cde7545d315f771",
+          "source_geom_id": "bne_fr_j196-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_j1_lod1.glb",
+          "triangles": 80,
+          "surfaces": 2,
+          "bounds_min_xyz_m": [
+            -0.1,
+            0.0,
+            -0.086603
+          ],
+          "bounds_max_xyz_m": [
+            0.1,
+            1.3,
+            0.086603
+          ],
+          "dimensions_xyz_m": [
+            0.2,
+            1.3,
+            0.1732
+          ],
+          "sha256": "883a90cf8572bd58be87dd19e1c34cc40b50871ee3801f6382035faa28238a1e",
+          "source_geom_id": "bne_fr_j12-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_j3",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_j3.dae",
+      "source_sha256": "c76336adbfc14d089201ce7c7503df334d3f27cb9f1a8d9f63c9bcd7199277b8",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_j3.glb",
+          "triangles": 240,
+          "surfaces": 2,
+          "bounds_min_xyz_m": [
+            -0.1,
+            0.0,
+            -0.1
+          ],
+          "bounds_max_xyz_m": [
+            0.1,
+            1.3,
+            0.1
+          ],
+          "dimensions_xyz_m": [
+            0.2,
+            1.3,
+            0.2
+          ],
+          "sha256": "4454d9c9b0d9e114ac28c56214506035f3b65fa5a845063a207234b075a044e1",
+          "source_geom_id": "bne_fr_j396-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_j3_lod1.glb",
+          "triangles": 80,
+          "surfaces": 2,
+          "bounds_min_xyz_m": [
+            -0.1,
+            0.0,
+            -0.086603
+          ],
+          "bounds_max_xyz_m": [
+            0.1,
+            1.3,
+            0.086603
+          ],
+          "dimensions_xyz_m": [
+            0.2,
+            1.3,
+            0.1732
+          ],
+          "sha256": "2a57d3c5c5cd2485f74097da8b22eeff945b9bb2bfd775a49f51cf35aad5ee47",
+          "source_geom_id": "bne_fr_j32-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_j4_l",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_j4_l.dae",
+      "source_sha256": "d0a5a1034b5c3ae48f2f8ed98f2843e266a8e985f095246efb71167180552388",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_j4_l.glb",
+          "triangles": 86,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.0,
+            0.0,
+            -0.095
+          ],
+          "bounds_max_xyz_m": [
+            1.0,
+            1.85,
+            0.029
+          ],
+          "dimensions_xyz_m": [
+            2.0,
+            1.85,
+            0.124
+          ],
+          "sha256": "03f0b6fe2357689a9f34ca34065b6b711b02b9c70d2f6d0e7eda5e9dea921c7d",
+          "source_geom_id": "bne_fr_j4_l96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_j4_l_lod1.glb",
+          "triangles": 46,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.0,
+            0.0,
+            -0.090311
+          ],
+          "bounds_max_xyz_m": [
+            1.0,
+            1.85,
+            0.029
+          ],
+          "dimensions_xyz_m": [
+            2.0,
+            1.85,
+            0.1193
+          ],
+          "sha256": "5a0342c680be8db3fda24dd6a6c234f94a020752ed6ff768637cf97c31f18f73",
+          "source_geom_id": "bne_fr_j4_l2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_j4_r",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_j4_r.dae",
+      "source_sha256": "8b1b84b2888148e7d1a7f1f498e6feebc3e9b2cbc233c475a041e897858db7e3",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_j4_r.glb",
+          "triangles": 86,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.0,
+            0.0,
+            -0.095
+          ],
+          "bounds_max_xyz_m": [
+            1.0,
+            1.85,
+            0.029
+          ],
+          "dimensions_xyz_m": [
+            2.0,
+            1.85,
+            0.124
+          ],
+          "sha256": "d546272381efdcf729e3e8c60801196db6443391586d753d1f30723c6cab3c3d",
+          "source_geom_id": "bne_fr_j4_r96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_j4_r_lod1.glb",
+          "triangles": 46,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -1.0,
+            0.0,
+            -0.090311
+          ],
+          "bounds_max_xyz_m": [
+            1.0,
+            1.85,
+            0.029
+          ],
+          "dimensions_xyz_m": [
+            2.0,
+            1.85,
+            0.1193
+          ],
+          "sha256": "2de03f868dda0325051111650be8cf99858d4e57b46772edd3ac91a4ba7f4033",
+          "source_geom_id": "bne_fr_j4_r2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_j6",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_j6.dae",
+      "source_sha256": "2041864e079a98e81e9d9abd6c2c44c36700ea62e6d2f4b77a3160bee41ea009",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_j6.glb",
+          "triangles": 20,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.07,
+            0.0,
+            -0.037
+          ],
+          "bounds_max_xyz_m": [
+            0.07,
+            1.05,
+            0.037
+          ],
+          "dimensions_xyz_m": [
+            0.14,
+            1.05,
+            0.074
+          ],
+          "sha256": "78a01465b730ce17f2ae473b03459efcd40d2648b60f5ff6385654544096ba1b",
+          "source_geom_id": "bne_fr_j696-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_j6_lod1.glb",
+          "triangles": 20,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.07,
+            0.0,
+            -0.037
+          ],
+          "bounds_max_xyz_m": [
+            0.07,
+            1.05,
+            0.037
+          ],
+          "dimensions_xyz_m": [
+            0.14,
+            1.05,
+            0.074
+          ],
+          "sha256": "4ad0351f1bead1f54366cb2fd0f6404db9e8b82ad9e6a78ce963a13287ee95cd",
+          "source_geom_id": "bne_fr_j62-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_lantern",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_lantern.dae",
+      "source_sha256": "b197253f13446e410fd0bde03a8d02f6d7a0f5ce736ef905ffb33cc0d3bc1704",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_lantern.glb",
+          "triangles": 290,
+          "surfaces": 2,
+          "bounds_min_xyz_m": [
+            -0.29,
+            0.0,
+            -0.29
+          ],
+          "bounds_max_xyz_m": [
+            0.29,
+            5.4,
+            0.29
+          ],
+          "dimensions_xyz_m": [
+            0.58,
+            5.4,
+            0.58
+          ],
+          "sha256": "34c8d65f8f911d453f31237a863b84f8eebec5d29a2203fc10b3b5ab95717284",
+          "source_geom_id": "bne_fr_lantern96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_lantern_lod1.glb",
+          "triangles": 158,
+          "surfaces": 2,
+          "bounds_min_xyz_m": [
+            -0.29,
+            0.0,
+            -0.29
+          ],
+          "bounds_max_xyz_m": [
+            0.29,
+            5.4,
+            0.29
+          ],
+          "dimensions_xyz_m": [
+            0.58,
+            5.4,
+            0.58
+          ],
+          "sha256": "fd0c0891f54231f87b70477f373d020fee9ee9971245c09da7861c1ac4d9e444",
+          "source_geom_id": "bne_fr_lantern2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_signpost",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_signpost.dae",
+      "source_sha256": "a0003dfa772905f00da22bd30da7b662daf819067cb3434585ea7db8610ac15d",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_signpost.glb",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds_min_xyz_m": [
+            -0.03,
+            0.0,
+            -0.025
+          ],
+          "bounds_max_xyz_m": [
+            0.03,
+            2.7,
+            0.025
+          ],
+          "dimensions_xyz_m": [
+            0.06,
+            2.7,
+            0.05
+          ],
+          "sha256": "baa81c27d0bee0a067840907f4256b8a6f52edf7d558f02068e0a2ab8bb12e7f",
+          "source_geom_id": "bne_fr_signpost96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_signpost_lod1.glb",
+          "triangles": 12,
+          "surfaces": 1,
+          "bounds_min_xyz_m": [
+            -0.03,
+            0.0,
+            -0.025
+          ],
+          "bounds_max_xyz_m": [
+            0.03,
+            2.7,
+            0.025
+          ],
+          "dimensions_xyz_m": [
+            0.06,
+            2.7,
+            0.05
+          ],
+          "sha256": "f30e7a3047ff121eb48106a19e01649b170808f98410485a6cfe9540c1df1add",
+          "source_geom_id": "bne_fr_signpost2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_wood_neutral",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_wood_neutral.dae",
+      "source_sha256": "eb1dcf05135960f920ce56960b43cf3af6409ba1551054c794d26b9758e18f6d",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_wood_neutral.glb",
+          "triangles": 80,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.135,
+            0.0,
+            -0.135
+          ],
+          "bounds_max_xyz_m": [
+            0.295,
+            8.5,
+            0.135
+          ],
+          "dimensions_xyz_m": [
+            0.43,
+            8.5,
+            0.27
+          ],
+          "sha256": "d791b84734b8a3795aa71001615e8b8cc540245777ef2716d2813306c73033f7",
+          "source_geom_id": "bne_fr_wood_neutral96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_wood_neutral_lod1.glb",
+          "triangles": 52,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.10922,
+            0.0,
+            -0.12839
+          ],
+          "bounds_max_xyz_m": [
+            0.295,
+            8.5,
+            0.12839
+          ],
+          "dimensions_xyz_m": [
+            0.4042,
+            8.5,
+            0.2568
+          ],
+          "sha256": "34073f734180b4e90190b94eb049be7e016b4eb0a347607ce5165461205d395f",
+          "source_geom_id": "bne_fr_wood_neutral2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_fr_wood_pole",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/fr_furniture/bne_fr_wood_pole.dae",
+      "source_sha256": "9aca615ea990d75ee99917df92a01b1881a29812f213b1c20491375c1d65d430",
+      "materials_source_sha256": "347d61e6e89ed6e5d070a40f25bd23c03811d952400df6a74783085ca9074bf3",
+      "generator": "tools/build_french_furniture.py",
+      "authoring_tool": "BeamNG.Earth tools/build_french_furniture.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_fr_wood_pole.glb",
+          "triangles": 152,
+          "surfaces": 5,
+          "bounds_min_xyz_m": [
+            -0.135,
+            0.0,
+            -0.135
+          ],
+          "bounds_max_xyz_m": [
+            0.295,
+            8.5,
+            0.135
+          ],
+          "dimensions_xyz_m": [
+            0.43,
+            8.5,
+            0.27
+          ],
+          "sha256": "23fcea7c47c0dc19336c65310f31ce9cde71cea7667e0c40cd04526c23c7d87f",
+          "source_geom_id": "bne_fr_wood_pole96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_fr_wood_pole_lod1.glb",
+          "triangles": 52,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.10922,
+            0.0,
+            -0.12839
+          ],
+          "bounds_max_xyz_m": [
+            0.295,
+            8.5,
+            0.12839
+          ],
+          "dimensions_xyz_m": [
+            0.4042,
+            8.5,
+            0.2568
+          ],
+          "sha256": "ad0b1ad0e0290a89322b41d5f18755cf7972fb8e596931a64747b20a24b75893",
+          "source_geom_id": "bne_fr_wood_pole2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "bne_pole_concrete_recessed",
+      "source_path": "mod/beamng_earth/levels/beamng_earth/art/shapes/beamngEarth/regional_poles/bne_pole_concrete_recessed.dae",
+      "source_sha256": "5f3fbc896911e8f8447d44a76015c9161e4ac750034a56edb48718df68c610be",
+      "materials_source_sha256": "9a0a09262b2d59be418d562e2ea4cee8821d20d8fcbf58e206461c8ed62fafaa",
+      "generator": "tools/build_regional_poles.py",
+      "authoring_tool": "BeamNG.Earth tools/build_regional_poles.py",
+      "license": "MIT",
+      "origin": "source ground pivot, Y up after proper rotation (x,z,-y)",
+      "axis_note": "local +X along lamp arm or fence-panel length; other objects retain source +X; no baked transform",
+      "lod": {
+        "near": {
+          "file": "bne_pole_concrete_recessed.glb",
+          "triangles": 940,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.2,
+            0.0,
+            -0.13
+          ],
+          "bounds_max_xyz_m": [
+            0.295,
+            8.5,
+            0.19074
+          ],
+          "dimensions_xyz_m": [
+            0.495,
+            8.5,
+            0.3207
+          ],
+          "sha256": "198fd02eb252fe7c00c367ef7d4de488c9489c2abed82b463aa7883b7fe1e09c",
+          "source_geom_id": "bne_pole_concrete_recessed96-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        },
+        "far": {
+          "file": "bne_pole_concrete_recessed_lod1.glb",
+          "triangles": 64,
+          "surfaces": 3,
+          "bounds_min_xyz_m": [
+            -0.2,
+            0.0,
+            -0.13
+          ],
+          "bounds_max_xyz_m": [
+            0.295,
+            8.5,
+            0.13
+          ],
+          "dimensions_xyz_m": [
+            0.495,
+            8.5,
+            0.26
+          ],
+          "sha256": "9747e8d89b0b0a182c27a9b00a2477d5406aaef663f382b48c43f307100d1d8d",
+          "source_geom_id": "bne_pole_concrete_recessed2-g",
+          "winding_corrections": 0,
+          "degenerate_triangles_removed": 0
+        }
+      }
+    },
+    {
+      "name": "unbound_park_bench",
+      "source_path": "tools/tomsk_t7_urban_details.gd",
+      "source_sha256": "30469861c4096bc025dec6e9bc16d2a2c22557d1a56ae8ae50cda1947840ccf0",
+      "license": "UNBOUND project-native geometry; separate from MIT BeamNG files",
+      "origin": "ground center; +X across seat, -Z facing path",
+      "axis_note": "local -Z front (backrest +Z); align -Z to facing direction",
+      "lod": {
+        "near": {
+          "file": "unbound_park_bench.glb",
+          "triangles": 276,
+          "surfaces": 4,
+          "bounds_min_xyz_m": [
+            -0.86,
+            0.0,
+            -0.275
+          ],
+          "bounds_max_xyz_m": [
+            0.86,
+            0.9450306415373558,
+            0.3474847308872528
+          ],
+          "dimensions_xyz_m": [
+            1.72,
+            0.945,
+            0.6225
+          ],
+          "sha256": "81b1bbb0c934f388b5ede8061aae9cb05abc7767bdfffefbdd4669e86b4fc7f1"
+        }
+      }
+    }
+  ]
+}

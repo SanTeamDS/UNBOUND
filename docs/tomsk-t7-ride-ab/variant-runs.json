@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "half",
+    "exit": 0
+  },
+  {
+    "mode": "holdout-baseline",
+    "exit": 0
+  },
+  {
+    "mode": "holdout-patch",
+    "exit": 0
+  },
+  {
+    "mode": "holdout-half",
+    "exit": 0
+  }
+]

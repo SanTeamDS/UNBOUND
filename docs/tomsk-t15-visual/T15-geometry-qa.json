@@ -1,0 +1,16 @@
+{
+  "sectors": 165,
+  "triangle_counts": {
+    "0": 54,
+    "1": 48546
+  },
+  "points_checked": 194400,
+  "unsupported_points": 0,
+  "worst_height_error_m": 8.39958931919682e-06,
+  "crossing_control_overlap": 0,
+  "explicit_unpaved_overlap": 0,
+  "overlap_pairs_gt_1e5_m2": 0,
+  "overlap_area_m2": 0.0,
+  "source_inputs_hashes_verified": 6,
+  "T8_shader_uniforms_unchanged": true
+}

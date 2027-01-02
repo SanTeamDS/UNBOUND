@@ -1,0 +1,5 @@
+{
+  "checks": 79,
+  "errors": [],
+  "route": "main_scene/MainMenu._start → World.open_maps/radial.choose(Tomsk) → TomskRoaded.prepare_focus"
+}

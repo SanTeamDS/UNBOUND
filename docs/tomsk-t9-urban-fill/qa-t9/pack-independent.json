@@ -1,0 +1,32 @@
+{
+  "cells": 2850,
+  "rows": 475284,
+  "counts": {
+    "tree": 164170,
+    "pine": 47338,
+    "shrub": 76360,
+    "bench": 1769,
+    "fence_iron": 5069,
+    "fence_mesh": 130111,
+    "street_lamp": 4815,
+    "verge_grass": 45223,
+    "fence_wood": 429
+  },
+  "source_counts": {
+    "Meta/WRI canopy peak, reprojected 2m": 193668,
+    "mapped_point T8": 1012,
+    "OSM mapped tree; height CHM or default if unavailable": 147,
+    "mapped fence line T8, segments visual only": 135609,
+    "procedural_candidate T8": 5572,
+    "procedural narrow verge between mapped footway and adjacent road; visual only": 45223,
+    "proposed street/footpath greenery on vegetated ground, not surveyed": 94053
+  },
+  "marked_zone_within_70m": {
+    "tree": 23,
+    "pine": 1,
+    "verge_grass": 58,
+    "shrub": 48
+  },
+  "failures": 0,
+  "details": []
+}

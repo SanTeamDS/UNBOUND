@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "sector": 974,
+      "triangles": 402,
+      "top_faces": 134,
+      "motor_overlap_m2": 0,
+      "building_overlap_m2": 0,
+      "top_overlap_m2": 0.0,
+      "max_visual_curb_height_error_m": 0.0011246146231883303
+    },
+    {
+      "sector": 827,
+      "triangles": 438,
+      "top_faces": 146,
+      "motor_overlap_m2": 0,
+      "building_overlap_m2": 0,
+      "top_overlap_m2": 0.0,
+      "max_visual_curb_height_error_m": 0.0011451690144411997
+    },
+    {
+      "sector": 1014,
+      "triangles": 7944,
+      "top_faces": 2648,
+      "motor_overlap_m2": 0,
+      "building_overlap_m2": 0,
+      "top_overlap_m2": 0.0,
+      "max_visual_curb_height_error_m": 0.002375419001693052
+    }
+  ],
+  "probes": 36,
+  "visual_only": true
+}
